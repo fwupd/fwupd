@@ -2285,10 +2285,28 @@ fu_context_get_default_esp(FuContext *self, GError **error)
 		return NULL;
 	}
 
+	/* prefer user-specified ESP if it is valid */
+	if (user_esp_location != NULL) {
+		for (guint i = 0; i < esp_volumes->len; i++) {
+			FuVolume *esp = g_ptr_array_index(esp_volumes, i);
+			g_autofree gchar *mount = fu_volume_get_mount_point(esp);
+			if (g_strcmp0(mount, user_esp_location) == 0) {
+				if (!fu_context_is_esp(esp)) {
+					g_debug("not an ESP: %s", fu_volume_get_id(esp));
+					continue;
+				}
+				return g_object_ref(esp);
+			}
+		}
+		g_warning("user specified ESP %s not found, falling back to automatic selection",
+			  user_esp_location);
+	}
+
 	/* we found more than one: lets look for the best one */
 	if (esp_volumes->len > 1) {
 		g_autoptr(GString) str = g_string_new("more than one ESP possible:");
 		g_autoptr(GHashTable) esp_scores = g_hash_table_new(g_direct_hash, g_direct_equal);
+
 		for (guint i = 0; i < esp_volumes->len; i++) {
 			FuVolume *esp = g_ptr_array_index(esp_volumes, i);
 			guint score = 0;
@@ -2301,17 +2319,6 @@ fu_context_get_default_esp(FuContext *self, GError **error)
 			if (locker == NULL) {
 				g_warning("failed to mount ESP: %s", error_local->message);
 				continue;
-			}
-
-			/* if user specified, make sure that it matches */
-			if (user_esp_location != NULL) {
-				g_autofree gchar *mount = fu_volume_get_mount_point(esp);
-				if (g_strcmp0(mount, user_esp_location) != 0) {
-					g_debug("skipping %s as it's not the user "
-						"specified ESP",
-						mount);
-					continue;
-				}
 			}
 
 			if (!fu_context_is_esp(esp)) {
@@ -2355,25 +2362,20 @@ fu_context_get_default_esp(FuContext *self, GError **error)
 
 	if (esp_volumes->len == 1) {
 		FuVolume *esp = g_ptr_array_index(esp_volumes, 0);
-		g_autoptr(FuVolumeLocker) locker = NULL;
 
 		/* ensure it can be mounted */
-		locker = fu_volume_locker_new(esp, error);
+		g_autoptr(FuVolumeLocker) locker = fu_volume_locker_new(esp, error);
 		if (locker == NULL)
 			return NULL;
 
-		/* if user specified, does it match mountpoints ? */
-		if (user_esp_location != NULL) {
-			g_autofree gchar *mount = fu_volume_get_mount_point(esp);
-
-			if (g_strcmp0(mount, user_esp_location) != 0) {
-				g_set_error(error,
+		/* ensure the sole candidate is actually an ESP and not just any
+		 * mounted vfat volume, e.g. an internal BDP used for data */
+		if (!fu_context_is_esp(esp)) {
+			g_set_error_literal(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_NOT_SUPPORTED,
-					    "user specified ESP %s not found",
-					    user_esp_location);
-				return NULL;
-			}
+					    "no EFI system partition found");
+			return NULL;
 		}
 	}
 
