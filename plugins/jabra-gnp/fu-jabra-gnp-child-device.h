@@ -18,6 +18,9 @@ G_DECLARE_FINAL_TYPE(FuJabraGnpChildDevice,
 void
 fu_jabra_gnp_child_device_set_dfu_pid_and_seq(FuJabraGnpChildDevice *self, guint16 dfu_pid)
     G_GNUC_NON_NULL(1);
+void
+fu_jabra_gnp_child_device_set_fwu_protocol(FuJabraGnpChildDevice *self, guint8 fwu_protocol)
+    G_GNUC_NON_NULL(1);
 
 gboolean
 fu_jabra_gnp_child_device_tx_cb(FuDevice *device, gpointer user_data, GError **error)
@@ -25,8 +28,4 @@ fu_jabra_gnp_child_device_tx_cb(FuDevice *device, gpointer user_data, GError **e
 
 gboolean
 fu_jabra_gnp_child_device_rx_cb(FuDevice *device, gpointer user_data, GError **error)
-    G_GNUC_NON_NULL(1);
-
-gboolean
-fu_jabra_gnp_child_device_rx_with_sequence_cb(FuDevice *device, gpointer user_data, GError **error)
     G_GNUC_NON_NULL(1);
