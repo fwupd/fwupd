@@ -1,0 +1,17 @@
+# Realtek USBHub (HID Device)
+[USB\VID_0BDA&PID_5A00]
+Plugin = realtek_rts54hid
+Flags = enforce-requires
+GType = FuRealtekRts54hidHubDevice
+Rts54HidType = hub
+FirmwareSizeMin = 0x10000
+FirmwareSizeMax = 0x40000
+
+# Lenove CMB
+[USB\VID_0BDA&PID_1299]
+Plugin = realtek_rts54hid
+GType = FuRealtekRts54hidPdDevice
+Flags = ~reset-after-update
+Name = Realtek CMB PD
+FirmwareSizeMin = 0x10000
+FirmwareSizeMax = 0x20000
