@@ -1786,10 +1786,6 @@ fu_genesys_usbhub_device_setup(FuDevice *device, GError **error)
 			g_prefix_error_literal(error, "no hub parent: ");
 			return FALSE;
 		}
-		if (!fu_device_probe(device_parent, error)) {
-			g_prefix_error_literal(error, "failed to probe hub parent: ");
-			return FALSE;
-		}
 		fu_device_add_instance_u16(device, "PVID", fu_device_get_vid(device_parent));
 		fu_device_add_instance_u16(device, "PPID", fu_device_get_pid(device_parent));
 		if (!fu_device_build_instance_id(device,
