@@ -11,6 +11,7 @@
 #include "fwupd-security-attr-private.h"
 
 #include "fu-context-private.h"
+#include "fu-device-private.h"
 #include "fu-efi-signature-private.h"
 #include "fu-efi-x509-signature-private.h"
 #include "fu-plugin-private.h"
@@ -18,6 +19,7 @@
 #include "fu-uefi-boot-common.h"
 #include "fu-uefi-boot-db-device.h"
 #include "fu-uefi-boot-dbx-device.h"
+#include "fu-uefi-boot-dbx-svn.h"
 #include "fu-uefi-boot-kek-device.h"
 #include "fu-uefi-boot-plugin.h"
 
@@ -1034,6 +1036,359 @@ fu_uefi_boot_dbx_validate_filename_func(void)
 	g_assert_true(ret);
 }
 
+#define FU_UEFI_BOOT_SELF_TEST_SVN_OWNER "9d132b6c-59d5-4388-ab1c-185cfcb2eb92"
+#define FU_UEFI_BOOT_SELF_TEST_SVN_GUID	 "9d132b61-59d5-4388-ab1c-185c3cb2eb92"
+
+/* sets up a KEK with two X.509 certificates, a db with an X.509 certificate and a hash, and a dbx
+ * with an SVN and a hash */
+static FuContext *
+fu_uefi_boot_self_test_svn_context_new(const gchar *db_subject, guint16 major, guint16 minor)
+{
+	gboolean ret;
+	fwupd_guid_t guid = {0x0};
+	guint8 buf[32] = {0x0};
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuEfiSignature) sig_db_hash = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_SHA256);
+	g_autoptr(FuEfiSignature) sig_dbx_hash = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_SHA256);
+	g_autoptr(FuEfiSignature) sig_svn = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_SHA256);
+	g_autoptr(FuEfiX509Signature) sig_kek = fu_efi_x509_signature_new();
+	g_autoptr(FuFirmware) siglist_db = NULL;
+	g_autoptr(FuFirmware) siglist_dbx = fu_efi_signature_list_new();
+	g_autoptr(FuFirmware) siglist_kek = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(FuStructEfiSignatureSvn) st_svn = fu_struct_efi_signature_svn_new();
+	g_autoptr(GBytes) blob_svn = NULL;
+	g_autoptr(GBytes) csum_db = NULL;
+	g_autoptr(GBytes) csum_dbx = NULL;
+	g_autoptr(GError) error = NULL;
+
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS);
+	fu_context_set_path(ctx, FU_PATH_KIND_DATADIR_QUIRKS, g_test_get_dir(G_TEST_DIST));
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* the KEK has two certificates, either of which can sign the dbx update */
+	siglist_kek = fu_uefi_boot_self_test_siglist_x509_new("O=Test,CN=Test KEK CA 2011");
+	fu_efi_x509_signature_set_subject(sig_kek, "O=Test,CN=Test KEK CA 2023");
+	ret = fu_firmware_add_image(siglist_kek, FU_FIRMWARE(sig_kek), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_KEK,
+						 siglist_kek,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* the db has a certificate and also a hash, which has no subject vendor */
+	siglist_db = fu_uefi_boot_self_test_siglist_x509_new(db_subject);
+	buf[0] = 0xAA;
+	csum_db = g_bytes_new(buf, sizeof(buf));
+	fu_firmware_set_bytes(FU_FIRMWARE(sig_db_hash), csum_db);
+	ret = fu_firmware_add_image(siglist_db, FU_FIRMWARE(sig_db_hash), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+						 siglist_db,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* the dbx has a normal revoked hash and the SVN */
+	buf[0] = 0xBB;
+	csum_dbx = g_bytes_new(buf, sizeof(buf));
+	fu_efi_signature_set_owner(sig_dbx_hash, FU_EFI_SIGNATURE_GUID_MICROSOFT);
+	fu_firmware_set_bytes(FU_FIRMWARE(sig_dbx_hash), csum_dbx);
+	ret = fu_firmware_add_image(siglist_dbx, FU_FIRMWARE(sig_dbx_hash), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* an SVN is a fake SHA256 hash, which is parsed back into a FU_EFI_SIGNATURE_KIND_SVN */
+	ret = fwupd_guid_from_string(FU_UEFI_BOOT_SELF_TEST_SVN_GUID,
+				     &guid,
+				     FWUPD_GUID_FLAG_MIXED_ENDIAN,
+				     &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	fu_struct_efi_signature_svn_set_guid(st_svn, &guid);
+	fu_struct_efi_signature_svn_set_major(st_svn, major);
+	fu_struct_efi_signature_svn_set_minor(st_svn, minor);
+	blob_svn = fu_struct_efi_signature_svn_to_bytes(st_svn);
+	fu_efi_signature_set_owner(sig_svn, FU_UEFI_BOOT_SELF_TEST_SVN_OWNER);
+	fu_firmware_set_bytes(FU_FIRMWARE(sig_svn), blob_svn);
+	ret = fu_firmware_add_image(siglist_dbx, FU_FIRMWARE(sig_svn), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX,
+						 siglist_dbx,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	return g_steal_pointer(&ctx);
+}
+
+static void
+fu_uefi_boot_dbx_svn_version_func(void)
+{
+	struct {
+		guint16 major;
+		guint64 version_raw;
+		const gchar *version;
+		const gchar *checksum;
+	} map[] = {
+	    {9,
+	     20260630,
+	     "20260630",
+	     "01612b139dd5598843ab1c185c3cb2eb92000009000000000000000000000000"},
+	    {12,
+	     20261020,
+	     "20261020",
+	     "01612b139dd5598843ab1c185c3cb2eb9200000c000000000000000000000000"},
+	};
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* these SVNs are listed in the quirk file */
+	for (guint i = 0; i < G_N_ELEMENTS(map); i++) {
+		gboolean ret;
+		g_autoptr(FuContext) ctx = NULL;
+		g_autoptr(FuDevice) device = NULL;
+		g_autoptr(GError) error = NULL;
+
+		ctx = fu_uefi_boot_self_test_svn_context_new(
+		    "O=Microsoft Corporation,CN=Microsoft UEFI CA 2023",
+		    map[i].major,
+		    0);
+		device = fu_uefi_boot_dbx_svn_new(ctx);
+		ret = fu_device_probe(device, &error);
+		g_assert_no_error(error);
+		g_assert_true(ret);
+		g_assert_cmpint(fu_device_get_version_raw(device), ==, map[i].version_raw);
+		g_assert_cmpstr(fu_device_get_version(device), ==, map[i].version);
+
+		/* the installed SVN entry is used as the device checksum for the metadata */
+		g_assert_true(fu_device_has_checksum(device, map[i].checksum));
+	}
+}
+
+static void
+fu_uefi_boot_dbx_svn_instance_ids_func(void)
+{
+	gboolean ret;
+	struct {
+		FuEfiSecureBootSiglistKind kind;
+		guint certs;
+		gboolean found;
+	} map[] = {
+	    {FU_EFI_SECURE_BOOT_SIGLIST_KIND_KEK, 2, TRUE},
+	    {FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB, 1, FALSE},
+	};
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	ctx = fu_uefi_boot_self_test_svn_context_new(
+	    "O=Microsoft Corporation,CN=Microsoft UEFI CA 2023",
+	    9,
+	    0);
+	device = fu_uefi_boot_dbx_svn_new(ctx);
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* each KEK certificate is used for a GUID, but the db certificate is not */
+	for (guint i = 0; i < G_N_ELEMENTS(map); i++) {
+		guint certs = 0;
+		g_autoptr(FuFirmware) siglist = NULL;
+		g_autoptr(GPtrArray) sigs = NULL;
+
+		siglist = fu_efivars_get_secure_boot_siglist(fu_context_get_efivars(ctx),
+							     map[i].kind,
+							     &error);
+		g_assert_no_error(error);
+		g_assert_nonnull(siglist);
+		sigs = fu_firmware_get_images(siglist);
+		for (guint j = 0; j < sigs->len; j++) {
+			FuFirmware *sig = g_ptr_array_index(sigs, j);
+			g_autofree gchar *checksum = NULL;
+			g_autofree gchar *instance_id = NULL;
+			g_autofree gchar *instance_id_tmp = NULL;
+
+			if (!FU_IS_EFI_X509_SIGNATURE(sig))
+				continue;
+			checksum = fu_firmware_get_checksum(sig, G_CHECKSUM_SHA256, &error);
+			g_assert_no_error(error);
+			g_assert_nonnull(checksum);
+			instance_id_tmp = g_strdup_printf("UEFI\\CRT_%s&ARCH_%s&TYPE_SVN",
+							  checksum,
+							  fu_uefi_boot_get_efi_arch());
+			instance_id = g_utf8_strup(instance_id_tmp, -1);
+			g_assert_cmpint(fu_device_has_instance_id(device,
+								  instance_id,
+								  FU_DEVICE_INSTANCE_FLAG_VISIBLE),
+					==,
+					map[i].found);
+			certs++;
+		}
+		g_assert_cmpint(certs, ==, map[i].certs);
+	}
+}
+
+static void
+fu_uefi_boot_dbx_svn_metadata_func(void)
+{
+	gboolean ret;
+	GPtrArray *checksums;
+	g_autofree gchar *xml_tmp = NULL;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GPtrArray) rels = NULL;
+	g_autoptr(XbSilo) silo = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* SVN 8.1 is not listed in the quirk file */
+	ctx = fu_uefi_boot_self_test_svn_context_new(
+	    "O=Microsoft Corporation,CN=Microsoft UEFI CA 2023",
+	    8,
+	    1);
+	device = fu_uefi_boot_dbx_svn_new(ctx);
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpint(fu_device_get_version_raw(device), ==, 0);
+
+	/* the installed SVN is the device checksum */
+	checksums = fu_device_get_checksums(device);
+	g_assert_cmpint(checksums->len, ==, 1);
+	xml_tmp = g_strdup_printf("<components>"
+				  "  <component>"
+				  "    <releases>"
+				  "      <release version=\"20990101\"/>"
+				  "      <release version=\"20270101\">"
+				  "        <checksum target=\"device\">%s</checksum>"
+				  "      </release>"
+				  "    </releases>"
+				  "  </component>"
+				  "</components>",
+				  (const gchar *)g_ptr_array_index(checksums, 0));
+	silo = xb_silo_new_from_xml(xml_tmp, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(silo);
+	rels = xb_silo_query(silo, "components/component/releases/release", 0, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(rels);
+	g_assert_cmpint(rels->len, ==, 2);
+
+	/* an offered release must not set the installed version */
+	fu_device_ensure_from_release(device, g_ptr_array_index(rels, 0));
+	g_assert_cmpint(fu_device_get_version_raw(device), ==, 0);
+
+	/* the release matching the installed SVN does */
+	fu_device_ensure_from_release(device, g_ptr_array_index(rels, 1));
+	g_assert_cmpint(fu_device_get_version_raw(device), ==, 20270101);
+}
+
+static void
+fu_uefi_boot_dbx_svn_unknown_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* SVN 8.1 is not listed in the quirk file */
+	ctx = fu_uefi_boot_self_test_svn_context_new(
+	    "O=Microsoft Corporation,CN=Microsoft UEFI CA 2023",
+	    8,
+	    1);
+	device = fu_uefi_boot_dbx_svn_new(ctx);
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpint(fu_device_get_version_raw(device), ==, 0);
+}
+
+static void
+fu_uefi_boot_dbx_svn_not_microsoft_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* SVNs only make sense when using the Microsoft CA */
+	ctx = fu_uefi_boot_self_test_svn_context_new("O=Test,CN=Test UEFI CA 2023", 9, 0);
+	device = fu_uefi_boot_dbx_svn_new(ctx);
+	ret = fu_device_probe(device, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+	g_assert_false(ret);
+}
+
+static void
+fu_uefi_boot_dbx_svn_child_func(void)
+{
+	struct {
+		const gchar *db_subject;
+		guint children;
+	} map[] = {
+	    {"O=Microsoft Corporation,CN=Microsoft UEFI CA 2023", 1},
+	    {"O=Test,CN=Test UEFI CA 2023", 0},
+	};
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* the dbx device only gets an SVN child when there is a Microsoft db certificate */
+	for (guint i = 0; i < G_N_ELEMENTS(map); i++) {
+		gboolean ret;
+		GPtrArray *children;
+		g_autoptr(FuContext) ctx = NULL;
+		g_autoptr(FuDevice) device = NULL;
+		g_autoptr(GError) error = NULL;
+
+		ctx = fu_uefi_boot_self_test_svn_context_new(map[i].db_subject, 9, 0);
+		device = FU_DEVICE(fu_uefi_boot_dbx_device_new(ctx));
+		ret = fu_device_probe(device, &error);
+		g_assert_no_error(error);
+		g_assert_true(ret);
+		children = fu_device_get_children(device);
+		g_assert_cmpint(children->len, ==, map[i].children);
+		if (map[i].children > 0) {
+			FuDevice *child = g_ptr_array_index(children, 0);
+			g_assert_true(FU_IS_UEFI_BOOT_DBX_SVN(child));
+			g_assert_cmpstr(fu_device_get_version(child), ==, "20260630");
+		}
+	}
+}
+
 int
 main(int argc, char **argv)
 {
@@ -1067,5 +1422,12 @@ main(int argc, char **argv)
 	g_test_add_func("/uefi-boot/dbx/prepare-firmware", fu_uefi_boot_dbx_prepare_firmware_func);
 	g_test_add_func("/uefi-boot/dbx/validate-filename",
 			fu_uefi_boot_dbx_validate_filename_func);
+	g_test_add_func("/uefi-boot/dbx/svn-child", fu_uefi_boot_dbx_svn_child_func);
+	g_test_add_func("/uefi-boot/dbx-svn/version", fu_uefi_boot_dbx_svn_version_func);
+	g_test_add_func("/uefi-boot/dbx-svn/instance-ids", fu_uefi_boot_dbx_svn_instance_ids_func);
+	g_test_add_func("/uefi-boot/dbx-svn/unknown", fu_uefi_boot_dbx_svn_unknown_func);
+	g_test_add_func("/uefi-boot/dbx-svn/metadata", fu_uefi_boot_dbx_svn_metadata_func);
+	g_test_add_func("/uefi-boot/dbx-svn/not-microsoft",
+			fu_uefi_boot_dbx_svn_not_microsoft_func);
 	return g_test_run();
 }

@@ -8,6 +8,8 @@
 
 #include <fwupdplugin.h>
 
+#define FU_UEFI_BOOT_DBX_DEFAULT_REQUIRED_FREE (30 * FU_KB) /* bytes */
+
 const gchar *
 fu_uefi_boot_get_efi_arch(void);
 gboolean
