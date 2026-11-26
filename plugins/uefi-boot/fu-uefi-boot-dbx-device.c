@@ -8,14 +8,13 @@
 
 #include "fu-uefi-boot-dbx-common.h"
 #include "fu-uefi-boot-dbx-device.h"
+#include "fu-uefi-boot-dbx-svn.h"
 
 struct _FuUefiBootDbxDevice {
 	FuUefiDevice parent_instance;
 };
 
 G_DEFINE_TYPE(FuUefiBootDbxDevice, fu_uefi_boot_dbx_device, FU_TYPE_UEFI_DEVICE)
-
-#define FU_UEFI_DBX_DEVICE_DEFAULT_REQUIRED_FREE (30 * FU_KB) /* bytes */
 
 static gboolean
 fu_uefi_boot_dbx_device_write_firmware(FuDevice *device,
@@ -61,6 +60,18 @@ fu_uefi_boot_dbx_device_set_checksum(FuUefiBootDbxDevice *self, const gchar *csu
 }
 
 static gboolean
+fu_uefi_boot_dbx_device_ensure_svn_child(FuUefiBootDbxDevice *self, GError **error)
+{
+	FuContext *ctx = fu_device_get_context(FU_DEVICE(self));
+	g_autoptr(FuDevice) svn_device = fu_uefi_boot_dbx_svn_new(ctx);
+
+	if (!fu_device_probe(svn_device, error))
+		return FALSE;
+	fu_device_add_child(FU_DEVICE(self), svn_device);
+	return TRUE;
+}
+
+static gboolean
 fu_uefi_boot_dbx_device_ensure_checksum(FuUefiBootDbxDevice *self, GError **error)
 {
 	FuContext *ctx = fu_device_get_context(FU_DEVICE(self));
@@ -68,8 +79,16 @@ fu_uefi_boot_dbx_device_ensure_checksum(FuUefiBootDbxDevice *self, GError **erro
 	g_autoptr(GPtrArray) sigs = NULL;
 	g_autoptr(GError) error_local = NULL;
 
-	/* use the number of checksums in the dbx as a version number, ignoring
-	 * some owners that do not make sense */
+	/* add the SVN child */
+	if (!fu_uefi_boot_dbx_device_ensure_svn_child(self, &error_local)) {
+		if (!g_error_matches(error_local, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED)) {
+			g_propagate_error(error, g_steal_pointer(&error_local));
+			return FALSE;
+		}
+		g_debug("ignoring SVN device: %s", error_local->message);
+	}
+
+	/* load the dbx siglist */
 	dbx = fu_efivars_get_secure_boot_siglist(fu_context_get_efivars(ctx),
 						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX,
 						 error);
@@ -237,7 +256,7 @@ fu_uefi_boot_dbx_device_init(FuUefiBootDbxDevice *self)
 	fu_device_set_install_duration(FU_DEVICE(self), 1);
 	fu_device_set_firmware_gtype(FU_DEVICE(self), FU_TYPE_EFI_SIGNATURE_LIST);
 	fu_device_add_icon(FU_DEVICE(self), FU_DEVICE_ICON_APPLICATION_CERTIFICATE);
-	fu_device_set_required_free(FU_DEVICE(self), FU_UEFI_DBX_DEVICE_DEFAULT_REQUIRED_FREE);
+	fu_device_set_required_free(FU_DEVICE(self), FU_UEFI_BOOT_DBX_DEFAULT_REQUIRED_FREE);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_NEEDS_REBOOT);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_ONLY_VERSION_UPGRADE);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_SIGNED_PAYLOAD);

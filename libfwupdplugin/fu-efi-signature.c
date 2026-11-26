@@ -264,7 +264,7 @@ fu_efi_signature_get_svn_payload(FuEfiSignature *self, GError **error)
 	fu_struct_efi_signature_svn_set_guid(st, &guid);
 	fu_struct_efi_signature_svn_set_major(st, (version_raw >> 16) & G_MAXUINT16);
 	fu_struct_efi_signature_svn_set_minor(st, version_raw & G_MAXUINT16);
-	return g_bytes_new(st->buf->data, st->buf->len);
+	return fu_struct_efi_signature_svn_to_bytes(st);
 }
 
 static GBytes *
