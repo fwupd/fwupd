@@ -30,5 +30,7 @@ FuEfiSignatureKind
 fu_efi_signature_get_kind(FuEfiSignature *self) G_GNUC_NON_NULL(1) G_GNUC_PURE;
 const gchar *
 fu_efi_signature_get_owner(FuEfiSignature *self) G_GNUC_NON_NULL(1) G_GNUC_PURE;
+const gchar *
+fu_efi_signature_get_svn_guid(FuEfiSignature *self) G_GNUC_NON_NULL(1) G_GNUC_PURE;
 
 G_END_DECLS

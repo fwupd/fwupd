@@ -131,6 +131,22 @@ fu_efi_signature_get_owner(FuEfiSignature *self)
 	return priv->owner;
 }
 
+/**
+ * fu_efi_signature_get_svn_guid:
+ * @self: A #FuEfiSignature
+ *
+ * Returns the SVN GUID of the signature owner.
+ *
+ * Returns: GUID, or %NULL if not a %FU_EFI_SIGNATURE_KIND_SVN kind
+ **/
+const gchar *
+fu_efi_signature_get_svn_guid(FuEfiSignature *self)
+{
+	FuEfiSignaturePrivate *priv = GET_PRIVATE(self);
+	g_return_val_if_fail(FU_IS_EFI_SIGNATURE(self), NULL);
+	return priv->svn_guid;
+}
+
 /* an SVN is stored as a fake SHA256 hash with a fixed header and zero padding */
 static gboolean
 fu_efi_signature_parse_svn(FuEfiSignature *self, FuInputStream *stream, GError **error)
