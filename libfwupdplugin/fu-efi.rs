@@ -51,7 +51,7 @@ enum FuEfiSignatureKind {
 }
 
 // a Secure Version Number stored as a fake EFI_CERT_SHA256_GUID entry in the dbx
-#[derive(New, ParseStream, Default)]
+#[derive(New, ParseStream, ToBytes, Default)]
 #[repr(C, packed)]
 struct FuStructEfiSignatureSvn {
     version: u8 == 0x01,

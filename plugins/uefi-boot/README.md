@@ -86,6 +86,32 @@ can be corrected even when fwupd is operating 100% offline.
 
 * `UEFI\CSUM_{sha256}`
 
+## dbx SVN GUID Generation
+
+Microsoft can also revoke old bootloaders by adding a Secure Version Number (SVN) to the `dbx`,
+which is stored as a fake SHA256 hash that contains the SVN GUID and a `major.minor` version.
+This is only supported when the system `db` contains a Microsoft X.509 certificate.
+
+The update has to be signed by a certificate in the system `KEK`, and so this child device uses the
+GUIDs constructed of the uppercase SHA256 of each `KEK` X.509 certificate, the EFI architecture and
+the type. e.g.
+
+* `UEFI\CRT_{sha256}&ARCH_{arch}&TYPE_SVN`
+
+Additionally, each SVN found in the `dbx` is added as a quirk-only GUID so that the version can be
+set from the quirk files:
+
+* `UEFI\OWNER_{owner}&SVN_{svn}&VER_{version}` (quirk-only)
+
+...where `owner` is the signature owner GUID, `svn` is the SVN GUID and `version` is the SVN
+`major.minor` version, e.g.
+`UEFI\OWNER_9D132B6C-59D5-4388-AB1C-185CFCB2EB92&SVN_9D132B61-59D5-4388-AB1C-185C3CB2EB92&VER_9.0`
+
+The version can also be set from the metadata, but only by a release with a device checksum that
+matches an SVN entry already in the `dbx`, e.g.
+`<checksum type="sha256" target="device">01612b139dd5598843ab1c185c3cb2eb92000009000000000000000000000000</checksum>`
+for SVN 9.0. Releases without a matching device checksum do not change the installed version.
+
 ## Comparing dbx Versions
 
 Earlier versions of fwupd used the `org.uefi.dbx` protocol which counted the number of Microsoft

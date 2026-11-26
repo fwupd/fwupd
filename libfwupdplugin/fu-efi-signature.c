@@ -49,7 +49,7 @@ fu_efi_signature_export(FuFirmware *firmware,
 		fwupd_json_object_add_string(json_object, "svn_guid", priv->svn_guid);
 
 	/* special case: this is *literally* a hash */
-	if (priv->kind == FU_EFI_SIGNATURE_KIND_SHA256) {
+	if (priv->kind == FU_EFI_SIGNATURE_KIND_SHA256 || priv->kind == FU_EFI_SIGNATURE_KIND_SVN) {
 		g_autoptr(GBytes) blob = fu_firmware_get_bytes(firmware, NULL);
 		if (blob != NULL) {
 			g_autofree gchar *str = fu_bytes_to_string(blob);
@@ -264,7 +264,7 @@ fu_efi_signature_get_svn_payload(FuEfiSignature *self, GError **error)
 	fu_struct_efi_signature_svn_set_guid(st, &guid);
 	fu_struct_efi_signature_svn_set_major(st, (version_raw >> 16) & G_MAXUINT16);
 	fu_struct_efi_signature_svn_set_minor(st, version_raw & G_MAXUINT16);
-	return g_bytes_new(st->buf->data, st->buf->len);
+	return fu_struct_efi_signature_svn_to_bytes(st);
 }
 
 static GBytes *
