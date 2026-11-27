@@ -34,15 +34,23 @@ G_DEFINE_TYPE(FuSnapPlugin, fu_snapd_uefi_plugin, FU_TYPE_PLUGIN)
 static const gchar *
 fu_snapd_uefi_plugin_device_to_key_database(FuSnapPlugin *self, FuDevice *device)
 {
-	const gchar *plugin = fu_device_get_plugin(device);
+	FuEfiSecureBootSiglistKind kind = FU_EFI_SECURE_BOOT_SIGLIST_KIND_UNKNOWN;
 
-	if (g_strcmp0(plugin, "uefi_dbx") == 0)
+	/* certificate children are written using the parent key database device */
+	if (FU_IS_EFI_X509_DEVICE(device)) {
+		FuDevice *proxy = fu_device_get_proxy(device, NULL);
+		if (proxy != NULL)
+			device = proxy;
+	}
+	if (FU_IS_UEFI_DEVICE(device))
+		kind = fu_uefi_device_get_kind(FU_UEFI_DEVICE(device));
+	if (kind == FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX)
 		return "DBX";
-	if (g_strcmp0(plugin, "uefi_db") == 0)
+	if (kind == FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB)
 		return "DB";
-	if (g_strcmp0(plugin, "uefi_kek") == 0)
+	if (kind == FU_EFI_SECURE_BOOT_SIGLIST_KIND_KEK)
 		return "KEK";
-	if (g_strcmp0(plugin, "uefi_pk") == 0)
+	if (kind == FU_EFI_SECURE_BOOT_SIGLIST_KIND_PK)
 		return "PK";
 	if (self->db_override != NULL) {
 		g_debug("test key DB override: %s", self->db_override);

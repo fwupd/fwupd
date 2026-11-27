@@ -1,0 +1,1071 @@
+/*
+ * Copyright 2020 Richard Hughes <richard@hughsie.com>
+ *
+ * SPDX-License-Identifier: LGPL-2.1-or-later
+ */
+
+#include "config.h"
+
+#include <fwupdplugin.h>
+
+#include "fwupd-security-attr-private.h"
+
+#include "fu-context-private.h"
+#include "fu-efi-signature-private.h"
+#include "fu-efi-x509-signature-private.h"
+#include "fu-plugin-private.h"
+#include "fu-security-attrs-private.h"
+#include "fu-uefi-boot-common.h"
+#include "fu-uefi-boot-db-device.h"
+#include "fu-uefi-boot-dbx-device.h"
+#include "fu-uefi-boot-kek-device.h"
+#include "fu-uefi-boot-plugin.h"
+
+/* the test quirk file adds the Windows Production PCA instance ID to this certificate */
+#define FU_UEFI_BOOT_SELF_TEST_WINDOWS_PCA "O=Test,CN=Test Windows PCA"
+
+static FuFirmware *
+fu_uefi_boot_self_test_siglist_x509_new(const gchar *subject)
+{
+	gboolean ret;
+	g_autoptr(FuEfiX509Signature) sig = fu_efi_x509_signature_new();
+	g_autoptr(FuFirmware) siglist = NULL;
+	g_autoptr(GError) error = NULL;
+
+	fu_efi_x509_signature_set_subject(sig, subject);
+	siglist = fu_efi_signature_list_new();
+	ret = fu_firmware_add_image(siglist, FU_FIRMWARE(sig), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	return g_steal_pointer(&siglist);
+}
+
+/* sets up the PK, KEK, db and dbx so that the plugin can coldplug */
+static FuContext *
+fu_uefi_boot_self_test_coldplug_context_new(FuEfiSecureBootSiglistKind kind_external,
+					    const gchar *db_subject)
+{
+	gboolean ret;
+	guint8 buf[32] = {0x0};
+	struct {
+		FuEfiSecureBootSiglistKind kind;
+		const gchar *subject;
+	} map[] = {
+	    {FU_EFI_SECURE_BOOT_SIGLIST_KIND_PK, "O=Test,CN=Test PK"},
+	    {FU_EFI_SECURE_BOOT_SIGLIST_KIND_KEK, "O=Test,CN=Test KEK CA 2023"},
+	    {FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB, db_subject},
+	};
+	g_autofree gchar *quirks_dir =
+	    g_test_build_filename(G_TEST_DIST, "tests", "quirks.d", NULL);
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuEfiSignature) sig_dbx = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_SHA256);
+	g_autoptr(FuFirmware) siglist_dbx = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GBytes) csum = g_bytes_new(buf, sizeof(buf));
+	g_autoptr(GError) error = NULL;
+
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS);
+	fu_context_set_path(ctx, FU_PATH_KIND_DATADIR_QUIRKS, quirks_dir);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	for (guint i = 0; i < G_N_ELEMENTS(map); i++) {
+		if (map[i].kind == kind_external) {
+			g_autoptr(FuEfiSignature) sig =
+			    fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_EXTERNAL);
+			g_autoptr(FuFirmware) siglist = NULL;
+			siglist = fu_efi_signature_list_new();
+			ret = fu_firmware_add_image(siglist, FU_FIRMWARE(sig), &error);
+			g_assert_no_error(error);
+			g_assert_true(ret);
+			ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+								 map[i].kind,
+								 siglist,
+								 &error);
+			g_assert_no_error(error);
+			g_assert_true(ret);
+		} else {
+			g_autoptr(FuFirmware) siglist =
+			    fu_uefi_boot_self_test_siglist_x509_new(map[i].subject);
+			ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+								 map[i].kind,
+								 siglist,
+								 &error);
+			g_assert_no_error(error);
+			g_assert_true(ret);
+		}
+	}
+	fu_firmware_set_bytes(FU_FIRMWARE(sig_dbx), csum);
+	siglist_dbx = fu_efi_signature_list_new();
+	ret = fu_firmware_add_image(siglist_dbx, FU_FIRMWARE(sig_dbx), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX,
+						 siglist_dbx,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	return g_steal_pointer(&ctx);
+}
+
+/* runs coldplug and returns the only child of the device with the given type */
+static FuDevice *
+fu_uefi_boot_self_test_coldplug(FuPlugin *plugin, GType gtype)
+{
+	gboolean ret;
+	FuDevice *device_found = NULL;
+	GPtrArray *devices;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+
+	ret = fu_plugin_runner_coldplug(plugin, progress, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	devices = fu_plugin_get_devices(plugin);
+	for (guint i = 0; i < devices->len; i++) {
+		FuDevice *device = g_ptr_array_index(devices, i);
+		if (G_TYPE_CHECK_INSTANCE_TYPE(device, gtype))
+			device_found = device;
+	}
+	g_assert_nonnull(device_found);
+	g_assert_cmpint(fu_device_get_children(device_found)->len, ==, 1);
+	return g_object_ref(g_ptr_array_index(fu_device_get_children(device_found), 0));
+}
+
+static FuDevice *
+fu_uefi_boot_self_test_coldplug_child(FuEfiSecureBootSiglistKind kind_external,
+				      const gchar *db_subject,
+				      GType gtype)
+{
+	g_autoptr(FuContext) ctx =
+	    fu_uefi_boot_self_test_coldplug_context_new(kind_external, db_subject);
+	g_autoptr(FuPlugin) plugin = NULL;
+
+	plugin = fu_plugin_new_from_gtype(fu_uefi_boot_plugin_get_type(), ctx);
+	fu_plugin_runner_init(plugin);
+	fwupd_plugin_add_flag(FWUPD_PLUGIN(plugin), FWUPD_PLUGIN_FLAG_TEST_ONLY);
+	return fu_uefi_boot_self_test_coldplug(plugin, gtype);
+}
+
+static void
+fu_uefi_boot_kek_external_locked_func(void)
+{
+	g_autoptr(FuDevice) child = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* PK is external, so KEK child should be locked */
+	child = fu_uefi_boot_self_test_coldplug_child(FU_EFI_SECURE_BOOT_SIGLIST_KIND_PK,
+						      "O=Test,CN=Test UEFI CA 2023",
+						      FU_TYPE_UEFI_BOOT_KEK_DEVICE);
+	g_assert_true(fu_device_has_problem(child, FWUPD_DEVICE_PROBLEM_FIRMWARE_LOCKED));
+}
+
+static void
+fu_uefi_boot_kek_external_not_locked_func(void)
+{
+	g_autoptr(FuDevice) child = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* PK is NOT external, so KEK child should NOT be locked */
+	child = fu_uefi_boot_self_test_coldplug_child(FU_EFI_SECURE_BOOT_SIGLIST_KIND_UNKNOWN,
+						      "O=Test,CN=Test UEFI CA 2023",
+						      FU_TYPE_UEFI_BOOT_KEK_DEVICE);
+	g_assert_false(fu_device_has_problem(child, FWUPD_DEVICE_PROBLEM_FIRMWARE_LOCKED));
+}
+
+static void
+fu_uefi_boot_db_default_ids_func(void)
+{
+	gboolean ret;
+	GPtrArray *children;
+	gboolean found_crtd = FALSE;
+	g_autofree gchar *quirk_fn = NULL;
+	g_autoptr(FuContext) ctx =
+	    fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS);
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(FuFirmware) siglist_db = NULL;
+	g_autoptr(FuFirmware) siglist_default = NULL;
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* set up quirks */
+	tmpdir = fu_temporary_directory_new("uefi-db", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+	quirk_fn = fu_temporary_directory_build(tmpdir, "uefi-db.quirk", NULL);
+	ret = g_file_set_contents(quirk_fn,
+				  "[93f84748-c854-5d6b-b78a-13c2361e0758]\n"
+				  "Flags = use-db-default-ids\n",
+				  -1,
+				  &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	fu_context_set_tmpdir(ctx, FU_PATH_KIND_DATADIR_QUIRKS, tmpdir);
+	fu_hwids_add_guid(fu_context_get_hwids(ctx), "93f84748-c854-5d6b-b78a-13c2361e0758");
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_HWID_CONFIG, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_true(fu_context_has_hwid_flag(ctx, "use-db-default-ids"));
+
+	/* set the db and dbDefault EFI variables */
+	siglist_db = fu_uefi_boot_self_test_siglist_x509_new("O=Test,CN=Test UEFI CA 2011");
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+						 siglist_db,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	siglist_default = fu_uefi_boot_self_test_siglist_x509_new("O=Test,CN=Test UEFI CA 2023");
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB_DEFAULT,
+						 siglist_default,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* probe should create children with CRTD instance IDs */
+	device = FU_DEVICE(fu_uefi_boot_db_device_new(ctx));
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* verify at least one child has a CRTD instance ID */
+	children = fu_device_get_children(device);
+	g_assert_cmpint(children->len, >, 0);
+	for (guint i = 0; i < children->len; i++) {
+		FuDevice *child = g_ptr_array_index(children, i);
+		GPtrArray *instance_ids = fu_device_get_instance_ids(child);
+		for (guint j = 0; j < instance_ids->len; j++) {
+			const gchar *instance_id = g_ptr_array_index(instance_ids, j);
+			if (g_strstr_len(instance_id, -1, "CRTD_") != NULL) {
+				found_crtd = TRUE;
+				break;
+			}
+		}
+	}
+	g_assert_true(found_crtd);
+}
+
+static void
+fu_uefi_boot_db_no_default_ids_func(void)
+{
+	gboolean ret;
+	GPtrArray *children;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuFirmware) siglist = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* flag should NOT be set */
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
+				  FU_CONTEXT_FLAG_NO_QUIRKS);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_false(fu_context_has_hwid_flag(ctx, "use-db-default-ids"));
+
+	/* probe should create children without CRTD instance IDs */
+	siglist = fu_uefi_boot_self_test_siglist_x509_new("O=Test,CN=Test UEFI CA 2011");
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+						 siglist,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	device = FU_DEVICE(fu_uefi_boot_db_device_new(ctx));
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* verify no child has a CRTD instance ID */
+	children = fu_device_get_children(device);
+	g_assert_cmpint(children->len, >, 0);
+	for (guint i = 0; i < children->len; i++) {
+		FuDevice *child = g_ptr_array_index(children, i);
+		GPtrArray *instance_ids = fu_device_get_instance_ids(child);
+		for (guint j = 0; j < instance_ids->len; j++) {
+			const gchar *instance_id = g_ptr_array_index(instance_ids, j);
+			g_assert_null(g_strstr_len(instance_id, -1, "CRTD_"));
+		}
+	}
+}
+
+static void
+fu_uefi_boot_db_revoked_func(void)
+{
+	gboolean ret;
+	GPtrArray *children;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuFirmware) siglist_db = fu_efi_signature_list_new();
+	g_autoptr(FuFirmware) siglist_dbx = fu_efi_signature_list_new();
+	g_autoptr(FuFirmware) siglist_revoked = NULL;
+	g_autoptr(FuFirmware) siglist_trusted = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GByteArray) buf_db = g_byte_array_new();
+	g_autoptr(GBytes) blob_db = NULL;
+	g_autoptr(GBytes) blob_revoked = NULL;
+	g_autoptr(GBytes) blob_trusted = NULL;
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
+				  FU_CONTEXT_FLAG_NO_QUIRKS);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* the db is two EFI_SIGNATURE_LISTs back-to-back, and writing generates a new
+	 * certificate each time so the dbx has to use the exact same blob as the db */
+	siglist_revoked = fu_uefi_boot_self_test_siglist_x509_new("O=Test,CN=Test Revoked CA 2011");
+	siglist_trusted = fu_uefi_boot_self_test_siglist_x509_new("O=Test,CN=Test Trusted CA 2023");
+	blob_revoked = fu_firmware_write(siglist_revoked, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob_revoked);
+	blob_trusted = fu_firmware_write(siglist_trusted, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob_trusted);
+	fu_byte_array_append_bytes(buf_db, blob_revoked);
+	fu_byte_array_append_bytes(buf_db, blob_trusted);
+	blob_db = g_bytes_new(buf_db->data, buf_db->len);
+	ret = fu_firmware_parse_bytes(siglist_db,
+				      blob_db,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_CACHE_BLOB,
+				      &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_firmware_parse_bytes(siglist_dbx,
+				      blob_revoked,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_CACHE_BLOB,
+				      &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+						 siglist_db,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX,
+						 siglist_dbx,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* only the trusted certificate is shown */
+	device = FU_DEVICE(fu_uefi_boot_db_device_new(ctx));
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	children = fu_device_get_children(device);
+	g_assert_cmpint(children->len, ==, 1);
+	g_assert_cmpstr(fu_device_get_name(g_ptr_array_index(children, 0)), ==, "Trusted CA");
+}
+
+static void
+fu_uefi_boot_db_revoked_same_key_func(void)
+{
+	gboolean ret;
+	GPtrArray *children;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuFirmware) siglist_db = fu_efi_signature_list_new();
+	g_autoptr(FuFirmware) siglist_dbx = fu_efi_signature_list_new();
+	g_autoptr(FuFirmware) siglist_tmp = NULL;
+	g_autoptr(FuFirmware) sig_db = NULL;
+	g_autoptr(FuFirmware) sig_dbx = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GByteArray) buf_dbx = g_byte_array_new();
+	g_autoptr(GBytes) blob_db = NULL;
+	g_autoptr(GBytes) blob_dbx = NULL;
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
+				  FU_CONTEXT_FLAG_NO_QUIRKS);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* the dbx has a different certificate with the same key, made by changing the last
+	 * byte of the DER data, which is inside the signature */
+	siglist_tmp = fu_uefi_boot_self_test_siglist_x509_new("O=Test,CN=Test Reissued CA 2011");
+	blob_db = fu_firmware_write(siglist_tmp, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob_db);
+	fu_byte_array_append_bytes(buf_dbx, blob_db);
+	buf_dbx->data[buf_dbx->len - 1] ^= 0xFF;
+	blob_dbx = g_bytes_new(buf_dbx->data, buf_dbx->len);
+
+	/* sanity check the key IDs match but the data does not */
+	ret = fu_firmware_parse_bytes(siglist_db,
+				      blob_db,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_CACHE_BLOB,
+				      &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_firmware_parse_bytes(siglist_dbx,
+				      blob_dbx,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_CACHE_BLOB,
+				      &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	sig_db = fu_firmware_get_image_by_idx(siglist_db, 0, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(sig_db);
+	sig_dbx = fu_firmware_get_image_by_idx(siglist_dbx, 0, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(sig_dbx);
+	g_assert_cmpstr(fu_firmware_get_id(sig_db), ==, fu_firmware_get_id(sig_dbx));
+	g_assert_false(g_bytes_equal(blob_db, blob_dbx));
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+						 siglist_db,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX,
+						 siglist_dbx,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* the db certificate is not blocked */
+	device = FU_DEVICE(fu_uefi_boot_db_device_new(ctx));
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	children = fu_device_get_children(device);
+	g_assert_cmpint(children->len, ==, 1);
+	g_assert_cmpstr(fu_device_get_name(g_ptr_array_index(children, 0)), ==, "Reissued CA");
+}
+
+static void
+fu_uefi_boot_db_external_locked_func(void)
+{
+	g_autoptr(FuDevice) child = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* KEK is external, so db child should be locked */
+	child = fu_uefi_boot_self_test_coldplug_child(FU_EFI_SECURE_BOOT_SIGLIST_KIND_KEK,
+						      "O=Test,CN=Test UEFI CA 2023",
+						      FU_TYPE_UEFI_BOOT_DB_DEVICE);
+	g_assert_true(fu_device_has_problem(child, FWUPD_DEVICE_PROBLEM_FIRMWARE_LOCKED));
+}
+
+static void
+fu_uefi_boot_db_external_not_locked_func(void)
+{
+	g_autoptr(FuDevice) child = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* KEK is NOT external, so db child should NOT be locked */
+	child = fu_uefi_boot_self_test_coldplug_child(FU_EFI_SECURE_BOOT_SIGLIST_KIND_UNKNOWN,
+						      "O=Test,CN=Test UEFI CA 2023",
+						      FU_TYPE_UEFI_BOOT_DB_DEVICE);
+	g_assert_false(fu_device_has_problem(child, FWUPD_DEVICE_PROBLEM_FIRMWARE_LOCKED));
+}
+
+static void
+fu_uefi_boot_db_windows_ca_lower_priority_func(void)
+{
+	g_autoptr(FuDevice) child = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* without dual-boot and without UpdateWindowsCA → lower priority */
+	child = fu_uefi_boot_self_test_coldplug_child(FU_EFI_SECURE_BOOT_SIGLIST_KIND_UNKNOWN,
+						      FU_UEFI_BOOT_SELF_TEST_WINDOWS_PCA,
+						      FU_TYPE_UEFI_BOOT_DB_DEVICE);
+	g_assert_true(fu_device_has_problem(child, FWUPD_DEVICE_PROBLEM_LOWER_PRIORITY));
+}
+
+static void
+fu_uefi_boot_db_windows_ca_dual_boot_func(void)
+{
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) child = NULL;
+	g_autoptr(FuPlugin) plugin = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* with dual-boot Windows → NOT lower priority */
+	ctx = fu_uefi_boot_self_test_coldplug_context_new(FU_EFI_SECURE_BOOT_SIGLIST_KIND_UNKNOWN,
+							  FU_UEFI_BOOT_SELF_TEST_WINDOWS_PCA);
+	fu_context_add_flag(ctx, FU_CONTEXT_FLAG_DUAL_BOOT_WINDOWS);
+	plugin = fu_plugin_new_from_gtype(fu_uefi_boot_plugin_get_type(), ctx);
+	fu_plugin_runner_init(plugin);
+	fwupd_plugin_add_flag(FWUPD_PLUGIN(plugin), FWUPD_PLUGIN_FLAG_TEST_ONLY);
+	child = fu_uefi_boot_self_test_coldplug(plugin, FU_TYPE_UEFI_BOOT_DB_DEVICE);
+	g_assert_false(fu_device_has_problem(child, FWUPD_DEVICE_PROBLEM_LOWER_PRIORITY));
+}
+
+static void
+fu_uefi_boot_db_windows_ca_config_override_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) child = NULL;
+	g_autoptr(FuPlugin) plugin = NULL;
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* with UpdateWindowsCA=true → NOT lower priority */
+	ctx = fu_uefi_boot_self_test_coldplug_context_new(FU_EFI_SECURE_BOOT_SIGLIST_KIND_UNKNOWN,
+							  FU_UEFI_BOOT_SELF_TEST_WINDOWS_PCA);
+	plugin = fu_plugin_new_from_gtype(fu_uefi_boot_plugin_get_type(), ctx);
+	fu_plugin_runner_init(plugin);
+	fwupd_plugin_add_flag(FWUPD_PLUGIN(plugin), FWUPD_PLUGIN_FLAG_TEST_ONLY);
+	ret = fu_plugin_runner_modify_config(plugin, "UpdateWindowsCA", "true", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	child = fu_uefi_boot_self_test_coldplug(plugin, FU_TYPE_UEFI_BOOT_DB_DEVICE);
+	g_assert_false(fu_device_has_problem(child, FWUPD_DEVICE_PROBLEM_LOWER_PRIORITY));
+}
+
+static void
+fu_uefi_boot_db_modify_config_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuPlugin) plugin = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
+				  FU_CONTEXT_FLAG_NO_QUIRKS);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	plugin = fu_plugin_new_from_gtype(fu_uefi_boot_plugin_get_type(), ctx);
+	fu_plugin_runner_init(plugin);
+	fwupd_plugin_add_flag(FWUPD_PLUGIN(plugin), FWUPD_PLUGIN_FLAG_TEST_ONLY);
+
+	/* invalid key */
+	ret = fu_plugin_runner_modify_config(plugin, "NotAKey", "value", &error);
+	g_assert_false(ret);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+}
+
+static void
+fu_uefi_boot_db_self_test_check_production(FuDevice *device, /* nocheck:name */
+					   FwupdSecurityAttrResult result)
+{
+	g_autoptr(FuSecurityAttr) attr = NULL;
+	g_autoptr(FuSecurityAttrs) attrs = fu_security_attrs_new();
+	g_autoptr(GError) error = NULL;
+
+	fu_device_add_security_attrs(device, attrs);
+	attr = fu_security_attrs_get_by_appstream_id(attrs,
+						     FWUPD_SECURITY_ATTR_ID_UEFI_DB_PRODUCTION,
+						     &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(attr);
+	g_assert_cmpint(fu_security_attr_get_result(attr), ==, result);
+	g_assert_cmpint(fu_security_attr_has_flag(attr, FWUPD_SECURITY_ATTR_FLAG_SUCCESS),
+			==,
+			result == FWUPD_SECURITY_ATTR_RESULT_VALID);
+}
+
+static void
+fu_uefi_boot_db_security_attr_production_test_cert_func(void)
+{
+	gboolean ret;
+	GPtrArray *children;
+	gboolean seen_insecure_platform = FALSE;
+	g_autofree gchar *quirks_dir =
+	    g_test_build_filename(G_TEST_DIST, "tests", "quirks.d", NULL);
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuFirmware) siglist = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* build a db with the default MakeCert.exe test key name */
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS);
+	fu_context_set_path(ctx, FU_PATH_KIND_DATADIR_QUIRKS, quirks_dir);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	siglist = fu_uefi_boot_self_test_siglist_x509_new("O=Test,CN=Joe's-Software-Emporium");
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+						 siglist,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* probe should create a child with the insecure-platform problem from the quirk */
+	device = FU_DEVICE(fu_uefi_boot_db_device_new(ctx));
+	fu_device_set_plugin(device, "uefi_boot");
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	children = fu_device_get_children(device);
+	g_assert_cmpint(children->len, >, 0);
+	for (guint i = 0; i < children->len; i++) {
+		FuDevice *child = g_ptr_array_index(children, i);
+		if (fu_device_has_problem(child, FWUPD_DEVICE_PROBLEM_INSECURE_PLATFORM)) {
+			seen_insecure_platform = TRUE;
+			break;
+		}
+	}
+	g_assert_true(seen_insecure_platform);
+
+	/* the production attr should be not-valid as a test key is enrolled */
+	fu_uefi_boot_db_self_test_check_production(device, FWUPD_SECURITY_ATTR_RESULT_NOT_VALID);
+}
+
+static void
+fu_uefi_boot_db_security_attr_production_func(void)
+{
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuDevice) device = FU_DEVICE(fu_uefi_boot_db_device_new(ctx));
+	g_autoptr(FuDevice) device_child = fu_device_new(ctx);
+
+	/* create a db device with a child that has no test key */
+	fu_device_set_id(device, "db");
+	fu_device_set_plugin(device, "uefi_boot");
+	fu_device_set_id(device_child, "db-child");
+	fu_device_add_child(device, device_child);
+
+	/* the production attr should exist and be valid */
+	fu_uefi_boot_db_self_test_check_production(device, FWUPD_SECURITY_ATTR_RESULT_VALID);
+}
+
+static void
+fu_uefi_boot_dbx_version_func(void)
+{
+	gboolean ret;
+	const gchar *csums[] = {
+	    "96275dfd6282a522b011177ee049296952ac794832091f937fbbf92869028629", /* 20260402 */
+	    "e14c88dc48339c0555686849a4e3f8986d558e65c4fc863a1a4f1d40478bd47c", /* 20250902 */
+	};
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuEfiX509Signature) sig_kek = fu_efi_x509_signature_new();
+	g_autoptr(FuFirmware) siglist_dbx = fu_efi_signature_list_new();
+	g_autoptr(FuFirmware) siglist_kek = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	/* not possible to generate a certificate */
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS);
+	fu_context_set_path(ctx, FU_PATH_KIND_DATADIR_QUIRKS, g_test_get_dir(G_TEST_DIST));
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* create a plausible KEK */
+	fu_efi_x509_signature_set_issuer(sig_kek, "C=UK,O=fwupd,CN=fwupd root CA 2012");
+	fu_efi_x509_signature_set_subject(sig_kek,
+					  "C=UK,O=Hughski Ltd.,CN=Hughski Ltd. KEK CA 2012");
+	siglist_kek = fu_efi_signature_list_new();
+	ret = fu_firmware_add_image(siglist_kek, FU_FIRMWARE(sig_kek), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_KEK,
+						 siglist_kek,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* create a plausible dbx */
+	for (guint i = 0; i < G_N_ELEMENTS(csums); i++) {
+		g_autoptr(FuEfiSignature) sig = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_SHA256);
+		g_autoptr(GBytes) csum = NULL;
+
+		csum = fu_bytes_from_string(csums[i], &error);
+		g_assert_no_error(error);
+		g_assert_nonnull(csum);
+		fu_efi_signature_set_owner(sig, FU_EFI_SIGNATURE_GUID_MICROSOFT);
+		fu_firmware_set_bytes(FU_FIRMWARE(sig), csum);
+		fu_firmware_add_image(siglist_dbx, FU_FIRMWARE(sig), NULL);
+	}
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX,
+						 siglist_dbx,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* detect version number */
+	device = FU_DEVICE(fu_uefi_boot_dbx_device_new(ctx));
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpstr(fu_device_get_version(device), ==, "20260402");
+}
+
+static void
+fu_uefi_boot_dbx_zero_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuEfiSignature) sig = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_SHA256);
+	g_autoptr(FuFirmware) siglist = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GBytes) csum = NULL;
+	g_autoptr(GError) error = NULL;
+
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
+				  FU_CONTEXT_FLAG_NO_QUIRKS);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	device = FU_DEVICE(fu_uefi_boot_dbx_device_new(ctx));
+
+	/* zero hash = empty */
+	csum =
+	    fu_bytes_from_string("0000000000000000000000000000000000000000000000000000000000000000",
+				 &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(csum);
+	fu_firmware_set_bytes(FU_FIRMWARE(sig), csum);
+	fu_efi_signature_set_owner(sig, FU_EFI_SIGNATURE_GUID_ZERO);
+	siglist = fu_efi_signature_list_new();
+	ret = fu_firmware_add_image(siglist, FU_FIRMWARE(sig), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* create a plausible KEK and an "empty" dbx */
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_KEK,
+						 siglist,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX,
+						 siglist,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* detect version number */
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpint(fu_device_get_version_raw(device), ==, 0);
+	g_assert_cmpstr(fu_device_get_version(device), ==, "0");
+}
+
+static void
+fu_uefi_boot_dbx_image_func(void)
+{
+	struct {
+		const gchar *basename;
+		const gchar *checksum;
+	} map[] = {
+	    {"bootmgr.efi", "fd26aad248cc1e21e0c6b453212b2b309f7e221047bf22500ed0f8ce30bd1610"},
+	    {"fwupdx64-2.efi", "6e0f01e7018c90a1e3d24908956fbeffd29a620c6c5f3ffa3feb2f2802ed4448"},
+	};
+	for (guint i = 0; i < G_N_ELEMENTS(map); i++) {
+		gboolean ret;
+		g_autofree gchar *csum = NULL;
+		g_autofree gchar *fn = NULL;
+		g_autoptr(FuFirmware) firmware = fu_pefile_firmware_new();
+		g_autoptr(GError) error = NULL;
+		g_autoptr(GFile) file = NULL;
+
+		fn = g_test_build_filename(G_TEST_DIST, "tests", map[i].basename, NULL);
+		file = g_file_new_for_path(fn);
+		if (!g_file_query_exists(file, NULL)) {
+			g_autofree gchar *msg =
+			    g_strdup_printf("failed to find file %s", map[i].basename);
+			g_test_skip(msg);
+			return;
+		}
+		ret = fu_firmware_parse_file(firmware, file, FU_FIRMWARE_PARSE_FLAG_NONE, &error);
+		if (!ret)
+			g_prefix_error(&error, "%s: ", map[i].basename);
+		g_assert_no_error(error);
+		g_assert_true(ret);
+
+		csum = fu_firmware_get_checksum(firmware, G_CHECKSUM_SHA256, &error);
+		g_assert_no_error(error);
+		g_assert_nonnull(csum);
+		g_assert_cmpstr(csum, ==, map[i].checksum);
+	}
+}
+
+static void
+fu_uefi_boot_dbx_not_present_func(void)
+{
+	gboolean ret;
+	g_autofree gchar *fn = NULL;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuFirmware) siglist = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
+				  FU_CONTEXT_FLAG_NO_QUIRKS);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	device = FU_DEVICE(fu_uefi_boot_dbx_device_new(ctx));
+
+	/* create a KEK with Microsoft's signature */
+	fn = g_test_build_filename(G_TEST_DIST, "tests", "efi-signature-list.builder.json", NULL);
+	siglist = fu_firmware_new_from_filename(fn, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(siglist);
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_KEK,
+						 siglist,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+}
+
+static void
+fu_uefi_boot_dbx_prepare_firmware_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuEfiSignature) sig = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_SHA256);
+	g_autoptr(FuFirmware) auth2 = g_object_new(FU_TYPE_EFI_VARIABLE_AUTHENTICATION2, NULL);
+	g_autoptr(FuFirmware) firmware = NULL;
+	g_autoptr(FuInputStream) stream = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GPtrArray) imgs = NULL;
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GBytes) blob_out = NULL;
+	g_autoptr(GBytes) csum = NULL;
+	g_autoptr(GError) error = NULL;
+
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
+				  FU_CONTEXT_FLAG_NO_QUIRKS);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	device = FU_DEVICE(fu_uefi_boot_dbx_device_new(ctx));
+
+	/* build a plausible signed dbx update */
+	csum =
+	    fu_bytes_from_string("418ad44c79e3fddd6a0574b24fcf0fb8fee4b3ff2be635d21a5c0852bdea635c",
+				 &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(csum);
+	fu_firmware_set_bytes(FU_FIRMWARE(sig), csum);
+	fu_firmware_add_image(auth2, FU_FIRMWARE(sig), NULL);
+	blob = fu_firmware_write(auth2, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob);
+
+	/* parse it back through the device */
+	stream = FWUPD_INPUT_STREAM(fwupd_memory_input_stream_new_from_bytes(blob));
+	firmware = fu_device_prepare_firmware(device,
+					      stream,
+					      progress,
+					      FU_FIRMWARE_PARSE_FLAG_CACHE_STREAM,
+					      &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(firmware);
+
+	/* the concrete type has to survive, so that other plugins can introspect the
+	 * payload -- see fu_snapd_uefi_plugin_composite_peek_firmware() */
+	g_assert_true(FU_IS_EFI_VARIABLE_AUTHENTICATION2(firmware));
+	imgs = fu_firmware_get_images(firmware);
+	g_assert_cmpint(imgs->len, ==, 1);
+
+	/* ...and the payload has to be byte-identical, as it is written verbatim into the
+	 * efivar by fu_uefi_boot_dbx_device_write_firmware() */
+	blob_out = fu_firmware_get_bytes(firmware, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob_out);
+	g_assert_true(g_bytes_equal(blob, blob_out));
+}
+
+static void
+fu_uefi_boot_dbx_validate_filename_func(void)
+{
+	gboolean ret;
+	g_autofree gchar *checksum = NULL;
+	g_autofree gchar *fn_pe = NULL;
+	g_autofree gchar *fn_json = NULL;
+	g_autoptr(FuContext) ctx = fu_context_new();
+	g_autoptr(FuEfiSignature) sig = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_SHA256);
+	g_autoptr(FuFirmware) pefile = NULL;
+	g_autoptr(FuFirmware) pefile_tmp = fu_pefile_firmware_new();
+	g_autoptr(FuFirmware) siglist = fu_efi_signature_list_new();
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(GBytes) blob_pe = NULL;
+	g_autoptr(GBytes) csum = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GFile) file_pe = NULL;
+
+	/* so FuPefileFirmware et al. can be resolved from the builder JSON */
+	fu_context_add_firmware_gtypes(ctx);
+
+	/* build a plausible PE file using a builder.json */
+	fn_json = g_test_build_filename(G_TEST_DIST, "tests", "pefile.builder.json", NULL);
+	pefile = fu_firmware_new_from_filename(fn_json, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(pefile);
+	blob_pe = fu_firmware_write(pefile, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob_pe);
+
+	/* save it to disk so it can be re-parsed as an on-ESP binary */
+	tmpdir = fu_temporary_directory_new("uefi-boot-dbx", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+	fn_pe = fu_temporary_directory_build(tmpdir, "bootx64.efi", NULL);
+	ret = fu_bytes_set_contents(fn_pe, blob_pe, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* get the Authenticode checksum of the written PE file */
+	file_pe = g_file_new_for_path(fn_pe);
+	ret = fu_firmware_parse_file(pefile_tmp, file_pe, FU_FIRMWARE_PARSE_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	checksum = fu_firmware_get_checksum(pefile_tmp, G_CHECKSUM_SHA256, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(checksum);
+
+	/* a dbx that does not contain the checksum validates fine */
+	ret = fu_uefi_boot_signature_list_validate_filename(ctx,
+							    FU_EFI_SIGNATURE_LIST(siglist),
+							    fn_pe,
+							    FU_FIRMWARE_PARSE_FLAG_NONE,
+							    &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* add the Authenticode checksum of the PE file into the installed dbx */
+	csum = fu_bytes_from_string(checksum, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(csum);
+	fu_efi_signature_set_owner(sig, FU_EFI_SIGNATURE_GUID_MICROSOFT);
+	fu_firmware_set_bytes(FU_FIRMWARE(sig), csum);
+	fu_firmware_add_image(siglist, FU_FIRMWARE(sig), NULL);
+
+	/* now the checksum is present in the dbx, validation must fail */
+	ret = fu_uefi_boot_signature_list_validate_filename(ctx,
+							    FU_EFI_SIGNATURE_LIST(siglist),
+							    fn_pe,
+							    FU_FIRMWARE_PARSE_FLAG_NONE,
+							    &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NEEDS_USER_ACTION);
+	g_assert_false(ret);
+	g_clear_error(&error);
+
+	/* a file that is not a PE file is silently ignored */
+	ret = fu_uefi_boot_signature_list_validate_filename(ctx,
+							    FU_EFI_SIGNATURE_LIST(siglist),
+							    fn_json,
+							    FU_FIRMWARE_PARSE_FLAG_NONE,
+							    &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+}
+
+int
+main(int argc, char **argv)
+{
+	(void)g_setenv("G_TEST_SRCDIR", SRCDIR, FALSE);
+	g_test_init(&argc, &argv, NULL);
+	g_test_add_func("/uefi-boot/kek/external-locked", fu_uefi_boot_kek_external_locked_func);
+	g_test_add_func("/uefi-boot/kek/external-not-locked",
+			fu_uefi_boot_kek_external_not_locked_func);
+	g_test_add_func("/uefi-boot/db/default-ids", fu_uefi_boot_db_default_ids_func);
+	g_test_add_func("/uefi-boot/db/no-default-ids", fu_uefi_boot_db_no_default_ids_func);
+	g_test_add_func("/uefi-boot/db/revoked", fu_uefi_boot_db_revoked_func);
+	g_test_add_func("/uefi-boot/db/revoked-same-key", fu_uefi_boot_db_revoked_same_key_func);
+	g_test_add_func("/uefi-boot/db/external-locked", fu_uefi_boot_db_external_locked_func);
+	g_test_add_func("/uefi-boot/db/external-not-locked",
+			fu_uefi_boot_db_external_not_locked_func);
+	g_test_add_func("/uefi-boot/db/modify-config", fu_uefi_boot_db_modify_config_func);
+	g_test_add_func("/uefi-boot/db/windows-ca-lower-priority",
+			fu_uefi_boot_db_windows_ca_lower_priority_func);
+	g_test_add_func("/uefi-boot/db/windows-ca-dual-boot",
+			fu_uefi_boot_db_windows_ca_dual_boot_func);
+	g_test_add_func("/uefi-boot/db/windows-ca-config-override",
+			fu_uefi_boot_db_windows_ca_config_override_func);
+	g_test_add_func("/uefi-boot/db/security-attr-production",
+			fu_uefi_boot_db_security_attr_production_func);
+	g_test_add_func("/uefi-boot/db/security-attr-production-test-cert",
+			fu_uefi_boot_db_security_attr_production_test_cert_func);
+	g_test_add_func("/uefi-boot/dbx/image", fu_uefi_boot_dbx_image_func);
+	g_test_add_func("/uefi-boot/dbx/zero", fu_uefi_boot_dbx_zero_func);
+	g_test_add_func("/uefi-boot/dbx/version", fu_uefi_boot_dbx_version_func);
+	g_test_add_func("/uefi-boot/dbx/not-present", fu_uefi_boot_dbx_not_present_func);
+	g_test_add_func("/uefi-boot/dbx/prepare-firmware", fu_uefi_boot_dbx_prepare_firmware_func);
+	g_test_add_func("/uefi-boot/dbx/validate-filename",
+			fu_uefi_boot_dbx_validate_filename_func);
+	return g_test_run();
+}
