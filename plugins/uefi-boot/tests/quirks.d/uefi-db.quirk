@@ -1,0 +1,6 @@
+[UEFI\NAME_Joe's-Software-Emporium]
+Problem = insecure-platform
+
+# Windows Production PCA
+[UEFI\NAME_Test-Windows-PCA]
+Guid = UEFI\CRT_1A8B6903D64CC9AD09D12FCB355663A458A09EF0
