@@ -123,6 +123,7 @@ plugins = {
   'raydium-tp': false,
   'realtek-alc408x': false,
   'realtek-billboard': false,
+  'realtek-scaler-hid': false,
   'realtek-mst': false,
   'realtek-rts54hub': false,
   'realtek-scaler': false,
