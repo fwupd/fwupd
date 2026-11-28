@@ -72,11 +72,8 @@ fu_uefi_boot_dbx_device_ensure_svn_child(FuUefiBootDbxDevice *self, GError **err
 }
 
 static gboolean
-fu_uefi_boot_dbx_device_ensure_checksum(FuUefiBootDbxDevice *self, GError **error)
+fu_uefi_boot_dbx_device_ensure_children(FuUefiBootDbxDevice *self, GError **error)
 {
-	FuContext *ctx = fu_device_get_context(FU_DEVICE(self));
-	g_autoptr(FuFirmware) dbx = NULL;
-	g_autoptr(GPtrArray) sigs = NULL;
 	g_autoptr(GError) error_local = NULL;
 
 	/* add the SVN child */
@@ -87,6 +84,17 @@ fu_uefi_boot_dbx_device_ensure_checksum(FuUefiBootDbxDevice *self, GError **erro
 		}
 		g_debug("ignoring SVN device: %s", error_local->message);
 	}
+
+	/* success */
+	return TRUE;
+}
+
+static gboolean
+fu_uefi_boot_dbx_device_ensure_checksum(FuUefiBootDbxDevice *self, GError **error)
+{
+	FuContext *ctx = fu_device_get_context(FU_DEVICE(self));
+	g_autoptr(FuFirmware) dbx = NULL;
+	g_autoptr(GPtrArray) sigs = NULL;
 
 	/* load the dbx siglist */
 	dbx = fu_efivars_get_secure_boot_siglist(fu_context_get_efivars(ctx),
@@ -219,6 +227,8 @@ fu_uefi_boot_dbx_device_probe(FuDevice *device, GError **error)
 						 NULL);
 		fu_device_build_instance_id(device, NULL, "UEFI", "CRT", "ARCH", NULL);
 	}
+	if (!fu_uefi_boot_dbx_device_ensure_children(self, error))
+		return FALSE;
 	return fu_uefi_boot_dbx_device_ensure_checksum(self, error);
 }
 
