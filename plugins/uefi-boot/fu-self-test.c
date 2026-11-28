@@ -19,6 +19,7 @@
 #include "fu-security-attrs-private.h"
 #include "fu-uefi-boot-common.h"
 #include "fu-uefi-boot-db-device.h"
+#include "fu-uefi-boot-dbx-crt.h"
 #include "fu-uefi-boot-dbx-device.h"
 #include "fu-uefi-boot-dbx-svn.h"
 #include "fu-uefi-boot-kek-device.h"
@@ -1407,8 +1408,227 @@ fu_uefi_boot_dbx_svn_child_func(void)
 	}
 }
 
-/* the 2011 CA is replaced by the 2023 CA */
+/* the 2011 CA is marked as revocable in a quirk file generated at runtime */
 #define FU_UEFI_BOOT_SELF_TEST_CA2011 "O=Test,CN=Test Revocable CA 2011"
+#define FU_UEFI_BOOT_SELF_TEST_CA2023 "O=Test,CN=Test Revocable CA 2023"
+
+/* a self-signed certificate, with a new key each time */
+static GBytes *
+fu_uefi_boot_self_test_x509_der_new(const gchar *subject)
+{
+	g_autoptr(FuX509Certificate) crt = fu_x509_certificate_new();
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GError) error = NULL;
+
+	fu_x509_certificate_set_subject(crt, subject);
+	blob = fu_firmware_write(FU_FIRMWARE(crt), &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob);
+	return g_steal_pointer(&blob);
+}
+
+/* uses raw signatures, so that the DER data is written verbatim rather than regenerated */
+static void
+fu_uefi_boot_self_test_set_siglist_raw(FuContext *ctx,
+				       FuEfiSecureBootSiglistKind siglist_kind,
+				       FuEfiSignatureKind kind,
+				       GBytes *blob1,
+				       GBytes *blob2) /* nullable */
+{
+	gboolean ret;
+	GBytes *blobs[] = {blob1, blob2};
+	g_autoptr(FuFirmware) siglist = fu_efi_signature_list_new();
+	g_autoptr(GError) error = NULL;
+
+	for (guint i = 0; i < G_N_ELEMENTS(blobs) && blobs[i] != NULL; i++) {
+		g_autoptr(FuEfiSignature) sig =
+		    fu_efi_signature_new(i == 0 ? kind : FU_EFI_SIGNATURE_KIND_X509);
+		fu_efi_signature_set_owner(sig, FU_EFI_SIGNATURE_GUID_MICROSOFT);
+		fu_firmware_set_bytes(FU_FIRMWARE(sig), blobs[i]);
+		ret = fu_firmware_add_image(siglist, FU_FIRMWARE(sig), &error);
+		g_assert_no_error(error);
+		g_assert_true(ret);
+	}
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 siglist_kind,
+						 siglist,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+}
+
+/* sets up the quirks, PK, KEK, db and dbx, where the db always contains the 2011 CA */
+static FuContext *
+fu_uefi_boot_self_test_crt_context_new(GBytes *ca2011,
+				       GBytes *ca2023, /* nullable */
+				       gboolean revoked)
+{
+	gboolean ret;
+	const guint8 buf[32] = {0x0};
+	g_autofree gchar *id = NULL;
+	g_autofree gchar *quirk = NULL;
+	g_autofree gchar *quirk_fn = NULL;
+	g_autoptr(FuContext) ctx =
+	    fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS);
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(FuX509Certificate) crt = fu_x509_certificate_new();
+	g_autoptr(GBytes) csum = g_bytes_new(buf, sizeof(buf));
+	g_autoptr(GError) error = NULL;
+
+	/* the key ID is different each time */
+	ret = fu_firmware_parse_bytes(FU_FIRMWARE(crt),
+				      ca2011,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_NONE,
+				      &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	id = g_utf8_strup(fu_firmware_get_id(FU_FIRMWARE(crt)), -1);
+	quirk = g_strdup_printf("[UEFI\\CRT_%s&TYPE_REVOKE]\n"
+				"Flags = revocable\n"
+				"[UEFI\\CRT_%s&TYPE_REVOKE&STATE_PRESENT]\n"
+				"VersionRaw = 20240409\n",
+				id,
+				id);
+	tmpdir = fu_temporary_directory_new("uefi-boot-crt-quirks", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+	quirk_fn = fu_temporary_directory_build(tmpdir, "uefi-boot-crt.quirk", NULL);
+	ret = g_file_set_contents(quirk_fn, quirk, -1, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	fu_context_set_path(ctx,
+			    FU_PATH_KIND_DATADIR_QUIRKS,
+			    fu_temporary_directory_get_path(tmpdir));
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* the PK and KEK just have to exist */
+	fu_uefi_boot_self_test_set_siglist_raw(ctx,
+					       FU_EFI_SECURE_BOOT_SIGLIST_KIND_PK,
+					       FU_EFI_SIGNATURE_KIND_X509,
+					       ca2011,
+					       NULL);
+	fu_uefi_boot_self_test_set_siglist_raw(ctx,
+					       FU_EFI_SECURE_BOOT_SIGLIST_KIND_KEK,
+					       FU_EFI_SIGNATURE_KIND_X509,
+					       ca2011,
+					       NULL);
+	fu_uefi_boot_self_test_set_siglist_raw(ctx,
+					       FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+					       FU_EFI_SIGNATURE_KIND_X509,
+					       ca2011,
+					       ca2023);
+	fu_uefi_boot_self_test_set_siglist_raw(ctx,
+					       FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX,
+					       FU_EFI_SIGNATURE_KIND_SHA256,
+					       csum,
+					       revoked ? ca2011 : NULL);
+	return g_steal_pointer(&ctx);
+}
+
+static void
+fu_uefi_boot_dbx_crt_probe_func(void)
+{
+	struct {
+		gboolean revoked;
+		const gchar *version;
+	} map[] = {
+	    {FALSE, "0"},
+	    {TRUE, "20240409"}, /* from the quirk file */
+	};
+	g_autoptr(GBytes) ca2011 = NULL;
+	g_autoptr(GBytes) ca2023 = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	ca2011 = fu_uefi_boot_self_test_x509_der_new(FU_UEFI_BOOT_SELF_TEST_CA2011);
+	ca2023 = fu_uefi_boot_self_test_x509_der_new(FU_UEFI_BOOT_SELF_TEST_CA2023);
+	for (guint i = 0; i < G_N_ELEMENTS(map); i++) {
+		gboolean ret;
+		FuDevice *child;
+		g_autofree gchar *id = NULL;
+		g_autofree gchar *instance_id = NULL;
+		g_autoptr(FuContext) ctx = NULL;
+		g_autoptr(FuDevice) device = NULL;
+		g_autoptr(GError) error = NULL;
+
+		ctx = fu_uefi_boot_self_test_crt_context_new(ca2011, ca2023, map[i].revoked);
+		device = FU_DEVICE(fu_uefi_boot_dbx_device_new(ctx));
+		ret = fu_device_probe(device, &error);
+		g_assert_no_error(error);
+		g_assert_true(ret);
+
+		/* a revoked certificate must not change the dbx version */
+		g_assert_true(fu_device_has_instance_id(
+		    device,
+		    "UEFI\\CSUM_"
+		    "0000000000000000000000000000000000000000000000000000000000000000",
+		    FU_DEVICE_INSTANCE_FLAG_QUIRKS));
+		g_assert_cmpint(fu_device_get_checksums(device)->len, ==, 1);
+
+		/* the 2023 CA is not listed in the quirk file, so never gets a child */
+		g_assert_cmpint(fu_device_get_children(device)->len, ==, 1);
+		child = g_ptr_array_index(fu_device_get_children(device), 0);
+		g_assert_true(FU_IS_UEFI_BOOT_DBX_CRT(child));
+		g_assert_cmpstr(fu_device_get_name(child), ==, "UEFI dbx (Revocable CA 2011)");
+		g_assert_cmpstr(fu_device_get_version(child), ==, map[i].version);
+
+		/* the 2011 CA is also used as the KEK */
+		id = g_utf8_strup(fu_device_get_logical_id(child), -1);
+		instance_id = g_strdup_printf("UEFI\\CRT_%s&TYPE_REVOKE&CRTKEK_%s", id, id);
+		g_assert_true(
+		    fu_device_has_instance_id(child, instance_id, FU_DEVICE_INSTANCE_FLAG_VISIBLE));
+	}
+}
+
+static void
+fu_uefi_boot_dbx_crt_config_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) child = NULL;
+	g_autoptr(FuPlugin) plugin = NULL;
+	g_autoptr(GBytes) ca2011 = NULL;
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	ca2011 = fu_uefi_boot_self_test_x509_der_new(FU_UEFI_BOOT_SELF_TEST_CA2011);
+	ctx = fu_uefi_boot_self_test_crt_context_new(ca2011, NULL, FALSE);
+	plugin = fu_plugin_new_from_gtype(fu_uefi_boot_plugin_get_type(), ctx);
+	fu_plugin_runner_init(plugin);
+	fwupd_plugin_add_flag(FWUPD_PLUGIN(plugin), FWUPD_PLUGIN_FLAG_TEST_ONLY);
+
+	/* enabled by default */
+	child = fu_uefi_boot_self_test_coldplug(plugin, FU_TYPE_UEFI_BOOT_DBX_DEVICE);
+	g_assert_false(fu_device_has_inhibit(child, "revoke-certificates"));
+
+	/* opt-out, then opt-in again */
+	ret = fu_plugin_runner_modify_config(plugin, "RevokeCertificates", "false", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_true(fu_device_has_inhibit(child, "revoke-certificates"));
+	ret = fu_plugin_runner_modify_config(plugin, "RevokeCertificates", "true", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_false(fu_device_has_inhibit(child, "revoke-certificates"));
+
+	/* the user edits fwupd.conf while the daemon is running */
+	ret = fu_plugin_set_config_value(plugin, "RevokeCertificates", "false", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_signal_emit_by_name(fu_context_get_config(ctx), "changed");
+	g_assert_true(fu_device_has_inhibit(child, "revoke-certificates"));
+}
 
 /* a PE file signed using the certificate, or unsigned if NULL */
 static GBytes *
@@ -1659,6 +1879,53 @@ fu_uefi_boot_dbx_svn_prepare_firmware_func(void)
 }
 
 static void
+fu_uefi_boot_dbx_crt_prepare_firmware_func(void)
+{
+	gboolean ret;
+	FuDevice *child;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuFirmware) firmware_ok = NULL;
+	g_autoptr(FuFirmware) firmware_wrong = NULL;
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(GBytes) ca2011 = NULL;
+	g_autoptr(GBytes) ca2023 = NULL;
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	ca2011 = fu_uefi_boot_self_test_x509_der_new(FU_UEFI_BOOT_SELF_TEST_CA2011);
+	ca2023 = fu_uefi_boot_self_test_x509_der_new(FU_UEFI_BOOT_SELF_TEST_CA2023);
+	ctx = fu_uefi_boot_self_test_crt_context_new(ca2011, ca2023, FALSE);
+
+	/* do not check the bootloaders on the host */
+	tmpdir = fu_temporary_directory_new("uefi-boot-dbx-crt", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+	fu_context_set_path(ctx, FU_PATH_KIND_UEFI_ESP, fu_temporary_directory_get_path(tmpdir));
+
+	device = FU_DEVICE(fu_uefi_boot_dbx_device_new(ctx));
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpint(fu_device_get_children(device)->len, ==, 1);
+	child = g_ptr_array_index(fu_device_get_children(device), 0);
+
+	/* revokes the correct certificate */
+	firmware_ok = fu_uefi_boot_self_test_svn_prepare(child, ca2011, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(firmware_ok);
+
+	/* revokes the replacement certificate! */
+	firmware_wrong = fu_uefi_boot_self_test_svn_prepare(child, ca2023, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE);
+	g_assert_null(firmware_wrong);
+}
+
+static void
 fu_uefi_boot_dbx_x509_matches_func(void)
 {
 	gboolean ret;
@@ -1773,6 +2040,10 @@ main(int argc, char **argv)
 	g_test_add_func("/uefi-boot/dbx/x509-matches", fu_uefi_boot_dbx_x509_matches_func);
 	g_test_add_func("/uefi-boot/dbx-svn/prepare-firmware",
 			fu_uefi_boot_dbx_svn_prepare_firmware_func);
+	g_test_add_func("/uefi-boot/dbx-crt/probe", fu_uefi_boot_dbx_crt_probe_func);
+	g_test_add_func("/uefi-boot/dbx-crt/config", fu_uefi_boot_dbx_crt_config_func);
+	g_test_add_func("/uefi-boot/dbx-crt/prepare-firmware",
+			fu_uefi_boot_dbx_crt_prepare_firmware_func);
 	g_test_add_func("/uefi-boot/dbx-svn/version", fu_uefi_boot_dbx_svn_version_func);
 	g_test_add_func("/uefi-boot/dbx-svn/instance-ids", fu_uefi_boot_dbx_svn_instance_ids_func);
 	g_test_add_func("/uefi-boot/dbx-svn/unknown", fu_uefi_boot_dbx_svn_unknown_func);
