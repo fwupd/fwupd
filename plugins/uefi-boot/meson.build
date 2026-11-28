@@ -16,6 +16,7 @@ plugin_builtin_uefi_boot = static_library(
   sources: [
     'fu-uefi-boot-db-device.c',
     'fu-uefi-boot-common.c',
+    'fu-uefi-boot-dbx-crt.c',
     'fu-uefi-boot-dbx-device.c',
     'fu-uefi-boot-dbx-svn.c',
     'fu-uefi-boot-kek-device.c',
