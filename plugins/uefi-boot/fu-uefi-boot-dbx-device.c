@@ -121,6 +121,11 @@ fu_uefi_boot_dbx_device_ensure_checksum(FuUefiBootDbxDevice *self, GError **erro
 		if (csum == NULL)
 			continue;
 
+		/* revoked certificates and SVNs are handled by the child devices */
+		if (fu_efi_signature_get_kind(sig) != FU_EFI_SIGNATURE_KIND_SHA256) {
+			g_debug("skipping dbx entry %s as not SHA256", csum);
+			continue;
+		}
 		if (g_strcmp0(owner, FU_EFI_SIGNATURE_GUID_ZERO) == 0) {
 			fu_device_set_version_raw(FU_DEVICE(self), 0);
 			continue;
