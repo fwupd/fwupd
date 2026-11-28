@@ -1727,6 +1727,75 @@ fu_uefi_boot_dbx_crt_dbx_version_func(void)
 	g_assert_cmpint(fu_device_get_checksums(device)->len, ==, 1);
 }
 
+static void
+fu_uefi_boot_dbx_crt_config_func(void)
+{
+	gboolean ret;
+	GPtrArray *devices;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(GBytes) ca2011 = NULL;
+	g_autoptr(GBytes) ca2023 = NULL;
+	g_autoptr(FuDevice) child = NULL;
+	g_autoptr(FuPlugin) plugin = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	ca2011 = fu_uefi_boot_self_test_x509_der_new(FU_UEFI_BOOT_SELF_TEST_CA2011);
+	ca2023 = fu_uefi_boot_self_test_x509_der_new(FU_UEFI_BOOT_SELF_TEST_CA2023);
+	ctx = fu_uefi_boot_self_test_crt_context_new(ca2011,
+						     ca2023,
+						     FU_UEFI_BOOT_SELF_TEST_CRT_FLAG_DB_CA2011 |
+							 FU_UEFI_BOOT_SELF_TEST_CRT_FLAG_DB_CA2023);
+	plugin = fu_plugin_new_from_gtype(fu_uefi_boot_plugin_get_type(), ctx);
+	fu_plugin_runner_init(plugin);
+	fwupd_plugin_add_flag(FWUPD_PLUGIN(plugin), FWUPD_PLUGIN_FLAG_TEST_ONLY);
+	ret = fu_plugin_runner_coldplug(plugin, progress, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	devices = fu_plugin_get_devices(plugin);
+	for (guint i = 0; i < devices->len; i++) {
+		FuDevice *device = g_ptr_array_index(devices, i);
+		if (FU_IS_UEFI_DBX_DEVICE(device))
+			child = fu_uefi_boot_self_test_crt_child(device);
+	}
+	g_assert_nonnull(child);
+
+	/* enabled by default */
+	g_assert_false(fu_device_has_inhibit(child, "revoke-certificates"));
+
+	/* opt-out */
+	ret = fu_plugin_runner_modify_config(plugin, "RevokeCertificates", "false", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_true(fu_device_has_inhibit(child, "revoke-certificates"));
+
+	/* opt-in again */
+	ret = fu_plugin_runner_modify_config(plugin, "RevokeCertificates", "true", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_false(fu_device_has_inhibit(child, "revoke-certificates"));
+
+	/* the user edits fwupd.conf while the daemon is running */
+	ret = fu_plugin_set_config_value(plugin, "RevokeCertificates", "false", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_false(fu_device_has_inhibit(child, "revoke-certificates"));
+	g_signal_emit_by_name(fu_context_get_config(ctx), "changed");
+	g_assert_true(fu_device_has_inhibit(child, "revoke-certificates"));
+
+	/* ...and then changes it back */
+	ret = fu_plugin_set_config_value(plugin, "RevokeCertificates", "true", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_signal_emit_by_name(fu_context_get_config(ctx), "changed");
+	g_assert_false(fu_device_has_inhibit(child, "revoke-certificates"));
+}
+
 static FuFirmware *
 fu_uefi_boot_self_test_crt_prepare(FuDevice *device, /* nocheck:name */
 				   GBytes *blob_crt,
@@ -2080,6 +2149,7 @@ main(int argc, char **argv)
 	g_test_add_func("/uefi-boot/dbx-crt/not-revocable",
 			fu_uefi_boot_dbx_crt_not_revocable_func);
 	g_test_add_func("/uefi-boot/dbx-crt/dbx-version", fu_uefi_boot_dbx_crt_dbx_version_func);
+	g_test_add_func("/uefi-boot/dbx-crt/config", fu_uefi_boot_dbx_crt_config_func);
 	g_test_add_func("/uefi-boot/dbx-crt/prepare-firmware",
 			fu_uefi_boot_dbx_crt_prepare_firmware_func);
 	g_test_add_func("/uefi-boot/dbx-svn/version", fu_uefi_boot_dbx_svn_version_func);

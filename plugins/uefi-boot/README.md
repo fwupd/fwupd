@@ -147,6 +147,9 @@ These checks are best-effort: `BootOrder` entries that do not use a hard drive d
 network or removable media), no ESP being found, and files that cannot be parsed as PE binaries are
 skipped rather than blocking the update.
 
+Revoking certificates is enabled by default, but can be disabled using `RevokeCertificates=false`
+in the `[uefi_boot]` section of `fwupd.conf`.
+
 ## Comparing dbx Versions
 
 Earlier versions of fwupd used the `org.uefi.dbx` protocol which counted the number of Microsoft
