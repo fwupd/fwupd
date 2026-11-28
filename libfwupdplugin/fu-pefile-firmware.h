@@ -19,5 +19,7 @@ struct _FuPefileFirmwareClass {
 
 FuFirmware *
 fu_pefile_firmware_new(void);
+GPtrArray *
+fu_pefile_firmware_get_certificates(FuPefileFirmware *self) G_GNUC_NON_NULL(1);
 
 G_END_DECLS
