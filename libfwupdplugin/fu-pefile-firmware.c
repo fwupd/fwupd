@@ -20,8 +20,10 @@
 #include "fu-partial-input-stream.h"
 #include "fu-pefile-firmware.h"
 #include "fu-pefile-struct.h"
+#include "fu-pkcs7.h"
 #include "fu-sbatlevel-section.h"
 #include "fu-string.h"
+#include "fu-x509-certificate.h"
 
 /**
  * FuPefileFirmware:
@@ -36,6 +38,7 @@
 typedef struct {
 	gchar *authenticode_hash;
 	guint16 subsystem_id;
+	GPtrArray *certificates; /* element-type FuX509Certificate */
 } FuPefileFirmwarePrivate;
 
 G_DEFINE_TYPE_WITH_PRIVATE(FuPefileFirmware, fu_pefile_firmware, FU_TYPE_FIRMWARE)
@@ -44,6 +47,8 @@ G_DEFINE_TYPE_WITH_PRIVATE(FuPefileFirmware, fu_pefile_firmware, FU_TYPE_FIRMWAR
 #define FU_PEFILE_SECTION_ID_STRTAB_SIZE 16
 
 #define FU_PEFILE_FIRMWARE_SYMBOLS_MAX 1000000
+
+#define FU_PEFILE_FIRMWARE_CERTIFICATES_MAX 32
 
 static void
 fu_pefile_firmware_export(FuFirmware *firmware,
@@ -59,6 +64,13 @@ fu_pefile_firmware_export(FuFirmware *firmware,
 					     priv->authenticode_hash);
 	if (subsystem_str != NULL)
 		fwupd_json_object_add_string(json_object, "subsystem", subsystem_str);
+	for (guint i = 0; i < priv->certificates->len; i++) {
+		FuX509Certificate *crt = g_ptr_array_index(priv->certificates, i);
+		g_autofree gchar *key = g_strdup_printf("certificate_%02u", i);
+		const gchar *subject = fu_x509_certificate_get_subject(crt);
+		if (subject != NULL)
+			fwupd_json_object_add_string(json_object, key, subject);
+	}
 }
 
 static gboolean
@@ -236,6 +248,90 @@ fu_pefile_firmware_parse_section(FuPefileFirmware *self,
 }
 
 static gboolean
+fu_pefile_firmware_parse_certificate(FuPefileFirmware *self,
+				     FuInputStream *stream,
+				     gsize offset,
+				     gsize length,
+				     FuFirmwareParseFlags flags,
+				     GError **error)
+{
+	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
+	g_autoptr(FuInputStream) partial_stream = NULL;
+	g_autoptr(FuPkcs7) pkcs7 = fu_pkcs7_new();
+	g_autoptr(GPtrArray) imgs = NULL;
+
+	partial_stream = fu_partial_input_stream_new(stream, offset, length, error);
+	if (partial_stream == NULL)
+		return FALSE;
+	if (!fu_firmware_parse_stream(FU_FIRMWARE(pkcs7), partial_stream, 0x0, flags, error))
+		return FALSE;
+	imgs = fu_firmware_get_images(FU_FIRMWARE(pkcs7));
+	for (guint i = 0; i < imgs->len; i++) {
+		FuFirmware *img = g_ptr_array_index(imgs, i);
+		if (priv->certificates->len >= FU_PEFILE_FIRMWARE_CERTIFICATES_MAX) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_DATA,
+				    "too many certificates, limit is %u",
+				    (guint)FU_PEFILE_FIRMWARE_CERTIFICATES_MAX);
+			return FALSE;
+		}
+		g_ptr_array_add(priv->certificates, g_object_ref(img));
+	}
+
+	/* success */
+	return TRUE;
+}
+
+/* the attribute certificate table is a list of 8-byte aligned WIN_CERTIFICATE entries */
+static gboolean
+fu_pefile_firmware_parse_certificates(FuPefileFirmware *self,
+				      FuInputStream *stream,
+				      gsize offset,
+				      gsize size,
+				      FuFirmwareParseFlags flags,
+				      GError **error)
+{
+	gsize offset_end = offset;
+
+	if (!fu_size_checked_inc(&offset_end, size, error))
+		return FALSE;
+	while (offset + FU_STRUCT_PE_WIN_CERTIFICATE_SIZE <= offset_end) {
+		gsize length;
+		g_autoptr(FuStructPeWinCertificate) st = NULL;
+
+		st = fu_struct_pe_win_certificate_parse_stream(stream, offset, error);
+		if (st == NULL)
+			return FALSE;
+		length = fu_struct_pe_win_certificate_get_length(st);
+		if (length < FU_STRUCT_PE_WIN_CERTIFICATE_SIZE || length > offset_end - offset) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_DATA,
+				    "invalid WIN_CERTIFICATE length 0x%x",
+				    (guint)length);
+			return FALSE;
+		}
+		if (fu_struct_pe_win_certificate_get_certificate_type(st) ==
+		    FU_PE_WIN_CERTIFICATE_TYPE_PKCS_SIGNED_DATA) {
+			if (!fu_pefile_firmware_parse_certificate(
+				self,
+				stream,
+				offset + FU_STRUCT_PE_WIN_CERTIFICATE_SIZE,
+				length - FU_STRUCT_PE_WIN_CERTIFICATE_SIZE,
+				flags,
+				error))
+				return FALSE;
+		}
+		if (!fu_size_checked_inc(&offset, fu_common_align_up(length, 3), error))
+			return FALSE;
+	}
+
+	/* success */
+	return TRUE;
+}
+
+static gboolean
 fu_pefile_firmware_parse(FuFirmware *firmware,
 			 FuInputStream *stream,
 			 FuFirmwareParseFlags flags,
@@ -243,6 +339,7 @@ fu_pefile_firmware_parse(FuFirmware *firmware,
 {
 	FuPefileFirmware *self = FU_PEFILE_FIRMWARE(firmware);
 	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
+	guint32 cert_table_offset = 0;
 	guint32 cert_table_sz = 0;
 	gsize offset = 0;
 	gsize region_end;
@@ -349,6 +446,8 @@ fu_pefile_firmware_parse(FuFirmware *firmware,
 		}
 
 		/* 4th Authenticode region */
+		cert_table_offset =
+		    fu_struct_pe_coff_optional_header64_get_certificate_table(st_opt);
 		cert_table_sz =
 		    fu_struct_pe_coff_optional_header64_get_size_of_certificate_table(st_opt);
 
@@ -477,6 +576,21 @@ fu_pefile_firmware_parse(FuFirmware *firmware,
 	if (priv->authenticode_hash == NULL)
 		return FALSE;
 
+	/* the X.509 certificates used to sign the image, which are optional as the image may not
+	 * be signed, or we may not have support for parsing PKCS#7 */
+	if (cert_table_offset != 0 && cert_table_sz != 0) {
+		g_autoptr(GError) error_local = NULL;
+		if (!fu_pefile_firmware_parse_certificates(self,
+							   stream,
+							   cert_table_offset,
+							   cert_table_sz,
+							   flags,
+							   &error_local)) {
+			g_debug("ignoring certificate table: %s", error_local->message);
+			g_ptr_array_set_size(priv->certificates, 0);
+		}
+	}
+
 	/* success */
 	return TRUE;
 }
@@ -499,15 +613,52 @@ fu_pefile_firmware_section_free(FuPefileSection *section)
 
 G_DEFINE_AUTOPTR_CLEANUP_FUNC(FuPefileSection, fu_pefile_firmware_section_free)
 
+/* a single WIN_CERTIFICATE containing a certs-only PKCS#7 bundle, padded to 8 bytes */
+static GByteArray *
+fu_pefile_firmware_write_certificates(FuPefileFirmware *self, GError **error)
+{
+	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
+	g_autoptr(FuPkcs7) pkcs7 = fu_pkcs7_new();
+	g_autoptr(FuStructPeWinCertificate) st = fu_struct_pe_win_certificate_new();
+	g_autoptr(GByteArray) buf = NULL;
+
+	if (priv->certificates->len > FU_PEFILE_FIRMWARE_CERTIFICATES_MAX) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "too many certificates, limit is %u",
+			    (guint)FU_PEFILE_FIRMWARE_CERTIFICATES_MAX);
+		return NULL;
+	}
+	for (guint i = 0; i < priv->certificates->len; i++) {
+		FuFirmware *crt = g_ptr_array_index(priv->certificates, i);
+		if (!fu_firmware_add_image(FU_FIRMWARE(pkcs7), crt, error))
+			return NULL;
+	}
+	buf = fu_firmware_write_array(FU_FIRMWARE(pkcs7), error);
+	if (buf == NULL)
+		return NULL;
+	fu_struct_pe_win_certificate_set_length(st, st->buf->len + buf->len);
+	fu_byte_array_append_array(st->buf, buf);
+
+	/* dwLength does not include the padding */
+	fu_byte_array_set_size(st->buf, fu_common_align_up(st->buf->len, 3), 0x0);
+	return g_steal_pointer(&st->buf);
+}
+
 static GByteArray *
 fu_pefile_firmware_write(FuFirmware *firmware, GError **error)
 {
+	FuPefileFirmware *self = FU_PEFILE_FIRMWARE(firmware);
+	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
 	gsize offset = 0;
 	g_autoptr(GPtrArray) imgs = fu_firmware_get_images(firmware);
 	g_autoptr(FuStructPeDosHeader) st = fu_struct_pe_dos_header_new();
 	g_autoptr(FuStructPeCoffFileHeader) st_hdr = fu_struct_pe_coff_file_header_new();
 	g_autoptr(FuStructPeCoffOptionalHeader64) st_opt =
 	    fu_struct_pe_coff_optional_header64_new();
+	gsize strtab_sz = 0;
+	g_autoptr(GByteArray) cert_table = NULL;
 	g_autoptr(GByteArray) strtab = g_byte_array_new();
 	g_autoptr(GPtrArray) sections =
 	    g_ptr_array_new_with_free_func((GDestroyNotify)fu_pefile_firmware_section_free);
@@ -540,11 +691,39 @@ fu_pefile_firmware_write(FuFirmware *firmware, GError **error)
 		section->bufsz_aligned = fu_common_align_up(section->buf->len, 4);
 		if (!fu_size_checked_inc(&offset, section->bufsz_aligned, error))
 			return NULL;
+		if (section->id != NULL && strlen(section->id) > 8) {
+			if (!fu_size_checked_inc(&strtab_sz,
+						 FU_PEFILE_SECTION_ID_STRTAB_SIZE,
+						 error))
+				return NULL;
+		}
 		g_ptr_array_add(sections, g_steal_pointer(&section));
 	}
 
 	/* export_table -> architecture_table */
 	fu_struct_pe_coff_optional_header64_set_number_of_rva_and_sizes(st_opt, 7);
+
+	/* attribute certificate table comes after the string table, 8-byte aligned */
+	if (priv->certificates->len > 0) {
+		gsize cert_table_offset = offset;
+		if (!fu_size_checked_inc(&cert_table_offset, strtab_sz, error))
+			return NULL;
+		cert_table_offset = fu_common_align_up(cert_table_offset, 3);
+		cert_table = fu_pefile_firmware_write_certificates(self, error);
+		if (cert_table == NULL)
+			return NULL;
+		if (cert_table_offset > G_MAXUINT32 || cert_table->len > G_MAXUINT32) {
+			g_set_error_literal(error,
+					    FWUPD_ERROR,
+					    FWUPD_ERROR_INVALID_DATA,
+					    "certificate table offset too large");
+			return NULL;
+		}
+		fu_struct_pe_coff_optional_header64_set_certificate_table(st_opt,
+									  cert_table_offset);
+		fu_struct_pe_coff_optional_header64_set_size_of_certificate_table(st_opt,
+										  cert_table->len);
+	}
 
 	/* COFF file header */
 	fu_struct_pe_coff_file_header_set_size_of_optional_header(st_hdr, st_opt->buf->len);
@@ -607,8 +786,14 @@ fu_pefile_firmware_write(FuFirmware *firmware, GError **error)
 		fu_byte_array_append_array(st->buf, section->buf);
 	}
 
-	/* string table comes last */
+	/* string table */
 	g_byte_array_append(st->buf, strtab->data, strtab->len);
+
+	/* attribute certificate table comes last */
+	if (cert_table != NULL) {
+		fu_byte_array_set_size(st->buf, fu_common_align_up(st->buf->len, 3), 0x0);
+		fu_byte_array_append_array(st->buf, cert_table);
+	}
 
 	/* success */
 	return g_steal_pointer(&st->buf);
@@ -636,9 +821,49 @@ fu_pefile_firmware_get_checksum(FuFirmware *firmware, GChecksumType csum_kind, G
 	return g_strdup(priv->authenticode_hash);
 }
 
+/**
+ * fu_pefile_firmware_get_certificates:
+ * @self: a #FuPefileFirmware
+ *
+ * Gets the X.509 certificates included in the Authenticode signatures, typically the signer
+ * certificate and any intermediate certificates.
+ *
+ * NOTE: nested signatures are not included, and no verification of the signature is performed.
+ *
+ * Returns: (transfer container) (element-type FuX509Certificate): certificates
+ **/
+GPtrArray *
+fu_pefile_firmware_get_certificates(FuPefileFirmware *self)
+{
+	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
+	g_return_val_if_fail(FU_IS_PEFILE_FIRMWARE(self), NULL);
+	return g_ptr_array_ref(priv->certificates);
+}
+
+/**
+ * fu_pefile_firmware_add_certificate:
+ * @self: a #FuPefileFirmware
+ * @crt: a #FuX509Certificate
+ *
+ * Adds an X.509 certificate to be included in the Authenticode signature when writing.
+ *
+ * NOTE: the image is not actually signed, the certificates are written as a certs-only PKCS#7
+ * bundle.
+ **/
+void
+fu_pefile_firmware_add_certificate(FuPefileFirmware *self, FuX509Certificate *crt)
+{
+	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
+	g_return_if_fail(FU_IS_PEFILE_FIRMWARE(self));
+	g_return_if_fail(FU_IS_X509_CERTIFICATE(crt));
+	g_ptr_array_add(priv->certificates, g_object_ref(crt));
+}
+
 static void
 fu_pefile_firmware_init(FuPefileFirmware *self)
 {
+	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
+	priv->certificates = g_ptr_array_new_with_free_func((GDestroyNotify)g_object_unref);
 }
 
 static void
@@ -647,6 +872,7 @@ fu_pefile_firmware_finalize(GObject *object)
 	FuPefileFirmware *self = FU_PEFILE_FIRMWARE(object);
 	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
 	g_free(priv->authenticode_hash);
+	g_ptr_array_unref(priv->certificates);
 	G_OBJECT_CLASS(fu_pefile_firmware_parent_class)->finalize(object);
 }
 
