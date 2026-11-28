@@ -137,6 +137,9 @@ vendor and name, e.g. *Windows UEFI CA 2023* to replace *Microsoft Windows Produ
 Before the update is deployed, every bootloader in `BootOrder` and the Windows Boot Manager on the
 ESP are checked to ensure they are not signed by, or issued by, the certificate being revoked.
 
+Revoking certificates is enabled by default, but can be disabled using `RevokeCertificates=false`
+in the `[uefi_boot]` section of `fwupd.conf`.
+
 ## Comparing dbx Versions
 
 Earlier versions of fwupd used the `org.uefi.dbx` protocol which counted the number of Microsoft
