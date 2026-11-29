@@ -163,6 +163,13 @@ the 2011 CA in `db` and the 2023 CA in `dbDefault`. e.g.
 
 Since: 2.1.5
 
+### `Flags=no-kek-updates`
+
+This HWID flag inhibits the KEK device, so no KEK update is offered. Use it for system firmware
+that rejects an authenticated append to the `KEK` EFI variable with `EFI_INVALID_PARAMETER`.
+
+Since: 2027.0
+
 ## Vendor ID Security
 
 The vendor ID is set from the certificate vendor, e.g. `UEFI:Microsoft`.
