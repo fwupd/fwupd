@@ -129,6 +129,67 @@ fu_pkcs7_parse(FuFirmware *firmware,
 #endif
 }
 
+/* a "certs-only" SignedData, with no signers */
+static GByteArray *
+fu_pkcs7_write(FuFirmware *firmware, GError **error)
+{
+#ifdef HAVE_GNUTLS
+	gnutls_datum_t out = {0};
+	int rc;
+	g_auto(gnutls_pkcs7_t) pkcs7 = NULL;
+	g_autoptr(GByteArray) buf = g_byte_array_new();
+	g_autoptr(GPtrArray) imgs = fu_firmware_get_images(firmware);
+
+	rc = gnutls_pkcs7_init(&pkcs7);
+	if (rc != GNUTLS_E_SUCCESS) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INTERNAL,
+			    "failed to init pkcs7: %s [%i]",
+			    gnutls_strerror(rc),
+			    rc);
+		return NULL;
+	}
+	for (guint i = 0; i < imgs->len; i++) {
+		FuFirmware *img = g_ptr_array_index(imgs, i);
+		gnutls_datum_t datum = {0};
+		g_autoptr(GBytes) blob = NULL;
+
+		blob = fu_firmware_write(img, error);
+		if (blob == NULL)
+			return NULL;
+		datum.data = (unsigned char *)g_bytes_get_data(blob, NULL);
+		datum.size = g_bytes_get_size(blob);
+		rc = gnutls_pkcs7_set_crt_raw(pkcs7, &datum);
+		if (rc != GNUTLS_E_SUCCESS) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INTERNAL,
+				    "failed to add crt: %s [%i]",
+				    gnutls_strerror(rc),
+				    rc);
+			return NULL;
+		}
+	}
+	rc = gnutls_pkcs7_export2(pkcs7, GNUTLS_X509_FMT_DER, &out);
+	if (rc != GNUTLS_E_SUCCESS) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INTERNAL,
+			    "failed to export pkcs7: %s [%i]",
+			    gnutls_strerror(rc),
+			    rc);
+		return NULL;
+	}
+	g_byte_array_append(buf, out.data, out.size);
+	gnutls_free(out.data);
+	return g_steal_pointer(&buf);
+#else
+	g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED, "no GnuTLS support");
+	return NULL;
+#endif
+}
+
 static void
 fu_pkcs7_init(FuPkcs7 *self)
 {
@@ -140,6 +201,7 @@ fu_pkcs7_class_init(FuPkcs7Class *klass)
 	FuFirmwareClass *firmware_class = FU_FIRMWARE_CLASS(klass);
 	fu_firmware_set_size_max(firmware_class, 16 * FU_MB);
 	firmware_class->parse = fu_pkcs7_parse;
+	firmware_class->write = fu_pkcs7_write;
 	fu_firmware_add_image_gtype(firmware_class, FU_TYPE_X509_CERTIFICATE);
 }
 
