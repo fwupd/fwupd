@@ -34,3 +34,13 @@ Vendor = Asus
 # Secure Certificate (on a TUXEDO Gemini 17 Gen2)
 [UEFI\CRT_878F473E748987C02E777198C569D758B649C755]
 Vendor = TUXEDO
+
+# Dell Inc. Inspiron 15 7000 Gaming, baseboard 0P84C9 -- the AMI firmware
+# refuses an authenticated append to the "KEK" variable, so the KEK CA update
+# always fails with EFI_INVALID_PARAMETER (see fwupd/fwupd#10661)
+[4bb20d32-eaa4-5d5b-906b-479c1d3a7307]
+Flags = no-kek-updates
+
+# Dell Inc. Inspiron 15 7000 Gaming
+[a712b080-f5f4-51d3-8306-db66d93af023]
+Flags = no-kek-updates

@@ -50,6 +50,11 @@ fu_uefi_boot_plugin_coldplug(FuPlugin *plugin, FuProgress *progress, GError **er
 			fu_device_add_problem(kek_child, FWUPD_DEVICE_PROBLEM_FIRMWARE_LOCKED);
 		}
 	}
+	if (fu_context_has_hwid_flag(ctx, "no-kek-updates")) {
+		fu_device_inhibit(FU_DEVICE(self->device_kek),
+				  "no-kek",
+				  "Cannot accept KEK updates");
+	}
 	fu_plugin_add_device(plugin, FU_DEVICE(self->device_kek));
 
 	/* db */
