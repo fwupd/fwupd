@@ -57,6 +57,58 @@ fu_pkcs7_func(void)
 	    g_strstr_len(fu_x509_certificate_get_subject(FU_X509_CERTIFICATE(img)), -1, "fwupd"));
 }
 
+/* a certs-only PKCS#7 bundle containing a single self-signed certificate */
+static GBytes *
+fu_pkcs7_test_bundle_new(const gchar *subject)
+{
+	gboolean ret;
+	g_autoptr(FuPkcs7) pkcs7 = fu_pkcs7_new();
+	g_autoptr(FuX509Certificate) crt = fu_x509_certificate_new();
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GError) error = NULL;
+
+	fu_x509_certificate_set_subject(crt, subject);
+	ret = fu_firmware_add_image(FU_FIRMWARE(pkcs7), FU_FIRMWARE(crt), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	blob = fu_firmware_write(FU_FIRMWARE(pkcs7), &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob);
+	return g_steal_pointer(&blob);
+}
+
+static void
+fu_pkcs7_write_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuFirmware) img = NULL;
+	g_autoptr(FuPkcs7) pkcs7 = fu_pkcs7_new();
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("no GnuTLS support");
+	return;
+#endif
+
+	/* write a bundle and parse it back */
+	blob = fu_pkcs7_test_bundle_new("O=Test,CN=Test Bootloader");
+	ret = fu_firmware_parse_bytes(FU_FIRMWARE(pkcs7),
+				      blob,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_NONE,
+				      &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	img = fu_firmware_get_image_by_idx(FU_FIRMWARE(pkcs7), 0x0, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(img);
+	g_assert_true(FU_IS_X509_CERTIFICATE(img));
+	g_assert_nonnull(g_strstr_len(fu_x509_certificate_get_subject(FU_X509_CERTIFICATE(img)),
+				      -1,
+				      "Test Bootloader"));
+}
+
 static void
 fu_pkcs7_parse_invalid_func(void)
 {
@@ -84,5 +136,6 @@ main(int argc, char **argv)
 	g_test_init(&argc, &argv, NULL);
 	g_test_add_func("/fwupd/pkcs7", fu_pkcs7_func);
 	g_test_add_func("/fwupd/pkcs7/parse-invalid", fu_pkcs7_parse_invalid_func);
+	g_test_add_func("/fwupd/pkcs7/write", fu_pkcs7_write_func);
 	return g_test_run();
 }
