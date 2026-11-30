@@ -3,6 +3,7 @@ plugin_deps = [
   gio,
   giounix,
   glib,
+  intl,
   gnutls,
   gmodule,
   libusb,

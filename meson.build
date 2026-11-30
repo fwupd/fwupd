@@ -292,6 +292,11 @@ glib = dependency(
   version: '>= 2.80.0',
   include_type: 'system',
 )
+# gettext() is in a separate libintl with e.g. musl or uClibc-ng
+intl = dependency(
+  'intl',
+  required: false,
+)
 gio = dependency(
   'gio-2.0',
   version: '>= 2.80.0',
