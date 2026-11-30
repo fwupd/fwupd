@@ -778,6 +778,7 @@ fu_uefi_capsule_device_build_efi_path(FuUefiCapsuleDevice *self,
 	g_autofree gchar *os_release_id = NULL;
 	g_autofree gchar *os_release_id_like = NULL;
 	g_autofree gchar *systemd_path = NULL;
+	g_autofree gchar *os_release_path = NULL;
 #endif
 
 	/* sanity check */
@@ -820,9 +821,10 @@ fu_uefi_capsule_device_build_efi_path(FuUefiCapsuleDevice *self,
 	/* create a directory for the OS ID so we can write the capsule there */
 	if (os_release_id == NULL)
 		os_release_id = g_strdup("fwupd");
-	if (!fu_path_mkdir(g_build_filename(esp_path, "EFI", os_release_id, NULL), error))
+	os_release_path = g_build_filename(esp_path, "EFI", os_release_id, NULL);
+	if (!fu_path_mkdir(os_release_path, error))
 		return NULL;
-	return g_build_filename(esp_path, "EFI", os_release_id, filename_built, NULL);
+	return g_build_filename(os_release_path, filename_built, NULL);
 #else
 	return g_build_filename(esp_path, "EFI", EFI_OS_DIR, filename_built, NULL);
 #endif

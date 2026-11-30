@@ -278,7 +278,7 @@ fu_uefi_bootmgr_shim_is_safe(FuEfivars *efivars, const gchar *source_shim, GErro
 		return FALSE;
 	shim_entries = fu_firmware_get_images(previous_sbatlevel);
 	for (guint idx = 0; idx < shim_entries->len; idx++) {
-		FuCsvEntry *current_entry = NULL;
+		g_autoptr(FuCsvEntry) current_entry = NULL;
 		FuCsvEntry *shim_entry = g_ptr_array_index(shim_entries, idx);
 		const gchar *entry_id = fu_firmware_get_id(FU_FIRMWARE(shim_entry));
 		guint64 current_generation = 0;
