@@ -240,6 +240,27 @@ fu_self_test_tear_down(FuTestFixture *fixture, gconstpointer user_data)
 }
 
 static gboolean
+fu_self_test_has_test_data(void)
+{
+	const gchar *basenames[] = {
+	    "KEK-8be4df61-93ca-11d2-aa0d-00e098032b8c",
+	    "dbx-d719b2cb-3d3a-4596-a3bc-dad00e67656f",
+	    "dbx-update.auth",
+	};
+	for (guint i = 0; i < G_N_ELEMENTS(basenames); i++) {
+		g_autofree gchar *fn =
+		    g_test_build_filename(G_TEST_DIST, "tests", basenames[i], NULL);
+		if (!g_file_test(fn, G_FILE_TEST_EXISTS)) {
+			g_autofree gchar *msg =
+			    g_strdup_printf("failed to find file %s", basenames[i]);
+			g_test_skip(msg);
+			return FALSE;
+		}
+	}
+	return TRUE;
+}
+
+static gboolean
 fu_test_mock_efivar_content(FuEfivars *efivars,
 			    const gchar *guid,
 			    const gchar *name,
@@ -357,6 +378,8 @@ fu_uefi_dbx_test_plugin_update(FuTestFixture *fixture, gconstpointer user_data)
 		g_test_skip("mock snapd not available");
 		return;
 	}
+	if (!fu_self_test_has_test_data())
+		return;
 
 	fu_test_mock_dbx_efivars(fixture, efivars, &error);
 	g_assert_no_error(error);
@@ -434,6 +457,8 @@ fu_uefi_dbx_test_plugin_failed_update(FuTestFixture *fixture, gconstpointer user
 		g_test_skip("mock snapd not available");
 		return;
 	}
+	if (!fu_self_test_has_test_data())
+		return;
 
 	fu_test_mock_dbx_efivars(fixture, efivars, &error);
 	g_assert_no_error(error);
@@ -504,6 +529,8 @@ fu_uefi_dbx_test_plugin_coldplug_probed_device(FuTestFixture *fixture, gconstpoi
 		g_test_skip("mock snapd not available");
 		return;
 	}
+	if (!fu_self_test_has_test_data())
+		return;
 
 	fu_test_mock_dbx_efivars(fixture, efivars, &error);
 	g_assert_no_error(error);
