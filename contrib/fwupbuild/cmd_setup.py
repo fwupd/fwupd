@@ -9,7 +9,7 @@ import stat
 import sys
 from pathlib import Path
 
-from .dependencies import PIP_PACKAGES, Dependencies
+from .dependencies import PIP_PACKAGES, Dependencies, PipPackage
 from .directories import directories
 from .logger import Yes, logger, printer
 from .meson import Meson
@@ -153,11 +153,11 @@ def setup_system_deps(osname: OsName, filter: str | None = None) -> int:
     return cmd.returncode
 
 
-def setup_python_deps(venv_python: Path) -> int:
-    """Install Python packages from PIP_PACKAGES into the venv."""
+def setup_python_deps(venv_python: Path, packages: list[PipPackage]) -> int:
+    """Install Python packages into the venv."""
     pip = PipPackageManager.new(venv_python)
-    for package, version in PIP_PACKAGES.items():
-        cmd = pip.install_package(package, version)
+    for package in packages:
+        cmd = pip.install_package(package.name, package.version)
         if cmd is None:
             continue
         logger.debug(f"Installing {package} via pip")
@@ -329,7 +329,7 @@ set -g fish_complete_path $VIRTUAL_ENV/share/fish/vendor_completions.d $fish_com
     # Install required Python packages using the venv's pip
     venv_python = build_root / "bin" / "python3"
     if venv_python.exists():
-        rc = setup_python_deps(venv_python)
+        rc = setup_python_deps(venv_python, PIP_PACKAGES)
         if rc != 0:
             return rc
 
