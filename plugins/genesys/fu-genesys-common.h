@@ -16,8 +16,13 @@ typedef struct {
 
 typedef struct {
 	guint8 reg;
+	guint8 check_mask; /* bits of the register that must equal expected_val */
 	guint8 expected_val;
 } FuGenesysWaitFlashRegisterHelper;
+
+/* status register 1: WIP and BP0-BP3; QE and SRWD do not stop an erase or a program */
+#define GENESYS_FLASH_STATUS_MASK_WIP_BP  0x3D
+#define GENESYS_FLASH_STATUS_MASK_WIP_SRP 0x81
 
 typedef struct {
 	FuGenesysIspModel model;
