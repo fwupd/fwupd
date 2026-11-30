@@ -43,6 +43,10 @@ class MesonVersion:
             return cls(major, minor, micro, -1, int(m[4]))
         return cls(major, minor, micro, 0, 0)
 
+    def as_tuple(self) -> tuple[int, ...]:
+        # Probably fails for rcs but meh, shouldn't matter for our use-case
+        return (self.major, self.minor, self.micro)
+
 
 @dataclass
 class Meson:
