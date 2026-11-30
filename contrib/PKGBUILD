@@ -72,7 +72,7 @@ build() {
     -Ddocs=enabled \
     -Defi_binary=false \
     -Dplugin_uefi_capsule_splash=false \
-    -Dbluez=disabled
+    -Dbluez=enabled
 
   XDG_DATA_HOME=/tmp meson compile -C ../build
 }
