@@ -12,7 +12,7 @@ from pathlib import Path
 from .dependencies import PIP_PACKAGES, Dependencies, PipPackage
 from .directories import directories
 from .logger import Yes, logger, printer
-from .meson import Meson
+from .meson import Meson, MesonError, MesonVersion
 from .osprofile import (
     OsArch,
     OsName,
@@ -56,6 +56,12 @@ def register(subparsers):
         "venv", help="create virtual environment and install Python dependencies"
     )
     venv_parser.set_defaults(func=run_venv)
+
+    meson_parser = setup_sub.add_parser(
+        "meson",
+        help="install meson from pip if required",
+    )
+    meson_parser.set_defaults(func=run_meson)
 
     hooks_parser = setup_sub.add_parser("hooks", help="set up pre-commit hooks")
     hooks_parser.add_argument(
@@ -335,36 +341,85 @@ set -g fish_complete_path $VIRTUAL_ENV/share/fish/vendor_completions.d $fish_com
 
         generate_fwupbuild_completions(completion_dir, venv_python)
 
-    # meson
-    repo_dir = directories.repository_root()
-    min_vers = Meson.get_minimum_meson_version(repo_dir / "meson.build")
-    logger.debug(f"Verifying minimum meson min version {min_vers}")
-    cmd = RunCmd(
-        [
-            venv_python,
-            "-c",
-            (
-                "from fwupbuild.meson import Meson, MesonVersion; "
-                f"minimum = MesonVersion.from_string('{min_vers}'); "
-                "current = Meson.current_meson_version(); "
-                "assert minimum <= current, f'Required meson version not met'"
-            ),
-        ],
-        capture=True,
-        env={
-            **os.environ,
-            "PYTHONPATH": str(directories.repository_root() / "contrib"),
-        },
-    )
-    if not cmd.success:
-        printer.error("Minimum version of meson not met")
-        return 1
-
     return 0
 
 
 def run_venv(args) -> int:
     return setup_venv()
+
+
+def setup_meson() -> int:
+    """Check the meson version and install a new one from pip if required."""
+
+    repo_dir = directories.repository_root()
+
+    try:
+        min_version = Meson.get_minimum_meson_version(repo_dir / "meson.build")
+        logger.info(f"Required meson version: {min_version}")
+    except MesonError as e:
+        printer.error(str(e))
+        return 1
+
+    # check the host version first
+    try:
+        current = Meson.current_meson_version()
+        if current is not None:
+            logger.info(f"Current meson version: {current}")
+        if current >= min_version:
+            return 0
+    except MesonError:
+        pass
+
+    # Check again, this time with the venv python. A venv could have an older
+    # version than the host but meh, too niche.
+    venv_python = directories.python()
+
+    def venv_meson_version() -> MesonVersion | None:
+        # Run the version check with the venv python so we see the meson
+        # installed in the build directory (if any).
+        cmd = RunCmd(
+            [
+                venv_python,
+                "-c",
+                (
+                    "from fwupbuild.meson import Meson; "
+                    "print(Meson.current_meson_version())"
+                ),
+            ],
+            capture=True,
+            env={
+                **os.environ,
+                "PYTHONPATH": str(repo_dir / "contrib"),
+            },
+        )
+        if not cmd.success:
+            return None
+        return MesonVersion.from_string(cmd.stdout.strip())
+
+    current = venv_meson_version()
+    if current is not None and current >= min_version:
+        logger.info(f"Current meson version in our build root: {current}")
+        return 0
+
+    printer.message(f"Installing meson>={min_version} via pip into the build root")
+    rc = setup_python_deps(venv_python, [PipPackage("meson", min_version.as_tuple())])
+    if rc != 0:
+        printer.error("Failed to install meson via pip")
+        return rc
+
+    current = venv_meson_version()
+    if current is None or current < min_version:
+        printer.error(
+            f"Installed meson version {current} still does not meet the requirement"
+        )
+        return 1
+
+    logger.info(f"Installed meson version {current}")
+    return 0
+
+
+def run_meson(args) -> int:
+    return setup_meson()
 
 
 def setup_hooks(pre_push_hooks: bool) -> int:

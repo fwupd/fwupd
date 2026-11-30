@@ -27,7 +27,6 @@ class PipPackage:
 PIP_PACKAGES = [
     PipPackage("markdown", (3, 2, 0)),
     PipPackage("jinja2"),
-    PipPackage("meson", (1, 11, 0)),
     PipPackage("shtab"),
 ]
 

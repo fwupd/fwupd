@@ -90,6 +90,12 @@ def register(subparsers):
         default=False,
         help="whether to install pre-push test hooks (default: no)",
     )
+    parser.add_argument(
+        "--meson-from-pip",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="whether to install meson from pip if required (default: yes)",
+    )
     parser.set_defaults(func=run)
 
 
@@ -169,6 +175,13 @@ def run(args):
     printer.message("● Setting up virtual environment")
     if (rc := cmd_setup.setup_venv()) != 0:
         return rc
+
+    if args.meson_from_pip:
+        printer.message("● Installing meson from pip (if required)")
+        if (rc := cmd_setup.setup_meson()) != 0:
+            return rc
+    else:
+        logger.info("Skipping installing meson (--no-meson-from-pip)")
 
     if args.pre_commit_hooks:
         printer.message("● Setting up hooks")
