@@ -26,6 +26,14 @@ if libsystemd.found()
     con2.set('user', 'User=' + get_option('systemd_unit_user'))
   endif
 
+  # like fwupd.service: development builds have no SystemCallErrorNumber, so
+  # a syscall missing from the allow-list kills fwupdmgr with SIGSYS and shows up
+  if supported_build
+    con2.set('syscall_error_number', 'SystemCallErrorNumber=EPERM')
+  else
+    con2.set('syscall_error_number', '')
+  endif
+
   configure_file(
     input: 'fwupd-refresh.service.in',
     output: 'fwupd-refresh.service',

@@ -11,7 +11,9 @@ CacheDirectory=fwupdmgr
 StandardError=null
 @user@
 RestrictAddressFamilies=AF_NETLINK AF_UNIX AF_INET AF_INET6
-SystemCallFilter=~@mount
+SystemCallFilter=@system-service
+@syscall_error_number@
+SystemCallArchitectures=native
 CapabilityBoundingSet=
 NoNewPrivileges=yes
 RestrictSUIDSGID=yes
