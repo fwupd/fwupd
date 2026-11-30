@@ -2776,7 +2776,7 @@ fu_context_set_data(FuContext *self, const gchar *key, gpointer data)
  *
  * Gets a well-known path.
  *
- * Returns: (transfer full): a #FuBackend, or %NULL on error
+ * Returns: (transfer none): a path, or %NULL on error
  **/
 const gchar *
 fu_context_get_path(FuContext *self, FuPathKind kind, GError **error)
