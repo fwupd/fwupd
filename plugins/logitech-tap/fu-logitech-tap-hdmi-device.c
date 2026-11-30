@@ -445,6 +445,7 @@ fu_logitech_tap_hdmi_device_ensure_version(FuLogitechTapHdmiDevice *self, GError
 	guint16 minor = 0;
 	guint16 major = 0;
 	g_autofree guint8 *buf = NULL;
+	g_autofree gchar *version = NULL;
 
 	if (!fu_logitech_tap_hdmi_device_set_xu_control(self,
 							kLogiUnitIdVidCapExtension,
@@ -486,7 +487,8 @@ fu_logitech_tap_hdmi_device_ensure_version(FuLogitechTapHdmiDevice *self, GError
 		return FALSE;
 	if (!fu_memread_uint16_safe(buf, bufsz, 0x6, &build, G_BIG_ENDIAN, error))
 		return FALSE;
-	fu_device_set_version(FU_DEVICE(self), g_strdup_printf("%i.%i.%i", major, minor, build));
+	version = g_strdup_printf("%i.%i.%i", major, minor, build);
+	fu_device_set_version(FU_DEVICE(self), version);
 
 	/* success */
 	return TRUE;
