@@ -883,6 +883,7 @@ fu_ilitek_its_device_write_block(FuIlitekItsDevice *self,
 		g_autoptr(FuStructIlitekItsLongHidCmd) st_cmd =
 		    fu_struct_ilitek_its_long_hid_cmd_new();
 		g_autoptr(GBytes) data = NULL;
+		g_autoptr(GBytes) chunk_blob = NULL;
 
 		chunk = fu_chunk_array_index(chunks, i, error);
 		if (chunk == NULL)
@@ -893,9 +894,8 @@ fu_ilitek_its_device_write_block(FuIlitekItsDevice *self,
 		    FU_STRUCT_ILITEK_ITS_LONG_HID_CMD_SIZE_DATA + 1);
 		fu_struct_ilitek_its_long_hid_cmd_set_cmd(st_cmd, FU_ILITEK_ITS_CMD_WRITE_DATA);
 
-		data = fu_bytes_pad(fu_chunk_get_bytes(chunk),
-				    FU_STRUCT_ILITEK_ITS_LONG_HID_CMD_SIZE_DATA,
-				    0xff);
+		chunk_blob = fu_chunk_get_bytes(chunk);
+		data = fu_bytes_pad(chunk_blob, FU_STRUCT_ILITEK_ITS_LONG_HID_CMD_SIZE_DATA, 0xff);
 
 		if (!fu_struct_ilitek_its_long_hid_cmd_set_data(st_cmd,
 								g_bytes_get_data(data, NULL),
