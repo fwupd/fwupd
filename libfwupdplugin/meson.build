@@ -420,6 +420,7 @@ introspection_deps = [libxmlb, giounix, glib, libusb]
 
 library_deps = [
   introspection_deps,
+  intl,
   gmodule,
   zlib,
   valgrind,

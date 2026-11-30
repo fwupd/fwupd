@@ -17,7 +17,7 @@ if get_option('passim').allowed()
   engine_dep += passim
 endif
 
-client_dep = [glib, libcurl, libxmlb, sqlite, readline, fwupdplugin_rs_dep]
+client_dep = [glib, intl, libcurl, libxmlb, sqlite, readline, fwupdplugin_rs_dep]
 if libsystemd.found()
   systemd_src += 'fu-systemd.c'
 endif
