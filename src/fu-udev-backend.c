@@ -948,6 +948,23 @@ fu_udev_backend_device_match_filter(FuUdevDevice *self, const gchar *filter)
 	return fu_device_has_instance_id(FU_DEVICE(self), filter, FU_DEVICE_INSTANCE_FLAG_VISIBLE);
 }
 
+static gchar *
+fu_udev_backend_descend_single_path(const gchar *path)
+{
+	const gchar *fn1;
+	g_autoptr(GDir) dir = NULL;
+
+	dir = g_dir_open(path, 0, NULL);
+	if (dir == NULL)
+		return NULL;
+	fn1 = g_dir_read_name(dir);
+	if (fn1 == NULL)
+		return NULL;
+	if (g_dir_read_name(dir) != NULL)
+		return NULL;
+	return g_build_filename(path, fn1, NULL);
+}
+
 static FuDevice *
 fu_udev_backend_get_device_child(FuBackend *backend,
 				 FuDevice *device,
@@ -983,6 +1000,7 @@ fu_udev_backend_get_device_child(FuBackend *backend,
 	}
 	while ((basename = g_dir_read_name(dir)) != NULL) {
 		g_autofree gchar *sysfs_child = NULL;
+		g_autofree gchar *sysfs_single = NULL;
 		g_autofree gchar *sysfs_uevent = NULL;
 		g_autoptr(FuUdevDevice) device_new = NULL;
 		g_autoptr(GError) error_local = NULL;
@@ -994,7 +1012,12 @@ fu_udev_backend_get_device_child(FuBackend *backend,
 		if (!g_file_test(sysfs_child, G_FILE_TEST_IS_DIR))
 			continue;
 
-		/* ignore attribute groups such as power */
+		/* descend single-directory paths such as power and hidraw */
+		sysfs_single = fu_udev_backend_descend_single_path(sysfs_child);
+		if (sysfs_single != NULL && !g_file_test(sysfs_single, G_FILE_TEST_IS_SYMLINK))
+			g_set_str(&sysfs_child, sysfs_single);
+
+		/* ignore anything that isn't a sysfs device*/
 		sysfs_uevent = g_build_filename(sysfs_child, "uevent", NULL);
 		if (!g_file_test(sysfs_uevent, G_FILE_TEST_EXISTS))
 			continue;
