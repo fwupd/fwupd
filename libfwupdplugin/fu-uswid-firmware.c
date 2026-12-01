@@ -31,6 +31,7 @@ typedef struct {
 	guint8 hdrver;
 	FuUswidPayloadCompression compression;
 	FuUswidPayloadFormat format;
+	gchar *source;
 } FuUswidFirmwarePrivate;
 
 G_DEFINE_TYPE_WITH_PRIVATE(FuUswidFirmware, fu_uswid_firmware, FU_TYPE_FIRMWARE)
@@ -56,6 +57,8 @@ fu_uswid_firmware_export(FuFirmware *firmware,
 	}
 	if (format_str != NULL)
 		fwupd_json_object_add_string(json_object, "format", format_str);
+	if (priv->source != NULL)
+		fwupd_json_object_add_string(json_object, "source", priv->source);
 }
 
 static gboolean
@@ -150,6 +153,16 @@ fu_uswid_firmware_parse(FuFirmware *firmware,
 	} else {
 		priv->format = FU_USWID_PAYLOAD_FORMAT_COSWID;
 		img_gtype = FU_TYPE_COSWID_FIRMWARE;
+	}
+
+	/* source GUID, where all-zero means unset */
+	if (priv->hdrver >= 0x05) {
+		const fwupd_guid_t *source = fu_struct_uswid_get_source(st);
+		g_autofree gchar *source_str =
+		    fwupd_guid_to_string(source, FWUPD_GUID_FLAG_MIXED_ENDIAN);
+		g_clear_pointer(&priv->source, g_free);
+		if (fwupd_guid_is_valid(source_str))
+			priv->source = g_steal_pointer(&source_str);
 	}
 
 	/* limit inflated size to prevent decompression bombs */
@@ -308,9 +321,21 @@ fu_uswid_firmware_write(FuFirmware *firmware, GError **error)
 	fu_struct_uswid_set_compression(st, priv->compression);
 	fu_struct_uswid_set_format(st, priv->format);
 
+	if (priv->source != NULL) {
+		fwupd_guid_t source = {0};
+		if (!fwupd_guid_from_string(priv->source,
+					    &source,
+					    FWUPD_GUID_FLAG_MIXED_ENDIAN,
+					    error))
+			return NULL;
+		fu_struct_uswid_set_source(st, &source);
+	}
+
 	/* previous headers were smaller in size */
-	if (priv->hdrver == 3) {
-		g_byte_array_set_size(st->buf, st->buf->len - 1);
+	if (priv->hdrver == 4) {
+		g_byte_array_set_size(st->buf, FU_STRUCT_USWID_OFFSET_SOURCE);
+	} else if (priv->hdrver == 3) {
+		g_byte_array_set_size(st->buf, FU_STRUCT_USWID_OFFSET_FORMAT);
 	} else if (priv->hdrver == 2) {
 		if (priv->compression != FU_USWID_PAYLOAD_COMPRESSION_NONE &&
 		    priv->compression != FU_USWID_PAYLOAD_COMPRESSION_ZLIB) {
@@ -320,9 +345,9 @@ fu_uswid_firmware_write(FuFirmware *firmware, GError **error)
 					    "hdrver 0x02 only supports zlib compression");
 			return NULL;
 		}
-		g_byte_array_set_size(st->buf, st->buf->len - 2);
+		g_byte_array_set_size(st->buf, FU_STRUCT_USWID_OFFSET_COMPRESSION);
 	} else if (priv->hdrver == 1) {
-		g_byte_array_set_size(st->buf, st->buf->len - 3);
+		g_byte_array_set_size(st->buf, FU_STRUCT_USWID_OFFSET_FLAGS);
 	}
 	fu_struct_uswid_set_hdrsz(st, st->buf->len);
 
@@ -366,6 +391,20 @@ fu_uswid_firmware_build(FuFirmware *firmware, FwupdJsonObject *json_object, GErr
 		priv->compression = FU_USWID_PAYLOAD_COMPRESSION_NONE;
 	}
 
+	/* source */
+	if (!fwupd_json_object_get_string_optional(json_object, "source", &str, error))
+		return FALSE;
+	if (str != NULL) {
+		if (!fwupd_guid_is_valid(str)) {
+			g_set_error_literal(error,
+					    FWUPD_ERROR,
+					    FWUPD_ERROR_INVALID_DATA,
+					    "invalid source, expected a valid GUID");
+			return FALSE;
+		}
+		g_set_str(&priv->source, str);
+	}
+
 	/* success */
 	return TRUE;
 }
@@ -391,9 +430,20 @@ fu_uswid_firmware_init(FuUswidFirmware *self)
 }
 
 static void
+fu_uswid_firmware_finalize(GObject *object)
+{
+	FuUswidFirmware *self = FU_USWID_FIRMWARE(object);
+	FuUswidFirmwarePrivate *priv = GET_PRIVATE(self);
+	g_free(priv->source);
+	G_OBJECT_CLASS(fu_uswid_firmware_parent_class)->finalize(object);
+}
+
+static void
 fu_uswid_firmware_class_init(FuUswidFirmwareClass *klass)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS(klass);
 	FuFirmwareClass *firmware_class = FU_FIRMWARE_CLASS(klass);
+	object_class->finalize = fu_uswid_firmware_finalize;
 	fu_firmware_add_image_gtype(firmware_class, FU_TYPE_COSWID_FIRMWARE);
 	fu_firmware_add_image_gtype(firmware_class, FU_TYPE_FIRMWARE);
 	firmware_class->validate = fu_uswid_firmware_validate;

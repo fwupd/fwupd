@@ -81,11 +81,75 @@ fu_acpi_sbom_plugin_func(void)
 	g_assert_true(ret);
 }
 
+static void
+fu_acpi_sbom_entry_source_func(void)
+{
+	struct {
+		const gchar *json;
+		const gchar *source;
+	} map[] = {
+	    {
+		"{\"gtype\": \"FuAcpiSbomTable\", \"id\": \"SBOM\", \"firmware\": ["
+		"{\"gtype\": \"FuAcpiSbomEntry\", \"hdrver\": 5, "
+		"\"format\": \"cyclonedx\", \"data\": \"aGVsbG8gd29ybGQ=\"}]}",
+		NULL,
+	    },
+	    {
+		"{\"gtype\": \"FuAcpiSbomTable\", \"id\": \"SBOM\", \"firmware\": ["
+		"{\"gtype\": \"FuAcpiSbomEntry\", \"hdrver\": 5, "
+		"\"format\": \"cyclonedx\", \"data\": \"aGVsbG8gd29ybGQ=\", "
+		"\"source\": \"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\"}]}",
+		"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+	    },
+	};
+
+	g_type_ensure(FU_TYPE_ACPI_SBOM_TABLE);
+	for (guint i = 0; i < G_N_ELEMENTS(map); i++) {
+		gboolean ret;
+		g_autoptr(FuFirmware) firmware1 = NULL;
+		g_autoptr(FuFirmware) firmware2 = g_object_new(FU_TYPE_ACPI_SBOM_TABLE, NULL);
+		g_autoptr(FuFirmware) img = NULL;
+		g_autoptr(FwupdJsonObject) json_object = fwupd_json_object_new();
+		g_autoptr(GBytes) blob = NULL;
+		g_autoptr(GError) error = NULL;
+
+		/* build and write */
+		firmware1 = fu_firmware_new_from_json(map[i].json, &error);
+		g_assert_no_error(error);
+		g_assert_nonnull(firmware1);
+		blob = fu_firmware_write(firmware1, &error);
+		g_assert_no_error(error);
+		g_assert_nonnull(blob);
+
+		/* parse back, an all-zero source GUID is treated as unset */
+		ret = fu_firmware_parse_bytes(firmware2,
+					      blob,
+					      0x0,
+					      FU_FIRMWARE_PARSE_FLAG_NO_SEARCH,
+					      &error);
+		g_assert_no_error(error);
+		g_assert_true(ret);
+		img = fu_firmware_get_image_by_idx(firmware2, 0, &error);
+		g_assert_no_error(error);
+		g_assert_nonnull(img);
+		fu_firmware_export(img, FU_FIRMWARE_EXPORT_FLAG_NONE, json_object);
+		if (map[i].source == NULL) {
+			g_assert_false(fwupd_json_object_has_node(json_object, "source"));
+		} else {
+			const gchar *source =
+			    fwupd_json_object_get_string(json_object, "source", &error);
+			g_assert_no_error(error);
+			g_assert_cmpstr(source, ==, map[i].source);
+		}
+	}
+}
+
 int
 main(int argc, char **argv)
 {
 	(void)g_setenv("G_TEST_SRCDIR", SRCDIR, FALSE);
 	g_test_init(&argc, &argv, NULL);
 	g_test_add_func("/acpi-sbom/plugin", fu_acpi_sbom_plugin_func);
+	g_test_add_func("/acpi-sbom/entry/source", fu_acpi_sbom_entry_source_func);
 	return g_test_run();
 }

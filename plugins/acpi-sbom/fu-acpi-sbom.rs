@@ -9,11 +9,11 @@ use fwupd::uswid::FuUswidPayloadFormat;
 #[derive(New, ParseStream, Default)]
 #[repr(C, packed)]
 struct FuStructAcpiSbomEntry {
-    hdrver: u8 = 0x04,
+    hdrver: u8 = 0x05,
     hdrsz: u16le = $struct_size,
     payloadsz: u32le,
     flags: FuUswidHeaderFlags,
     compression: FuUswidPayloadCompression = None,
     format: FuUswidPayloadFormat,
+    source: Guid,
 }
-

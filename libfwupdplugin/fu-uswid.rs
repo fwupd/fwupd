@@ -29,10 +29,11 @@ enum FuUswidPayloadFormat {
 #[repr(C, packed)]
 struct FuStructUswid {
     magic: Guid == "4d4f4253-bad6-ac2e-a3e6-7a52aaee3baf",
-    hdrver: u8 = 0x04,
+    hdrver: u8 = 0x05,
     hdrsz: u16le = $struct_size,
     payloadsz: u32le,
     flags: FuUswidHeaderFlags,
     compression: FuUswidPayloadCompression = None,
     format: FuUswidPayloadFormat = Coswid,
+    source: Guid,
 }
