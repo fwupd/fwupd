@@ -163,6 +163,13 @@ the 2011 CA in `db` and the 2023 CA in `dbDefault`. e.g.
 
 Since: 2.1.5
 
+### `Flags=no-dbx-updates`
+
+This HWID flag inhibits the dbx device, so no dbx update is offered. Use it for system firmware
+that cannot accept a dbx update.
+
+Since: 1.8.0
+
 ### `Flags=no-kek-updates`
 
 This HWID flag inhibits the KEK device, so no KEK update is offered. Use it for system firmware
