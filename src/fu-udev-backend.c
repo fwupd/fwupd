@@ -945,7 +945,7 @@ fu_udev_backend_device_match_filter(FuUdevDevice *self, const gchar *filter)
 {
 	if (filter == FU_DEVICE_FILTER_NONE)
 		return TRUE;
-	return fu_device_has_instance_id(FU_DEVICE(self), filter, FU_DEVICE_INSTANCE_FLAG_VISIBLE);
+	return fu_device_has_instance_id(FU_DEVICE(self), filter, FU_DEVICE_INSTANCE_FLAG_NONE);
 }
 
 static FuDevice *
