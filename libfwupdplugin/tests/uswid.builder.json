@@ -3,6 +3,7 @@
   "id": "foo",
   "version": "1.2.3",
   "hdrver": "0x1",
+  "source": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
   "firmware": [
     {
       "gtype": "FuCoswidFirmware",

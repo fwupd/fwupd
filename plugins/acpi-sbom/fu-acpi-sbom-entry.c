@@ -15,6 +15,7 @@ struct _FuAcpiSbomEntry {
 	guint8 hdrver;
 	FuUswidPayloadCompression compression;
 	FuUswidPayloadFormat format;
+	gchar *source;
 };
 
 G_DEFINE_TYPE(FuAcpiSbomEntry, fu_acpi_sbom_entry, FU_TYPE_FIRMWARE)
@@ -50,6 +51,8 @@ fu_acpi_sbom_entry_export(FuFirmware *firmware,
 	}
 	if (format_str != NULL)
 		fwupd_json_object_add_string(json_object, "format", format_str);
+	if (self->source != NULL)
+		fwupd_json_object_add_string(json_object, "source", self->source);
 }
 
 static gboolean
@@ -92,6 +95,20 @@ fu_acpi_sbom_entry_build(FuFirmware *firmware, FwupdJsonObject *json_object, GEr
 		self->compression = FU_USWID_PAYLOAD_COMPRESSION_NONE;
 	}
 
+	/* source */
+	if (!fwupd_json_object_get_string_optional(json_object, "source", &str, error))
+		return FALSE;
+	if (str != NULL) {
+		if (!fwupd_guid_is_valid(str)) {
+			g_set_error_literal(error,
+					    FWUPD_ERROR,
+					    FWUPD_ERROR_INVALID_DATA,
+					    "invalid source, expected a valid GUID");
+			return FALSE;
+		}
+		g_set_str(&self->source, str);
+	}
+
 	/* success */
 	return TRUE;
 }
@@ -123,6 +140,16 @@ fu_acpi_sbom_entry_parse(FuFirmware *firmware,
 				    FWUPD_ERROR_NOT_SUPPORTED,
 				    "header version was unsupported");
 		return FALSE;
+	}
+
+	/* source GUID, where all-zero means unset */
+	if (self->hdrver >= 0x05) {
+		const fwupd_guid_t *source = fu_struct_acpi_sbom_entry_get_source(st);
+		g_autofree gchar *source_str =
+		    fwupd_guid_to_string(source, FWUPD_GUID_FLAG_MIXED_ENDIAN);
+		g_clear_pointer(&self->source, g_free);
+		if (fwupd_guid_is_valid(source_str))
+			self->source = g_steal_pointer(&source_str);
 	}
 
 	/* hdrsz+payloadsz */
@@ -251,6 +278,16 @@ fu_acpi_sbom_entry_write(FuFirmware *firmware, GError **error)
 		return NULL;
 	}
 
+	if (self->source != NULL) {
+		fwupd_guid_t source = {0};
+		if (!fwupd_guid_from_string(self->source,
+					    &source,
+					    FWUPD_GUID_FLAG_MIXED_ENDIAN,
+					    error))
+			return NULL;
+		fu_struct_acpi_sbom_entry_set_source(st, &source);
+	}
+
 	/* generate early so we know the size */
 	blob_uncompressed = fu_firmware_get_bytes(firmware, error);
 	if (blob_uncompressed == NULL)
@@ -298,9 +335,19 @@ fu_acpi_sbom_entry_init(FuAcpiSbomEntry *self)
 }
 
 static void
+fu_acpi_sbom_entry_finalize(GObject *object)
+{
+	FuAcpiSbomEntry *self = FU_ACPI_SBOM_ENTRY(object);
+	g_free(self->source);
+	G_OBJECT_CLASS(fu_acpi_sbom_entry_parent_class)->finalize(object);
+}
+
+static void
 fu_acpi_sbom_entry_class_init(FuAcpiSbomEntryClass *klass)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS(klass);
 	FuFirmwareClass *firmware_class = FU_FIRMWARE_CLASS(klass);
+	object_class->finalize = fu_acpi_sbom_entry_finalize;
 	firmware_class->parse = fu_acpi_sbom_entry_parse;
 	firmware_class->write = fu_acpi_sbom_entry_write;
 	firmware_class->build = fu_acpi_sbom_entry_build;
