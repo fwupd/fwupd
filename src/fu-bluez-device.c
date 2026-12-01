@@ -285,7 +285,7 @@ fu_bluez_device_add_instance_by_service_uuid(FuBluezDevice *self,
 					      FU_DEVICE_INSTANCE_FLAG_QUIRKS,
 					      error,
 					      "BLUETOOTH",
-					      "\\GATT",
+					      "GATT",
 					      NULL)) {
 		g_prefix_error(error, "failed to register %s service: ", obj_uuid);
 		return FALSE;
