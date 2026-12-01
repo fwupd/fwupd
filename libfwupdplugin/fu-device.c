@@ -2982,7 +2982,7 @@ fu_device_get_instance_id(FuDevice *self, const gchar *instance_id)
  * fu_device_has_instance_id:
  * @self: a #FuDevice
  * @instance_id: a instance ID, e.g. `WacomAES`
- * @flags: instance ID flags
+ * @flags: instance ID flags, or %FU_DEVICE_INSTANCE_FLAG_NONE
  *
  * Finds out if the device has this specific instance ID.
  *
@@ -3003,7 +3003,7 @@ fu_device_has_instance_id(FuDevice *self, const gchar *instance_id, FuDeviceInst
 
 	for (guint i = 0; priv->instance_ids != NULL && i < priv->instance_ids->len; i++) {
 		FuDeviceInstanceIdItem *item = g_ptr_array_index(priv->instance_ids, i);
-		if ((item->flags & flags) == 0)
+		if (flags != 0 && (item->flags & flags) == 0)
 			continue;
 		if (g_strcmp0(item->instance_id, instance_id) == 0 ||
 		    g_strcmp0(item->guid, instance_id) == 0) {
