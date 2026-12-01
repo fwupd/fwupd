@@ -6,7 +6,7 @@ Snaps are containerised software packages that are simple to create and install.
 
 Two yaml files are distributed:
 
-* snapcraft.yaml
+* .snapcraft.yaml (in the top level directory)
 This uses tarball releases for all dependencies and what is currently in tree for fwupd.
 
 * snapcraft-master.yaml
