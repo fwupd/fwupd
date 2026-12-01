@@ -37,9 +37,6 @@ jobs:
             echo "channel=edge" >>"$GITHUB_OUTPUT"
           fi
       - run: |
-          mkdir -p snap
-          ln -s ../contrib/snap/snapcraft.yaml snap/snapcraft.yaml
-      - run: |
           mkdir -p parts stage prime "$RUNNER_TEMP/craft-cache/pip" "$CARGO_HOME"
           sudo chown root:root "$RUNNER_TEMP/craft-cache" "$RUNNER_TEMP/craft-cache/pip" "$CARGO_HOME"
           sudo chmod 0777 "$RUNNER_TEMP/craft-cache" "$RUNNER_TEMP/craft-cache/pip" "$CARGO_HOME"
@@ -60,8 +57,8 @@ jobs:
             parts
             stage
             prime
-          key: snapcraft-${{ hashFiles('contrib/snap/snapcraft.yaml', 'contrib/snap/**', 'contrib/ci/Dockerfile-ubuntu-snap.in', 'contrib/ci/dependencies.xml') }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: snapcraft-${{ hashFiles('contrib/snap/snapcraft.yaml', 'contrib/snap/**', 'contrib/ci/Dockerfile-ubuntu-snap.in', 'contrib/ci/dependencies.xml') }}-
+          key: snapcraft-${{ hashFiles('.snapcraft.yaml', 'contrib/snap/**', 'contrib/ci/Dockerfile-ubuntu-snap.in', 'contrib/ci/dependencies.xml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: snapcraft-${{ hashFiles('.snapcraft.yaml', 'contrib/snap/**', 'contrib/ci/Dockerfile-ubuntu-snap.in', 'contrib/ci/dependencies.xml') }}-
       - name: Build snap
         id: snapcraft
         env:
@@ -90,7 +87,7 @@ jobs:
             parts
             stage
             prime
-          key: snapcraft-${{ hashFiles('contrib/snap/snapcraft.yaml', 'contrib/snap/**', 'contrib/ci/Dockerfile-ubuntu-snap.in', 'contrib/ci/dependencies.xml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: snapcraft-${{ hashFiles('.snapcraft.yaml', 'contrib/snap/**', 'contrib/ci/Dockerfile-ubuntu-snap.in', 'contrib/ci/dependencies.xml') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: snap
