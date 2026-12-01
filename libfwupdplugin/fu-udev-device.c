@@ -471,6 +471,18 @@ fu_udev_device_probe(FuDevice *device, GError **error)
 						 subsystem,
 						 "DRIVER",
 						 NULL);
+
+		/* USB interface */
+		if (g_strcmp0(priv->subsystem, "usb") == 0 &&
+		    g_strcmp0(priv->devtype, "usb_interface") == 0) {
+			fu_device_add_instance_u16(device, "NUMBER", priv->number);
+			fu_device_build_instance_id_full(device,
+							 FU_DEVICE_INSTANCE_FLAG_GENERIC,
+							 NULL,
+							 subsystem,
+							 "NUMBER",
+							 NULL);
+		}
 	}
 
 	/* success */
