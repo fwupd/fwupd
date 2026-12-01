@@ -1041,6 +1041,43 @@ fu_device_incorporate_descendant_func(void)
 }
 
 static void
+fu_device_has_instance_id_flags_func(void)
+{
+	g_autoptr(FuContext) ctx = fu_context_new();
+	g_autoptr(FuDevice) device = fu_device_new(ctx);
+
+	fu_device_add_instance_id_full(device,
+				       "USB\\VID_273F",
+				       FU_DEVICE_INSTANCE_FLAG_COUNTERPART);
+	fu_device_add_instance_id_full(device,
+				       "USB\\VID_273F&PID_1004",
+				       FU_DEVICE_INSTANCE_FLAG_VISIBLE);
+
+	/* specific flags only match IDs with that flag set */
+	g_assert_true(fu_device_has_instance_id(device,
+						"USB\\VID_273F",
+						FU_DEVICE_INSTANCE_FLAG_COUNTERPART));
+	g_assert_false(
+	    fu_device_has_instance_id(device, "USB\\VID_273F", FU_DEVICE_INSTANCE_FLAG_VISIBLE));
+	g_assert_true(fu_device_has_instance_id(device,
+						"USB\\VID_273F&PID_1004",
+						FU_DEVICE_INSTANCE_FLAG_VISIBLE));
+	g_assert_false(fu_device_has_instance_id(device,
+						 "USB\\VID_273F&PID_1004",
+						 FU_DEVICE_INSTANCE_FLAG_COUNTERPART));
+
+	/* no flags matches any instance ID */
+	g_assert_true(
+	    fu_device_has_instance_id(device, "USB\\VID_273F", FU_DEVICE_INSTANCE_FLAG_NONE));
+	g_assert_true(fu_device_has_instance_id(device,
+						"USB\\VID_273F&PID_1004",
+						FU_DEVICE_INSTANCE_FLAG_NONE));
+	g_assert_false(fu_device_has_instance_id(device,
+						 "USB\\VID_273F&PID_FFFF",
+						 FU_DEVICE_INSTANCE_FLAG_NONE));
+}
+
+static void
 fu_device_incorporate_non_generic_func(void)
 {
 	g_autoptr(FuContext) ctx = fu_context_new();
@@ -1366,6 +1403,8 @@ main(int argc, char **argv)
 			fu_device_instance_id_namespace_func);
 	g_test_add_func("/fwupd/device/instance-id-namespace-empty",
 			fu_device_instance_id_namespace_empty_func);
+	g_test_add_func("/fwupd/device/has-instance-id-flags",
+			fu_device_has_instance_id_flags_func);
 	g_test_add_func("/fwupd/device/composite-id", fu_device_composite_id_func);
 	g_test_add_func("/fwupd/device/composite-id-notify", fu_device_composite_id_notify_func);
 	g_test_add_func("/fwupd/device/flags", fu_device_flags_func);
