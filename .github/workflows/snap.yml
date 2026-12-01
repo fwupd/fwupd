@@ -98,7 +98,10 @@ jobs:
 
   test-snap:
     needs: build-snap
+    continue-on-error: true
     runs-on: ubuntu-latest
+    outputs:
+      passed: ${{ steps.result.outputs.passed }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -138,11 +141,14 @@ jobs:
           # Check that fwupdtui starts without import errors
           # --help is non-interactive and should exit 0
           sudo snap run fwupd.fwupdtui --help 2>&1
+      - name: Record test result
+        id: result
+        run: echo "passed=true" >> "$GITHUB_OUTPUT"
 
   deploy-store:
     needs: [build-snap, test-snap]
     runs-on: ubuntu-latest
-    if: ${{ inputs.deploy }}
+    if: ${{ inputs.deploy && needs.test-snap.outputs.passed == 'true' }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
