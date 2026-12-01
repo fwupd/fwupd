@@ -377,9 +377,9 @@ _fwupdmgr()
 			_filedir
 		fi
 		;;
-	device-test)
+	device-test|device-emulate)
 		#find files
-		if [[ "$args" = "2" ]]; then
+		if [[ "$args" -ge "2" ]]; then
 			_filedir
 		fi
 		;;
