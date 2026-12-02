@@ -1,2 +1,2 @@
 #!/bin/sh
-exec "$SNAP/fwupd-command" $SNAP/bin/fwupdtui "$@"
+exec "$SNAP/fwupd-command" "$SNAP/usr/bin/python3" "$SNAP/bin/fwupdtui" "$@"

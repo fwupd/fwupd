@@ -7,7 +7,7 @@ description: |
 
 grade: stable
 confinement: strict
-base: core24
+base: core26
 license: LGPL-2.1-or-later
 
 platforms:
@@ -105,6 +105,17 @@ parts:
       - usr/bin/pkttyagent
       - usr/lib/*/libpolkit-agent-1.so*
 
+  # core26 no longer ships a Python interpreter in the base snap
+  python-runtime:
+    plugin: nil
+    after: [fwupd]
+    stage-packages:
+      - python3
+    prime:
+      - usr/bin/python3*
+      - usr/lib/python3*
+      - usr/lib/*/libpython3*.so*
+
   fwupd:
     plugin: meson
     meson-parameters:
@@ -178,12 +189,12 @@ parts:
       - libpango1.0-dev
       - libpolkit-gobject-1-dev
       - libsqlite3-dev
-      - libsystemd-dev
       - libtss2-dev
       - libmm-glib-dev
       - libqmi-glib-dev
       - libmbim-glib-dev
       - libreadline-dev
+      - libsystemd-dev
       - locales
       - meson
       - modemmanager
@@ -195,7 +206,7 @@ parts:
       - python3-dbusmock
       - rustc
       - shim-signed
-      - systemd
+      - systemd-dev
       - umockdev
       - uuid-dev
     stage-packages:
@@ -203,7 +214,7 @@ parts:
       - libpsl5
       - librtmp1
       - libcurl4
-      - libassuan0
+      - libassuan9
       - libffi8
       - libgirepository-1.0-1
       - liblzma5
@@ -286,7 +297,7 @@ parts:
     stage-packages:
       - shared-mime-info
       - gsettings-desktop-schemas
-      - libxml2
+      - libxml2-16
     prime:
       - -usr/bin
       - -usr/share/doc
