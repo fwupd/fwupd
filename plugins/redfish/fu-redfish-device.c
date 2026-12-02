@@ -1373,6 +1373,13 @@ fu_redfish_device_set_member(FuRedfishDevice *self, FwupdJsonObject *json_obj_me
 		priv->json_obj_member = fwupd_json_object_ref(json_obj_member);
 }
 
+FwupdJsonObject *
+fu_redfish_device_get_member(FuRedfishDevice *self)
+{
+	FuRedfishDevicePrivate *priv = GET_PRIVATE(self);
+	return priv->json_obj_member;
+}
+
 static void
 fu_redfish_device_set_property(GObject *object,
 			       guint prop_id,

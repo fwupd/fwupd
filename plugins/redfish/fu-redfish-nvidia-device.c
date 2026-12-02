@@ -134,8 +134,42 @@ fu_redfish_nvidia_device_ensure_parent(FuRedfishNvidiaDevice *self, GError **err
 }
 
 static gboolean
+fu_redfish_nvidia_device_ensure_update_pending(FuRedfishNvidiaDevice *self, GError **error)
+{
+	FwupdJsonObject *json_member = fu_redfish_device_get_member(FU_REDFISH_DEVICE(self));
+	const gchar *state;
+	g_autoptr(FwupdJsonObject) json_nvidia = NULL;
+	g_autoptr(FwupdJsonObject) json_oem = NULL;
+	g_autoptr(FwupdJsonObject) json_slot = NULL;
+
+	/* not every component has an A/B slot */
+	json_oem = fwupd_json_object_get_object(json_member, "Oem", NULL);
+	if (json_oem == NULL)
+		return TRUE;
+	json_nvidia = fwupd_json_object_get_object(json_oem, "Nvidia", NULL);
+	if (json_nvidia == NULL)
+		return TRUE;
+	json_slot = fwupd_json_object_get_object(json_nvidia, "ActiveFirmwareSlot", NULL);
+	if (json_slot == NULL)
+		return TRUE;
+	state = fwupd_json_object_get_string(json_slot, "FirmwareState", error);
+	if (state == NULL)
+		return FALSE;
+	if (g_strcmp0(state, "PendingActivation") == 0) {
+		g_debug("setting update-pending as PendingActivation");
+		fu_device_add_problem(FU_DEVICE(self), FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+		return TRUE;
+	}
+
+	/* success */
+	return TRUE;
+}
+
+static gboolean
 fu_redfish_nvidia_device_probe(FuDevice *device, GError **error)
 {
+	FuRedfishNvidiaDevice *self = FU_REDFISH_NVIDIA_DEVICE(device);
+
 	/* FuRedfishDevice->probe */
 	if (!FU_DEVICE_CLASS(fu_redfish_nvidia_device_parent_class)->probe(device, error))
 		return FALSE;
@@ -147,8 +181,12 @@ fu_redfish_nvidia_device_probe(FuDevice *device, GError **error)
 	/* override fu_redfish_device_set_version() */
 	fu_device_set_version_format(device, FWUPD_VERSION_FORMAT_PLAIN);
 
+	/* firmware staged by an earlier install */
+	if (!fu_redfish_nvidia_device_ensure_update_pending(self, error))
+		return FALSE;
+
 	/* every other component is a child of the BMC */
-	return fu_redfish_nvidia_device_ensure_parent(FU_REDFISH_NVIDIA_DEVICE(device), error);
+	return fu_redfish_nvidia_device_ensure_parent(self, error);
 }
 
 static size_t
@@ -574,12 +612,29 @@ fu_redfish_nvidia_device_poll_task(FuRedfishNvidiaDevice *self,
 }
 
 static gboolean
+fu_redfish_nvidia_device_request_shutdown(FuRedfishNvidiaDevice *self,
+					  FuProgress *progress,
+					  GError **error)
+{
+	g_autoptr(FwupdRequest) request = fwupd_request_new();
+	fwupd_request_set_kind(request, FWUPD_REQUEST_KIND_POST);
+	fwupd_request_set_id(request, FWUPD_REQUEST_ID_REPLUG_POWER);
+	fwupd_request_set_message(
+	    request,
+	    "The BMC requires the AC power to be completely removed from the system: "
+	    "When the computer has shut down, unplug the device AC power cable, wait 5 seconds and "
+	    "then plug it back in -- then press the power button.");
+	return fu_device_emit_request(FU_DEVICE(self), request, progress, error);
+}
+
+static gboolean
 fu_redfish_nvidia_device_write_firmware(FuDevice *device,
 					FuFirmware *firmware,
 					FuProgress *progress,
 					FwupdInstallFlags flags,
 					GError **error)
 {
+	FuRedfishNvidiaDevice *self = FU_REDFISH_NVIDIA_DEVICE(device);
 	FuRedfishBackend *backend;
 	CURL *curl;
 	curl_mimepart *part;
@@ -674,22 +729,24 @@ fu_redfish_nvidia_device_write_firmware(FuDevice *device,
 	g_debug("TaskMonitor location: %s", location);
 	fu_progress_step_done(progress);
 
-	/* the bundle has been uploaded, so free it before the long wait */
+	/* the bundle has been uploaded, so free it before the long wait; the request
+	 * owns the curl handle that references the MIME payload, so drop it first */
 	g_clear_object(&request);
 	g_clear_pointer(&mime, curl_mime_free);
 	g_clear_pointer(&fw, g_bytes_unref);
 
 	/* wait for the BMC to apply the bundle */
-	if (!fu_redfish_nvidia_device_poll_task(FU_REDFISH_NVIDIA_DEVICE(device),
+	if (!fu_redfish_nvidia_device_poll_task(self,
 						backend,
 						location,
 						fu_progress_get_child(progress),
 						error))
 		return FALSE;
+	fu_device_add_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
 	fu_progress_step_done(progress);
 
-	/* success */
-	return TRUE;
+	/* pulling the power cable activates the firmware */
+	return fu_redfish_nvidia_device_request_shutdown(self, progress, error);
 }
 
 static void
@@ -711,9 +768,8 @@ fu_redfish_nvidia_device_init(FuRedfishNvidiaDevice *self)
 
 	/* one upload of the bundle installs every component */
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
-
-	/* the BMC stages the firmware, so no version changes until it is activated */
-	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_INSTALL_SKIP_VERSION_CHECK);
+	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN);
+	fu_device_add_request_flag(FU_DEVICE(self), FWUPD_REQUEST_FLAG_NON_GENERIC_MESSAGE);
 
 	/* the task poll turns every error it must not retry into one of these */
 	fu_device_retry_add_recovery(FU_DEVICE(self), FWUPD_ERROR, FWUPD_ERROR_WRITE, NULL);
