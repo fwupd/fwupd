@@ -619,6 +619,20 @@ fu_device_new(FuContext *ctx);
 #define FU_DEVICE_PRIVATE_FLAG_STRICT_EMULATION_ORDER "strict-emulation-order"
 
 /**
+ * FU_DEVICE_PRIVATE_FLAG_DONE_PROBE:
+ *
+ * The device `->probe()` vfunc has completed successfully.
+ */
+#define FU_DEVICE_PRIVATE_FLAG_DONE_PROBE "done-probe"
+
+/**
+ * FU_DEVICE_PRIVATE_FLAG_DONE_SETUP:
+ *
+ * The device `->setup()` vfunc has completed successfully.
+ */
+#define FU_DEVICE_PRIVATE_FLAG_DONE_SETUP "done-setup"
+
+/**
  * FU_DEVICE_PRIVATE_FLAG_HAS_DS20:
  *
  * The device provided a DS-20 quirk descriptor.
