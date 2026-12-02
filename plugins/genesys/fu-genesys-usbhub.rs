@@ -1,6 +1,12 @@
 // Copyright 2023 Adam.Chen <Adam.Chen@genesyslogic.com.tw>
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
+
+enum FuGenesysBankNum {
+	One,
+	Two,
+}
+
 #[derive(ValidateStream, Default)]
 #[repr(C, packed)]
 struct FuStructGenesysFirmwareHdr {
@@ -267,9 +273,5 @@ enum FuGenesysFwType {
     DevBridge,
     Pd,
     Codesign, // inside hub end
-    InsideHubCount,
-
     Scaler, // vendor support start
-
-    Unknown = 0xff,
 }
