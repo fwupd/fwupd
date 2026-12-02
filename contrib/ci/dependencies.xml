@@ -391,6 +391,11 @@
       <package only-if="arm64" />
     </distro>
   </dependency>
+  <dependency id="dput">
+    <distro id="ubuntu">
+      <package only-if="amd64" />
+    </distro>
+  </dependency>
   <dependency id="debhelper">
     <distro id="debian">
       <control>
@@ -1032,6 +1037,7 @@
       <package only-if="amd64" />
     </distro>
     <distro id="debian">
+      <control />
       <build-target mode="native" />
       <package />
     </distro>
@@ -1059,6 +1065,7 @@
       <package only-if="amd64" />
     </distro>
     <distro id="debian">
+      <control />
       <build-target mode="native" />
       <package />
     </distro>
