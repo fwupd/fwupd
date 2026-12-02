@@ -8,6 +8,9 @@
 
 #include <fwupdplugin.h>
 
+#include "fu-genesys-struct.h"
+#include "fu-genesys-usbhub-struct.h"
+
 #define FU_TYPE_GENESYS_USBHUB_DEVICE (fu_genesys_usbhub_device_get_type())
 
 G_DECLARE_FINAL_TYPE(FuGenesysUsbhubDevice,

@@ -86,6 +86,12 @@ A HID proxy must be found to use the USB hub device.
 
 Since 2027.0
 
+### `Flags=build-parent-id`
+
+Include the parent USB hub `VID` and `PID` (`PVID` and `PPID`) in an extended instance ID.
+
+Since 2027.0
+
 ### `Flags=verify-project`
 
 Verify the firmware project matches between device and firmware.

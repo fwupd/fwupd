@@ -30,6 +30,14 @@ struct FuStructGenesysPdFirmwareHdr {
 
 // Tool String Descriptor
 #[repr(u8)]
+#[derive(ToString)]
+enum FuGenesysUsbhubBankState {
+    Unknown, // not read, or the read failed
+    Valid,   // read, and the firmware is valid
+    Invalid, // read, and there is no valid firmware
+}
+
+#[repr(u8)]
 #[derive(ToString, FromString)]
 enum FuGenesysTsVersion {
     Unknown,

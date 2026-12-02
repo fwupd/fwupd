@@ -10,7 +10,6 @@
 #include "fu-device-private.h"
 #include "fu-genesys-usbhub-device.h"
 #include "fu-genesys-usbhub-firmware.h"
-#include "fu-genesys-usbhub-struct.h"
 
 /* build a minimal GL3523 hub image with optional brand project tool string */
 static GBytes *
@@ -135,6 +134,71 @@ fu_genesys_usbhub_device_strict_project_check_func(void)
 	g_assert_false(ret);
 }
 
+/* when both device and firmware lack a project, verify-project must still fail closed */
+static void
+fu_genesys_usbhub_device_strict_noproject_check_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuFirmware) fw_noproj = NULL;
+	g_autoptr(GBytes) blob_noproj = NULL;
+	g_autoptr(GError) error3 = NULL;
+
+	fw_noproj = g_object_new(FU_TYPE_GENESYS_USBHUB_FIRMWARE, NULL);
+	blob_noproj = fu_genesys_usbhub_firmware_test_build(FU_GENESYS_TS_VERSION_DYNAMIC_13_BYTE,
+							    "352310",
+							    NULL);
+	ret = fu_firmware_parse_bytes(fw_noproj,
+				      blob_noproj,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_NO_SEARCH,
+				      &error3);
+	g_assert_no_error(error3);
+	g_assert_true(ret);
+	device = g_object_new(FU_TYPE_GENESYS_USBHUB_DEVICE, "context", ctx, NULL);
+	fu_device_add_private_flag(device, FU_GENESYS_USBHUB_FLAG_VERIFY_PROJECT);
+	ret = fu_device_check_firmware(device, fw_noproj, FU_FIRMWARE_PARSE_FLAG_NONE, &error3);
+	g_assert_error(error3, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE);
+	g_assert_false(ret);
+}
+
+static void
+fu_genesys_usbhub_firmware_verify_checksum_func(void)
+{
+	g_autoptr(FuInputStream) bad_stream = NULL;
+	g_autoptr(FuInputStream) good_stream = NULL;
+	g_autoptr(FuInputStream) tiny_stream = NULL;
+	g_autoptr(GByteArray) bad_fw = g_byte_array_new();
+	g_autoptr(GBytes) bad_blob = NULL;
+	g_autoptr(GBytes) good_fw = NULL;
+	g_autoptr(GBytes) tiny_blob = g_bytes_new_static("x", 1);
+	g_autoptr(GError) error = NULL;
+
+	/* valid image passes */
+	good_fw = fu_genesys_usbhub_firmware_test_build(FU_GENESYS_TS_VERSION_BRAND_PROJECT,
+							"352510",
+							"LNV_P34WD40_L10");
+	good_stream = FWUPD_INPUT_STREAM(fwupd_memory_input_stream_new_from_bytes(good_fw));
+	g_assert_true(fu_genesys_usbhub_firmware_verify_checksum(good_stream, &error));
+	g_assert_no_error(error);
+
+	/* corrupt checksum fails with FWUPD_ERROR_INTERNAL (bank classified as INVALID) */
+	g_byte_array_append(bad_fw, g_bytes_get_data(good_fw, NULL), g_bytes_get_size(good_fw));
+	bad_fw->data[bad_fw->len - 1] ^= 0xFF;
+	bad_blob = g_bytes_new(bad_fw->data, bad_fw->len);
+	bad_stream = FWUPD_INPUT_STREAM(fwupd_memory_input_stream_new_from_bytes(bad_blob));
+	g_assert_false(fu_genesys_usbhub_firmware_verify_checksum(bad_stream, &error));
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INTERNAL);
+	g_clear_error(&error);
+
+	/* truncated image fails with FWUPD_ERROR_INVALID_FILE (kept UNKNOWN, not INVALID) */
+	tiny_stream = FWUPD_INPUT_STREAM(fwupd_memory_input_stream_new_from_bytes(tiny_blob));
+	g_assert_false(fu_genesys_usbhub_firmware_verify_checksum(tiny_stream, &error));
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE);
+	g_clear_error(&error);
+}
+
 int
 main(int argc, char **argv)
 {
@@ -146,7 +210,11 @@ main(int argc, char **argv)
 			fu_genesys_usbhub_firmware_brand_project_func);
 	g_test_add_func("/genesys/usbhub-firmware/brand-project-old",
 			fu_genesys_usbhub_firmware_brand_project_old_func);
+	g_test_add_func("/genesys/usbhub-firmware/verify-checksum",
+			fu_genesys_usbhub_firmware_verify_checksum_func);
 	g_test_add_func("/genesys/usbhub-device/strict-project-check",
 			fu_genesys_usbhub_device_strict_project_check_func);
+	g_test_add_func("/genesys/usbhub-device/strict-noproject-check",
+			fu_genesys_usbhub_device_strict_noproject_check_func);
 	return g_test_run();
 }
