@@ -108,6 +108,18 @@ jobs:
     secrets:
       STORE_LOGIN: ${{ secrets.STORE_LOGIN }}
 
+  ppa:
+    permissions:
+      contents: read
+    needs: [pre-commit, containers, linux]
+    if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.linux.result == 'success' }}
+    uses: $/.github/workflows/ppa.yml
+    with:
+      container_lut: ${{ needs.containers.outputs.container_lut }}
+      target: ppa:fwupd-team/bleeding-edge
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+
   static-analysis:
     permissions:
       contents: read
