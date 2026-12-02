@@ -50,3 +50,5 @@ guint
 fu_redfish_device_get_reset_pre_delay(FuRedfishDevice *self);
 guint
 fu_redfish_device_get_reset_post_delay(FuRedfishDevice *self);
+FwupdJsonObject *
+fu_redfish_device_get_member(FuRedfishDevice *self) G_GNUC_NON_NULL(1);

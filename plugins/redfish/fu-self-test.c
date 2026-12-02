@@ -611,6 +611,20 @@ fu_redfish_session_key_func(void)
 	g_assert_false(ret);
 }
 
+static void
+fu_redfish_set_composite_ids(FuPlugin *plugin)
+{
+	GPtrArray *devices = fu_plugin_get_devices(plugin);
+	FuDevice *device_parent;
+
+	g_assert_cmpint(devices->len, ==, 3);
+	device_parent = g_ptr_array_index(devices, 0);
+	for (guint i = 1; i < 3; i++) {
+		FuDevice *device = g_ptr_array_index(devices, i);
+		fu_device_set_composite_id(device, fu_device_get_id(device_parent));
+	}
+}
+
 static FuPlugin *
 fu_redfish_nvidia_plugin_new(FuTemporaryDirectory *tmpdir, GError **error)
 {
@@ -653,6 +667,7 @@ fu_redfish_nvidia_plugin_new(FuTemporaryDirectory *tmpdir, GError **error)
 	ret = fu_plugin_runner_coldplug(plugin, progress, &error_local);
 	g_assert_no_error(error_local);
 	g_assert_true(ret);
+	fu_redfish_set_composite_ids(plugin); /* normally done by the engine */
 	return g_steal_pointer(&plugin);
 }
 
@@ -742,6 +757,7 @@ fu_redfish_nvidia_devices_func(void)
 static void
 fu_redfish_nvidia_update_func(void)
 {
+	GPtrArray *devices;
 	gboolean ret;
 	g_autoptr(FuPlugin) plugin = NULL;
 	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
@@ -761,6 +777,14 @@ fu_redfish_nvidia_update_func(void)
 	ret = fu_redfish_nvidia_write_payload(plugin, "completed", &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
+
+	/* the BMC reports nothing staged, so the written device waits for the reboot */
+	devices = fu_plugin_get_devices(plugin);
+	g_assert_cmpint(devices->len, ==, 3);
+	for (guint i = 0; i < 3; i++) {
+		FuDevice *dev = g_ptr_array_index(devices, i);
+		g_assert_true(fu_device_has_problem(dev, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+	}
 }
 
 static void
@@ -878,6 +902,60 @@ fu_redfish_nvidia_update_transient_func(void)
 
 	/* the first poll fails with a busy BMC, and the next one finds the task completed */
 	ret = fu_redfish_nvidia_write_payload(plugin, "transient", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+}
+
+static void
+fu_redfish_nvidia_activate_func(void)
+{
+	GPtrArray *devices;
+	gboolean ret;
+	g_autoptr(FuPlugin) plugin = NULL;
+	g_autoptr(FuPlugin) plugin_restarted = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(GError) error = NULL;
+
+	tmpdir = fu_temporary_directory_new("redfish-nvidia", &error);
+	g_assert_no_error(error);
+	plugin = fu_redfish_nvidia_plugin_new(tmpdir, &error);
+	if (g_error_matches(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE)) {
+		g_test_skip("no redfish.py running");
+		return;
+	}
+	g_assert_no_error(error);
+	g_assert_nonnull(plugin);
+
+	/* nothing is staged, so the written CPU waits for the activation */
+	ret = fu_redfish_nvidia_write_payload(plugin, "completed", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* the BMC stages the GPU, and leaves the slot of the written CPU empty */
+	ret = fu_redfish_nvidia_write_payload(plugin, "staged", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	devices = fu_plugin_get_devices(plugin);
+	g_assert_cmpint(devices->len, ==, 3);
+	for (guint i = 0; i < 3; i++) {
+		FuDevice *dev = g_ptr_array_index(devices, i);
+		g_assert_true(fu_device_has_problem(dev, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+	}
+
+	/* the BMC still reports it after a restart */
+	plugin_restarted = fu_redfish_nvidia_plugin_new(tmpdir, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(plugin_restarted);
+	devices = fu_plugin_get_devices(plugin_restarted);
+	g_assert_cmpint(devices->len, ==, 3);
+	for (guint i = 0; i < 3; i++) {
+		FuDevice *dev = g_ptr_array_index(devices, i);
+		g_assert_true(fu_device_has_problem(dev, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+	}
+
+	/* clear for the next test */
+	ret = fu_redfish_nvidia_write_payload(plugin, "completed", &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
 }
@@ -1591,6 +1669,7 @@ main(int argc, char **argv)
 	g_test_add_func("/redfish/nvidia/update-no-task", fu_redfish_nvidia_update_no_task_func);
 	g_test_add_func("/redfish/nvidia/update-transient",
 			fu_redfish_nvidia_update_transient_func);
+	g_test_add_func("/redfish/nvidia/activate", fu_redfish_nvidia_activate_func);
 	g_test_add_func("/redfish/common", fu_redfish_common_func);
 	g_test_add_func("/redfish/firmware", fu_redfish_firmware_func);
 	g_test_add_func("/redfish/common/version", fu_redfish_common_version_func);
