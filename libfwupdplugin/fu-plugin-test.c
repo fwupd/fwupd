@@ -397,6 +397,162 @@ fu_plugin_private_flags_func(void)
 	g_assert_false(fu_plugin_has_private_flag(plugin, "flag-a"));
 }
 
+static FuDevice *
+fu_plugin_composite_test_device_new(FuContext *ctx, const gchar *id, const gchar *composite_id)
+{
+	FuDevice *device = fu_device_new(ctx);
+	fu_device_set_id(device, id);
+	fu_device_set_name(device, id);
+	if (composite_id != NULL)
+		fu_device_set_composite_id(device, composite_id);
+	return device;
+}
+
+static void
+fu_plugin_composite_update_pending_no_single_payload_func(void)
+{
+	g_autoptr(FuContext) ctx = fu_context_new();
+	g_autoptr(FuPlugin) plugin = fu_plugin_new(ctx);
+	g_autoptr(FuDevice) dev1 =
+	    fu_plugin_composite_test_device_new(ctx,
+						"dev1",
+						"1111111111111111111111111111111111111111");
+	g_autoptr(FuDevice) dev2 =
+	    fu_plugin_composite_test_device_new(ctx,
+						"dev2",
+						"1111111111111111111111111111111111111111");
+
+	/* without composite-single-payload the flag is not propagated */
+	fu_device_add_problem(dev1, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+	fu_plugin_add_device(plugin, dev1);
+	fu_plugin_add_device(plugin, dev2);
+	g_assert_false(fu_device_has_problem(dev2, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+
+	/* and not later either, as nothing is watching dev1 */
+	fu_device_remove_problem(dev1, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+	fu_device_add_problem(dev1, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+	g_assert_false(fu_device_has_problem(dev2, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+}
+
+static void
+fu_plugin_composite_update_pending_no_composite_id_func(void)
+{
+	g_autoptr(FuContext) ctx = fu_context_new();
+	g_autoptr(FuPlugin) plugin = fu_plugin_new(ctx);
+	g_autoptr(FuDevice) dev1 = fu_plugin_composite_test_device_new(ctx, "dev1", NULL);
+	g_autoptr(FuDevice) dev2 = fu_plugin_composite_test_device_new(ctx, "dev2", NULL);
+
+	/* devices with no composite ID are not part of any composite group */
+	fu_device_add_flag(dev1, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
+	fu_device_add_problem(dev1, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+	fu_plugin_add_device(plugin, dev1);
+	fu_plugin_add_device(plugin, dev2);
+	g_assert_false(fu_device_has_problem(dev2, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+}
+
+static void
+fu_plugin_composite_update_pending_notify_flags_func(void)
+{
+	g_autoptr(FuContext) ctx = fu_context_new();
+	g_autoptr(FuPlugin) plugin = fu_plugin_new(ctx);
+	g_autoptr(FuDevice) dev1 =
+	    fu_plugin_composite_test_device_new(ctx,
+						"dev1",
+						"1111111111111111111111111111111111111111");
+	g_autoptr(FuDevice) dev2 =
+	    fu_plugin_composite_test_device_new(ctx,
+						"dev2",
+						"1111111111111111111111111111111111111111");
+	g_autoptr(FuDevice) dev3 =
+	    fu_plugin_composite_test_device_new(ctx,
+						"dev3",
+						"2222222222222222222222222222222222222222");
+
+	fu_device_add_flag(dev1, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
+	fu_plugin_add_device(plugin, dev1);
+	fu_device_add_flag(dev2, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
+	fu_plugin_add_device(plugin, dev2);
+	fu_device_add_flag(dev3, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
+	fu_plugin_add_device(plugin, dev3);
+
+	/* nothing needs activation yet */
+	g_assert_false(fu_device_has_problem(dev2, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+	g_assert_false(fu_device_has_problem(dev3, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+
+	/* e.g. after a successful update */
+	fu_device_add_problem(dev1, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+	g_assert_true(fu_device_has_problem(dev2, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+	g_assert_false(fu_device_has_problem(dev3, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+}
+
+static void
+fu_plugin_composite_update_pending_notify_composite_id_func(void)
+{
+	g_autoptr(FuContext) ctx = fu_context_new();
+	g_autoptr(FuPlugin) plugin = fu_plugin_new(ctx);
+	g_autoptr(FuDevice) dev1 =
+	    fu_plugin_composite_test_device_new(ctx,
+						"dev1",
+						"1111111111111111111111111111111111111111");
+	g_autoptr(FuDevice) dev2 =
+	    fu_plugin_composite_test_device_new(ctx,
+						"dev2",
+						"2222222222222222222222222222222222222222");
+
+	fu_device_add_flag(dev1, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
+	fu_device_add_problem(dev1, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+	fu_plugin_add_device(plugin, dev1);
+	fu_device_add_flag(dev2, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
+	fu_plugin_add_device(plugin, dev2);
+	g_assert_false(fu_device_has_problem(dev2, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+
+	/* dev1 joins the composite group of dev2 */
+	fu_device_set_composite_id(dev1, "2222222222222222222222222222222222222222");
+	g_assert_true(fu_device_has_problem(dev2, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+}
+
+static void
+fu_plugin_composite_update_pending_hotplug_func(void)
+{
+	g_autoptr(FuContext) ctx = fu_context_new();
+	g_autoptr(FuPlugin) plugin = fu_plugin_new(ctx);
+	g_autoptr(FuDevice) dev1 =
+	    fu_plugin_composite_test_device_new(ctx,
+						"dev1",
+						"1111111111111111111111111111111111111111");
+	g_autoptr(FuDevice) dev2 =
+	    fu_plugin_composite_test_device_new(ctx,
+						"dev2",
+						"1111111111111111111111111111111111111111");
+	g_autoptr(FuDevice) dev3 =
+	    fu_plugin_composite_test_device_new(ctx,
+						"dev3",
+						"1111111111111111111111111111111111111111");
+	g_autoptr(FuDevice) dev4 =
+	    fu_plugin_composite_test_device_new(ctx,
+						"dev4",
+						"2222222222222222222222222222222222222222");
+
+	fu_device_add_flag(dev1, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
+	fu_plugin_add_device(plugin, dev1);
+
+	/* a single-payload device that already needs activation is hotplugged */
+	fu_device_add_flag(dev2, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
+	fu_device_add_problem(dev2, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+	fu_plugin_add_device(plugin, dev2);
+	g_assert_true(fu_device_has_problem(dev1, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+
+	/* another device in the same group is hotplugged later */
+	fu_device_add_flag(dev3, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
+	fu_plugin_add_device(plugin, dev3);
+	g_assert_true(fu_device_has_problem(dev3, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+
+	/* but not a device in a different group */
+	fu_device_add_flag(dev4, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
+	fu_plugin_add_device(plugin, dev4);
+	g_assert_false(fu_device_has_problem(dev4, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+}
+
 int
 main(int argc, char **argv)
 {
@@ -412,5 +568,15 @@ main(int argc, char **argv)
 	g_test_add_func("/fwupd/plugin/delay", fu_plugin_delay_func);
 	g_test_add_func("/fwupd/plugin/quirks-device", fu_plugin_quirks_device_func);
 	g_test_add_func("/fwupd/plugin/private-flags", fu_plugin_private_flags_func);
+	g_test_add_func("/fwupd/plugin/composite-update-pending/no-single-payload",
+			fu_plugin_composite_update_pending_no_single_payload_func);
+	g_test_add_func("/fwupd/plugin/composite-update-pending/no-composite-id",
+			fu_plugin_composite_update_pending_no_composite_id_func);
+	g_test_add_func("/fwupd/plugin/composite-update-pending/notify-flags",
+			fu_plugin_composite_update_pending_notify_flags_func);
+	g_test_add_func("/fwupd/plugin/composite-update-pending/notify-composite-id",
+			fu_plugin_composite_update_pending_notify_composite_id_func);
+	g_test_add_func("/fwupd/plugin/composite-update-pending/hotplug",
+			fu_plugin_composite_update_pending_hotplug_func);
 	return g_test_run();
 }

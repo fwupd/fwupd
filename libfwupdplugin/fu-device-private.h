@@ -80,6 +80,8 @@ fu_device_set_quirk_kv(FuDevice *self,
 		       GError **error) G_GNUC_NON_NULL(1, 2, 3);
 void
 fu_device_set_specialized_gtype(FuDevice *self, GType gtype) G_GNUC_NON_NULL(1);
+void
+fu_device_set_composite_id(FuDevice *self, const gchar *composite_id) G_GNUC_NON_NULL(1);
 GPtrArray *
 fu_device_get_counterpart_guids(FuDevice *self) G_GNUC_NON_NULL(1);
 gboolean

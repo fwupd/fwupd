@@ -1568,7 +1568,7 @@ fu_device_get_root(FuDevice *self)
 	return g_object_ref(self);
 }
 
-static void
+void
 fu_device_set_composite_id(FuDevice *self, const gchar *composite_id)
 {
 	GPtrArray *children;
