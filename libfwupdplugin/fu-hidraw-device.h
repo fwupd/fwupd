@@ -19,6 +19,22 @@ struct _FuHidrawDeviceClass {
 	FuUdevDeviceClass parent_class;
 };
 
+/**
+ * FuHidrawDeviceWatchFunc:
+ * @self: a #FuHidrawDevice
+ * @blob: the data read from the device
+ * @user_data: user data
+ * @error: (nullable): optional return location for an error
+ *
+ * Callback for when data is available on the hidraw device.
+ *
+ * Returns: %TRUE for success
+ **/
+typedef gboolean (*FuHidrawDeviceWatchFunc)(FuHidrawDevice *self,
+					    GBytes *blob,
+					    gpointer user_data,
+					    GError **error);
+
 FuHidBusType
 fu_hidraw_device_get_bus_type(FuHidrawDevice *self) G_GNUC_NON_NULL(1) G_GNUC_PURE;
 
@@ -55,5 +71,12 @@ fu_hidraw_device_get_report(FuHidrawDevice *self,
 FuHidDescriptor *
 fu_hidraw_device_parse_descriptor(FuHidrawDevice *self, GError **error) G_GNUC_WARN_UNUSED_RESULT
     G_GNUC_NON_NULL(1);
+
+gboolean
+fu_hidraw_device_watch(FuHidrawDevice *self,
+		       gsize bufsz,
+		       FuHidrawDeviceWatchFunc func,
+		       gpointer user_data,
+		       GError **error) G_GNUC_WARN_UNUSED_RESULT G_GNUC_NON_NULL(1, 3);
 
 G_END_DECLS
