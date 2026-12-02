@@ -29,8 +29,6 @@
 #define FU_GENESYS_USBHUB_FLAG_IS_GL352350	 "is-gl352350" /* unique codesigning */
 #define FU_GENESYS_USBHUB_FLAG_HAS_CODESIGN	 "has-codesign"
 #define FU_GENESYS_USBHUB_FLAG_HAS_HW_CODESIGN	 "has-hw-codesign"
-#define FU_GENESYS_USBHUB_FLAG_PROXY_REQUIRED	 "proxy-required"
-#define FU_GENESYS_USBHUB_FLAG_BUILD_PARENT_ID	 "build-parent-id"
 #define FU_GENESYS_USBHUB_FLAG_SUPPORT_DUAL_BANK "support-dual-bank"
 #define FU_GENESYS_USBHUB_FLAG_SUPPORT_CODE_SIZE "support-code-size"
 
@@ -89,12 +87,6 @@ typedef struct {
 } FuGenesysQueryRdidFormat;
 
 typedef struct {
-	guint32 addr;
-	guint32 code_size;
-	guint16 version;
-} FuGenesysBank;
-
-typedef struct {
 	FuGenesysFwType fw_type;
 	guint32 capacity;
 	FuGenesysBankNum bank_num_to_update;
@@ -145,6 +137,13 @@ fu_genesys_usbhub_device_add_bank_info(FuGenesysUsbhubDevice *self, FuGenesysFwT
 	FuGenesysBankInfo *bank_info = g_new0(FuGenesysBankInfo, 1);
 	bank_info->fw_type = fw_type;
 	g_ptr_array_add(self->bank_infos, bank_info);
+}
+
+static void
+fu_genesys_usbhub_device_bank_info_invalidate(FuGenesysBankInfo *bank_info)
+{
+	for (guint b = 0; b < FU_GENESYS_BANK_NUM_LAST; b++)
+		bank_info->bank[b].state = FU_GENESYS_USBHUB_BANK_STATE_UNKNOWN;
 }
 
 static FuGenesysBankInfo *
@@ -205,6 +204,14 @@ fu_genesys_usbhub_device_ctrl_transfer(FuGenesysUsbhubDevice *self,
 	FuDevice *proxy;
 
 	proxy = fu_device_get_proxy(FU_DEVICE(self), NULL);
+	if (proxy == NULL &&
+	    fu_device_has_private_flag(FU_DEVICE(self), FU_GENESYS_USBHUB_FLAG_PROXY_REQUIRED)) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOT_SUPPORTED,
+				    "HID proxy is required for vendor transfers");
+		return FALSE;
+	}
 	if (proxy != NULL) {
 		return fu_genesys_hubhid_device_send_report(FU_GENESYS_HUBHID_DEVICE(proxy),
 							    progress,
@@ -837,6 +844,32 @@ fu_genesys_usbhub_device_check_fw_signature(FuGenesysUsbhubDevice *self,
 	return TRUE;
 }
 
+gboolean
+fu_genesys_usbhub_device_validate_bank_code_size(guint32 code_size,
+						 guint32 capacity,
+						 GError **error)
+{
+	if (code_size < sizeof(guint16)) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "invalid firmware bank code size 0x%x (minimum 0x%zx)",
+			    code_size,
+			    sizeof(guint16));
+		return FALSE;
+	}
+	if (capacity > 0 && code_size > capacity) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "invalid firmware bank code size 0x%x exceeds bank capacity 0x%x",
+			    code_size,
+			    capacity);
+		return FALSE;
+	}
+	return TRUE;
+}
+
 /* read the code size from the firmware stored in the device */
 static gboolean
 fu_genesys_usbhub_device_get_bank_code_size(FuGenesysUsbhubDevice *self,
@@ -847,6 +880,7 @@ fu_genesys_usbhub_device_get_bank_code_size(FuGenesysUsbhubDevice *self,
 	FuGenesysBankInfo *bank_info;
 	FuGenesysBank *bank;
 	guint8 kbs = 0;
+	guint32 code_size;
 
 	/* check firmware type available */
 	bank_info = fu_genesys_usbhub_device_get_bank_info(self, fw_type, error);
@@ -882,6 +916,10 @@ fu_genesys_usbhub_device_get_bank_code_size(FuGenesysUsbhubDevice *self,
 		return FALSE;
 	if (!fu_device_has_private_flag(FU_DEVICE(self),
 					FU_GENESYS_USBHUB_FLAG_SUPPORT_CODE_SIZE)) {
+		if (!fu_genesys_usbhub_device_validate_bank_code_size(bank_info->capacity,
+								      0,
+								      error))
+			return FALSE;
 		bank->code_size = bank_info->capacity;
 		return TRUE;
 	}
@@ -896,10 +934,87 @@ fu_genesys_usbhub_device_get_bank_code_size(FuGenesysUsbhubDevice *self,
 		g_prefix_error_literal(error, "error getting fw size from device: ");
 		return FALSE;
 	}
-	bank->code_size = 1024 * kbs;
+	code_size = 1024u * kbs;
+	{
+		g_autoptr(GError) error_size = NULL;
+		if (!fu_genesys_usbhub_device_validate_bank_code_size(code_size,
+								      bank_info->capacity,
+								      &error_size)) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_SIGNATURE_INVALID,
+				    "firmware %s bank%u: %s",
+				    fu_genesys_fw_type_to_string(fw_type),
+				    bank_num + 1,
+				    error_size->message);
+			return FALSE;
+		}
+	}
+	bank->code_size = code_size;
 
 	/* success */
 	return TRUE;
+}
+
+/* a failed signature or impossible on-flash code-size header says the bank is bad;
+ * transport or host-configuration failures stay UNKNOWN */
+FuGenesysUsbhubBankState
+fu_genesys_usbhub_device_bank_state_from_error(const GError *error)
+{
+	if (error == NULL)
+		return FU_GENESYS_USBHUB_BANK_STATE_UNKNOWN;
+	if (g_error_matches(error, FWUPD_ERROR, FWUPD_ERROR_SIGNATURE_INVALID))
+		return FU_GENESYS_USBHUB_BANK_STATE_INVALID;
+	return FU_GENESYS_USBHUB_BANK_STATE_UNKNOWN;
+}
+
+/* what a bank image that was read completely says about the firmware: only a checksum that
+ * does not match is a proof that it is bad, an image too small to hold the checksum is not */
+FuGenesysUsbhubBankState
+fu_genesys_usbhub_device_bank_state_from_image(const guint8 *buf, gsize bufsz)
+{
+	guint16 fw_checksum = 0;
+
+	if (buf == NULL || bufsz < sizeof(fw_checksum))
+		return FU_GENESYS_USBHUB_BANK_STATE_UNKNOWN;
+	fw_checksum = fu_memread_uint16(buf + bufsz - sizeof(fw_checksum), G_BIG_ENDIAN);
+	if (fu_sum16(buf, bufsz - sizeof(fw_checksum)) != fw_checksum)
+		return FU_GENESYS_USBHUB_BANK_STATE_INVALID;
+	return FU_GENESYS_USBHUB_BANK_STATE_VALID;
+}
+
+gboolean
+fu_genesys_usbhub_device_select_update_bank2(gboolean is_gl3523,
+					     const FuGenesysBank *bank1,
+					     const FuGenesysBank *bank2,
+					     gboolean *backup_bank1)
+{
+	g_return_val_if_fail(bank1 != NULL, FALSE);
+	g_return_val_if_fail(bank2 != NULL, FALSE);
+
+	if (backup_bank1 != NULL)
+		*backup_bank1 = FALSE;
+	if (bank1->state == FU_GENESYS_USBHUB_BANK_STATE_VALID &&
+	    bank2->state == FU_GENESYS_USBHUB_BANK_STATE_INVALID) {
+		if (is_gl3523) {
+			if (backup_bank1 != NULL)
+				*backup_bank1 = TRUE;
+			return FALSE;
+		}
+		return TRUE;
+	}
+	if (bank1->state == FU_GENESYS_USBHUB_BANK_STATE_INVALID &&
+	    bank2->state == FU_GENESYS_USBHUB_BANK_STATE_VALID)
+		return FALSE;
+	if (bank1->version > bank2->version) {
+		if (is_gl3523) {
+			if (backup_bank1 != NULL)
+				*backup_bank1 = TRUE;
+			return FALSE;
+		}
+		return TRUE;
+	}
+	return FALSE;
 }
 
 /* read the version from the firmware stored in the device */
@@ -915,7 +1030,6 @@ fu_genesys_usbhub_device_get_bank_version(FuGenesysUsbhubDevice *self,
 	gsize bufsz = 0;
 	g_autoptr(GError) error_local = NULL;
 	g_autoptr(GBytes) blob = NULL;
-	g_autoptr(FuInputStream) stream = NULL;
 	g_autofree guint8 *buf = NULL;
 
 	/* check firmware type available */
@@ -935,31 +1049,57 @@ fu_genesys_usbhub_device_get_bank_version(FuGenesysUsbhubDevice *self,
 	bank = fu_genesys_usbhub_device_get_bank(self, fw_type, bank_num, error);
 	if (bank == NULL)
 		return FALSE;
+	bank->state = FU_GENESYS_USBHUB_BANK_STATE_UNKNOWN;
 	if (!fu_genesys_usbhub_device_get_bank_code_size(self, fw_type, bank_num, &error_local)) {
+		FuGenesysUsbhubBankState state =
+		    fu_genesys_usbhub_device_bank_state_from_error(error_local);
+		if (state != FU_GENESYS_USBHUB_BANK_STATE_INVALID) {
+			g_propagate_error(error, g_steal_pointer(&error_local));
+			return FALSE;
+		}
 		g_debug("ignoring firmware %s bank%u: %s",
 			fu_genesys_fw_type_to_string(fw_type),
 			bank_num + 1,
 			error_local->message);
 		bank->version = 0;
+		bank->state = state;
 		return TRUE;
 	}
 
 	/* get bank firmware from device */
 	bufsz = bank->code_size;
+	if (!fu_genesys_usbhub_device_validate_bank_code_size(bufsz, bank_info->capacity, error)) {
+		g_prefix_error(error,
+			       "firmware %s bank%u: ",
+			       fu_genesys_fw_type_to_string(fw_type),
+			       bank_num + 1);
+		return FALSE;
+	}
 	buf = g_malloc0(bufsz);
 	if (!fu_genesys_usbhub_device_read_flash(self, bank->addr, buf, bufsz, progress, error))
 		return FALSE;
 
 	/* verify bank firmware integrity */
 	blob = g_bytes_new_take(g_steal_pointer(&buf), bufsz);
-	stream = FWUPD_INPUT_STREAM(fwupd_memory_input_stream_new_from_bytes(blob));
-	if (!fu_genesys_usbhub_firmware_verify_checksum(stream, &error_local)) {
-		g_debug("ignoring firmware %s bank%u: %s",
+	switch (fu_genesys_usbhub_device_bank_state_from_image(g_bytes_get_data(blob, NULL),
+							       g_bytes_get_size(blob))) {
+	case FU_GENESYS_USBHUB_BANK_STATE_VALID:
+		break;
+	case FU_GENESYS_USBHUB_BANK_STATE_INVALID:
+		g_debug("ignoring firmware %s bank%u: checksum mismatch",
 			fu_genesys_fw_type_to_string(fw_type),
-			bank_num + 1,
-			error_local->message);
+			bank_num + 1);
 		bank->version = 0;
+		bank->state = FU_GENESYS_USBHUB_BANK_STATE_INVALID;
 		return TRUE;
+	default:
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "firmware %s bank%u is too small to verify",
+			    fu_genesys_fw_type_to_string(fw_type),
+			    bank_num + 1);
+		return FALSE;
 	}
 
 	/* get firmware version from bank firmware */
@@ -972,6 +1112,7 @@ fu_genesys_usbhub_device_get_bank_version(FuGenesysUsbhubDevice *self,
 		g_prefix_error_literal(error, "failed to get version: ");
 		return FALSE;
 	}
+	bank->state = FU_GENESYS_USBHUB_BANK_STATE_VALID;
 
 	/* keep hub bank 1 fw that may needs backup to bank2 later */
 	if (self->chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523 &&
@@ -1421,7 +1562,8 @@ fu_genesys_usbhub_device_get_info_from_project_ts(FuGenesysUsbhubDevice *self,
 static gboolean
 fu_genesys_usbhub_device_detach(FuDevice *device, FuProgress *progress, GError **error)
 {
-	return fu_genesys_usbhub_device_enter_isp_mode(FU_GENESYS_USBHUB_DEVICE(device), error);
+	FuGenesysUsbhubDevice *self = FU_GENESYS_USBHUB_DEVICE(device);
+	return fu_genesys_usbhub_device_enter_isp_mode(self, error);
 }
 
 static gboolean
@@ -1554,11 +1696,22 @@ fu_genesys_usbhub_device_probe(FuDevice *device, GError **error)
 		return FALSE;
 	}
 
+	/* add direct USB parent physical ID (1-hop) so AUTO_PARENT_CHILDREN links cascaded hubs
+	 * on Linux sysfs (e.g. "1-4" <- "1-4.1" <- "1-4.1.2") across all arrival & replug orders */
+	if (fu_device_has_private_flag(device, FU_DEVICE_PRIVATE_FLAG_AUTO_PARENT_CHILDREN)) {
+		g_autoptr(FuDevice) usb_parent =
+		    fu_device_get_backend_parent_with_subsystem(device, "usb:usb_device", NULL);
+		if (usb_parent != NULL && fu_device_get_physical_id(usb_parent) != NULL) {
+			fu_device_add_parent_physical_id(device,
+							 fu_device_get_physical_id(usb_parent));
+		}
+	}
+
 	/* can we find a HID proxy to use? */
 	if (fu_device_has_private_flag(FU_DEVICE(self), FU_GENESYS_USBHUB_FLAG_PROXY_REQUIRED)) {
 		if (!fu_device_retry_full(FU_DEVICE(self),
 					  fu_genesys_usbhub_device_ensure_hid_proxy_cb,
-					  5,
+					  50,
 					  100,
 					  NULL,
 					  error)) {
@@ -2027,6 +2180,8 @@ fu_genesys_usbhub_device_prepare(FuDevice *device,
 		FuGenesysBankInfo *bank_info = g_ptr_array_index(self->bank_infos, i);
 		FuGenesysBank *bank1;
 
+		fu_genesys_usbhub_device_bank_info_invalidate(bank_info);
+
 		bank1 = fu_genesys_usbhub_device_get_bank(self,
 							  bank_info->fw_type,
 							  FU_GENESYS_BANK_NUM_ONE,
@@ -2110,23 +2265,36 @@ fu_genesys_usbhub_device_prepare(FuDevice *device,
 		}
 		fu_progress_step_done(progress);
 
-		/* choose the bank to update */
+		/* GL3523 always boots bank1 first (falling back to bank2 only if bank1 is corrupt),
+		 * so we back up a valid bank1 to bank2 and write the new image to bank1.
+		 * GL3525 and newer dual-bank hubs boot the higher-version valid bank, so we write
+		 * to the lower-version or invalid bank to preserve the running bank as fallback. */
 		bank_info = fu_genesys_usbhub_device_get_bank_info(self, fw_type, error);
 		if (bank_info == NULL)
 			return FALSE;
-		if (bank1->version > bank2->version) {
-			/* bank1 is more recent than bank2: write fw on bank2 */
-			if (self->chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523) {
-				/* GL3523 unique dual bank mechanism */
-				fu_device_add_private_flag(FU_DEVICE(self),
-							   FU_GENESYS_USBHUB_FLAG_BACKUP_HUB_BANK1);
-				bank_info->bank_num_to_update = FU_GENESYS_BANK_NUM_ONE;
-			} else {
+		{
+			gboolean backup_bank1 = FALSE;
+
+			if (fu_genesys_usbhub_device_select_update_bank2(
+				self->chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523,
+				bank1,
+				bank2,
+				fw_type == FU_GENESYS_FW_TYPE_HUB ? &backup_bank1 : NULL)) {
 				bank_info->bank_num_to_update = FU_GENESYS_BANK_NUM_TWO;
+			} else {
+				bank_info->bank_num_to_update = FU_GENESYS_BANK_NUM_ONE;
 			}
-		} else {
-			/* bank2 is more recent than bank1: write fw on bank1 */
-			bank_info->bank_num_to_update = FU_GENESYS_BANK_NUM_ONE;
+			if (fw_type == FU_GENESYS_FW_TYPE_HUB) {
+				if (backup_bank1) {
+					fu_device_add_private_flag(
+					    FU_DEVICE(self),
+					    FU_GENESYS_USBHUB_FLAG_BACKUP_HUB_BANK1);
+				} else {
+					fu_device_remove_private_flag(
+					    FU_DEVICE(self),
+					    FU_GENESYS_USBHUB_FLAG_BACKUP_HUB_BANK1);
+				}
+			}
 		}
 	}
 
@@ -2336,6 +2504,80 @@ fu_genesys_usbhub_device_adjust_fw_addr(FuGenesysUsbhubDevice *self,
 
 	/* success */
 	return TRUE;
+}
+
+static gboolean
+fu_genesys_usbhub_device_check_bank_runs_target(guint16 target_version,
+						guint16 other_bank_version,
+						GError **error)
+{
+	g_autofree gchar *target_str = NULL;
+	g_autofree gchar *other_str = NULL;
+
+	if (target_version >= other_bank_version)
+		return TRUE;
+	target_str = fu_version_from_uint16_hex(target_version, FWUPD_VERSION_FORMAT_PAIR);
+	other_str = fu_version_from_uint16_hex(other_bank_version, FWUPD_VERSION_FORMAT_PAIR);
+	g_set_error(error,
+		    FWUPD_ERROR,
+		    FWUPD_ERROR_NOT_SUPPORTED,
+		    "firmware %s is older than %s in the other bank and this hub runs the newest "
+		    "bank: it would not become the running version",
+		    target_str,
+		    other_str);
+	return FALSE;
+}
+
+gboolean
+fu_genesys_usbhub_device_check_update_bank(gboolean banks_compared,
+					   gboolean newest_bank_runs,
+					   gboolean update_bank2,
+					   FuGenesysUsbhubBankState bank1_state,
+					   FuGenesysUsbhubBankState bank2_state,
+					   guint16 bank1_version,
+					   guint16 bank2_version,
+					   gboolean other_bank_runs,
+					   guint16 target_version,
+					   GError **error)
+{
+	FuGenesysUsbhubBankState target_state = update_bank2 ? bank2_state : bank1_state;
+	FuGenesysUsbhubBankState other_state = update_bank2 ? bank1_state : bank2_state;
+	guint16 other_version = update_bank2 ? bank1_version : bank2_version;
+
+	if (!banks_compared)
+		return TRUE;
+	if (bank1_state == FU_GENESYS_USBHUB_BANK_STATE_UNKNOWN ||
+	    bank2_state == FU_GENESYS_USBHUB_BANK_STATE_UNKNOWN) {
+		g_set_error_literal(
+		    error,
+		    FWUPD_ERROR,
+		    FWUPD_ERROR_NOT_SUPPORTED,
+		    "bank versions were not read, cannot tell which firmware would run");
+		return FALSE;
+	}
+	if (!newest_bank_runs)
+		return TRUE;
+	if (other_state == FU_GENESYS_USBHUB_BANK_STATE_INVALID && other_bank_runs) {
+		g_set_error_literal(
+		    error,
+		    FWUPD_ERROR,
+		    FWUPD_ERROR_NOT_SUPPORTED,
+		    "the running bank failed checksum verification, cannot trust its version");
+		return FALSE;
+	}
+	if (target_state == FU_GENESYS_USBHUB_BANK_STATE_VALID &&
+	    other_state == FU_GENESYS_USBHUB_BANK_STATE_INVALID) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOT_SUPPORTED,
+				    "refusing to erase the only checksum-valid firmware bank");
+		return FALSE;
+	}
+	if (other_state == FU_GENESYS_USBHUB_BANK_STATE_INVALID)
+		return TRUE;
+	return fu_genesys_usbhub_device_check_bank_runs_target(target_version,
+							       other_version,
+							       error);
 }
 
 static gboolean
@@ -3191,7 +3433,54 @@ fu_genesys_usbhub_device_write_firmware(FuDevice *device,
 					GError **error)
 {
 	FuGenesysUsbhubDevice *self = FU_GENESYS_USBHUB_DEVICE(device);
+	FuGenesysBankInfo *bank_info_hub;
+	FuGenesysBank *bank1;
+	FuGenesysBank *bank2;
+	gboolean banks_compared;
+	gboolean update_bank2;
+	gboolean other_bank_runs;
 	g_autoptr(GPtrArray) imgs = fu_firmware_get_images(firmware);
+
+	bank_info_hub = fu_genesys_usbhub_device_get_bank_info(self, FU_GENESYS_FW_TYPE_HUB, error);
+	if (bank_info_hub == NULL)
+		return FALSE;
+	bank1 = fu_genesys_usbhub_device_get_bank(self,
+						  FU_GENESYS_FW_TYPE_HUB,
+						  FU_GENESYS_BANK_NUM_ONE,
+						  error);
+	if (bank1 == NULL)
+		return FALSE;
+	bank2 = fu_genesys_usbhub_device_get_bank(self,
+						  FU_GENESYS_FW_TYPE_HUB,
+						  FU_GENESYS_BANK_NUM_TWO,
+						  error);
+	if (bank2 == NULL)
+		return FALSE;
+
+	/* Before entering write-phase ISP or erasing flash on dual-bank hubs whose banks
+	 * were compared in prepare(), verify the non-target bank is valid and (for GL3525
+	 * newest-bank-boots hubs) will not be overwritten while it is the sole valid
+	 * running bank or when the target version would not boot. */
+	banks_compared = self->running_bank != FU_GENESYS_FW_STATUS_MASK &&
+			 fu_device_has_flag(device, FWUPD_DEVICE_FLAG_DUAL_IMAGE) &&
+			 bank_info_hub->capacity != 0 &&
+			 fu_device_get_firmware_size_max(device) > bank1->addr;
+	update_bank2 = bank_info_hub->bank_num_to_update == FU_GENESYS_BANK_NUM_TWO;
+	other_bank_runs = update_bank2 ? (self->running_bank == FU_GENESYS_FW_STATUS_BANK1)
+				       : (self->running_bank == FU_GENESYS_FW_STATUS_BANK2);
+
+	if (!fu_genesys_usbhub_device_check_update_bank(
+		banks_compared,
+		self->chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3525,
+		update_bank2,
+		bank1->state,
+		bank2->state,
+		bank1->version,
+		bank2->version,
+		other_bank_runs,
+		(guint16)fu_firmware_get_version_raw(firmware),
+		error))
+		return FALSE;
 
 	/* enter isp mode */
 	if (!fu_genesys_usbhub_device_enter_isp_mode(self, error))
