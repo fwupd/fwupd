@@ -620,6 +620,76 @@ fu_plugin_build_device_update_error(FuPlugin *self)
 }
 
 static void
+fu_plugin_device_sync_composite_update_pending(FuPlugin *self, FuDevice *device)
+{
+	FuPluginPrivate *priv = GET_PRIVATE(self);
+
+	if (!fu_device_has_flag(device, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD))
+		return;
+	if (fu_device_get_composite_id(device) == NULL)
+		return;
+	for (guint i = 0; i < priv->devices->len; i++) {
+		FuDevice *device_tmp = g_ptr_array_index(priv->devices, i);
+		if (device == device_tmp)
+			continue;
+		if (!fu_device_has_flag(device_tmp, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD))
+			continue;
+		if (g_strcmp0(fu_device_get_composite_id(device),
+			      fu_device_get_composite_id(device_tmp)) != 0)
+			continue;
+
+		/* existing -> new */
+		if (!fu_device_has_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING) &&
+		    fu_device_has_problem(device_tmp, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING)) {
+			g_autofree gchar *id_display = fu_device_get_id_display(device);
+			g_autofree gchar *id_display_tmp = fu_device_get_id_display(device_tmp);
+			g_debug("incorporating update-pending from %s to %s",
+				id_display_tmp,
+				id_display);
+			fu_device_add_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+		}
+
+		/* new -> existing */
+		if (fu_device_has_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING) &&
+		    !fu_device_has_problem(device_tmp, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING)) {
+			g_autofree gchar *id_display = fu_device_get_id_display(device);
+			g_autofree gchar *id_display_tmp = fu_device_get_id_display(device_tmp);
+			g_debug("incorporating update-pending from %s to %s",
+				id_display,
+				id_display_tmp);
+			fu_device_add_problem(device_tmp, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+		}
+	}
+}
+
+static void
+fu_plugin_composite_device_problems_notify_cb(FuDevice *device, GParamSpec *pspec, FuPlugin *self)
+{
+	fu_plugin_device_sync_composite_update_pending(self, device);
+}
+
+static void
+fu_plugin_device_unwatch_composite_signals(FuPlugin *self, FuDevice *device)
+{
+	g_signal_handlers_disconnect_by_func(device,
+					     fu_plugin_composite_device_problems_notify_cb,
+					     self);
+}
+
+static void
+fu_plugin_device_watch_composite_signals(FuPlugin *self, FuDevice *device)
+{
+	g_signal_connect(FU_DEVICE(device),
+			 "notify::problems",
+			 G_CALLBACK(fu_plugin_composite_device_problems_notify_cb),
+			 self);
+	g_signal_connect(FU_DEVICE(device),
+			 "notify::composite-id",
+			 G_CALLBACK(fu_plugin_composite_device_problems_notify_cb),
+			 self);
+}
+
+static void
 fu_plugin_ensure_devices(FuPlugin *self)
 {
 	FuPluginPrivate *priv = GET_PRIVATE(self);
@@ -696,6 +766,12 @@ fu_plugin_add_device(FuPlugin *self, FuDevice *device)
 		fu_device_set_created_usec(device, g_get_real_time());
 	fu_device_set_plugin(device, fu_plugin_get_name(self));
 	g_signal_emit(self, signals[SIGNAL_DEVICE_ADDED], 0, device);
+
+	/* composite-single-payload needs to be activated as a group */
+	if (fu_device_has_flag(device, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD)) {
+		fu_plugin_device_sync_composite_update_pending(self, device);
+		fu_plugin_device_watch_composite_signals(self, device);
+	}
 
 	/* add children if they have not already been added */
 	children = fu_device_get_children(device);
@@ -783,6 +859,7 @@ fu_plugin_remove_device(FuPlugin *self, FuDevice *device)
 
 	g_debug("emit removed from %s: %s", fu_plugin_get_name(self), fu_device_get_id(device));
 	g_signal_emit(self, signals[SIGNAL_DEVICE_REMOVED], 0, device);
+	fu_plugin_device_unwatch_composite_signals(self, device);
 
 	/* remove from array */
 	if (priv->devices != NULL)
@@ -3089,8 +3166,13 @@ fu_plugin_dispose(GObject *object)
 	FuPlugin *self = FU_PLUGIN(object);
 	FuPluginPrivate *priv = GET_PRIVATE(self);
 
-	if (priv->devices != NULL)
+	if (priv->devices != NULL) {
+		for (guint i = 0; i < priv->devices->len; i++) {
+			FuDevice *device = g_ptr_array_index(priv->devices, i);
+			fu_plugin_device_unwatch_composite_signals(self, device);
+		}
 		g_ptr_array_set_size(priv->devices, 0);
+	}
 	if (priv->cache != NULL)
 		g_hash_table_remove_all(priv->cache);
 	g_clear_object(&priv->ctx);
