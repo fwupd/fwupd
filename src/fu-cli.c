@@ -1320,8 +1320,11 @@ fu_cli_display_current_message(FuCli *self)
 {
 	FuCliPrivate *priv = GET_PRIVATE(self);
 
-	if (fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_AS_JSON))
+	/* only show each request once, and never for a later device */
+	if (fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_AS_JSON)) {
+		g_ptr_array_set_size(priv->post_requests, 0);
 		return;
+	}
 
 	/* print all POST requests */
 	for (guint i = 0; i < priv->post_requests->len; i++) {
@@ -1332,6 +1335,7 @@ fu_cli_display_current_message(FuCli *self)
 		/* TRANSLATORS: title: the user needs to do something, e.g. remove the device */
 		fu_console_box(priv->console, _("Action Required"), message, 80);
 	}
+	g_ptr_array_set_size(priv->post_requests, 0);
 }
 
 typedef struct {
