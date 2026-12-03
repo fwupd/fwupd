@@ -12,6 +12,9 @@ license: LGPL-2.1-or-later
 
 platforms:
   amd64:
+  arm64:
+    build-on: amd64
+    build-for: arm64
 
 slots:
   fwupd:
@@ -83,12 +86,29 @@ apps:
     plugs: [fwupdmgr, network]
     timer: "00:00-24:00/24"
 
+package-repositories:
+  # arm64 packages for cross compiling live on the ports archive
+  - type: apt
+    architectures: [arm64]
+    url: http://ports.ubuntu.com/ubuntu-ports
+    suites: [resolute, resolute-updates, resolute-security]
+    components: [main, universe]
+    key-id: F6ECB3762474EDA9D21B7022871920D1991BC93C
+    key-server: keyserver.ubuntu.com
+
 parts:
   #needed for UEFI plugin to build UX labels
   build-introspection:
     plugin: nil
     stage-packages:
       - python3-gi-cairo
+    stage:
+      - on amd64 to arm64:
+          # the interpreter would clash with the target one from the fwupd part
+          - "*"
+          - -usr/bin/python3*
+      - else:
+          - "*"
     override-stage: |
       craftctl default
     prime:
@@ -99,8 +119,12 @@ parts:
   pkttyagent:
     plugin: nil
     stage-packages:
-      - polkitd
-      - libpolkit-agent-1-0
+      - on amd64 to arm64:
+          - polkitd:arm64
+          - libpolkit-agent-1-0:arm64
+      - else:
+          - polkitd
+          - libpolkit-agent-1-0
     prime:
       - usr/bin/pkttyagent
       - usr/lib/*/libpolkit-agent-1.so*
@@ -110,17 +134,23 @@ parts:
     plugin: nil
     after: [fwupd]
     stage-packages:
-      - python3
+      - on amd64 to arm64:
+          - python3:arm64
+      - else:
+          - python3
     prime:
       - usr/bin/python3*
       - usr/lib/python3*
       - usr/lib/*/libpython3*.so*
+      - on amd64 to arm64:
+          - -usr/lib/x86_64-linux-gnu
 
   fwupd:
     plugin: meson
     meson-parameters:
       [
         --prefix=/,
+        --cross-file=cross.txt,
         -Defi_binary=false,
         -Ddocs=disabled,
         -Dbuild=dbus,
@@ -138,6 +168,7 @@ parts:
         --target="${CRAFT_PART_SRC}/../.pip-deps"
       craftctl set version="$(git -C "${CRAFT_PROJECT_DIR}" describe HEAD --always)"
     override-build: |
+      "${CRAFT_PART_SRC}/contrib/snap/meson-cross-setup.sh" "${CRAFT_PART_BUILD}"
       craftctl default
       # Install Python dependencies into the fwupd part's install directory
       PYTHONPATH= pip install --no-compile --break-system-packages \
@@ -151,37 +182,44 @@ parts:
               s,\(command.*\)\(fwupdtool\),\1fwupd.\2,;                         \
               s,\(command.*\)\(fwupdmgr\),\1fwupd.\2,"                          \
               ${CRAFT_PART_INSTALL}/share/bash-completion/completions/*
-      # make installed tests runnable
-      sed -i "s,\(fwupdmgr\),fwupd.\1,; \
-              s,\(fwupdtool\),fwupd.\1," \
-              ${CRAFT_PART_INSTALL}/share/installed-tests/fwupd/*.sh
-      sed -i "s,\(/share\),/snap/fwupd/current/\1," \
-              ${CRAFT_PART_INSTALL}/share/installed-tests/fwupd/fwupdtool.sh
-      sed -i "s,\(/libexec\),/snap/fwupd/current/\1," \
-              ${CRAFT_PART_INSTALL}/share/installed-tests/fwupd/fwupd.sh
-      sed -i 's,^MetadataURI=.*$,MetadataURI=file:///snap/fwupd/current/share/installed-tests/fwupd/fwupd-tests.xml,' "${CRAFT_PART_INSTALL}/share/fwupd/remotes.d/fwupd-tests.conf"
+      # make installed tests runnable (not built when cross compiling)
+      if [ -e "${CRAFT_PART_INSTALL}/share/installed-tests/fwupd/fwupd.sh" ]; then
+        sed -i "s,\(fwupdmgr\),fwupd.\1,; \
+                s,\(fwupdtool\),fwupd.\1," \
+                ${CRAFT_PART_INSTALL}/share/installed-tests/fwupd/*.sh
+        sed -i "s,\(/share\),/snap/fwupd/current/\1," \
+                ${CRAFT_PART_INSTALL}/share/installed-tests/fwupd/fwupdtool.sh
+        sed -i "s,\(/libexec\),/snap/fwupd/current/\1," \
+                ${CRAFT_PART_INSTALL}/share/installed-tests/fwupd/fwupd.sh
+      fi
+      if [ -e "${CRAFT_PART_INSTALL}/share/fwupd/remotes.d/fwupd-tests.conf" ]; then
+        sed -i 's,^MetadataURI=.*$,MetadataURI=file:///snap/fwupd/current/share/installed-tests/fwupd/fwupd-tests.xml,' "${CRAFT_PART_INSTALL}/share/fwupd/remotes.d/fwupd-tests.conf"
+      fi
       # fixes up dbus service for classic snap
       sed -i 's!SystemdService=\(.*\)!SystemdService=snap.fwupd.fwupd.service!' \
               ${CRAFT_PART_INSTALL}/share/dbus-1/system-services/org.freedesktop.fwupd.service
+      # the EFI binaries come from the packages installed for the target
+      case "${CRAFT_ARCH_BUILD_FOR}" in
+        amd64) efi_arch=x64 ;;
+        arm64) efi_arch=aa64 ;;
+      esac
       cp -R /usr/libexec/fwupd/efi ${CRAFT_PART_INSTALL}/libexec/fwupd
-      cp /usr/lib/shim/shimx64.efi.signed ${CRAFT_PART_INSTALL}/libexec/fwupd/efi/
+      shim="/usr/lib/shim/shim${efi_arch}.efi.signed"
+      [ -e "${shim}" ] || shim="${shim}.latest"
+      cp "${shim}" "${CRAFT_PART_INSTALL}/libexec/fwupd/efi/shim${efi_arch}.efi.signed"
       sed -i 's,^MetadataURI=.*$,MetadataURI=file:///var/snap/fwupd/common/share/fwupd/remotes.d/vendor/firmware,' "${CRAFT_PART_INSTALL}/etc/fwupd/remotes.d/vendor-directory.conf"
       rm -rf ${CRAFT_PART_INSTALL}/share/installed-tests/fwupd/tests/bios-attrs
     build-packages:
       - bash-completion
       - cargo
       - curl
-      - fwupd-signed
-      - fwupd-unsigned
       - git
       - gettext
       - gobject-introspection
       - gnu-efi
       - python3-gi
-      - fwupd-unsigned-dev
       - hwdata
-      - libcurl4-openssl-dev
-      - libcairo-dev
+      - libcairo2-dev
       - libglib2.0-dev
       - libgnutls28-dev
       - libusb-1.0-0-dev
@@ -189,7 +227,6 @@ parts:
       - libpango1.0-dev
       - libpolkit-gobject-1-dev
       - libsqlite3-dev
-      - libtss2-dev
       - libmm-glib-dev
       - libqmi-glib-dev
       - libmbim-glib-dev
@@ -205,40 +242,104 @@ parts:
       - python3-jinja2
       - python3-dbusmock
       - rustc
-      - shim-signed
       - systemd-dev
       - umockdev
       - uuid-dev
+      - on amd64 to arm64:
+          - gcc-aarch64-linux-gnu
+          - g++-aarch64-linux-gnu
+          - libstd-rust-dev:arm64
+          - qemu-user
+          - libgirepository1.0-dev:arm64
+          - gir1.2-glib-2.0:arm64
+          - fwupd-signed:arm64
+          - fwupd-unsigned:arm64
+          - fwupd-unsigned-dev:arm64
+          - shim-signed:arm64
+          - libcurl4-openssl-dev:arm64
+          - libcairo2-dev:arm64
+          - libglib2.0-dev:arm64
+          - libgnutls28-dev:arm64
+          - libusb-1.0-0-dev:arm64
+          - liblzma-dev:arm64
+          - libpango1.0-dev:arm64
+          - libpolkit-gobject-1-dev:arm64
+          - libsqlite3-dev:arm64
+          - libtss2-dev:arm64
+          - libmm-glib-dev:arm64
+          - libqmi-glib-dev:arm64
+          - libmbim-glib-dev:arm64
+          - libreadline-dev:arm64
+          - libsystemd-dev:arm64
+          - uuid-dev:arm64
+      - else:
+          - fwupd-signed
+          - fwupd-unsigned
+          - fwupd-unsigned-dev
+          - shim-signed
+          - libcurl4-openssl-dev
+          - libtss2-dev
     stage-packages:
-      - libnghttp2-14
-      - libpsl5
-      - librtmp1
-      - libcurl4
-      - libassuan9
-      - libffi8
-      - libgirepository-1.0-1
-      - liblzma5
-      - python3-gi
-      - libusb-1.0-0
-      - libpolkit-gobject-1-0
-      - libreadline8t64
-      - libtss2-esys-3.0.2-0
-      - libtss2-fapi1
-      - libtss2-mu-4.0.1-0t64
-      - libtss2-rc0
-      - libtss2-sys1
-      - libtss2-tcti-cmd0
-      - libtss2-tcti-device0
-      - libtss2-tcti-mssim0
-      - libtss2-tcti-swtpm0
-      - libtss2-tctildr0
-      - glib-networking
-      - libglib2.0-bin
-      - libglib2.0-0
-      - libmm-glib0
-      - libqmi-glib5
-      - libmbim-glib4
-      - libduktape207
+      - on amd64 to arm64:
+          - libnghttp2-14:arm64
+          - libpsl5:arm64
+          - librtmp1:arm64
+          - libcurl4:arm64
+          - libassuan9:arm64
+          - libffi8:arm64
+          - libgirepository-1.0-1:arm64
+          - liblzma5:arm64
+          - python3-gi:arm64
+          - libusb-1.0-0:arm64
+          - libpolkit-gobject-1-0:arm64
+          - libreadline8t64:arm64
+          - libtss2-esys-3.0.2-0:arm64
+          - libtss2-fapi1:arm64
+          - libtss2-mu-4.0.1-0t64:arm64
+          - libtss2-rc0:arm64
+          - libtss2-sys1:arm64
+          - libtss2-tcti-cmd0:arm64
+          - libtss2-tcti-device0:arm64
+          - libtss2-tcti-mssim0:arm64
+          - libtss2-tcti-swtpm0:arm64
+          - libtss2-tctildr0:arm64
+          - glib-networking:arm64
+          - libglib2.0-bin:arm64
+          - libglib2.0-0:arm64
+          - libmm-glib0:arm64
+          - libqmi-glib5:arm64
+          - libmbim-glib4:arm64
+          - libduktape207:arm64
+      - else:
+          - libnghttp2-14
+          - libpsl5
+          - librtmp1
+          - libcurl4
+          - libassuan9
+          - libffi8
+          - libgirepository-1.0-1
+          - liblzma5
+          - python3-gi
+          - libusb-1.0-0
+          - libpolkit-gobject-1-0
+          - libreadline8t64
+          - libtss2-esys-3.0.2-0
+          - libtss2-fapi1
+          - libtss2-mu-4.0.1-0t64
+          - libtss2-rc0
+          - libtss2-sys1
+          - libtss2-tcti-cmd0
+          - libtss2-tcti-device0
+          - libtss2-tcti-mssim0
+          - libtss2-tcti-swtpm0
+          - libtss2-tctildr0
+          - glib-networking
+          - libglib2.0-bin
+          - libglib2.0-0
+          - libmm-glib0
+          - libqmi-glib5
+          - libmbim-glib4
+          - libduktape207
     prime:
       - -etc/dconf/db
       - -etc/grub.d
@@ -287,17 +388,35 @@ parts:
       - -usr/lib/systemd/user/dconf.service
       - -usr/share/dbus-1/services/ca.desrt.dconf.service
       - -usr/lib/*/libdconf.so.1.0.0
+      - on amd64 to arm64:
+          - -usr/lib/x86_64-linux-gnu
+          - -usr/libexec/dconf-service
     after: [build-introspection]
     build-environment:
       - PYTHONPATH: "${CRAFT_STAGE}/usr/lib/python3/dist-packages:${CRAFT_PART_SRC}/../.pip-deps"
       - PIP_BREAK_SYSTEM_PACKAGES: "1"
+      - on amd64 to arm64:
+          # the staged python3 and tools are for the target, use the host ones
+          - PATH: "/usr/bin:${PATH}"
   update-mime:
     plugin: make
     source: contrib/snap/update-mime
-    stage-packages:
+    build-packages:
+      - libglib2.0-bin
       - shared-mime-info
-      - gsettings-desktop-schemas
-      - libxml2-16
+    build-environment:
+      - on amd64 to arm64:
+          # the staged tools are for the target, use the ones from the build host
+          - PATH: "/usr/bin:${PATH}"
+    stage-packages:
+      - on amd64 to arm64:
+          - shared-mime-info:arm64
+          - gsettings-desktop-schemas
+          - libxml2-16:arm64
+      - else:
+          - shared-mime-info
+          - gsettings-desktop-schemas
+          - libxml2-16
     prime:
       - -usr/bin
       - -usr/share/doc
@@ -311,6 +430,9 @@ parts:
       - -usr/lib/systemd/user/dconf.service
       - -usr/share/dbus-1/services/ca.desrt.dconf.service
       - -usr/lib/*/libdconf.so.1.0.0
+      - on amd64 to arm64:
+          - -usr/lib/x86_64-linux-gnu
+          - -usr/libexec/dconf-service
     after: [fwupd]
   fwupd-wrappers:
     plugin: dump
