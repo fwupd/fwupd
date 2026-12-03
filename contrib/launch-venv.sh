@@ -37,7 +37,7 @@ if [ -z "${G_DEBUG}" ]; then
     G_DEBUG="fatal-criticals"
 fi
 if [ -z "${GLIBC_TUNABLES}" ]; then
-    if [ "${BIN}" = "fwupdtui" ]; then
+    if [ "${BIN}" = "fwupdtui" ] || { [ "${BIN}" = "fwupdmgr" ] && [ -z "${COMMAND}" ]; }; then
         GLIBC_TUNABLES=glibc.cpu.hwcaps=-SHSTK
     else
         GLIBC_TUNABLES=glibc.cpu.hwcaps=SHSTK

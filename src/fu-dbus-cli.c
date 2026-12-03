@@ -10,6 +10,7 @@
 
 #include <fwupdplugin.h>
 
+#include <errno.h>
 #include <glib/gi18n.h>
 #include <locale.h>
 #include <stdlib.h>
@@ -61,15 +62,96 @@ fu_dbus_cli_class_init(FuDbusCliClass *klass)
 {
 }
 
+static gboolean
+fu_dbus_cli_launch_tui(const gchar *argv0, GError **error)
+{
+#ifdef _WIN32
+	g_set_error_literal(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "fwupdtui is not supported on Windows");
+	return FALSE;
+#else
+	g_autofree gchar *argv0_path = NULL;
+	g_autofree gchar *tui_path = NULL;
+	g_autoptr(FuPathStore) pstore = fu_path_store_new();
+	gchar *tui_argv[] = {NULL, NULL};
+
+	/* only launch the interactive TUI when attached to a terminal */
+	if (isatty(STDIN_FILENO) == 0 || isatty(STDOUT_FILENO) == 0) {
+		g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED, "not a TTY");
+		return FALSE;
+	}
+
+	fu_path_store_load_from_env(pstore);
+
+	/* prefer fwupdtui installed alongside this fwupdmgr binary (e.g. snap or venv) */
+	if (argv0 != NULL && argv0[0] != '\0') {
+		if (strchr(argv0, G_DIR_SEPARATOR) != NULL)
+			argv0_path = g_strdup(argv0);
+		else
+			argv0_path = fu_path_store_find_program(pstore, argv0, NULL);
+	}
+	if (argv0_path != NULL) {
+		g_autofree gchar *dirname = g_path_get_dirname(argv0_path);
+		g_autofree gchar *candidate = g_build_filename(dirname, "fwupdtui", NULL);
+		if (g_file_test(candidate, G_FILE_TEST_IS_REGULAR) &&
+		    g_file_test(candidate, G_FILE_TEST_IS_EXECUTABLE))
+			tui_path = g_steal_pointer(&candidate);
+	}
+
+	/* try the configured bindir */
+	if (tui_path == NULL) {
+		g_autofree gchar *candidate = g_build_filename(FWUPD_BINDIR, "fwupdtui", NULL);
+		if (g_file_test(candidate, G_FILE_TEST_IS_REGULAR) &&
+		    g_file_test(candidate, G_FILE_TEST_IS_EXECUTABLE))
+			tui_path = g_steal_pointer(&candidate);
+	}
+
+	/* fall back to PATH */
+	if (tui_path == NULL) {
+		tui_path = fu_path_store_find_program(pstore, "fwupdtui", error);
+		if (tui_path == NULL)
+			return FALSE;
+	}
+
+	tui_argv[0] = tui_path;
+	if (execv(tui_path, tui_argv) != 0) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INTERNAL,
+			    "failed to exec %s: %s",
+			    tui_path,
+			    fwupd_strerror(errno));
+		return FALSE;
+	}
+
+	return TRUE;
+#endif
+}
+
 int
 main(int argc, char *argv[])
 {
-	g_autoptr(FuDbusCli) self = g_object_new(FU_TYPE_DBUS_CLI, NULL);
-	g_autoptr(GOptionContext) option_context = g_option_context_new(NULL);
+	g_autoptr(FuDbusCli) self = NULL;
+	g_autoptr(GOptionContext) option_context = NULL;
 	g_autofree gchar *cmd_descriptions = NULL;
 	g_autoptr(GError) error = NULL;
 #ifdef HAVE_POLKIT
-	g_autoptr(FuPolkitAgent) polkit_agent = fu_polkit_agent_new();
+	g_autoptr(FuPolkitAgent) polkit_agent = NULL;
+#endif
+
+	/* launch the interactive TUI when invoked with no arguments */
+	if (argc == 1) {
+		g_autoptr(GError) error_tui = NULL;
+		if (!fu_dbus_cli_launch_tui(argv[0], &error_tui))
+			g_debug("not launching fwupdtui: %s", error_tui->message);
+	}
+
+	self = g_object_new(FU_TYPE_DBUS_CLI, NULL);
+	option_context = g_option_context_new(NULL);
+#ifdef HAVE_POLKIT
+	polkit_agent = fu_polkit_agent_new();
 #endif
 
 #ifdef _WIN32

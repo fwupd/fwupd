@@ -15,6 +15,7 @@ title: fwupdmgr client command line utility
 ## DESCRIPTION
 
 `fwupdmgr` is a command line fwupd client intended to be used interactively.
+When invoked interactively with no arguments, `fwupdmgr` will launch `fwupdtui` if it is installed.
 The terminal output between versions of fwupd is not guaranteed to be stable, but if you plan on
 parsing the results then adding **\-\-json** might be just what you need.
 
@@ -244,5 +245,6 @@ See GitHub Issues: <https://github.com/fwupd/fwupd/issues>
 
 ## SEE ALSO
 
+<fwupdtui(1)>
 <fwupdtool(1)>
 <fwupd.conf(5)>

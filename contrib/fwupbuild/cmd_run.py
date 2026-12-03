@@ -84,10 +84,16 @@ def run(args):
         ]
     )
     env_vars["LD_LIBRARY_PATH"] = ":".join(ld_paths)
+    gi_typelib_paths = [str(Path(p) / "girepository-1.0") for p in ld_paths]
+    if "GI_TYPELIB_PATH" in os.environ:
+        gi_typelib_paths.append(os.environ["GI_TYPELIB_PATH"])
+    env_vars["GI_TYPELIB_PATH"] = ":".join(gi_typelib_paths)
     env_vars["G_DEBUG"] = os.environ.get("G_DEBUG", "fatal-criticals")
-    env_vars["GLIBC_TUNABLES"] = os.environ.get(
-        "GLIBC_TUNABLES", "glibc.cpu.hwcaps=SHSTK"
-    )
+    if binary == "fwupdtui" or (binary == "fwupdmgr" and not binary_args):
+        default_tunables = "glibc.cpu.hwcaps=-SHSTK"
+    else:
+        default_tunables = "glibc.cpu.hwcaps=SHSTK"
+    env_vars["GLIBC_TUNABLES"] = os.environ.get("GLIBC_TUNABLES", default_tunables)
 
     # Forward FWUPD_* environment variables
     for key, value in os.environ.items():
