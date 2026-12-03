@@ -156,9 +156,9 @@ def run(args):
                 )
                 if mtd_self_test.exists():
                     selftest_env = {
-                        "G_TEST_BUILDDIR": installed_tests,
+                        "G_TEST_BUILDDIR": str(installed_tests),
                         "LD_LIBRARY_PATH": env["LD_LIBRARY_PATH"],
-                        "G_TEST_SRCDIR": installed_tests,
+                        "G_TEST_SRCDIR": str(installed_tests),
                     }
                     cmd = RunCmd(
                         [mtd_self_test],

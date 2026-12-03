@@ -7,7 +7,7 @@ import os
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Self
+from typing import Any, Self
 
 from .logger import logger
 from .runcmd import RunCmd
@@ -51,7 +51,7 @@ class OsRelease:
         if distro is None:
             raise FileNotFoundError(os_release)
         # rolling releases (e.g. Arch, CachyOS) have no VERSION_ID
-        return OsRelease(distro, version or "latest", id_like)
+        return cls(distro, version or "latest", id_like)
 
 
 class UnknownArchException(Exception):
@@ -151,7 +151,7 @@ class OsName(enum.StrEnum):
             raise UnknownOsException("Unknown OS name '{name}'")
 
     def package_manager(self) -> "PackageManager":
-        cmd = []
+        cmd: list[str] = []
         match self:
             case OsName.DARWIN:
                 cmd = ["brew", "install"]
@@ -183,7 +183,7 @@ class PackageManager:
     env: dict[str, str] = field(default_factory=dict)
 
     def install(self, packages: list[str]) -> RunCmd:
-        kwargs = {}
+        kwargs: dict[str, Any] = {}
         if self.env:
             kwargs["env"] = self.env
         return RunCmd(self.cmd + packages, **kwargs)
@@ -264,7 +264,7 @@ class PipPackageManager(PackageManager):
         """
         if python is None:
             python = PipPackageManager._default_python()
-        cmd = [python, "-m", "pip", "install", "--upgrade"]
+        cmd = [str(python), "-m", "pip", "install", "--upgrade"]
         env = os.environ.copy()
         env["PIP_BREAK_SYSTEM_PACKAGES"] = "1"
         return cls(cmd=cmd, env=env, python=python)
@@ -293,7 +293,7 @@ class Shell(enum.StrEnum):
     SH = "sh"
 
     @classmethod
-    def guess_user_shell(cls) -> Self | None:
+    def guess_user_shell(cls) -> "Shell | None":
         """
         Returns the best guess for the current shell.
         """

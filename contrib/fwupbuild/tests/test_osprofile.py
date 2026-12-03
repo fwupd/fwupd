@@ -183,7 +183,7 @@ class TestPipPackageManager:
         python.touch()
 
         pm = PipPackageManager.new(python)
-        assert python in pm.cmd
+        assert str(python) in pm.cmd
         assert "pip" in " ".join(str(c) for c in pm.cmd)
         assert pm.env.get("PIP_BREAK_SYSTEM_PACKAGES") == "1"
 

@@ -23,7 +23,7 @@ class Dockerfile:
     arch: OsArch
     version: str
     variant: str | None
-    cross_arch: OsName | None
+    cross_arch: OsArch | None
 
     def generate_from_template(self, template_dir: Path) -> str:
         """
@@ -59,7 +59,7 @@ class Dockerfile:
         if self.variant in ["android", "mingw64", "snap"]:
             filter = self.variant
         if self.cross_arch:
-            filter = self.cross_arch
+            filter = self.cross_arch.value
         deps = dependencies.find_packages(
             self.distro, filter, cross_build_arch=self.cross_arch
         )

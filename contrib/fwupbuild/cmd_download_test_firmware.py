@@ -40,7 +40,9 @@ def run(args):
     """Download the test firmware and install it in the given paths"""
 
     with tempfile.TemporaryDirectory() as d:
-        repo = GitRepo.clone("https://github.com/fwupd/fwupd-test-firmware", cwd=d)
+        repo = GitRepo.clone(
+            "https://github.com/fwupd/fwupd-test-firmware", cwd=Path(d)
+        )
 
         files = repo.root / args.tests
         logger.debug(f"Copying {files} to {args.dest}")

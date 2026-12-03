@@ -21,18 +21,18 @@ class Yes(enum.Enum):
     ASK = enum.auto()
 
     @classmethod
-    def from_args(cls, args: Any) -> Self:
+    def from_args(cls, args: Any) -> "Yes":
         """Take anything that has a 'yes' attribute and parse it"""
         if args is None:
-            return Yes.ASK
+            return cls.ASK
         else:
             match getattr(args, "yes", None):
                 case True:
-                    return Yes.YES
+                    return cls.YES
                 case False:
-                    return Yes.NO
+                    return cls.NO
                 case _:
-                    return Yes.ASK
+                    return cls.ASK
 
 
 @dataclass
