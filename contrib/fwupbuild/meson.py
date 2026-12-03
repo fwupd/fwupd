@@ -5,7 +5,7 @@
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Self
+from typing import Any, Self
 
 from .runcmd import RunCmd
 
@@ -61,7 +61,7 @@ class Meson:
         return not (self.builddir / "build.ninja").exists()
 
     def setup(self) -> RunCmd:
-        kwargs = {
+        kwargs: dict[str, Any] = {
             "capture": self.capture_logs,
         }
         if self.cwd:
@@ -74,7 +74,7 @@ class Meson:
 
         setup_cmd = ["meson", "setup", str(self.builddir)]
         if self.cwd:
-            setup_cmd += [self.cwd]  # sourcedir
+            setup_cmd += [str(self.cwd)]  # sourcedir
         setup_cmd += args
 
         return RunCmd(setup_cmd, **kwargs)
@@ -85,7 +85,7 @@ class Meson:
         )
 
     def install(self, destdir=None, allow_sudo: bool = False) -> RunCmd:
-        kwargs = {
+        kwargs: dict[str, Any] = {
             "capture": self.capture_logs,
         }
         args = []

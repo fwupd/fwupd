@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
-from typing import Self
+from typing import Any, Self
 
 from .directories import directories
 from .logger import printer
@@ -58,7 +58,7 @@ class GitRepo:
         if depth > 0:
             args += ["--depth", str(depth)]
 
-        kwargs = {"check": True}
+        kwargs: dict[str, Any] = {"check": True}
         if cwd:
             kwargs["cwd"] = str(cwd)
 
@@ -114,7 +114,7 @@ class GitRepo:
 
         destdir.mkdir(exist_ok=True, parents=True)
         RunCmd(["git", "clone", str(self.root)] + git_args, cwd=destdir, check=True)
-        return GitRepo(root=destdir / self.root.name)
+        return type(self)(root=destdir / self.root.name)
 
     @cached_property
     def files(self) -> list[Path]:

@@ -96,7 +96,7 @@ class _ParsedDependency:
         self,
         distro: OsName,
         filter: str | None = None,
-        cross_build_arch: OsName | None = None,
+        cross_build_arch: OsArch | None = None,
     ) -> Dependency | None:
         if (distro_pkg := self.distro_map.get(distro)) is not None:
             pkgname = distro_pkg.package_name(filter)
@@ -146,7 +146,7 @@ class Dependencies:
         from .directories import directories
 
         repo_root = directories.repository_root()
-        return Dependencies.load_from(repo_root / "contrib" / "ci" / "dependencies.xml")
+        return cls.load_from(repo_root / "contrib" / "ci" / "dependencies.xml")
 
     @classmethod
     def load_from(cls, file: Path) -> Self:
@@ -246,7 +246,7 @@ class Dependencies:
         self,
         distro: OsName,
         filter: str | None = None,
-        cross_build_arch: OsName | None = None,
+        cross_build_arch: OsArch | None = None,
     ) -> list[Dependency]:
         """
         Returns a list of package names for the given OS profile.

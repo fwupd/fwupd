@@ -113,7 +113,7 @@ def run(args):
 
     for file in potfiles:
         if file in potfiles_skip:
-            errors.append(ConflictingPotfiles(file))
+            errors.append(ConflictingPotfiles(Path(file)))
 
     if args.files:
         try:
@@ -151,11 +151,11 @@ def run(args):
 
     for pofile in pofiles:
         if pofile not in linguas:
-            errors.append(MissingFromLinguas(pofile))
+            errors.append(MissingFromLinguas(Path(pofile)))
 
     for lingua in linguas:
         if lingua not in pofiles:
-            errors.append(MissingFromPofiles(lingua))
+            errors.append(MissingFromPofiles(Path(lingua)))
 
     for e in errors:
         printer.error(f"{e.file}: {e}")
