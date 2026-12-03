@@ -17,13 +17,9 @@ con2.set('motd_fullpath', motd_fullpath)
 con2.set('systemd_unit_user', get_option('systemd_unit_user'))
 
 if libsystemd.found()
+  # an empty User= would run fwupd-refresh.service as root
   if get_option('systemd_unit_user') == ''
-    con2.set('user', 'DynamicUser=yes')
-    warning(
-      'Using systemd DynamicUser for fwupd-refresh.service. See https://github.com/systemd/systemd/issues/22737 for possible implications'
-    )
-  else
-    con2.set('user', 'User=' + get_option('systemd_unit_user'))
+    error('-Dsystemd_unit_user= must name the account for fwupd-refresh.service')
   endif
 
   # like fwupd.service: development builds have no SystemCallErrorNumber, so
@@ -94,7 +90,7 @@ if libsystemd.found()
   endif
 endif
 
-if libsystemd.found() and get_option('systemd_unit_user') != ''
+if libsystemd.found()
   con3 = configuration_data()
   con3.set('localstatedir', localstatedir)
   con3.set('systemd_unit_user', get_option('systemd_unit_user'))

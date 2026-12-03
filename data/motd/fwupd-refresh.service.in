@@ -9,7 +9,7 @@ Type=oneshot
 TimeoutStartSec=300
 CacheDirectory=fwupdmgr
 StandardError=null
-@user@
+User=@systemd_unit_user@
 RestrictAddressFamilies=AF_NETLINK AF_UNIX AF_INET AF_INET6
 SystemCallFilter=@system-service
 @syscall_error_number@
