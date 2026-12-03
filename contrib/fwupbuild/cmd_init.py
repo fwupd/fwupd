@@ -104,12 +104,14 @@ def run(args):
     from . import cmd_setup
 
     if args.build_root is None and args.directory is None:
-        args.build_root = Path(
-            printer.ask(
-                "Specify directory to use for the build environment (default: 'builddir/')",
-                default_answer="builddir",
-            )
+        answer = printer.ask(
+            "Specify directory to use for the build environment (default: 'builddir/')",
+            default_answer="builddir",
         )
+        if not answer:
+            printer.error("No build directory specified")
+            return 1
+        args.build_root = Path(answer)
 
     # The directory can be specified either as a positional argument
     # (init /path) or via the top-level -C flag.
