@@ -11,12 +11,24 @@ from typing import Self
 from .logger import logger
 from .osprofile import OsArch, OsName, UnknownArchException
 
-PIP_PACKAGES: dict[str, tuple | None] = {
-    "markdown": (3, 2, 0),
-    "jinja2": None,
-    "meson": (1, 11, 0),
-    "shtab": None,
-}
+
+@dataclass
+class PipPackage:
+    name: str
+    version: tuple | None = None
+
+    def __str__(self) -> str:
+        if self.version is None:
+            return self.name
+        version = ".".join(str(x) for x in self.version)
+        return f"{self.name}>={version}"
+
+
+PIP_PACKAGES = [
+    PipPackage("markdown", (3, 2, 0)),
+    PipPackage("jinja2"),
+    PipPackage("shtab"),
+]
 
 
 class BuildTarget(enum.StrEnum):

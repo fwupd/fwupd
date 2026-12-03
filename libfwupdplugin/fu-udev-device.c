@@ -471,6 +471,18 @@ fu_udev_device_probe(FuDevice *device, GError **error)
 						 subsystem,
 						 "DRIVER",
 						 NULL);
+
+		/* USB interface */
+		if (g_strcmp0(priv->subsystem, "usb") == 0 &&
+		    g_strcmp0(priv->devtype, "usb_interface") == 0) {
+			fu_device_add_instance_u16(device, "NUMBER", priv->number);
+			fu_device_build_instance_id_full(device,
+							 FU_DEVICE_INSTANCE_FLAG_GENERIC,
+							 NULL,
+							 subsystem,
+							 "NUMBER",
+							 NULL);
+		}
 	}
 
 	/* success */
@@ -2317,8 +2329,15 @@ fu_udev_device_add_property(FuUdevDevice *self, const gchar *key, const gchar *v
 	g_return_if_fail(key != NULL);
 
 	/* this are explicit properties too */
-	if (g_strcmp0(key, "DEVNAME") == 0)
-		fu_udev_device_set_device_file(self, value);
+	if (g_strcmp0(key, "DEVNAME") == 0) {
+		if (value != NULL && !g_path_is_absolute(value)) {
+			g_autofree gchar *device_file =
+			    fu_udev_device_build_devfs_path(self, value);
+			fu_udev_device_set_device_file(self, device_file);
+		} else {
+			fu_udev_device_set_device_file(self, value);
+		}
+	}
 	if (g_strcmp0(key, "DEVTYPE") == 0)
 		fu_udev_device_set_devtype(self, value);
 

@@ -30,7 +30,7 @@ G_DEFINE_TYPE(FuTemporaryDirectory, fu_temporary_directory, G_TYPE_OBJECT)
  *
  * Gets the path of the temporary directory.
  *
- * Returns: (transfer full): data
+ * Returns: (transfer none): string
  **/
 const gchar *
 fu_temporary_directory_get_path(FuTemporaryDirectory *self)

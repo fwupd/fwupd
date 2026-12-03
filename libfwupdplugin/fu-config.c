@@ -243,6 +243,63 @@ fu_config_migrate_keyfile(FuConfig *self)
 	}
 }
 
+static void
+fu_config_migrate_renamed_keys(FuConfig *self)
+{
+	FuConfigPrivate *priv = GET_PRIVATE(self);
+	struct {
+		const gchar *group_old;
+		const gchar *key_old;
+		const gchar *group_new;
+		const gchar *key_new;
+	} renames[] = {
+	    {"uefi_db", "UpdateWindowsCA", "uefi_boot", "UpdateWindowsCA"},
+	};
+	for (guint i = 0; i < G_N_ELEMENTS(renames); i++) {
+		g_autofree gchar *value = NULL;
+		g_auto(GStrv) keys = NULL;
+
+		value = g_key_file_get_value(priv->keyfile,
+					     renames[i].group_old,
+					     renames[i].key_old,
+					     NULL);
+		if (value == NULL)
+			continue;
+
+		/* do not overwrite a value already set using the new name */
+		if (!g_key_file_has_key(priv->keyfile,
+					renames[i].group_new,
+					renames[i].key_new,
+					NULL)) {
+			g_info("migrating [%s] %s=%s to [%s] %s",
+			       renames[i].group_old,
+			       renames[i].key_old,
+			       value,
+			       renames[i].group_new,
+			       renames[i].key_new);
+			g_key_file_set_value(priv->keyfile,
+					     renames[i].group_new,
+					     renames[i].key_new,
+					     value);
+		}
+		g_key_file_remove_comment(priv->keyfile,
+					  renames[i].group_old,
+					  renames[i].key_old,
+					  NULL);
+		g_key_file_remove_key(priv->keyfile,
+				      renames[i].group_old,
+				      renames[i].key_old,
+				      NULL);
+
+		/* remove the group if there are no keys left */
+		keys = g_key_file_get_keys(priv->keyfile, renames[i].group_old, NULL, NULL);
+		if (keys != NULL && g_strv_length(keys) == 0) {
+			g_key_file_remove_comment(priv->keyfile, renames[i].group_old, NULL, NULL);
+			g_key_file_remove_group(priv->keyfile, renames[i].group_old, NULL);
+		}
+	}
+}
+
 static gboolean
 fu_config_ensure_permissions(FuConfig *self, GError **error)
 {
@@ -340,6 +397,9 @@ fu_config_reload(FuConfig *self, FuConfigLoadFlags flags, GError **error)
 			return FALSE;
 		}
 	}
+
+	/* rename any keys that have moved to a different group or key */
+	fu_config_migrate_renamed_keys(self);
 
 	/* success */
 	return TRUE;

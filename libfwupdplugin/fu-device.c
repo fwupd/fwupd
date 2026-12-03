@@ -85,8 +85,6 @@ typedef struct {
 	guint priority;
 	GSource *poll_source;
 	gint poll_locker_cnt;
-	gboolean done_probe;
-	gboolean done_setup;
 	gboolean device_id_valid;
 	guint64 size_min;
 	guint64 size_max;
@@ -157,6 +155,8 @@ enum {
 	QUARK_IS_FAKE,
 	QUARK_PARENT_NAME_PREFIX,
 	QUARK_STRICT_EMULATION_ORDER,
+	QUARK_DONE_PROBE,
+	QUARK_DONE_SETUP,
 	QUARK_LAST,
 };
 
@@ -2982,7 +2982,7 @@ fu_device_get_instance_id(FuDevice *self, const gchar *instance_id)
  * fu_device_has_instance_id:
  * @self: a #FuDevice
  * @instance_id: a instance ID, e.g. `WacomAES`
- * @flags: instance ID flags
+ * @flags: instance ID flags, or %FU_DEVICE_INSTANCE_FLAG_NONE
  *
  * Finds out if the device has this specific instance ID.
  *
@@ -3003,7 +3003,7 @@ fu_device_has_instance_id(FuDevice *self, const gchar *instance_id, FuDeviceInst
 
 	for (guint i = 0; priv->instance_ids != NULL && i < priv->instance_ids->len; i++) {
 		FuDeviceInstanceIdItem *item = g_ptr_array_index(priv->instance_ids, i);
-		if ((item->flags & flags) == 0)
+		if (flags != 0 && (item->flags & flags) == 0)
 			continue;
 		if (g_strcmp0(item->instance_id, instance_id) == 0 ||
 		    g_strcmp0(item->guid, instance_id) == 0) {
@@ -3075,7 +3075,7 @@ fu_device_add_instance_id_full(FuDevice *self,
 	}
 
 	/* already done by ->setup(), so this must be ->registered() */
-	if (priv->done_setup) {
+	if (fu_device_has_private_flag_quark(self, quarks[QUARK_DONE_SETUP])) {
 		if (item->instance_id != NULL)
 			fwupd_device_add_instance_id(FWUPD_DEVICE(self), item->instance_id);
 		if (flags & FU_DEVICE_INSTANCE_FLAG_VISIBLE)
@@ -4126,7 +4126,7 @@ fu_device_set_logical_id(FuDevice *self, const gchar *logical_id)
 	g_return_if_fail(logical_id == NULL || logical_id[0] != '\0');
 
 	/* not allowed after ->probe() and ->setup() have completed */
-	if (priv->done_setup) {
+	if (fu_device_has_private_flag_quark(self, quarks[QUARK_DONE_SETUP])) {
 		g_warning("cannot change %s logical ID from %s to %s as "
 			  "%s->setup() has already completed",
 			  fu_device_get_id(self),
@@ -4757,7 +4757,7 @@ fu_device_set_physical_id(FuDevice *self, const gchar *physical_id)
 	g_return_if_fail(physical_id[0] != '\0');
 
 	/* not allowed after ->probe() and ->setup() have completed */
-	if (priv->done_setup) {
+	if (fu_device_has_private_flag_quark(self, quarks[QUARK_DONE_SETUP])) {
 		g_warning("cannot change %s physical ID from %s to %s as "
 			  "%s->setup() has already completed",
 			  fu_device_get_id(self),
@@ -6322,14 +6322,13 @@ fu_device_close(FuDevice *self, GError **error)
 gboolean
 fu_device_probe(FuDevice *self, GError **error)
 {
-	FuDevicePrivate *priv = GET_PRIVATE(self);
 	FuDeviceClass *device_class = FU_DEVICE_GET_CLASS(self);
 
 	g_return_val_if_fail(FU_IS_DEVICE(self), FALSE);
 	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
 
 	/* already done */
-	if (priv->done_probe)
+	if (fu_device_has_private_flag_quark(self, quarks[QUARK_DONE_PROBE]))
 		return TRUE;
 
 	/* device self-assigned */
@@ -6351,7 +6350,7 @@ fu_device_probe(FuDevice *self, GError **error)
 	}
 
 	/* success */
-	priv->done_probe = TRUE;
+	fu_device_add_private_flag_quark(self, quarks[QUARK_DONE_PROBE]);
 	return TRUE;
 }
 
@@ -6484,7 +6483,6 @@ fu_device_convert_instance_ids(FuDevice *self)
 gboolean
 fu_device_setup(FuDevice *self, GError **error)
 {
-	FuDevicePrivate *priv = GET_PRIVATE(self);
 	FuDeviceClass *device_class = FU_DEVICE_GET_CLASS(self);
 	GPtrArray *children;
 
@@ -6496,7 +6494,7 @@ fu_device_setup(FuDevice *self, GError **error)
 		return FALSE;
 
 	/* already done */
-	if (priv->done_setup)
+	if (fu_device_has_private_flag_quark(self, quarks[QUARK_DONE_SETUP]))
 		return TRUE;
 
 	/* subclassed */
@@ -6528,7 +6526,7 @@ fu_device_setup(FuDevice *self, GError **error)
 			return FALSE;
 	}
 
-	priv->done_setup = TRUE;
+	fu_device_add_private_flag_quark(self, quarks[QUARK_DONE_SETUP]);
 	return TRUE;
 }
 
@@ -6577,11 +6575,10 @@ fu_device_activate(FuDevice *self, FuProgress *progress, GError **error)
 void
 fu_device_probe_invalidate(FuDevice *self)
 {
-	FuDevicePrivate *priv = GET_PRIVATE(self);
 	FuDeviceClass *device_class = FU_DEVICE_GET_CLASS(self);
 	g_return_if_fail(FU_IS_DEVICE(self));
-	priv->done_probe = FALSE;
-	priv->done_setup = FALSE;
+	fu_device_remove_private_flag_quark(self, quarks[QUARK_DONE_PROBE]);
+	fu_device_remove_private_flag_quark(self, quarks[QUARK_DONE_SETUP]);
 	if (device_class->invalidate != NULL)
 		device_class->invalidate(self);
 }
@@ -7005,6 +7002,10 @@ fu_device_incorporate(FuDevice *self, FuDevice *donor, FuDeviceIncorporateFlags 
 			for (guint i = 0; i < priv_donor->private_flags->len; i++) {
 				GQuark flag_quark =
 				    g_array_index(priv_donor->private_flags, GQuark, i);
+				/* internal state, not something to inherit */
+				if (flag_quark == quarks[QUARK_DONE_PROBE] ||
+				    flag_quark == quarks[QUARK_DONE_SETUP])
+					continue;
 				if (fu_device_find_private_flag_quark(FU_DEVICE_GET_CLASS(self),
 								      flag_quark)) {
 					fu_device_add_private_flag_quark(self, flag_quark);
@@ -8597,6 +8598,8 @@ fu_device_class_init(FuDeviceClass *klass)
 	    FU_DEVICE_PRIVATE_FLAG_IS_FAKE,
 	    FU_DEVICE_PRIVATE_FLAG_PARENT_NAME_PREFIX,
 	    FU_DEVICE_PRIVATE_FLAG_STRICT_EMULATION_ORDER,
+	    FU_DEVICE_PRIVATE_FLAG_DONE_PROBE,
+	    FU_DEVICE_PRIVATE_FLAG_DONE_SETUP,
 	};
 	const gchar *flags[] = {
 	    FU_DEVICE_PRIVATE_FLAG_MD_SET_ICON,

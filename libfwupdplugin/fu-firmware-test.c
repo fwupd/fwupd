@@ -1238,6 +1238,61 @@ fu_firmware_dedupe_func(void)
 }
 
 static void
+fu_firmware_uswid_source_func(void)
+{
+	struct {
+		const gchar *json;
+		const gchar *source;
+	} map[] = {
+	    {
+		"{\"gtype\": \"FuUswidFirmware\", \"hdrver\": 5, "
+		"\"firmware\": [{\"gtype\": \"FuCoswidFirmware\", \"version\": \"1.2.3\"}]}",
+		NULL,
+	    },
+	    {
+		"{\"gtype\": \"FuUswidFirmware\", \"hdrver\": 5, "
+		"\"source\": \"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\", "
+		"\"firmware\": [{\"gtype\": \"FuCoswidFirmware\", \"version\": \"1.2.3\"}]}",
+		"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+	    },
+	};
+	for (guint i = 0; i < G_N_ELEMENTS(map); i++) {
+		gboolean ret;
+		g_autoptr(FuFirmware) firmware1 = NULL;
+		g_autoptr(FuFirmware) firmware2 = fu_uswid_firmware_new();
+		g_autoptr(FwupdJsonObject) json_object = fwupd_json_object_new();
+		g_autoptr(GBytes) blob = NULL;
+		g_autoptr(GError) error = NULL;
+
+		/* build and write */
+		firmware1 = fu_firmware_new_from_json(map[i].json, &error);
+		g_assert_no_error(error);
+		g_assert_nonnull(firmware1);
+		blob = fu_firmware_write(firmware1, &error);
+		g_assert_no_error(error);
+		g_assert_nonnull(blob);
+
+		/* parse back, an all-zero source GUID is treated as unset */
+		ret = fu_firmware_parse_bytes(firmware2,
+					      blob,
+					      0x0,
+					      FU_FIRMWARE_PARSE_FLAG_NO_SEARCH,
+					      &error);
+		g_assert_no_error(error);
+		g_assert_true(ret);
+		fu_firmware_export(firmware2, FU_FIRMWARE_EXPORT_FLAG_NONE, json_object);
+		if (map[i].source == NULL) {
+			g_assert_false(fwupd_json_object_has_node(json_object, "source"));
+		} else {
+			const gchar *source =
+			    fwupd_json_object_get_string(json_object, "source", &error);
+			g_assert_no_error(error);
+			g_assert_cmpstr(source, ==, map[i].source);
+		}
+	}
+}
+
+static void
 fu_firmware_builder_round_trip_func(void)
 {
 	struct {
@@ -1544,6 +1599,7 @@ main(int argc, char **argv)
 	g_test_add_func("/fwupd/firmware/common", fu_firmware_common_func);
 	g_test_add_func("/fwupd/firmware/convert-version", fu_firmware_convert_version_func);
 	g_test_add_func("/fwupd/firmware/builder-round-trip", fu_firmware_builder_round_trip_func);
+	g_test_add_func("/fwupd/firmware/uswid-source", fu_firmware_uswid_source_func);
 	g_test_add_func("/fwupd/firmware/csv", fu_firmware_csv_func);
 	g_test_add_func("/fwupd/firmware/linear", fu_firmware_linear_func);
 	g_test_add_func("/fwupd/firmware/dedupe", fu_firmware_dedupe_func);

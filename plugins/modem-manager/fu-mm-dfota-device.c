@@ -82,17 +82,18 @@ fu_mm_dfota_device_upload_chunk(FuMmDfotaDevice *self, FuChunk *chk, GError **er
 	g_autoptr(GBytes) ack_bytes = NULL;
 	g_autoptr(GRegex) ack_regex = NULL;
 	g_autoptr(GBytes) chunk_bytes = NULL;
+	g_autoptr(GBytes) chunk_blob = fu_chunk_get_bytes(chk);
 	const gchar *ack_result = NULL;
 	gsize ack_size;
 	gsize chunk_size;
 	gsize acks_expected;
 
 	ack_regex = g_regex_new("^A+$", 0, 0, NULL);
-	chunk_size = g_bytes_get_size(fu_chunk_get_bytes(chk));
+	chunk_size = g_bytes_get_size(chunk_blob);
 	/* expect one byte as response for every 1024 bytes sent */
 	acks_expected = chunk_size / 1024;
 	/* pad every chunk to 2048 bytes to received correct amount of ACKs */
-	chunk_bytes = fu_bytes_pad(fu_chunk_get_bytes(chk), 0x800, 0xFF);
+	chunk_bytes = fu_bytes_pad(chunk_blob, 0x800, 0xFF);
 
 	if (!fu_udev_device_write_bytes(FU_UDEV_DEVICE(self),
 					chunk_bytes,

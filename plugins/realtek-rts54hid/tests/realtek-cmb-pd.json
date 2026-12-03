@@ -1,0 +1,18 @@
+{
+  "name": "Realtek CMB PD",
+  "interactive": false,
+  "steps": [
+    {
+      "url": "da3f005da27bc48a532130842a226a62b5354bde81f13406b4fa744f28d16d44-archiveCMBonlyV029.cab",
+      "emulation-url": "3f19349c195627cdb72a735f8400655f827e1e7f1e79bdda02e02a7faa1e79b2-rts54hidPDupdate.zip",
+      "components": [
+        {
+          "version": "0.29",
+          "guids": [
+            "af984cc4-5d75-59b0-9d42-53d00d7996fe"
+          ]
+        }
+      ]
+    }
+  ]
+}

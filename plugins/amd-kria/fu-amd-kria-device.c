@@ -87,6 +87,7 @@ fu_amd_kria_device_write_firmware(FuDevice *device,
 {
 	FuAmdKriaDevice *self = FU_AMD_KRIA_DEVICE(device);
 	FuAmdKriaDevicePrivate *priv = GET_PRIVATE(self);
+	g_autofree gchar *mount_point = NULL;
 	g_autofree gchar *cod_path = NULL;
 	g_autoptr(GBytes) fw = NULL;
 
@@ -99,11 +100,8 @@ fu_amd_kria_device_write_firmware(FuDevice *device,
 	fw = fu_firmware_get_bytes(firmware, error);
 	if (fw == NULL)
 		return FALSE;
-	cod_path = g_build_filename(fu_volume_get_mount_point(priv->esp),
-				    "EFI",
-				    "UpdateCapsule",
-				    "fwupd.cap",
-				    NULL);
+	mount_point = fu_volume_get_mount_point(priv->esp);
+	cod_path = g_build_filename(mount_point, "EFI", "UpdateCapsule", "fwupd.cap", NULL);
 	g_debug("using %s for capsule", cod_path);
 	if (!fu_path_mkdir_parent(cod_path, error))
 		return FALSE;

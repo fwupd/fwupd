@@ -994,7 +994,7 @@ fu_genesys_scaler_device_wait_flash_control_register_cb(FuDevice *dev,
 		return FALSE;
 	}
 
-	if ((status & 0x81) != helper->expected_val) {
+	if ((status & helper->check_mask) != helper->expected_val) {
 		g_set_error_literal(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INTERNAL,
@@ -1128,6 +1128,7 @@ fu_genesys_scaler_device_flash_control_sector_erase(FuGenesysScalerDevice *self,
 	FuDevice *proxy;
 	FuGenesysWaitFlashRegisterHelper helper = {
 	    .reg = 0x00, /* read status command */
+	    .check_mask = GENESYS_FLASH_STATUS_MASK_WIP_SRP,
 	    .expected_val = 0,
 	};
 	guint8 data1[] = {
@@ -1272,6 +1273,7 @@ fu_genesys_scaler_device_flash_control_page_program(FuGenesysScalerDevice *self,
 	FuDevice *proxy;
 	FuGenesysWaitFlashRegisterHelper helper = {
 	    .reg = 0x00, /* read status command */
+	    .check_mask = GENESYS_FLASH_STATUS_MASK_WIP_SRP,
 	    .expected_val = 0,
 	};
 	guint8 data1[] = {

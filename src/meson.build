@@ -17,7 +17,7 @@ if get_option('passim').allowed()
   engine_dep += passim
 endif
 
-client_dep = [glib, libcurl, libxmlb, sqlite, readline, fwupdplugin_rs_dep]
+client_dep = [glib, intl, libcurl, libxmlb, sqlite, readline, fwupdplugin_rs_dep]
 if libsystemd.found()
   systemd_src += 'fu-systemd.c'
 endif
@@ -43,7 +43,6 @@ fwupd_engine_src = [
   'fu-remote.c',
   'fu-remote-list.c',
   'fu-security-attr-common.c',
-  'fu-uefi-backend.c',
   'fu-usb-backend.c',
   'fu-client.c',
   'fu-client-list.c',
@@ -593,7 +592,6 @@ if get_option('tests')
     'remote',
     'remote-list',
     'security-attr-common',
-    'uefi-backend',
     'usb-backend',
   ]
   if bluez.allowed()
@@ -601,6 +599,9 @@ if get_option('tests')
   endif
   if jcat_crypto in ['gnutls', 'libcrypto']
     test_names += 'jcat'
+  endif
+  if host_machine.system() in ['linux', 'android']
+    test_names += 'udev-backend'
   endif
   foreach test_name : test_names
     e = executable(

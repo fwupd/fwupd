@@ -103,7 +103,7 @@ fwupd_modify_config_sections=(
 	'test'
 	'thunderbolt'
 	'uefi_capsule'
-	'uefi_db'
+	'uefi_boot'
 	'dell_kestrel'
 )
 
@@ -377,9 +377,9 @@ _fwupdmgr()
 			_filedir
 		fi
 		;;
-	device-test)
+	device-test|device-emulate)
 		#find files
-		if [[ "$args" = "2" ]]; then
+		if [[ "$args" -ge "2" ]]; then
 			_filedir
 		fi
 		;;
@@ -449,7 +449,7 @@ _fwupdmgr()
 			thunderbolt)
 				COMPREPLY+=( $(compgen -W 'DelayedActivation MinimumKernelVersion' -- "$cur") )
 				;;
-			uefi_db)
+			uefi_boot)
 				COMPREPLY+=( $(compgen -W 'UpdateWindowsCA' -- "$cur") )
 				;;
 			fwupd)

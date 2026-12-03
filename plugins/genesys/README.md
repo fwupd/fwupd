@@ -97,6 +97,7 @@ Since 2027.0
 USB Hub Switch Request value.
 
 * HP Mxfd FHD Monitors: `0xA1`
+* HP U28 4K HDR Monitor: `0xA1`
 
 Since 1.7.6.
 
@@ -105,6 +106,7 @@ Since 1.7.6.
 USB Hub Read Request value.
 
 * HP Mxfd FHD Monitors: `0xA2`
+* HP U28 4K HDR Monitor: `0xA2`
 
 Since 1.7.6.
 
@@ -113,6 +115,7 @@ Since 1.7.6.
 USB Hub Write Request value.
 
 * HP Mxfd FHD Monitors: `0xA3`
+* HP U28 4K HDR Monitor: `0xA3`
 
 Since 1.7.6.
 

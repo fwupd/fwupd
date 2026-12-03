@@ -171,3 +171,19 @@ struct FuStructPeCoffSection {
     _number_of_linenumbers: u16le,
     characteristics: u32le,
 }
+
+#[repr(u16le)]
+enum FuPeWinCertificateType {
+    X509 = 0x0001,
+    PkcsSignedData = 0x0002,
+    Reserved1 = 0x0003,
+    TsStackSigned = 0x0004,
+}
+
+#[derive(ParseStream, New, Default)]
+#[repr(C, packed)]
+struct FuStructPeWinCertificate {
+    length: u32le,
+    revision: u16le = 0x0200,
+    certificate_type: FuPeWinCertificateType = PkcsSignedData,
+}

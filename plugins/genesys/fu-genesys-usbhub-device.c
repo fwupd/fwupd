@@ -519,11 +519,12 @@ fu_genesys_usbhub_device_wait_flash_status_register_cb(FuDevice *device,
 			       helper->reg);
 		return FALSE;
 	}
-	if (status != helper->expected_val) {
-		g_set_error_literal(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_INTERNAL,
-				    "wrong value in flash status register");
+	if ((status & helper->check_mask) != helper->expected_val) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INTERNAL,
+			    "wrong value in flash status register: 0x%02x",
+			    status);
 		return FALSE;
 	}
 
@@ -557,7 +558,11 @@ fu_genesys_usbhub_device_set_isp_mode(FuGenesysUsbhubDevice *self,
 	}
 
 	if (mode == ISP_ENTER) {
-		FuGenesysWaitFlashRegisterHelper helper = {.reg = 5, .expected_val = 0};
+		FuGenesysWaitFlashRegisterHelper helper = {
+		    .reg = 5,
+		    .check_mask = GENESYS_FLASH_STATUS_MASK_WIP_BP,
+		    .expected_val = 0,
+		};
 
 		/* 150ms */
 		if (!fu_device_retry(FU_DEVICE(self),
@@ -1781,10 +1786,6 @@ fu_genesys_usbhub_device_setup(FuDevice *device, GError **error)
 			g_prefix_error_literal(error, "no hub parent: ");
 			return FALSE;
 		}
-		if (!fu_device_probe(device_parent, error)) {
-			g_prefix_error_literal(error, "failed to probe hub parent: ");
-			return FALSE;
-		}
 		fu_device_add_instance_u16(device, "PVID", fu_device_get_vid(device_parent));
 		fu_device_add_instance_u16(device, "PPID", fu_device_get_pid(device_parent));
 		if (!fu_device_build_instance_id(device,
@@ -2336,7 +2337,11 @@ fu_genesys_usbhub_device_erase_flash(FuGenesysUsbhubDevice *self,
 				     FuProgress *progress,
 				     GError **error)
 {
-	FuGenesysWaitFlashRegisterHelper helper = {.reg = 5, .expected_val = 0};
+	FuGenesysWaitFlashRegisterHelper helper = {
+	    .reg = 5,
+	    .check_mask = GENESYS_FLASH_STATUS_MASK_WIP_BP,
+	    .expected_val = 0,
+	};
 	g_autoptr(GPtrArray) chunks = NULL;
 
 	/* validate sector size */
@@ -2408,7 +2413,11 @@ fu_genesys_usbhub_device_write_flash(FuGenesysUsbhubDevice *self,
 				     FuProgress *progress,
 				     GError **error)
 {
-	FuGenesysWaitFlashRegisterHelper helper = {.reg = 5, .expected_val = 0};
+	FuGenesysWaitFlashRegisterHelper helper = {
+	    .reg = 5,
+	    .check_mask = GENESYS_FLASH_STATUS_MASK_WIP_BP,
+	    .expected_val = 0,
+	};
 	g_autoptr(GPtrArray) chunks = NULL;
 
 	chunks = fu_chunk_array_new(buf,

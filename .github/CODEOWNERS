@@ -70,6 +70,7 @@ plugins/realtek-alc408x/ @vraghav8
 plugins/realtek-mst/ @tari
 plugins/redfish/ @vraghav8 @Arno500
 plugins/rp-pico/ @mntmn
+plugins/realtek-rts54hid/ @AnyProblem
 plugins/realtek-rts54hub/ @AnyProblem
 plugins/snapd-uefi/ @BAMF0 @bboozzoo
 plugins/starlabs-coreboot/ @Sean-StarLabs
@@ -82,8 +83,7 @@ plugins/synaptics-vmm9/ @ApolloLing
 plugins/system76-launch/ @jackpot51
 plugins/telink-dfu/ @liangjiazhi-telink
 plugins/thelio-io/ @jackpot51
-plugins/uefi-db/ @hughsie
-plugins/uefi-kek/ @hughsie
+plugins/uefi-boot/ @hughsie
 plugins/uefi-mok/ @hughsie
 plugins/uefi-sbat/ @vathpela
 plugins/usi-dock/ @victor-cheng
