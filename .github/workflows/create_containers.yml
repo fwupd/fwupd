@@ -58,6 +58,7 @@ jobs:
           - { DISTRO: ubuntu, VERSION: rolling, ARCH: amd64 }
           - { DISTRO: ubuntu, VERSION: rolling, ARCH: amd64, VARIANT: android }
           - { DISTRO: ubuntu, VERSION: 26.04, ARCH: amd64, VARIANT: snap }
+          - { DISTRO: ubuntu, VERSION: 26.04, ARCH: arm64, VARIANT: snap }
     steps:
       # We don't have matrix.* available at the jobs.if stage and
       # GitHub doesn't have an option to say "skip the rest of the jobs"

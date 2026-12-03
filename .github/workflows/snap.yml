@@ -73,7 +73,7 @@ jobs:
               -v "$GITHUB_WORKSPACE:/github/workspace" \
               -v "$RUNNER_TEMP/craft-cache:/root/.cache" \
               "${CONTAINER_URI}" \
-              ./contrib/ci/ubuntu-snap-build.sh --snap-platform amd64
+              ./contrib/ci/ubuntu-snap-build.sh
           snap_name="$(find . -maxdepth 1 -type f -name '*.snap' -printf '%f\n' -quit)"
           test -n "$snap_name"
           echo "snap=$snap_name" >> "$GITHUB_OUTPUT"
@@ -142,9 +142,8 @@ jobs:
         id: result
         run: echo "passed=true" >> "$GITHUB_OUTPUT"
 
-  # the arm64 snap is cross compiled on amd64 and tested natively on arm64
   build-snap-arm64:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     outputs:
       snap_name: ${{ steps.snapcraft.outputs.snap }}
     steps:
@@ -161,7 +160,7 @@ jobs:
         uses: ./.github/actions/find-container # zizmor: ignore[self-repository]
         with:
           distro: ubuntu
-          arch: amd64
+          arch: arm64
           variant: snap
           container_lut: ${{ inputs.container_lut }}
       - name: Restore Snap build cache
@@ -189,7 +188,7 @@ jobs:
               -v "$GITHUB_WORKSPACE:/github/workspace" \
               -v "$RUNNER_TEMP/craft-cache:/root/.cache" \
               "${CONTAINER_URI}" \
-              ./contrib/ci/ubuntu-snap-build.sh --snap-platform arm64
+              ./contrib/ci/ubuntu-snap-build.sh
           snap_name="$(find . -maxdepth 1 -type f -name '*_arm64.snap' -printf '%f\n' -quit)"
           test -n "$snap_name"
           echo "snap=$snap_name" >> "$GITHUB_OUTPUT"
