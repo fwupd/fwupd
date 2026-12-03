@@ -16,6 +16,10 @@
 #include <unistd.h>
 #endif
 
+#ifdef HAVE_IOCTL_H
+#include <sys/ioctl.h>
+#endif
+
 #ifdef HAVE_READLINE
 #include <readline/history.h>
 #include <readline/readline.h>
@@ -46,6 +50,9 @@ struct _FuConsole {
 };
 
 G_DEFINE_TYPE(FuConsole, fu_console, G_TYPE_OBJECT)
+
+/* minimum width in columns to draw a box, otherwise the text is shown without borders */
+#define FU_CONSOLE_BOX_WIDTH_MIN 40
 
 gboolean
 fu_console_setup(FuConsole *self, GError **error)
@@ -395,12 +402,47 @@ fu_console_line(FuConsole *self, guint width)
 	fu_console_print_literal(self, str->str);
 }
 
+/* returns the terminal width in columns, or 0 if unknown, e.g. when not writing to a terminal */
+static guint
+fu_console_get_width(void)
+{
+#ifdef _WIN32
+	CONSOLE_SCREEN_BUFFER_INFO csbi = {0};
+	if (!GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi))
+		return 0;
+	return (guint)(csbi.srWindow.Right - csbi.srWindow.Left + 1);
+#elif defined(HAVE_IOCTL_H) && defined(TIOCGWINSZ)
+	struct winsize ws = {0};
+	if (ioctl(fileno(stdout), TIOCGWINSZ, &ws) != 0) /* nocheck:blocked */
+		return 0;
+	return ws.ws_col;
+#else
+	return 0;
+#endif
+}
+
 void
 fu_console_box(FuConsole *self, const gchar *title, const gchar *body, guint width)
 {
+	guint width_console = fu_console_get_width();
+
 	/* nothing to do */
 	if (title == NULL && body == NULL)
 		return;
+
+	/* do not draw borders wider than the terminal */
+	if (width_console > 0)
+		width = MIN(width, width_console);
+
+	/* too narrow for a box, so just show the text */
+	if (width < FU_CONSOLE_BOX_WIDTH_MIN) {
+		fu_console_reset_line(self);
+		if (title != NULL)
+			fu_console_print_literal(self, title);
+		if (body != NULL)
+			fu_console_print_literal(self, body);
+		return;
+	}
 
 	/* header */
 	fu_console_reset_line(self);

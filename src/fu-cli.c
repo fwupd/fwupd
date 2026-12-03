@@ -1329,7 +1329,8 @@ fu_cli_display_current_message(FuCli *self)
 		const gchar *device_name =
 		    priv->current_device != NULL ? fu_device_get_name(priv->current_device) : NULL;
 		g_autofree gchar *message = fu_cli_request_get_message(request, device_name);
-		fu_console_print_literal(priv->console, message);
+		/* TRANSLATORS: title: the user needs to do something, e.g. remove the device */
+		fu_console_box(priv->console, _("Action Required"), message, 80);
 	}
 }
 
