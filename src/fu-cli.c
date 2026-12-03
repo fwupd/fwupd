@@ -7615,6 +7615,7 @@ fu_cli_init(FuCli *self)
 	/* connect to the daemon */
 	priv->client = fwupd_client_new();
 	priv->main_ctx = g_main_context_new();
+	g_main_context_acquire(priv->main_ctx);
 	fwupd_client_set_main_context(priv->client, priv->main_ctx);
 	g_signal_connect(FWUPD_CLIENT(priv->client),
 			 "notify::percentage",
@@ -7673,6 +7674,7 @@ fu_cli_finalize(GObject *obj)
 	}
 	g_ptr_array_unref(priv->post_requests);
 	g_main_loop_unref(priv->loop);
+	g_main_context_release(priv->main_ctx);
 	g_main_context_unref(priv->main_ctx);
 	g_object_unref(priv->cancellable);
 	g_ptr_array_unref(priv->filter_protocols_include);
