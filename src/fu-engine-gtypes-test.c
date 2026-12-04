@@ -319,9 +319,14 @@ fu_engine_gtypes_func(void)
 	/* run the composite-prepare action */
 	for (guint i = 0; i < plugins->len; i++) {
 		FuPlugin *plugin = g_ptr_array_index(plugins, i);
-		g_autoptr(FuDevice) device_nop = fu_device_new(ctx);
+		g_autoptr(FuDevice) device_nop = NULL;
 		g_autoptr(GError) error_local = NULL;
 		g_autoptr(GPtrArray) devices = g_ptr_array_new();
+
+		/* do not inhibit the real system using logind */
+		if (g_strcmp0(fu_plugin_get_name(plugin), "logind") == 0)
+			continue;
+		device_nop = fu_device_new(ctx);
 		g_ptr_array_add(devices, device_nop);
 		if (!fu_plugin_runner_composite_prepare(plugin, devices, &error_local))
 			g_debug("ignoring: %s", error_local->message);
@@ -330,9 +335,14 @@ fu_engine_gtypes_func(void)
 	/* run the composite-cleanup action */
 	for (guint i = 0; i < plugins->len; i++) {
 		FuPlugin *plugin = g_ptr_array_index(plugins, i);
-		g_autoptr(FuDevice) device_nop = fu_device_new(ctx);
+		g_autoptr(FuDevice) device_nop = NULL;
 		g_autoptr(GError) error_local = NULL;
 		g_autoptr(GPtrArray) devices = g_ptr_array_new();
+
+		/* logind was not inhibited */
+		if (g_strcmp0(fu_plugin_get_name(plugin), "logind") == 0)
+			continue;
+		device_nop = fu_device_new(ctx);
 		g_ptr_array_add(devices, device_nop);
 		if (!fu_plugin_runner_composite_cleanup(plugin,
 							devices,
