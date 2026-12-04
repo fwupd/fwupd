@@ -62,6 +62,31 @@ USB Hub has a MStar Semiconductor Scaler attached via I²C.
 
 Since 1.7.6.
 
+### `Flags=has-mstar-mst9u-scaler`
+
+USB Hub has a MStar Semiconductor MST9U Scaler attached via I²C.
+
+The MST9U keeps two 2 MiB banks, each starting with a copy of sBoot, which boots the bank with the
+higher version. The update writes the older bank, or the second one when both are the same, from
+0x20000 to the end of the 4 KiB sector holding the last byte of the image, like HP's updater; it
+never touches sBoot (the first 0x20000) or anything from 0x1F0000 of the bank onwards. The sector
+holding the bank info at 0x20000 is erased first and written last, and every sector is programmed
+from its last page to its first, with the rest of the sector read back before its first page, so an
+interrupted update leaves that bank without a version and the next attempt writes it again. The new
+image only runs, and the panel revision only changes, after the monitor is power-cycled, so the
+update asks for that and skips the version check. Until then the update refuses to run again, because it
+would target the bank that is still running. The running bank is the one whose revision matches
+the panel revision over DDC/CI. When both banks hold that revision, they are read back and compared:
+if the images match, either may be read or rewritten; if they differ, the running bank cannot be
+told apart, and both the read and the update refuse. The version
+is the panel revision read over DDC/CI, e.g. `IIM251`. Old firmware does not answer the public-key
+request, so the key is read from the image in the active bank before writing.
+
+The firmware is the HP image as shipped, which ends with the signature, the public-key and an
+`MTK_RSA_HEADER`, the last two XORed with `mstar`.
+
+Since 2027.0
+
 ### `Flags=has-public-key`
 
 Device has a public-key appended to firmware.
@@ -138,6 +163,7 @@ Since 1.7.6.
 Scaler GPIO Output Register value.
 
 * MStar Semiconductor TSUM G: `0x0426`
+* MStar Semiconductor MST9U (HP U28): `0x0426`
 
 Since 1.7.6.
 
@@ -146,6 +172,7 @@ Since 1.7.6.
 Scaler GPIO Enable Register value.
 
 * MStar Semiconductor TSUM G: `0x0428`
+* MStar Semiconductor MST9U (HP U28): `0x0428`
 
 Since 1.7.6.
 
@@ -154,6 +181,7 @@ Since 1.7.6.
 Scaler GPIO value.
 
 * MStar Semiconductor TSUM G: `0x01`
+* MStar Semiconductor MST9U (HP U28): `0x01`
 
 Since 1.7.6.
 
@@ -163,6 +191,7 @@ CFI Flash Id.
 
 * HP M24fd USB-C Monitor: `0xC22016`
 * HP M27fd USB-C Monitor: `0xC84016`
+* HP U28 4K HDR Monitor: `0xEF4018`
 
 Since 1.8.2.
 

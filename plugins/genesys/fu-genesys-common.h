@@ -21,6 +21,7 @@ typedef struct {
 } FuGenesysWaitFlashRegisterHelper;
 
 /* status register 1: WIP and BP0-BP3; QE and SRWD do not stop an erase or a program */
+#define GENESYS_FLASH_STATUS_MASK_WIP	  0x01
 #define GENESYS_FLASH_STATUS_MASK_WIP_BP  0x3D
 #define GENESYS_FLASH_STATUS_MASK_WIP_SRP 0x81
 

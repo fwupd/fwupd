@@ -44,12 +44,20 @@ GenesysUsbhubWriteRequest = 0xA3
 
 [USB\VID_03F0&PID_0610&PUBKEY_C3738312-516F-59CE-84D8-83DB9F1A451F]
 Name = HP U28 4K HDR Monitor USB-C Hub
-Flags = dual-image,has-public-key
+Flags = dual-image,has-public-key,has-mstar-mst9u-scaler
 GenesysUsbhubSwitchRequest = 0xA1
 GenesysUsbhubReadRequest = 0xA2
 GenesysUsbhubWriteRequest = 0xA3
 
 # scaler
+[GENESYS_SCALER\MSTAR_MST9U&PANELTYPE_IIM]
+Name = HP U28 4K HDR Monitor
+Flags = pause-r2-cpu
+GenesysScalerGpioOutputRegister = 0x0426
+GenesysScalerGpioEnableRegister = 0x0428
+GenesysScalerGpioValue = 0x01
+GenesysScalerCfiFlashId = 0xEF4018
+
 [GENESYS_SCALER\MSTAR_TSUM_G&PUBKEY_B335BDCE-7073-5D0E-9BD3-9B69C1A6899F&PANELREV_RIM101]
 Name = HP M24fd USB-C Monitor
 Flags = use-i2c-ch0

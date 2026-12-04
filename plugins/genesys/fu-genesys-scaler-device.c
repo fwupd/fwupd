@@ -9,6 +9,7 @@
 #include "fu-genesys-common.h"
 #include "fu-genesys-scaler-device.h"
 #include "fu-genesys-scaler-firmware.h"
+#include "fu-genesys-struct.h"
 #include "fu-genesys-usbhub-device.h"
 
 /*
@@ -24,6 +25,9 @@
 #define GENESYS_SCALER_MSTAR_DATA_IN  0x7f
 
 #define GENESYS_SCALER_CMD_DDCCI_FIRMWARE_PACKET_VERSION 0x06
+
+#define GENESYS_SCALER_SPI_CMD_READ_ID 0x9F
+#define GENESYS_SCALER_SPI_READ_ID_SZ  3
 
 #define GENESYS_SCALER_CMD_DATA_WRITE 0x10
 #define GENESYS_SCALER_CMD_DATA_READ  0x11
@@ -48,8 +52,7 @@ typedef struct {
 	guint8 minor;
 } FuGenesysScalerFirmwarePacketVersion;
 
-struct _FuGenesysScalerDevice {
-	FuDevice parent_instance;
+typedef struct {
 	guint8 level;
 	FuGenesysPublicKey public_key;
 	guint32 cfi_flash_id;
@@ -61,13 +64,16 @@ struct _FuGenesysScalerDevice {
 	guint16 gpio_out_reg;
 	guint16 gpio_en_reg;
 	guint8 gpio_val;
-};
+} FuGenesysScalerDevicePrivate;
 
-G_DEFINE_TYPE(FuGenesysScalerDevice, fu_genesys_scaler_device, FU_TYPE_DEVICE)
+G_DEFINE_TYPE_WITH_PRIVATE(FuGenesysScalerDevice, fu_genesys_scaler_device, FU_TYPE_DEVICE)
+
+#define GET_PRIVATE(o) (fu_genesys_scaler_device_get_instance_private(o))
 
 static gboolean
 fu_genesys_scaler_device_enter_serial_debug_mode(FuGenesysScalerDevice *self, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	/* nocheck:magic */
 	guint8 data[] = {0x53, 0x45, 0x52, 0x44, 0x42};
@@ -79,7 +85,7 @@ fu_genesys_scaler_device_enter_serial_debug_mode(FuGenesysScalerDevice *self, GE
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0001,	  /* value */
 					    0x0000,	  /* idx */
 					    data,	  /* data */
@@ -100,6 +106,7 @@ fu_genesys_scaler_device_enter_serial_debug_mode(FuGenesysScalerDevice *self, GE
 static gboolean
 fu_genesys_scaler_device_exit_serial_debug_mode(FuGenesysScalerDevice *self, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data[] = {0x45};
 
@@ -110,7 +117,7 @@ fu_genesys_scaler_device_exit_serial_debug_mode(FuGenesysScalerDevice *self, GEr
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0001,	  /* value */
 					    0x0000,	  /* idx */
 					    data,	  /* data */
@@ -129,6 +136,7 @@ fu_genesys_scaler_device_exit_serial_debug_mode(FuGenesysScalerDevice *self, GEr
 static gboolean
 fu_genesys_scaler_device_enter_single_step_mode(FuGenesysScalerDevice *self, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data1[] = {0x10, 0xc0, 0xc1, 0x53};
 	guint8 data2[] = {0x10, 0x1f, 0xc1, 0x53};
@@ -140,7 +148,7 @@ fu_genesys_scaler_device_enter_single_step_mode(FuGenesysScalerDevice *self, GEr
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0001,	   /* value */
 					    0x0000,	   /* idx */
 					    data1,	   /* data */
@@ -156,7 +164,7 @@ fu_genesys_scaler_device_enter_single_step_mode(FuGenesysScalerDevice *self, GEr
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0001,	   /* value */
 					    0x0000,	   /* idx */
 					    data2,	   /* data */
@@ -175,6 +183,7 @@ fu_genesys_scaler_device_enter_single_step_mode(FuGenesysScalerDevice *self, GEr
 static gboolean
 fu_genesys_scaler_device_exit_single_step_mode(FuGenesysScalerDevice *self, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data[] = {0x10, 0xc0, 0xc1, 0xff};
 
@@ -185,7 +194,7 @@ fu_genesys_scaler_device_exit_single_step_mode(FuGenesysScalerDevice *self, GErr
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0001,	  /* value */
 					    0x0000,	  /* idx */
 					    data,	  /* data */
@@ -204,6 +213,7 @@ fu_genesys_scaler_device_exit_single_step_mode(FuGenesysScalerDevice *self, GErr
 static gboolean
 fu_genesys_scaler_device_enter_debug_mode(FuGenesysScalerDevice *self, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data[] = {0x10, 0x00, 0x00, 0x00};
 
@@ -214,7 +224,7 @@ fu_genesys_scaler_device_enter_debug_mode(FuGenesysScalerDevice *self, GError **
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0001,	  /* value */
 					    0x0000,	  /* idx */
 					    data,	  /* data */
@@ -233,6 +243,7 @@ fu_genesys_scaler_device_enter_debug_mode(FuGenesysScalerDevice *self, GError **
 static gboolean
 fu_genesys_scaler_device_mst_i2c_bus_ctrl(FuGenesysScalerDevice *self, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data[] = {0x35, 0x71};
 
@@ -244,7 +255,7 @@ fu_genesys_scaler_device_mst_i2c_bus_ctrl(FuGenesysScalerDevice *self, GError **
 						    FU_USB_DIRECTION_HOST_TO_DEVICE,
 						    FU_USB_REQUEST_TYPE_VENDOR,
 						    FU_USB_RECIPIENT_DEVICE,
-						    self->vc.req_write,
+						    priv->vc.req_write,
 						    0x0001,	     /* value */
 						    0x0000,	     /* idx */
 						    &data[i],	     /* data */
@@ -264,6 +275,7 @@ fu_genesys_scaler_device_mst_i2c_bus_ctrl(FuGenesysScalerDevice *self, GError **
 static gboolean
 fu_genesys_scaler_device_mst_i2c_bus_switch_to_ch0(FuGenesysScalerDevice *self, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	/* nocheck:magic */
 	guint8 data[] = {0x80, 0x82, 0x84, 0x51, 0x7f, 0x37, 0x61};
@@ -276,7 +288,7 @@ fu_genesys_scaler_device_mst_i2c_bus_switch_to_ch0(FuGenesysScalerDevice *self, 
 						    FU_USB_DIRECTION_HOST_TO_DEVICE,
 						    FU_USB_REQUEST_TYPE_VENDOR,
 						    FU_USB_RECIPIENT_DEVICE,
-						    self->vc.req_write,
+						    priv->vc.req_write,
 						    0x0001,	     /* value */
 						    0x0000,	     /* idx */
 						    &data[i],	     /* data */
@@ -296,6 +308,7 @@ fu_genesys_scaler_device_mst_i2c_bus_switch_to_ch0(FuGenesysScalerDevice *self, 
 static gboolean
 fu_genesys_scaler_device_mst_i2c_bus_switch_to_ch4(FuGenesysScalerDevice *self, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	/* nocheck:magic */
 	guint8 data[] = {0x80, 0x82, 0x85, 0x53, 0x7f};
@@ -308,7 +321,7 @@ fu_genesys_scaler_device_mst_i2c_bus_switch_to_ch4(FuGenesysScalerDevice *self, 
 						    FU_USB_DIRECTION_HOST_TO_DEVICE,
 						    FU_USB_REQUEST_TYPE_VENDOR,
 						    FU_USB_RECIPIENT_DEVICE,
-						    self->vc.req_write,
+						    priv->vc.req_write,
 						    0x0001,	     /* value */
 						    0x0000,	     /* idx */
 						    &data[i],	     /* data */
@@ -328,6 +341,7 @@ fu_genesys_scaler_device_mst_i2c_bus_switch_to_ch4(FuGenesysScalerDevice *self, 
 static gboolean
 fu_genesys_scaler_device_disable_wp(FuGenesysScalerDevice *self, gboolean disable, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data_out[] = {0x10,
 			     0x00 /* gpio_out_reg_h */,
@@ -340,8 +354,8 @@ fu_genesys_scaler_device_disable_wp(FuGenesysScalerDevice *self, gboolean disabl
 
 	/* disable write protect [output] */
 
-	data_out[1] = (self->gpio_out_reg & 0xff00) >> 8;
-	data_out[2] = self->gpio_out_reg & 0x00ff;
+	data_out[1] = (priv->gpio_out_reg & 0xff00) >> 8;
+	data_out[2] = priv->gpio_out_reg & 0x00ff;
 
 	/* read gpio-out register */
 	proxy = fu_device_get_proxy(FU_DEVICE(self), error);
@@ -351,7 +365,7 @@ fu_genesys_scaler_device_disable_wp(FuGenesysScalerDevice *self, gboolean disabl
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0003,		  /* value */
 					    0x0000,		  /* idx */
 					    data_out,		  /* data */
@@ -370,7 +384,7 @@ fu_genesys_scaler_device_disable_wp(FuGenesysScalerDevice *self, gboolean disabl
 					    FU_USB_DIRECTION_DEVICE_TO_HOST,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_read,
+					    priv->vc.req_read,
 					    0x0003,		 /* value */
 					    0x0000,		 /* idx */
 					    &data_out[3],	 /* data */
@@ -396,16 +410,16 @@ fu_genesys_scaler_device_disable_wp(FuGenesysScalerDevice *self, gboolean disabl
 	}
 
 	if (disable)
-		data_out[3] |= self->gpio_val; /* pull high */
+		data_out[3] |= priv->gpio_val; /* pull high */
 	else
-		data_out[3] &= ~self->gpio_val; /* pull low */
+		data_out[3] &= ~priv->gpio_val; /* pull low */
 
 	/* write gpio-out register */
 	if (!fu_usb_device_control_transfer(FU_USB_DEVICE(proxy),
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0001,	      /* value */
 					    0x0000,	      /* idx */
 					    data_out,	      /* data */
@@ -423,15 +437,15 @@ fu_genesys_scaler_device_disable_wp(FuGenesysScalerDevice *self, gboolean disabl
 
 	/* disable write protect [enable] */
 
-	data_en[1] = (self->gpio_en_reg & 0xff00) >> 8;
-	data_en[2] = self->gpio_en_reg & 0x00ff;
+	data_en[1] = (priv->gpio_en_reg & 0xff00) >> 8;
+	data_en[2] = priv->gpio_en_reg & 0x00ff;
 
 	/* read gpio-enable register */
 	if (!fu_usb_device_control_transfer(FU_USB_DEVICE(proxy),
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0003,		 /* value */
 					    0x0000,		 /* idx */
 					    data_en,		 /* data */
@@ -450,7 +464,7 @@ fu_genesys_scaler_device_disable_wp(FuGenesysScalerDevice *self, gboolean disabl
 					    FU_USB_DIRECTION_DEVICE_TO_HOST,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_read,
+					    priv->vc.req_read,
 					    0x0003,		/* value */
 					    0x0000,		/* idx */
 					    &data_en[3],	/* data */
@@ -475,14 +489,14 @@ fu_genesys_scaler_device_disable_wp(FuGenesysScalerDevice *self, gboolean disabl
 		return FALSE;
 	}
 
-	data_en[3] &= ~self->gpio_val;
+	data_en[3] &= ~priv->gpio_val;
 
 	/* write gpio-enable register */
 	if (!fu_usb_device_control_transfer(FU_USB_DEVICE(proxy),
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0001,	     /* value */
 					    0x0000,	     /* idx */
 					    data_en,	     /* data */
@@ -505,6 +519,7 @@ fu_genesys_scaler_device_disable_wp(FuGenesysScalerDevice *self, gboolean disabl
 static gboolean
 fu_genesys_scaler_device_pause_r2_cpu(FuGenesysScalerDevice *self, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data[] = {0x10, 0x00, 0x10, 0x0F, 0xD7, 0x00};
 
@@ -521,7 +536,7 @@ fu_genesys_scaler_device_pause_r2_cpu(FuGenesysScalerDevice *self, GError **erro
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0003,	      /* value */
 					    0x0000,	      /* idx */
 					    data,	      /* data */
@@ -543,7 +558,7 @@ fu_genesys_scaler_device_pause_r2_cpu(FuGenesysScalerDevice *self, GError **erro
 					    FU_USB_DIRECTION_DEVICE_TO_HOST,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_read,
+					    priv->vc.req_read,
 					    0x0003,	     /* value */
 					    0x0000,	     /* idx */
 					    &data[5],	     /* data */
@@ -579,7 +594,7 @@ fu_genesys_scaler_device_pause_r2_cpu(FuGenesysScalerDevice *self, GError **erro
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0003,	  /* value */
 					    0x0000,	  /* idx */
 					    data,	  /* data */
@@ -607,6 +622,7 @@ static gboolean
 fu_genesys_scaler_device_set_isp_mode_cb(FuDevice *device, gpointer user_data, GError **error)
 {
 	FuGenesysScalerDevice *self = FU_GENESYS_SCALER_DEVICE(device);
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data[] = {0x4d, 0x53, 0x54, 0x41, 0x52};
 
@@ -617,7 +633,7 @@ fu_genesys_scaler_device_set_isp_mode_cb(FuDevice *device, gpointer user_data, G
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0000,	  /* value */
 					    0x0000,	  /* idx */
 					    data,	  /* data */
@@ -660,6 +676,7 @@ fu_genesys_scaler_device_enter_isp_mode(FuGenesysScalerDevice *self, GError **er
 static gboolean
 fu_genesys_scaler_device_exit_isp_mode(FuGenesysScalerDevice *self, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data[] = {0x24};
 
@@ -670,7 +687,7 @@ fu_genesys_scaler_device_exit_isp_mode(FuGenesysScalerDevice *self, GError **err
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0000,	  /* value */
 					    0x0000,	  /* idx */
 					    data,	  /* data */
@@ -712,8 +729,12 @@ fu_genesys_scaler_device_detach(FuDevice *device, FuProgress *progress, GError *
 	if (!fu_genesys_scaler_device_mst_i2c_bus_ctrl(self, error))
 		return FALSE;
 
-	if (!fu_genesys_scaler_device_disable_wp(self, TRUE, error))
-		return FALSE;
+	/* the MST9U only needs this to write the status register, which an update does not */
+	if (!fu_device_has_private_flag(FU_DEVICE(self),
+					FU_GENESYS_SCALER_DEVICE_FLAG_KEEP_FLASH_PROTECTION)) {
+		if (!fu_genesys_scaler_device_disable_wp(self, TRUE, error))
+			return FALSE;
+	}
 
 	if (fu_device_has_private_flag(device, FU_SCALER_FLAG_PAUSE_R2_CPU)) {
 		if (!fu_genesys_scaler_device_mst_i2c_bus_switch_to_ch4(self, error))
@@ -855,7 +876,7 @@ fu_genesys_scaler_device_get_public_key(FuGenesysScalerDevice *self,
 	return TRUE;
 }
 
-static gboolean
+gboolean
 fu_genesys_scaler_device_read_flash(FuGenesysScalerDevice *self,
 				    guint addr,
 				    guint8 *buf,
@@ -863,6 +884,7 @@ fu_genesys_scaler_device_read_flash(FuGenesysScalerDevice *self,
 				    FuProgress *progress,
 				    GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data1[] = {
 	    GENESYS_SCALER_CMD_DATA_WRITE,
@@ -877,9 +899,10 @@ fu_genesys_scaler_device_read_flash(FuGenesysScalerDevice *self,
 	guint8 data3[] = {
 	    GENESYS_SCALER_CMD_DATA_END,
 	};
+	gsize actual_length = 0;
 	g_autoptr(GPtrArray) chunks = NULL;
 
-	if (!fu_cfi_device_get_cmd(self->cfi_device, FU_CFI_DEVICE_CMD_READ_DATA, &data1[1], error))
+	if (!fu_cfi_device_get_cmd(priv->cfi_device, FU_CFI_DEVICE_CMD_READ_DATA, &data1[1], error))
 		return FALSE;
 
 	proxy = fu_device_get_proxy(FU_DEVICE(self), error);
@@ -889,7 +912,7 @@ fu_genesys_scaler_device_read_flash(FuGenesysScalerDevice *self,
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0000,	   /* value */
 					    0x0000,	   /* idx */
 					    data1,	   /* data */
@@ -905,7 +928,7 @@ fu_genesys_scaler_device_read_flash(FuGenesysScalerDevice *self,
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0000,	   /* value */
 					    0x0000,	   /* idx */
 					    data2,	   /* data */
@@ -917,7 +940,7 @@ fu_genesys_scaler_device_read_flash(FuGenesysScalerDevice *self,
 		return FALSE;
 	}
 
-	chunks = fu_chunk_array_mutable_new(buf, bufsz, addr, 0, self->transfer_size, error);
+	chunks = fu_chunk_array_mutable_new(buf, bufsz, addr, 0, priv->transfer_size, error);
 	if (chunks == NULL)
 		return FALSE;
 	fu_progress_set_id(progress, G_STRLOC);
@@ -929,17 +952,27 @@ fu_genesys_scaler_device_read_flash(FuGenesysScalerDevice *self,
 						    FU_USB_DIRECTION_DEVICE_TO_HOST,
 						    FU_USB_REQUEST_TYPE_VENDOR,
 						    FU_USB_RECIPIENT_DEVICE,
-						    self->vc.req_read,
+						    priv->vc.req_read,
 						    0x0000,			/* value */
 						    0x0000,			/* idx */
 						    fu_chunk_get_data_out(chk), /* data */
 						    fu_chunk_get_data_sz(chk),	/* data length */
-						    NULL,			/* actual length */
+						    &actual_length,
 						    GENESYS_SCALER_USB_TIMEOUT,
 						    error)) {
 			g_prefix_error(error,
 				       "error reading flash at 0x%06x: ",
 				       (guint)fu_chunk_get_address(chk));
+			return FALSE;
+		}
+		if (actual_length != fu_chunk_get_data_sz(chk)) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_READ,
+				    "short read of flash at 0x%06x, got 0x%x of 0x%x bytes",
+				    (guint)fu_chunk_get_address(chk),
+				    (guint)actual_length,
+				    (guint)fu_chunk_get_data_sz(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);
@@ -949,7 +982,7 @@ fu_genesys_scaler_device_read_flash(FuGenesysScalerDevice *self,
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0000,	   /* value */
 					    0x0000,	   /* idx */
 					    data3,	   /* data */
@@ -971,6 +1004,7 @@ fu_genesys_scaler_device_wait_flash_control_register_cb(FuDevice *dev,
 							GError **error)
 {
 	FuGenesysScalerDevice *self = FU_GENESYS_SCALER_DEVICE(dev);
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	FuGenesysWaitFlashRegisterHelper *helper = user_data;
 	guint8 status = 0;
@@ -982,7 +1016,7 @@ fu_genesys_scaler_device_wait_flash_control_register_cb(FuDevice *dev,
 					    FU_USB_DIRECTION_DEVICE_TO_HOST,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_read,
+					    priv->vc.req_read,
 					    helper->reg << 8 | 0x04, /* value */
 					    0x0000,		     /* idx */
 					    &status,		     /* data */
@@ -1009,6 +1043,7 @@ fu_genesys_scaler_device_wait_flash_control_register_cb(FuDevice *dev,
 static gboolean
 fu_genesys_scaler_device_flash_control_write_enable(FuGenesysScalerDevice *self, GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data1[] = {
 	    GENESYS_SCALER_CMD_DATA_WRITE,
@@ -1018,7 +1053,7 @@ fu_genesys_scaler_device_flash_control_write_enable(FuGenesysScalerDevice *self,
 	    GENESYS_SCALER_CMD_DATA_END,
 	};
 
-	if (!fu_cfi_device_get_cmd(self->cfi_device, FU_CFI_DEVICE_CMD_WRITE_EN, &data1[1], error))
+	if (!fu_cfi_device_get_cmd(priv->cfi_device, FU_CFI_DEVICE_CMD_WRITE_EN, &data1[1], error))
 		return FALSE;
 
 	proxy = fu_device_get_proxy(FU_DEVICE(self), error);
@@ -1028,7 +1063,7 @@ fu_genesys_scaler_device_flash_control_write_enable(FuGenesysScalerDevice *self,
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0000,	   /* value */
 					    0x0000,	   /* idx */
 					    data1,	   /* data */
@@ -1044,7 +1079,7 @@ fu_genesys_scaler_device_flash_control_write_enable(FuGenesysScalerDevice *self,
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0000,	   /* value */
 					    0x0000,	   /* idx */
 					    data2,	   /* data */
@@ -1065,6 +1100,7 @@ fu_genesys_scaler_device_flash_control_write_status(FuGenesysScalerDevice *self,
 						    guint8 status,
 						    GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	guint8 data1[] = {
 	    GENESYS_SCALER_CMD_DATA_WRITE,
@@ -1075,7 +1111,7 @@ fu_genesys_scaler_device_flash_control_write_status(FuGenesysScalerDevice *self,
 	    GENESYS_SCALER_CMD_DATA_END,
 	};
 
-	if (!fu_cfi_device_get_cmd(self->cfi_device,
+	if (!fu_cfi_device_get_cmd(priv->cfi_device,
 				   FU_CFI_DEVICE_CMD_WRITE_STATUS,
 				   &data1[1],
 				   error))
@@ -1088,7 +1124,7 @@ fu_genesys_scaler_device_flash_control_write_status(FuGenesysScalerDevice *self,
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0000,	   /* value */
 					    0x0000,	   /* idx */
 					    data1,	   /* data */
@@ -1104,7 +1140,7 @@ fu_genesys_scaler_device_flash_control_write_status(FuGenesysScalerDevice *self,
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0000,	   /* value */
 					    0x0000,	   /* idx */
 					    data2,	   /* data */
@@ -1120,15 +1156,21 @@ fu_genesys_scaler_device_flash_control_write_status(FuGenesysScalerDevice *self,
 	return TRUE;
 }
 
-static gboolean
+gboolean
 fu_genesys_scaler_device_flash_control_sector_erase(FuGenesysScalerDevice *self,
 						    guint addr,
 						    GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	FuGenesysWaitFlashRegisterHelper helper = {
 	    .reg = 0x00, /* read status command */
-	    .check_mask = GENESYS_FLASH_STATUS_MASK_WIP_SRP,
+	    /* the MST9U keeps SRP and the block-protect bits, so only WIP says anything */
+	    .check_mask =
+		fu_device_has_private_flag(FU_DEVICE(self),
+					   FU_GENESYS_SCALER_DEVICE_FLAG_KEEP_FLASH_PROTECTION)
+		    ? GENESYS_FLASH_STATUS_MASK_WIP
+		    : GENESYS_FLASH_STATUS_MASK_WIP_SRP,
 	    .expected_val = 0,
 	};
 	guint8 data1[] = {
@@ -1142,13 +1184,13 @@ fu_genesys_scaler_device_flash_control_sector_erase(FuGenesysScalerDevice *self,
 	    GENESYS_SCALER_CMD_DATA_END,
 	};
 
-	if (!fu_cfi_device_get_cmd(self->cfi_device,
+	if (!fu_cfi_device_get_cmd(priv->cfi_device,
 				   FU_CFI_DEVICE_CMD_READ_STATUS,
 				   &helper.reg,
 				   error))
 		return FALSE;
 
-	if (!fu_cfi_device_get_cmd(self->cfi_device,
+	if (!fu_cfi_device_get_cmd(priv->cfi_device,
 				   FU_CFI_DEVICE_CMD_SECTOR_ERASE,
 				   &data1[1],
 				   error))
@@ -1157,7 +1199,10 @@ fu_genesys_scaler_device_flash_control_sector_erase(FuGenesysScalerDevice *self,
 	if (!fu_genesys_scaler_device_flash_control_write_enable(self, error))
 		return FALSE;
 
-	if (!fu_genesys_scaler_device_flash_control_write_status(self, 0x00, error))
+	/* the MST9U write path never clears the protection; a blank check catches ignored erases */
+	if (!fu_device_has_private_flag(FU_DEVICE(self),
+					FU_GENESYS_SCALER_DEVICE_FLAG_KEEP_FLASH_PROTECTION) &&
+	    !fu_genesys_scaler_device_flash_control_write_status(self, 0x00, error))
 		return FALSE;
 
 	/* 5s */
@@ -1182,7 +1227,7 @@ fu_genesys_scaler_device_flash_control_sector_erase(FuGenesysScalerDevice *self,
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0000,	   /* value */
 					    0x0000,	   /* idx */
 					    data1,	   /* data */
@@ -1200,7 +1245,7 @@ fu_genesys_scaler_device_flash_control_sector_erase(FuGenesysScalerDevice *self,
 					    FU_USB_DIRECTION_HOST_TO_DEVICE,
 					    FU_USB_REQUEST_TYPE_VENDOR,
 					    FU_USB_RECIPIENT_DEVICE,
-					    self->vc.req_write,
+					    priv->vc.req_write,
 					    0x0000,	   /* value */
 					    0x0000,	   /* idx */
 					    data2,	   /* data */
@@ -1237,9 +1282,10 @@ fu_genesys_scaler_device_erase_flash(FuGenesysScalerDevice *self,
 				     FuProgress *progress,
 				     GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	g_autoptr(GPtrArray) chunks = NULL;
 
-	chunks = fu_chunk_array_new(NULL, bufsz, addr, 0, self->sector_size, error);
+	chunks = fu_chunk_array_new(NULL, bufsz, addr, 0, priv->sector_size, error);
 	if (chunks == NULL)
 		return FALSE;
 	fu_progress_set_id(progress, G_STRLOC);
@@ -1262,7 +1308,7 @@ fu_genesys_scaler_device_erase_flash(FuGenesysScalerDevice *self,
 	return TRUE;
 }
 
-static gboolean
+gboolean
 fu_genesys_scaler_device_flash_control_page_program(FuGenesysScalerDevice *self,
 						    guint addr,
 						    const guint8 *buf,
@@ -1270,10 +1316,16 @@ fu_genesys_scaler_device_flash_control_page_program(FuGenesysScalerDevice *self,
 						    FuProgress *progress,
 						    GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuDevice *proxy;
 	FuGenesysWaitFlashRegisterHelper helper = {
 	    .reg = 0x00, /* read status command */
-	    .check_mask = GENESYS_FLASH_STATUS_MASK_WIP_SRP,
+	    /* the MST9U keeps SRP and the block-protect bits, so only WIP says anything */
+	    .check_mask =
+		fu_device_has_private_flag(FU_DEVICE(self),
+					   FU_GENESYS_SCALER_DEVICE_FLAG_KEEP_FLASH_PROTECTION)
+		    ? GENESYS_FLASH_STATUS_MASK_WIP
+		    : GENESYS_FLASH_STATUS_MASK_WIP_SRP,
 	    .expected_val = 0,
 	};
 	guint8 data1[] = {
@@ -1287,13 +1339,13 @@ fu_genesys_scaler_device_flash_control_page_program(FuGenesysScalerDevice *self,
 	g_autoptr(GPtrArray) chunks = NULL;
 	g_autofree guint8 *data = NULL;
 
-	if (!fu_cfi_device_get_cmd(self->cfi_device,
+	if (!fu_cfi_device_get_cmd(priv->cfi_device,
 				   FU_CFI_DEVICE_CMD_READ_STATUS,
 				   &helper.reg,
 				   error))
 		return FALSE;
 
-	if (!fu_cfi_device_get_cmd(self->cfi_device, FU_CFI_DEVICE_CMD_PAGE_PROG, &data1[1], error))
+	if (!fu_cfi_device_get_cmd(priv->cfi_device, FU_CFI_DEVICE_CMD_PAGE_PROG, &data1[1], error))
 		return FALSE;
 
 	datasz = sizeof(data1) + bufsz;
@@ -1325,7 +1377,7 @@ fu_genesys_scaler_device_flash_control_page_program(FuGenesysScalerDevice *self,
 					    datasz,
 					    addr + sizeof(data1),
 					    0,
-					    self->transfer_size,
+					    priv->transfer_size,
 					    error);
 	if (chunks == NULL)
 		return FALSE;
@@ -1342,7 +1394,7 @@ fu_genesys_scaler_device_flash_control_page_program(FuGenesysScalerDevice *self,
 						    FU_USB_DIRECTION_HOST_TO_DEVICE,
 						    FU_USB_REQUEST_TYPE_VENDOR,
 						    FU_USB_RECIPIENT_DEVICE,
-						    self->vc.req_write,
+						    priv->vc.req_write,
 						    index,			/* value */
 						    0x0000,			/* idx */
 						    fu_chunk_get_data_out(chk), /* data */
@@ -1382,9 +1434,10 @@ fu_genesys_scaler_device_write_sector(FuGenesysScalerDevice *self,
 				      FuProgress *progress,
 				      GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	g_autoptr(GPtrArray) chunks = NULL;
 
-	chunks = fu_chunk_array_new(buf, bufsz, addr, 0, self->page_size, error);
+	chunks = fu_chunk_array_new(buf, bufsz, addr, 0, priv->page_size, error);
 	if (chunks == NULL)
 		return FALSE;
 	fu_progress_set_id(progress, G_STRLOC);
@@ -1415,9 +1468,10 @@ fu_genesys_scaler_device_write_flash(FuGenesysScalerDevice *self,
 				     FuProgress *progress,
 				     GError **error)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	g_autoptr(GPtrArray) chunks = NULL;
 
-	chunks = fu_chunk_array_new(buf, bufsz, addr, 0, self->sector_size, error);
+	chunks = fu_chunk_array_new(buf, bufsz, addr, 0, priv->sector_size, error);
 	if (chunks == NULL)
 		return FALSE;
 	fu_progress_set_id(progress, G_STRLOC);
@@ -1439,7 +1493,57 @@ fu_genesys_scaler_device_write_flash(FuGenesysScalerDevice *self,
 	return TRUE;
 }
 
-static gboolean
+gboolean
+fu_genesys_scaler_device_read_flash_id(FuGenesysScalerDevice *self,
+				       guint32 *flash_id,
+				       GError **error)
+{
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
+	FuDevice *proxy;
+	guint8 data1[] = {GENESYS_SCALER_CMD_DATA_WRITE, GENESYS_SCALER_SPI_CMD_READ_ID};
+	guint8 data2[] = {GENESYS_SCALER_CMD_DATA_READ};
+	guint8 data3[] = {GENESYS_SCALER_CMD_DATA_END};
+	guint8 buf[GENESYS_SCALER_SPI_READ_ID_SZ] = {0};
+	struct {
+		guint8 *data;
+		gsize datasz;
+		FuUsbDirection direction;
+	} xfers[] = {
+	    {data1, sizeof(data1), FU_USB_DIRECTION_HOST_TO_DEVICE},
+	    {data2, sizeof(data2), FU_USB_DIRECTION_HOST_TO_DEVICE},
+	    {buf, sizeof(buf), FU_USB_DIRECTION_DEVICE_TO_HOST},
+	    {data3, sizeof(data3), FU_USB_DIRECTION_HOST_TO_DEVICE},
+	};
+
+	proxy = fu_device_get_proxy(FU_DEVICE(self), error);
+	if (proxy == NULL)
+		return FALSE;
+	for (guint i = 0; i < G_N_ELEMENTS(xfers); i++) {
+		if (!fu_usb_device_control_transfer(
+			FU_USB_DEVICE(proxy),
+			xfers[i].direction,
+			FU_USB_REQUEST_TYPE_VENDOR,
+			FU_USB_RECIPIENT_DEVICE,
+			xfers[i].direction == FU_USB_DIRECTION_HOST_TO_DEVICE ? priv->vc.req_write
+									      : priv->vc.req_read,
+			0x0000, /* value */
+			0x0000, /* idx */
+			xfers[i].data,
+			xfers[i].datasz,
+			NULL, /* actual length */
+			GENESYS_SCALER_USB_TIMEOUT,
+			error)) {
+			g_prefix_error_literal(error, "error reading flash ID: ");
+			return FALSE;
+		}
+	}
+	*flash_id = fu_memread_uint24(buf, G_BIG_ENDIAN);
+
+	/* success */
+	return TRUE;
+}
+
+gboolean
 fu_genesys_scaler_device_get_ddcci_data(FuGenesysScalerDevice *self,
 					guint8 cmd,
 					guint8 *buf,
@@ -1553,38 +1657,51 @@ fu_genesys_scaler_device_get_firmware_packet_version(FuGenesysScalerDevice *self
 	return TRUE;
 }
 
+static void
+fu_genesys_scaler_device_set_vendor_commands(FuGenesysScalerDevice *self)
+{
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
+	priv->vc.req_read = GENESYS_SCALER_MSTAR_READ;
+	priv->vc.req_write = GENESYS_SCALER_MSTAR_WRITE;
+	if (priv->level != 1) {
+		priv->vc.req_read += 3;
+		priv->vc.req_write += 3;
+	}
+}
+
 static gboolean
 fu_genesys_scaler_device_probe(FuDevice *device, GError **error)
 {
 	FuGenesysScalerDevice *self = FU_GENESYS_SCALER_DEVICE(device);
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	FuGenesysScalerFirmwarePacketVersion ver;
 	guint8 buf[7 + 1] = {0};
 	g_autofree gchar *guid = NULL;
 	g_autofree gchar *version = NULL;
 	g_autofree gchar *panelrev = NULL;
 
-	if (!fu_genesys_scaler_device_get_level(self, &self->level, error))
+	if (!fu_genesys_scaler_device_get_level(self, &priv->level, error))
 		return FALSE;
 
 	if (!fu_genesys_scaler_device_get_public_key(self,
-						     (guint8 *)&self->public_key,
-						     sizeof(self->public_key),
+						     (guint8 *)&priv->public_key,
+						     sizeof(priv->public_key),
 						     error))
 		return FALSE;
-	if (memcmp(self->public_key.N, "N = ", 4) != 0 ||
-	    memcmp(self->public_key.E, "E = ", 4) != 0) {
+	if (memcmp(priv->public_key.N, "N = ", 4) != 0 ||
+	    memcmp(priv->public_key.E, "E = ", 4) != 0) {
 		fu_dump_raw(G_LOG_DOMAIN,
 			    "PublicKey",
-			    (const guint8 *)&self->public_key,
-			    sizeof(self->public_key));
+			    (const guint8 *)&priv->public_key,
+			    sizeof(priv->public_key));
 		g_set_error_literal(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_SIGNATURE_INVALID,
 				    "invalid public-key");
 		return FALSE;
 	}
-	guid = fwupd_guid_hash_data((const guint8 *)&self->public_key,
-				    sizeof(self->public_key),
+	guid = fwupd_guid_hash_data((const guint8 *)&priv->public_key,
+				    sizeof(priv->public_key),
 				    FWUPD_GUID_FLAG_NONE);
 
 	if (!fu_genesys_scaler_device_get_version(self, buf, sizeof(buf), error))
@@ -1617,13 +1734,7 @@ fu_genesys_scaler_device_probe(FuDevice *device, GError **error)
 		return FALSE;
 
 	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_UPDATABLE);
-
-	self->vc.req_read = GENESYS_SCALER_MSTAR_READ;
-	self->vc.req_write = GENESYS_SCALER_MSTAR_WRITE;
-	if (self->level != 1) {
-		self->vc.req_read += 3;
-		self->vc.req_write += 3;
-	}
+	fu_genesys_scaler_device_set_vendor_commands(self);
 
 	/* success */
 	return TRUE;
@@ -1633,28 +1744,29 @@ static gboolean
 fu_genesys_scaler_device_setup(FuDevice *device, GError **error)
 {
 	FuGenesysScalerDevice *self = FU_GENESYS_SCALER_DEVICE(device);
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	guint64 size_min = fu_device_get_firmware_size_max(device);
 	guint64 size;
 	guint32 sector_size;
 	guint32 page_size;
 	g_autofree gchar *flash_id = NULL;
 
-	flash_id = g_strdup_printf("%06X", self->cfi_flash_id);
-	self->cfi_device = fu_cfi_device_new(FU_DEVICE(self), flash_id);
-	if (!fu_device_setup(FU_DEVICE(self->cfi_device), error))
+	flash_id = g_strdup_printf("%06X", priv->cfi_flash_id);
+	priv->cfi_device = fu_cfi_device_new(FU_DEVICE(self), flash_id);
+	if (!fu_device_setup(FU_DEVICE(priv->cfi_device), error))
 		return FALSE;
 
-	sector_size = fu_cfi_device_get_sector_size(self->cfi_device);
+	sector_size = fu_cfi_device_get_sector_size(priv->cfi_device);
 	if (sector_size != 0)
-		self->sector_size = sector_size;
-	page_size = fu_cfi_device_get_page_size(self->cfi_device);
+		priv->sector_size = sector_size;
+	page_size = fu_cfi_device_get_page_size(priv->cfi_device);
 	if (page_size != 0)
-		self->page_size = page_size;
+		priv->page_size = page_size;
 
 	if (fu_device_has_flag(device, FWUPD_DEVICE_FLAG_DUAL_IMAGE))
 		size_min *= 2;
 
-	size = fu_device_get_firmware_size_max(FU_DEVICE(self->cfi_device));
+	size = fu_device_get_firmware_size_max(FU_DEVICE(priv->cfi_device));
 	if (size != 0 && size < size_min) {
 		g_set_error(error,
 			    FWUPD_ERROR,
@@ -1673,12 +1785,13 @@ static GBytes *
 fu_genesys_scaler_device_dump_firmware(FuDevice *device, FuProgress *progress, GError **error)
 {
 	FuGenesysScalerDevice *self = FU_GENESYS_SCALER_DEVICE(device);
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	gsize size;
 	g_autofree guint8 *buf = NULL;
 	g_autoptr(FuDeviceLocker) locker = NULL;
 
 	/* sanity check */
-	if (self->cfi_device == NULL) {
+	if (priv->cfi_device == NULL) {
 		g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED, "no CFI device");
 		return NULL;
 	}
@@ -1697,7 +1810,7 @@ fu_genesys_scaler_device_dump_firmware(FuDevice *device, FuProgress *progress, G
 		return NULL;
 	fu_progress_step_done(progress);
 
-	size = fu_cfi_device_get_size(self->cfi_device);
+	size = fu_cfi_device_get_size(priv->cfi_device);
 	buf = g_malloc0(size);
 	if (!fu_genesys_scaler_device_read_flash(self,
 						 0,
@@ -1719,6 +1832,7 @@ fu_genesys_scaler_device_check_firmware(FuDevice *device,
 					GError **error)
 {
 	FuGenesysScalerDevice *self = FU_GENESYS_SCALER_DEVICE(device);
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	g_autoptr(GBytes) blob_payload = NULL;
 	g_autoptr(GBytes) blob_public_key = NULL;
 
@@ -1732,8 +1846,8 @@ fu_genesys_scaler_device_check_firmware(FuDevice *device,
 		    g_bytes_get_data(blob_public_key, NULL),
 		    g_bytes_get_size(blob_public_key));
 	if (memcmp(g_bytes_get_data(blob_public_key, NULL),
-		   &self->public_key,
-		   sizeof(self->public_key)) != 0 &&
+		   &priv->public_key,
+		   sizeof(priv->public_key)) != 0 &&
 	    (flags & FWUPD_INSTALL_FLAG_FORCE) == 0) {
 		g_set_error_literal(error,
 				    FWUPD_ERROR,
@@ -1826,6 +1940,21 @@ fu_genesys_scaler_device_write_firmware(FuDevice *device,
 	return TRUE;
 }
 
+static FuFirmware *
+fu_genesys_scaler_device_read_firmware(FuDevice *device, FuProgress *progress, GError **error)
+{
+	g_autoptr(FuFirmware) firmware = NULL;
+	g_autoptr(GBytes) blob = NULL;
+
+	blob = fu_genesys_scaler_device_dump_firmware(device, progress, error);
+	if (blob == NULL)
+		return NULL;
+	firmware = g_object_new(FU_TYPE_GENESYS_SCALER_FIRMWARE, NULL);
+	if (!fu_firmware_parse_bytes(firmware, blob, 0x0, FU_FIRMWARE_PARSE_FLAG_NONE, error))
+		return NULL;
+	return g_steal_pointer(&firmware);
+}
+
 static void
 fu_genesys_scaler_device_set_progress(FuDevice *device, FuProgress *progress)
 {
@@ -1841,18 +1970,19 @@ static void
 fu_genesys_scaler_device_to_string(FuDevice *device, guint idt, GString *str)
 {
 	FuGenesysScalerDevice *self = FU_GENESYS_SCALER_DEVICE(device);
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	gchar public_key_e[6 + 1] = {0};
 	gchar public_key_n[0x200 + 1] = {0};
 	g_autoptr(GError) error_local_e = NULL;
 	g_autoptr(GError) error_local_n = NULL;
 
-	fwupd_codec_string_append_hex(str, idt, "Level", self->level);
+	fwupd_codec_string_append_hex(str, idt, "Level", priv->level);
 	if (fu_memcpy_safe((guint8 *)public_key_e,
 			   sizeof(public_key_e),
 			   0, /* dst */
-			   (const guint8 *)&self->public_key,
-			   sizeof(self->public_key),
-			   sizeof(self->public_key) - 2 - (sizeof(public_key_e) - 1), /* src */
+			   (const guint8 *)&priv->public_key,
+			   sizeof(priv->public_key),
+			   sizeof(priv->public_key) - 2 - (sizeof(public_key_e) - 1), /* src */
 			   sizeof(public_key_e) - 1,
 			   &error_local_e)) {
 		fwupd_codec_string_append(str, idt, "PublicKeyE", public_key_e);
@@ -1862,8 +1992,8 @@ fu_genesys_scaler_device_to_string(FuDevice *device, guint idt, GString *str)
 	if (fu_memcpy_safe((guint8 *)public_key_n,
 			   sizeof(public_key_n),
 			   0, /* dst */
-			   (const guint8 *)&self->public_key,
-			   sizeof(self->public_key),
+			   (const guint8 *)&priv->public_key,
+			   sizeof(priv->public_key),
 			   4, /* src */
 			   sizeof(public_key_n) - 1,
 			   &error_local_n)) {
@@ -1871,15 +2001,15 @@ fu_genesys_scaler_device_to_string(FuDevice *device, guint idt, GString *str)
 	} else {
 		g_debug("ignoring public-key parameter N: %s", error_local_n->message);
 	}
-	fwupd_codec_string_append_hex(str, idt, "ReadRequestRead", self->vc.req_read);
-	fwupd_codec_string_append_hex(str, idt, "WriteRequest", self->vc.req_write);
-	fwupd_codec_string_append_hex(str, idt, "SectorSize", self->sector_size);
-	fwupd_codec_string_append_hex(str, idt, "PageSize", self->page_size);
-	fwupd_codec_string_append_hex(str, idt, "TransferSize", self->transfer_size);
-	fwupd_codec_string_append_hex(str, idt, "GpioOutputRegister", self->gpio_out_reg);
-	fwupd_codec_string_append_hex(str, idt, "GpioEnableRegister", self->gpio_en_reg);
-	fwupd_codec_string_append_hex(str, idt, "GpioValue", self->gpio_val);
-	fwupd_codec_string_append_hex(str, idt, "CfiFlashId", self->cfi_flash_id);
+	fwupd_codec_string_append_hex(str, idt, "ReadRequestRead", priv->vc.req_read);
+	fwupd_codec_string_append_hex(str, idt, "WriteRequest", priv->vc.req_write);
+	fwupd_codec_string_append_hex(str, idt, "SectorSize", priv->sector_size);
+	fwupd_codec_string_append_hex(str, idt, "PageSize", priv->page_size);
+	fwupd_codec_string_append_hex(str, idt, "TransferSize", priv->transfer_size);
+	fwupd_codec_string_append_hex(str, idt, "GpioOutputRegister", priv->gpio_out_reg);
+	fwupd_codec_string_append_hex(str, idt, "GpioEnableRegister", priv->gpio_en_reg);
+	fwupd_codec_string_append_hex(str, idt, "GpioValue", priv->gpio_val);
+	fwupd_codec_string_append_hex(str, idt, "CfiFlashId", priv->cfi_flash_id);
 }
 
 static gboolean
@@ -1889,12 +2019,13 @@ fu_genesys_scaler_device_set_quirk_kv(FuDevice *device,
 				      GError **error)
 {
 	FuGenesysScalerDevice *self = FU_GENESYS_SCALER_DEVICE(device);
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	guint64 tmp;
 
 	if (g_strcmp0(key, "GenesysScalerDeviceTransferSize") == 0) {
 		if (!fu_strtoull(value, &tmp, 0, G_MAXUINT32, FU_INTEGER_BASE_AUTO, error))
 			return FALSE;
-		self->transfer_size = tmp;
+		priv->transfer_size = tmp;
 
 		/* success */
 		return TRUE;
@@ -1902,7 +2033,7 @@ fu_genesys_scaler_device_set_quirk_kv(FuDevice *device,
 	if (g_strcmp0(key, "GenesysScalerGpioOutputRegister") == 0) {
 		if (!fu_strtoull(value, &tmp, 0, G_MAXUINT16, FU_INTEGER_BASE_AUTO, error))
 			return FALSE;
-		self->gpio_out_reg = tmp;
+		priv->gpio_out_reg = tmp;
 
 		/* success */
 		return TRUE;
@@ -1910,7 +2041,7 @@ fu_genesys_scaler_device_set_quirk_kv(FuDevice *device,
 	if (g_strcmp0(key, "GenesysScalerGpioEnableRegister") == 0) {
 		if (!fu_strtoull(value, &tmp, 0, G_MAXUINT16, FU_INTEGER_BASE_AUTO, error))
 			return FALSE;
-		self->gpio_en_reg = tmp;
+		priv->gpio_en_reg = tmp;
 
 		/* success */
 		return TRUE;
@@ -1918,7 +2049,7 @@ fu_genesys_scaler_device_set_quirk_kv(FuDevice *device,
 	if (g_strcmp0(key, "GenesysScalerGpioValue") == 0) {
 		if (!fu_strtoull(value, &tmp, 0, G_MAXUINT8, FU_INTEGER_BASE_AUTO, error))
 			return FALSE;
-		self->gpio_val = tmp;
+		priv->gpio_val = tmp;
 
 		/* success */
 		return TRUE;
@@ -1926,7 +2057,7 @@ fu_genesys_scaler_device_set_quirk_kv(FuDevice *device,
 	if (g_strcmp0(key, "GenesysScalerCfiFlashId") == 0) {
 		if (!fu_strtoull(value, &tmp, 0, 0x00ffffffU, FU_INTEGER_BASE_AUTO, error))
 			return FALSE;
-		self->cfi_flash_id = tmp;
+		priv->cfi_flash_id = tmp;
 
 		/* success */
 		return TRUE;
@@ -1940,9 +2071,45 @@ fu_genesys_scaler_device_set_quirk_kv(FuDevice *device,
 	return FALSE;
 }
 
+gboolean
+fu_genesys_scaler_device_ensure_vendor_commands(FuGenesysScalerDevice *self, GError **error)
+{
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
+	g_return_val_if_fail(FU_IS_GENESYS_SCALER_DEVICE(self), FALSE);
+	if (!fu_genesys_scaler_device_get_level(self, &priv->level, error))
+		return FALSE;
+	fu_genesys_scaler_device_set_vendor_commands(self);
+	return TRUE;
+}
+
+guint32
+fu_genesys_scaler_device_get_sector_size(FuGenesysScalerDevice *self)
+{
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
+	g_return_val_if_fail(FU_IS_GENESYS_SCALER_DEVICE(self), 0);
+	return priv->sector_size;
+}
+
+guint32
+fu_genesys_scaler_device_get_page_size(FuGenesysScalerDevice *self)
+{
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
+	g_return_val_if_fail(FU_IS_GENESYS_SCALER_DEVICE(self), 0);
+	return priv->page_size;
+}
+
+guint32
+fu_genesys_scaler_device_get_cfi_flash_id(FuGenesysScalerDevice *self)
+{
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
+	g_return_val_if_fail(FU_IS_GENESYS_SCALER_DEVICE(self), 0);
+	return priv->cfi_flash_id;
+}
+
 static void
 fu_genesys_scaler_device_init(FuGenesysScalerDevice *self)
 {
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
 	fu_device_set_vendor(FU_DEVICE(self), "MStar");
 	fu_device_set_name(FU_DEVICE(self), "TSUMG");
 	fu_device_add_protocol(FU_DEVICE(self), "com.mstarsemi.scaler");
@@ -1956,9 +2123,9 @@ fu_genesys_scaler_device_init(FuGenesysScalerDevice *self)
 	fu_device_set_firmware_gtype(FU_DEVICE(self), FU_TYPE_GENESYS_SCALER_FIRMWARE);
 	fu_device_set_proxy_gtype(FU_DEVICE(self), FU_TYPE_GENESYS_USBHUB_DEVICE);
 
-	self->sector_size = 4 * FU_KB;
-	self->page_size = 256;
-	self->transfer_size = 64;
+	priv->sector_size = 4 * FU_KB;
+	priv->page_size = 256;
+	priv->transfer_size = 64;
 	fu_device_set_firmware_size(FU_DEVICE(self), GENESYS_SCALER_BANK_SIZE); /* 2MB */
 }
 
@@ -1966,8 +2133,9 @@ static void
 fu_genesys_scaler_device_finalize(GObject *object)
 {
 	FuGenesysScalerDevice *self = FU_GENESYS_SCALER_DEVICE(object);
-	if (self->cfi_device != NULL)
-		g_object_unref(self->cfi_device);
+	FuGenesysScalerDevicePrivate *priv = GET_PRIVATE(self);
+	if (priv->cfi_device != NULL)
+		g_object_unref(priv->cfi_device);
 	G_OBJECT_CLASS(fu_genesys_scaler_device_parent_class)->finalize(object);
 }
 
@@ -1980,6 +2148,7 @@ fu_genesys_scaler_device_class_init(FuGenesysScalerDeviceClass *klass)
 	device_class->probe = fu_genesys_scaler_device_probe;
 	device_class->setup = fu_genesys_scaler_device_setup;
 	device_class->dump_firmware = fu_genesys_scaler_device_dump_firmware;
+	device_class->read_firmware = fu_genesys_scaler_device_read_firmware;
 	device_class->check_firmware = fu_genesys_scaler_device_check_firmware;
 	device_class->write_firmware = fu_genesys_scaler_device_write_firmware;
 	device_class->set_progress = fu_genesys_scaler_device_set_progress;
@@ -1989,6 +2158,8 @@ fu_genesys_scaler_device_class_init(FuGenesysScalerDeviceClass *klass)
 	device_class->set_quirk_kv = fu_genesys_scaler_device_set_quirk_kv;
 	fu_device_register_private_flag(device_class, FU_SCALER_FLAG_PAUSE_R2_CPU);
 	fu_device_register_private_flag(device_class, FU_SCALER_FLAG_USE_I2C_CH0);
+	fu_device_register_private_flag(device_class,
+					FU_GENESYS_SCALER_DEVICE_FLAG_KEEP_FLASH_PROTECTION);
 }
 
 FuGenesysScalerDevice *

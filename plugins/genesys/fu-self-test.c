@@ -8,6 +8,10 @@
 
 #include "fu-context-private.h"
 #include "fu-device-private.h"
+#include "fu-genesys-common.h"
+#include "fu-genesys-mst9u-device.h"
+#include "fu-genesys-scaler-device.h"
+#include "fu-genesys-scaler-firmware.h"
 #include "fu-genesys-usbhub-device.h"
 #include "fu-genesys-usbhub-firmware.h"
 #include "fu-genesys-usbhub-struct.h"
@@ -135,6 +139,171 @@ fu_genesys_usbhub_device_strict_project_check_func(void)
 	g_assert_false(ret);
 }
 
+/* a minimal image in the HP MST9U layout: code | signature | key ^ mstar | MTK_RSA_HEADER ^ mstar
+ */
+static guint8 *
+fu_genesys_scaler_firmware_mtk_test_build(FuGenesysPublicKey *key, gsize *imgsz)
+{
+	const gsize marker_offset = 0x1FFE0;
+	const gsize info_offset = 0x20000;
+	const gsize codesz = 0x21000;
+	const gsize sigsz = 0x100;
+	gboolean ret;
+	gsize keyoff;
+	g_autoptr(FuStructGenesysScalerBankMarker) st_marker =
+	    fu_struct_genesys_scaler_bank_marker_new();
+	g_autoptr(FuStructGenesysScalerBankInfo) st_info = fu_struct_genesys_scaler_bank_info_new();
+	g_autoptr(FuStructGenesysScalerMtkHeader) st_mtk =
+	    fu_struct_genesys_scaler_mtk_header_new();
+	g_autoptr(GByteArray) img = g_byte_array_new();
+	g_autoptr(GError) error = NULL;
+
+	/* code, with the sBoot marker and the bank info where the flash has them */
+	for (gsize i = 0; i < marker_offset; i++)
+		fu_byte_array_append_uint8(img, (guint8)(i * 7));
+	g_byte_array_append(img, st_marker->buf->data, st_marker->buf->len);
+	fu_byte_array_set_size(img, info_offset, 0x0);
+	fu_struct_genesys_scaler_bank_info_set_signature_offset(st_info, codesz - 4);
+	ret = fu_struct_genesys_scaler_bank_info_set_date(st_info, "20230725", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_struct_genesys_scaler_bank_info_set_panel_rev(st_info, "IIM251", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_byte_array_append(img, st_info->buf->data, st_info->buf->len);
+	for (gsize i = img->len; i < codesz + sigsz; i++)
+		fu_byte_array_append_uint8(img, (guint8)(i * 7));
+
+	/* trailer */
+	keyoff = img->len;
+	memcpy(key->N, "N = ED6E1D2C", 12); /* nocheck:blocked */
+	memcpy(key->E, "E = 010001", 10);   /* nocheck:blocked */
+	g_byte_array_append(img, (const guint8 *)key, sizeof(*key));
+	ret = fu_struct_genesys_scaler_mtk_header_set_model_name(st_mtk, "HP U28 4K", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_byte_array_append(img, st_mtk->buf->data, st_mtk->buf->len);
+	fu_genesys_scaler_firmware_xor_mstar(img->data + keyoff, img->len - keyoff);
+
+	*imgsz = img->len;
+	return g_byte_array_free(g_steal_pointer(&img), FALSE);
+}
+
+static void
+fu_genesys_scaler_firmware_mtk_func(void)
+{
+	const gsize hdrsz = 0x100;
+	gboolean ret;
+	gsize imgsz = 0;
+	FuGenesysPublicKey key = {0};
+	g_autofree guint8 *img = fu_genesys_scaler_firmware_mtk_test_build(&key, &imgsz);
+	g_autoptr(FuFirmware) firmware = g_object_new(FU_TYPE_GENESYS_SCALER_FIRMWARE, NULL);
+	g_autoptr(FuFirmware) firmware_mtk = NULL;
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GBytes) blob_key = NULL;
+	g_autoptr(GBytes) blob_payload = NULL;
+	g_autoptr(GBytes) blob_written = NULL;
+	g_autoptr(GError) error = NULL;
+
+	blob = g_bytes_new(img, imgsz);
+
+	ret = fu_firmware_parse_bytes(firmware, blob, 0x0, FU_FIRMWARE_PARSE_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	firmware_mtk =
+	    fu_firmware_get_image_by_id(firmware, FU_GENESYS_SCALER_FIRMWARE_ID_MTK, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(firmware_mtk);
+
+	/* the flash keeps everything but the header, with the key still XORed */
+	blob_payload = fu_firmware_get_image_by_id_bytes(firmware, FU_FIRMWARE_ID_PAYLOAD, &error);
+	g_assert_no_error(error);
+	g_assert_cmpint(g_bytes_get_size(blob_payload), ==, imgsz - hdrsz);
+	g_assert_cmpmem(g_bytes_get_data(blob_payload, NULL), imgsz - hdrsz, img, imgsz - hdrsz);
+
+	/* the key is compared in plain text */
+	blob_key = fu_firmware_get_image_by_id_bytes(firmware, FU_FIRMWARE_ID_SIGNATURE, &error);
+	g_assert_no_error(error);
+	g_assert_cmpmem(g_bytes_get_data(blob_key, NULL),
+			g_bytes_get_size(blob_key),
+			&key,
+			sizeof(key));
+
+	blob_written = fu_firmware_write(firmware, &error);
+	g_assert_no_error(error);
+	g_assert_cmpmem(g_bytes_get_data(blob_written, NULL),
+			g_bytes_get_size(blob_written),
+			img,
+			imgsz);
+}
+
+/* HP writes the older bank, and bank B when both hold the same version */
+static void
+fu_genesys_mst9u_device_bank_func(void)
+{
+	g_assert_cmpint(fu_genesys_mst9u_device_write_bank(111, 111), ==, 1);
+	g_assert_cmpint(fu_genesys_mst9u_device_write_bank(251, 111), ==, 1);
+	g_assert_cmpint(fu_genesys_mst9u_device_write_bank(111, 251), ==, 0);
+	g_assert_cmpint(fu_genesys_mst9u_device_write_bank(0, 251), ==, 0);
+	g_assert_cmpint(fu_genesys_mst9u_device_write_bank(251, 0), ==, 1);
+
+	/* the running bank is the one with the panel revision the scaler reports */
+	g_assert_cmpint(fu_genesys_mst9u_device_running_bank(111, 251, 111, FALSE), ==, 0);
+	g_assert_cmpint(fu_genesys_mst9u_device_running_bank(251, 111, 111, FALSE), ==, 1);
+	g_assert_cmpint(fu_genesys_mst9u_device_running_bank(111, 251, 200, FALSE), ==, -1);
+
+	/* the same revision in both banks only tells us when they hold the same image */
+	g_assert_cmpint(fu_genesys_mst9u_device_running_bank(251, 251, 251, FALSE), ==, -1);
+	g_assert_cmpint(fu_genesys_mst9u_device_running_bank(251, 251, 251, TRUE), ==, 0);
+}
+
+static void
+fu_genesys_mst9u_device_prepare_func(void)
+{
+	struct {
+		guint32 offset;
+		guint32 value;
+		gint code; /* FwupdError, or 0 */
+	} cases[] = {
+	    {0x0, 0x0, 0},				   /* as built */
+	    {0x1FFE0, 0x0, FWUPD_ERROR_INVALID_DATA},	   /* no sBoot marker */
+	    {0x20020, 0x100, FWUPD_ERROR_INVALID_DATA},	   /* signature in sBoot */
+	    {0x20020, 0x1F0000, FWUPD_ERROR_INVALID_DATA}, /* signature past the image area */
+	    {0x20020, 0x21000, FWUPD_ERROR_INVALID_FILE},  /* size disagrees with the file */
+	};
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+
+	for (guint i = 0; i < G_N_ELEMENTS(cases); i++) {
+		gsize imgsz = 0;
+		FuGenesysPublicKey key = {0};
+		g_autofree guint8 *img = fu_genesys_scaler_firmware_mtk_test_build(&key, &imgsz);
+		g_autoptr(FuDevice) device = NULL;
+		g_autoptr(FuFirmware) firmware = NULL;
+		g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+		g_autoptr(GBytes) blob = NULL;
+		g_autoptr(GError) error = NULL;
+		g_autoptr(FuInputStream) stream = NULL;
+
+		if (cases[i].offset != 0x0)
+			fu_memwrite_uint32(img + cases[i].offset, cases[i].value, G_LITTLE_ENDIAN);
+		blob = g_bytes_new(img, imgsz);
+		stream = FWUPD_INPUT_STREAM(fwupd_memory_input_stream_new_from_bytes(blob));
+		device = g_object_new(FU_TYPE_GENESYS_MST9U_DEVICE, "context", ctx, NULL);
+		firmware = fu_device_prepare_firmware(device,
+						      stream,
+						      progress,
+						      FU_FIRMWARE_PARSE_FLAG_NONE,
+						      &error);
+		if (cases[i].code == 0) {
+			g_assert_no_error(error);
+			g_assert_nonnull(firmware);
+		} else {
+			g_assert_error(error, FWUPD_ERROR, cases[i].code);
+			g_assert_null(firmware);
+		}
+	}
+}
+
 int
 main(int argc, char **argv)
 {
@@ -148,5 +317,8 @@ main(int argc, char **argv)
 			fu_genesys_usbhub_firmware_brand_project_old_func);
 	g_test_add_func("/genesys/usbhub-device/strict-project-check",
 			fu_genesys_usbhub_device_strict_project_check_func);
+	g_test_add_func("/genesys/scaler-firmware/mtk", fu_genesys_scaler_firmware_mtk_func);
+	g_test_add_func("/genesys/mst9u-device/bank", fu_genesys_mst9u_device_bank_func);
+	g_test_add_func("/genesys/mst9u-device/prepare", fu_genesys_mst9u_device_prepare_func);
 	return g_test_run();
 }

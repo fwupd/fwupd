@@ -12,6 +12,7 @@
 
 #include "fu-genesys-common.h"
 #include "fu-genesys-hubhid-device.h"
+#include "fu-genesys-mst9u-device.h"
 #include "fu-genesys-scaler-device.h"
 #include "fu-genesys-usbhub-codesign-firmware.h"
 #include "fu-genesys-usbhub-device.h"
@@ -24,13 +25,14 @@
  * nocheck:magic-defines=16
  */
 
-#define FU_GENESYS_USBHUB_FLAG_HAS_MSTAR_SCALER "has-mstar-scaler"
-#define FU_GENESYS_USBHUB_FLAG_HAS_PUBLIC_KEY	"has-public-key"
-#define FU_GENESYS_USBHUB_FLAG_IS_GL352350	"is-gl352350" /* unique codesigning */
-#define FU_GENESYS_USBHUB_FLAG_HAS_CODESIGN	"has-codesign"
-#define FU_GENESYS_USBHUB_FLAG_HAS_HW_CODESIGN	"has-hw-codesign"
-#define FU_GENESYS_USBHUB_FLAG_PROXY_REQUIRED	"proxy-required"
-#define FU_GENESYS_USBHUB_FLAG_BUILD_PARENT_ID	"build-parent-id"
+#define FU_GENESYS_USBHUB_FLAG_HAS_MSTAR_SCALER	      "has-mstar-scaler"
+#define FU_GENESYS_USBHUB_FLAG_HAS_MSTAR_MST9U_SCALER "has-mstar-mst9u-scaler"
+#define FU_GENESYS_USBHUB_FLAG_HAS_PUBLIC_KEY	      "has-public-key"
+#define FU_GENESYS_USBHUB_FLAG_IS_GL352350	      "is-gl352350" /* unique codesigning */
+#define FU_GENESYS_USBHUB_FLAG_HAS_CODESIGN	      "has-codesign"
+#define FU_GENESYS_USBHUB_FLAG_HAS_HW_CODESIGN	      "has-hw-codesign"
+#define FU_GENESYS_USBHUB_FLAG_PROXY_REQUIRED	      "proxy-required"
+#define FU_GENESYS_USBHUB_FLAG_BUILD_PARENT_ID	      "build-parent-id"
 
 #define GENESYS_USBHUB_STATIC_TOOL_DESC_IDX_USB_3_0  0x84
 #define GENESYS_USBHUB_DYNAMIC_TOOL_DESC_IDX_USB_3_0 0x85
@@ -188,9 +190,24 @@ fu_genesys_usbhub_device_ctrl_transfer(FuGenesysUsbhubDevice *self,
 static gboolean
 fu_genesys_usbhub_device_mstar_scaler_setup(FuGenesysUsbhubDevice *self, GError **error)
 {
-	g_autoptr(FuGenesysScalerDevice) scaler_device =
-	    fu_genesys_scaler_device_new(FU_DEVICE(self));
+	g_autoptr(FuGenesysScalerDevice) scaler_device = NULL;
+	g_autoptr(GError) error_local = NULL;
 
+	/* the scaler cannot tell us which chip it is, and the MST9U is handled differently */
+	if (!fu_device_has_private_flag(FU_DEVICE(self),
+					FU_GENESYS_USBHUB_FLAG_HAS_MSTAR_MST9U_SCALER)) {
+		scaler_device = fu_genesys_scaler_device_new(FU_DEVICE(self));
+		fu_device_add_child(FU_DEVICE(self), FU_DEVICE(scaler_device));
+		return TRUE;
+	}
+
+	/* a scaler in standby does not answer DDC/CI, which must not hide the hub, so only
+	 * add the child once it has been probed and set up */
+	scaler_device = FU_GENESYS_SCALER_DEVICE(fu_genesys_mst9u_device_new(FU_DEVICE(self)));
+	if (!fu_device_setup(FU_DEVICE(scaler_device), &error_local)) {
+		g_info("ignoring MST9U scaler: %s", error_local->message);
+		return TRUE;
+	}
 	fu_device_add_child(FU_DEVICE(self), FU_DEVICE(scaler_device));
 
 	/* success */
@@ -1800,7 +1817,8 @@ fu_genesys_usbhub_device_setup(FuDevice *device, GError **error)
 	}
 
 	/* have MStar scaler */
-	if (fu_device_has_private_flag(device, FU_GENESYS_USBHUB_FLAG_HAS_MSTAR_SCALER))
+	if (fu_device_has_private_flag(device, FU_GENESYS_USBHUB_FLAG_HAS_MSTAR_SCALER) ||
+	    fu_device_has_private_flag(device, FU_GENESYS_USBHUB_FLAG_HAS_MSTAR_MST9U_SCALER))
 		if (!fu_genesys_usbhub_device_mstar_scaler_setup(self, error))
 			return FALSE;
 
@@ -3410,6 +3428,8 @@ fu_genesys_usbhub_device_class_init(FuGenesysUsbhubDeviceClass *klass)
 	device_class->to_string = fu_genesys_usbhub_device_to_string;
 	device_class->set_quirk_kv = fu_genesys_usbhub_device_set_quirk_kv;
 	fu_device_register_private_flag(device_class, FU_GENESYS_USBHUB_FLAG_HAS_MSTAR_SCALER);
+	fu_device_register_private_flag(device_class,
+					FU_GENESYS_USBHUB_FLAG_HAS_MSTAR_MST9U_SCALER);
 	fu_device_register_private_flag(device_class, FU_GENESYS_USBHUB_FLAG_HAS_PUBLIC_KEY);
 	fu_device_register_private_flag(device_class, FU_GENESYS_USBHUB_FLAG_IS_GL352350);
 	fu_device_register_private_flag(device_class, FU_GENESYS_USBHUB_FLAG_HAS_CODESIGN);

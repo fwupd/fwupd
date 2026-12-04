@@ -20,6 +20,7 @@ plugin_builtin_genesys = static_library(
     'fu-genesys-usbhub-pd-firmware.c', # fuzzing
     'fu-genesys-usbhub-codesign-firmware.c', # fuzzing
     'fu-genesys-scaler-device.c',
+    'fu-genesys-mst9u-device.c',
     'fu-genesys-usbhub-device.c',
     'fu-genesys-hubhid-device.c',
     'fu-genesys-plugin.c',
