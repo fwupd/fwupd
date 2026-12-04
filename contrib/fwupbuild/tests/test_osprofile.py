@@ -66,6 +66,7 @@ class TestOsArch:
             ("arm64", OsArch.ARM64),
             ("aarch64", OsArch.ARM64),
             ("i386", OsArch.I386),
+            ("riscv64", OsArch.RISCV64),
             ("s390x", OsArch.S390X),
             ("ia64", OsArch.IA64),
         ],
@@ -77,6 +78,7 @@ class TestOsArch:
             "arm64-debian",
             "aarch64-fedora",
             "i386",
+            "riscv64",
             "s390x",
             "ia64",
         ],
@@ -87,8 +89,8 @@ class TestOsArch:
 
     @pytest.mark.parametrize(
         "arch",
-        ["riscv64", "unknown", ""],
-        ids=["riscv64", "unknown", "empty"],
+        ["unknown", ""],
+        ids=["unknown", "empty"],
     )
     def test_from_string_unknown_raises(self, arch):
         """Unknown arch names raise UnknownArchException."""

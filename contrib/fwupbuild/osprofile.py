@@ -65,6 +65,7 @@ class OsArch(enum.StrEnum):
     ARM = "armhf"
     ARM64 = "arm64"
     I386 = "i386"
+    RISCV64 = "riscv64"
     S390X = "s390x"
     IA64 = "ia64"
 
