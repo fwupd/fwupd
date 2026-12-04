@@ -6,6 +6,7 @@ import logging
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 
 from .directories import directories
 from .git import GitRepo
@@ -55,7 +56,7 @@ def run(args):
 
     repo = GitRepo(directories.repository_root())
 
-    kwargs = {}
+    kwargs: dict[str, Any] = {}
     # TemporaryDirectory(delete=) requires Python 3.12
     if sys.version_info >= (3, 12):
         kwargs["delete"] = args.keep is False

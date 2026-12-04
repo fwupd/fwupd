@@ -223,7 +223,7 @@ def run(args):
                     errors.append(
                         ToplevelWithSublevelInclude(
                             file,
-                            toplevel_header=toplevel_header,
+                            toplevel_header=str(toplevel_header),
                             sublevel_header=include,
                         )
                     )

@@ -34,6 +34,17 @@ jobs:
       publish: true
       container_lut: ${{ needs.containers.outputs.container_lut }}
 
+  ppa:
+    permissions:
+      contents: read
+    needs: [containers, linux]
+    uses: $/.github/workflows/ppa.yml
+    with:
+      container_lut: ${{ needs.containers.outputs.container_lut }}
+      target: ppa:fwupd-team/stable
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+
   snap:
     permissions:
       contents: read

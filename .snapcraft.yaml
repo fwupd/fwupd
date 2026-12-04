@@ -7,11 +7,12 @@ description: |
 
 grade: stable
 confinement: strict
-base: core24
+base: core26
 license: LGPL-2.1-or-later
 
 platforms:
   amd64:
+  arm64:
 
 slots:
   fwupd:
@@ -105,6 +106,17 @@ parts:
       - usr/bin/pkttyagent
       - usr/lib/*/libpolkit-agent-1.so*
 
+  # core26 no longer ships a Python interpreter in the base snap
+  python-runtime:
+    plugin: nil
+    after: [fwupd]
+    stage-packages:
+      - python3
+    prime:
+      - usr/bin/python3*
+      - usr/lib/python3*
+      - usr/lib/*/libpython3*.so*
+
   fwupd:
     plugin: meson
     meson-parameters:
@@ -152,8 +164,16 @@ parts:
       # fixes up dbus service for classic snap
       sed -i 's!SystemdService=\(.*\)!SystemdService=snap.fwupd.fwupd.service!' \
               ${CRAFT_PART_INSTALL}/share/dbus-1/system-services/org.freedesktop.fwupd.service
+      # the EFI binaries come from the packages installed for the target
+      case "${CRAFT_ARCH_BUILD_FOR}" in
+        amd64) efi_arch=x64 ;;
+        arm64) efi_arch=aa64 ;;
+        *) echo "unsupported architecture: ${CRAFT_ARCH_BUILD_FOR}" >&2; exit 1 ;;
+      esac
       cp -R /usr/libexec/fwupd/efi ${CRAFT_PART_INSTALL}/libexec/fwupd
-      cp /usr/lib/shim/shimx64.efi.signed ${CRAFT_PART_INSTALL}/libexec/fwupd/efi/
+      shim="/usr/lib/shim/shim${efi_arch}.efi.signed"
+      [ -e "${shim}" ] || shim="${shim}.latest"
+      cp "${shim}" "${CRAFT_PART_INSTALL}/libexec/fwupd/efi/shim${efi_arch}.efi.signed"
       sed -i 's,^MetadataURI=.*$,MetadataURI=file:///var/snap/fwupd/common/share/fwupd/remotes.d/vendor/firmware,' "${CRAFT_PART_INSTALL}/etc/fwupd/remotes.d/vendor-directory.conf"
       rm -rf ${CRAFT_PART_INSTALL}/share/installed-tests/fwupd/tests/bios-attrs
     build-packages:
@@ -178,12 +198,12 @@ parts:
       - libpango1.0-dev
       - libpolkit-gobject-1-dev
       - libsqlite3-dev
-      - libsystemd-dev
       - libtss2-dev
       - libmm-glib-dev
       - libqmi-glib-dev
       - libmbim-glib-dev
       - libreadline-dev
+      - libsystemd-dev
       - locales
       - meson
       - modemmanager
@@ -195,7 +215,7 @@ parts:
       - python3-dbusmock
       - rustc
       - shim-signed
-      - systemd
+      - systemd-dev
       - umockdev
       - uuid-dev
     stage-packages:
@@ -203,7 +223,7 @@ parts:
       - libpsl5
       - librtmp1
       - libcurl4
-      - libassuan0
+      - libassuan9
       - libffi8
       - libgirepository-1.0-1
       - liblzma5
@@ -286,7 +306,7 @@ parts:
     stage-packages:
       - shared-mime-info
       - gsettings-desktop-schemas
-      - libxml2
+      - libxml2-16
     prime:
       - -usr/bin
       - -usr/share/doc

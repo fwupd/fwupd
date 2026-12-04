@@ -1320,8 +1320,11 @@ fu_cli_display_current_message(FuCli *self)
 {
 	FuCliPrivate *priv = GET_PRIVATE(self);
 
-	if (fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_AS_JSON))
+	/* only show each request once, and never for a later device */
+	if (fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_AS_JSON)) {
+		g_ptr_array_set_size(priv->post_requests, 0);
 		return;
+	}
 
 	/* print all POST requests */
 	for (guint i = 0; i < priv->post_requests->len; i++) {
@@ -1329,8 +1332,10 @@ fu_cli_display_current_message(FuCli *self)
 		const gchar *device_name =
 		    priv->current_device != NULL ? fu_device_get_name(priv->current_device) : NULL;
 		g_autofree gchar *message = fu_cli_request_get_message(request, device_name);
-		fu_console_print_literal(priv->console, message);
+		/* TRANSLATORS: title: the user needs to do something, e.g. remove the device */
+		fu_console_box(priv->console, _("Action Required"), message, 80);
 	}
+	g_ptr_array_set_size(priv->post_requests, 0);
 }
 
 typedef struct {
@@ -7615,6 +7620,7 @@ fu_cli_init(FuCli *self)
 	/* connect to the daemon */
 	priv->client = fwupd_client_new();
 	priv->main_ctx = g_main_context_new();
+	g_main_context_acquire(priv->main_ctx);
 	fwupd_client_set_main_context(priv->client, priv->main_ctx);
 	g_signal_connect(FWUPD_CLIENT(priv->client),
 			 "notify::percentage",
@@ -7673,6 +7679,7 @@ fu_cli_finalize(GObject *obj)
 	}
 	g_ptr_array_unref(priv->post_requests);
 	g_main_loop_unref(priv->loop);
+	g_main_context_release(priv->main_ctx);
 	g_main_context_unref(priv->main_ctx);
 	g_object_unref(priv->cancellable);
 	g_ptr_array_unref(priv->filter_protocols_include);

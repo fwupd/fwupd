@@ -117,9 +117,11 @@ def run_control(args):
 
     host_arch = OsArch.detect()
     arch = args.arch or host_arch
+    if isinstance(arch, str):
+        arch = OsArch.from_string(arch)
     deps = dependencies.find_packages(
         distro=OsName.DEBIAN,
-        filter=arch,
+        filter=arch.value,
     )
 
     packages = []
@@ -131,16 +133,18 @@ def run_control(args):
         elif dep.build_target == BuildTarget.MULTI_ARCH and host_arch != arch:
             target = arch
 
-        if dep.build_target == BuildTarget.BUILD_INDEPENDENT or (
-            isinstance(dep, DebianDependency) and dep.control
-        ):
-            kwargs = {}
-            if dep.control:
-                kwargs["inclusive"] = dep.control.inclusive
-                kwargs["exclusive"] = dep.control.exclusive
-                kwargs["profiles"] = dep.control.profiles
-                kwargs["version"] = dep.control.version_requirement
-            pkg = DebianPackage(name=dep.package_name, target=target, **kwargs)
+        control = dep.control if isinstance(dep, DebianDependency) else None
+
+        if dep.build_target == BuildTarget.BUILD_INDEPENDENT or control:
+            kwargs: dict[str, Any] = {}
+            if control:
+                kwargs["inclusive"] = [a.value for a in control.inclusive]
+                kwargs["exclusive"] = [a.value for a in control.exclusive]
+                kwargs["profiles"] = control.profiles
+                kwargs["version"] = control.version_requirement
+            pkg = DebianPackage(
+                name=dep.package_name, target=target.value if target else None, **kwargs
+            )
             if dep.build_target == BuildTarget.BUILD_INDEPENDENT:
                 indep_packages.append(pkg)
             else:

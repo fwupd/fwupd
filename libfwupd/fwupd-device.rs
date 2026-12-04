@@ -152,6 +152,8 @@ enum FwupdDeviceFlags {
     // Since: 2027.0
     IsProgrammerTarget = 1 << 54,
     // Do not deploy the composite device firmware multiple times if the firmware basename matches.
+    // As the payload is only deployed once, all subdevices of the composite device of the same
+    // plugin are marked as update-pending.
     // Since: 2027.0
     CompositeSinglePayload = 1 << 55,
     // This flag is not defined, this typically will happen from mismatched fwupd library and
