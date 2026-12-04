@@ -244,13 +244,23 @@ fu_x509_certificate_parse(FuFirmware *firmware,
 	/* key ID */
 	rc = gnutls_x509_crt_get_key_id(crt, 0, key_id, &key_idsz);
 	if (rc < 0) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_INVALID_DATA,
-			    "failed to get key ID: %s [%i]",
-			    gnutls_strerror(rc),
-			    rc);
-		return FALSE;
+		/* the public key algorithm may not be known to GnuTLS, e.g. composite ML-DSA
+		 * as used for PQC Secure Boot; use the fingerprint of the whole certificate
+		 * rather than refusing to load the signature list */
+		g_debug("failed to get key ID, using certificate fingerprint: %s [%i]",
+			gnutls_strerror(rc),
+			rc);
+		key_idsz = sizeof(key_id);
+		rc = gnutls_fingerprint(GNUTLS_DIG_SHA1, &d, key_id, &key_idsz);
+		if (rc < 0) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_DATA,
+				    "failed to get key ID: %s [%i]",
+				    gnutls_strerror(rc),
+				    rc);
+			return FALSE;
+		}
 	}
 	for (guint i = 0; i < MIN(sizeof(key_id), key_idsz); i++)
 		g_string_append_printf(key_idstr, "%02x", key_id[i]);

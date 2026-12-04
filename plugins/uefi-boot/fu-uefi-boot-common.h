@@ -21,3 +21,8 @@ fu_uefi_boot_signature_list_validate_filename(FuContext *ctx,
 					      const gchar *fn,
 					      FuFirmwareParseFlags flags,
 					      GError **error) G_GNUC_NON_NULL(1, 2, 3);
+gboolean
+fu_uefi_boot_write_siglist(FuContext *ctx,
+			   FuEfiSecureBootSiglistKind kind,
+			   FuFirmware *firmware,
+			   GError **error) G_GNUC_NON_NULL(1, 3);

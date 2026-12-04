@@ -6,6 +6,7 @@
 
 #include "config.h"
 
+#include "fu-uefi-boot-common.h"
 #include "fu-uefi-boot-db-device.h"
 
 struct _FuUefiBootDbDevice {
@@ -145,12 +146,11 @@ fu_uefi_boot_db_device_write_firmware(FuDevice *device,
 				      FwupdInstallFlags flags,
 				      GError **error)
 {
-	FuContext *ctx = fu_device_get_context(device);
 	fu_progress_set_status(progress, FWUPD_STATUS_DEVICE_WRITE);
-	return fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
-						  FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
-						  firmware,
-						  error);
+	return fu_uefi_boot_write_siglist(fu_device_get_context(device),
+					  FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+					  firmware,
+					  error);
 }
 
 static void

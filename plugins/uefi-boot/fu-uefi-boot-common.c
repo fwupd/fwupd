@@ -116,3 +116,32 @@ fu_uefi_boot_signature_list_validate(FuContext *ctx,
 	}
 	return TRUE;
 }
+
+/* the signature lists may be much larger than expected, e.g. when containing PQC certificates,
+ * so check the NVRAM has enough space for the actual payload and not just a fixed amount */
+gboolean
+fu_uefi_boot_write_siglist(FuContext *ctx,
+			   FuEfiSecureBootSiglistKind kind,
+			   FuFirmware *firmware,
+			   GError **error)
+{
+	g_autoptr(GBytes) fw = NULL;
+	g_autoptr(GError) error_local = NULL;
+
+	fw = fu_firmware_get_bytes(firmware, &error_local);
+	if (fw == NULL) {
+		if (!g_error_matches(error_local, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND)) {
+			g_propagate_error(error, g_steal_pointer(&error_local));
+			return FALSE;
+		}
+		fw = fu_firmware_write(firmware, error);
+		if (fw == NULL)
+			return FALSE;
+	}
+	if (!fu_context_efivars_check_free_space(ctx, g_bytes_get_size(fw), error))
+		return FALSE;
+	return fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						  kind,
+						  firmware,
+						  error);
+}
