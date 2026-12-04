@@ -110,6 +110,53 @@ fu_efi_variable_authentication2_func(void)
 			==,
 			fu_x509_certificate_get_subject(FU_X509_CERTIFICATE(signer)));
 }
+
+/* the PQC test certificate is composite MLDSA87-ECDSA-P384-SHA512, which GnuTLS cannot use */
+static GBytes *
+fu_efi_test_composite_cert_new(void)
+{
+	gsize bufsz = 0;
+	g_autofree gchar *fn =
+	    g_test_build_filename(G_TEST_DIST, "tests", "efi-x509-composite-mldsa87.pem", NULL);
+	g_autofree gchar *str = NULL;
+	g_autofree guint8 *buf = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GString) b64 = g_string_new(NULL);
+	g_auto(GStrv) lines = NULL;
+
+	g_assert_true(g_file_get_contents(fn, &str, NULL, &error));
+	g_assert_no_error(error);
+	lines = g_strsplit(str, "\n", -1);
+	for (guint i = 0; lines[i] != NULL; i++) {
+		if (!g_str_has_prefix(lines[i], "-----"))
+			g_string_append(b64, lines[i]);
+	}
+	buf = g_base64_decode(b64->str, &bufsz);
+	g_assert_nonnull(buf);
+	return g_bytes_new_take(g_steal_pointer(&buf), bufsz);
+}
+
+static void
+fu_efi_x509_certificate_composite_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuX509Certificate) cert = fu_x509_certificate_new();
+	g_autoptr(GBytes) blob = fu_efi_test_composite_cert_new();
+	g_autoptr(GError) error = NULL;
+
+	/* MLDSA87-ECDSA-P384-SHA512, OID 1.3.6.1.5.5.7.6.49, unknown to GnuTLS */
+	ret = fu_firmware_parse_bytes(FU_FIRMWARE(cert),
+				      blob,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_NONE,
+				      &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpstr(fu_x509_certificate_get_subject(cert),
+			==,
+			"C=US,O=fwupd,CN=Composite PQC Test CA");
+	g_assert_nonnull(fu_firmware_get_id(FU_FIRMWARE(cert)));
+}
 #endif
 
 static void
@@ -505,6 +552,8 @@ main(int argc, char **argv)
 #ifdef HAVE_GNUTLS
 	g_test_add_func("/fwupd/efi/variable-authentication2",
 			fu_efi_variable_authentication2_func);
+	g_test_add_func("/fwupd/efi/x509-certificate/composite",
+			fu_efi_x509_certificate_composite_func);
 #endif
 	g_test_add_func("/fwupd/efi/lz77/decompressor", fu_efi_lz77_decompressor_func);
 	g_test_add_func("/fwupd/efi/timestamp/roundtrip", fu_efi_timestamp_roundtrip_func);

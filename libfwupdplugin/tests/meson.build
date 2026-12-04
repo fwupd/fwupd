@@ -43,6 +43,7 @@ install_data(
     'efi-volume.builder.json',
     'efi-volume-sized.builder.json',
     'efi-vss2-variable-store.builder.json',
+    'efi-x509-composite-mldsa87.pem',
     'efi-vss-auth-variable.builder.json',
     'efi-ftw-store.builder.json',
     'elf.builder.json',
