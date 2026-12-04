@@ -87,13 +87,6 @@ typedef struct {
 	FuGenesysBank bank[FU_GENESYS_BANK_NUM_LAST];
 } FuGenesysBankInfo;
 
-typedef struct {
-	FuGenesysChip chip;
-	gboolean support_dual_bank;
-	gboolean support_code_size;
-	guint32 fw_data_max_count;
-} FuGenesysIspModelSpec;
-
 struct _FuGenesysUsbhubDevice {
 	FuUsbDevice parent_instance;
 	FuStructGenesysTsStatic *st_static_ts;
@@ -101,7 +94,10 @@ struct _FuGenesysUsbhubDevice {
 	FuStructGenesysTsVendorSupport *st_vendor_ts;
 	FuStructGenesysTsBrandProject *st_project_ts;
 	FuGenesysVendorCommandSetting vcs;
-	FuGenesysIspModelSpec spec;
+	FuGenesysChip chip;
+	gboolean support_dual_bank;
+	gboolean support_code_size;
+	guint32 fw_data_max_count;
 
 	FuGenesysTsVersion tool_string_version;
 	FuGenesysFwStatus running_bank;
@@ -865,7 +861,7 @@ fu_genesys_usbhub_device_get_bank_code_size(FuGenesysUsbhubDevice *self,
 	}
 
 	/* check bank 2 available */
-	if (!self->spec.support_dual_bank && bank_num == FU_GENESYS_BANK_NUM_TWO) {
+	if (!self->support_dual_bank && bank_num == FU_GENESYS_BANK_NUM_TWO) {
 		g_set_error_literal(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
@@ -881,7 +877,7 @@ fu_genesys_usbhub_device_get_bank_code_size(FuGenesysUsbhubDevice *self,
 	bank = fu_genesys_usbhub_device_get_bank(self, fw_type, bank_num, error);
 	if (bank == NULL)
 		return FALSE;
-	if (!self->spec.support_code_size) {
+	if (!self->support_code_size) {
 		bank->code_size = bank_info->capacity;
 		return TRUE;
 	}
@@ -974,7 +970,7 @@ fu_genesys_usbhub_device_get_bank_version(FuGenesysUsbhubDevice *self,
 	}
 
 	/* keep hub bank 1 fw that may needs backup to bank2 later */
-	if (self->spec.chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523 &&
+	if (self->chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523 &&
 	    bank_num == FU_GENESYS_BANK_NUM_ONE)
 		self->hub_bank1_data = g_steal_pointer(&blob);
 
@@ -1161,7 +1157,7 @@ fu_genesys_usbhub_device_get_info_from_static_ts(FuGenesysUsbhubDevice *self,
 	}
 
 	/* verify chip model and revision */
-	self->spec.chip.revision = (10 * (project_ic_type[4] - '0')) + (project_ic_type[5] - '0');
+	self->chip.revision = (10 * (project_ic_type[4] - '0')) + (project_ic_type[5] - '0');
 
 	if (memcmp(project_ic_type, "3521", 4) == 0) {
 		g_set_error(error,
@@ -1172,19 +1168,19 @@ fu_genesys_usbhub_device_get_info_from_static_ts(FuGenesysUsbhubDevice *self,
 		return FALSE;
 	}
 	if (memcmp(project_ic_type, "3523", 4) == 0) {
-		if (self->spec.chip.revision >= 60) {
-			self->spec.chip.model = FU_GENESYS_ISP_MODEL_HUB_GL3523_PLUS;
+		if (self->chip.revision >= 60) {
+			self->chip.model = FU_GENESYS_ISP_MODEL_HUB_GL3523_PLUS;
 		} else {
-			self->spec.chip.model = FU_GENESYS_ISP_MODEL_HUB_GL3523;
-			if (self->spec.chip.revision == 50) {
+			self->chip.model = FU_GENESYS_ISP_MODEL_HUB_GL3523;
+			if (self->chip.revision == 50) {
 				fu_device_add_private_flag(FU_DEVICE(self),
 							   FU_GENESYS_USBHUB_FLAG_IS_GL352350);
 			}
 		}
 	} else if (memcmp(project_ic_type, "3590", 4) == 0) {
-		self->spec.chip.model = FU_GENESYS_ISP_MODEL_HUB_GL3590;
+		self->chip.model = FU_GENESYS_ISP_MODEL_HUB_GL3590;
 	} else if (memcmp(project_ic_type, "3525", 4) == 0) {
-		self->spec.chip.model = FU_GENESYS_ISP_MODEL_HUB_GL3525;
+		self->chip.model = FU_GENESYS_ISP_MODEL_HUB_GL3525;
 	} else {
 		g_set_error(error,
 			    FWUPD_ERROR,
@@ -1245,12 +1241,12 @@ fu_genesys_usbhub_device_get_info_from_dynamic_ts(FuGenesysUsbhubDevice *self,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
 			    "legacy model 0x%02x not supported",
-			    self->spec.chip.model);
+			    self->chip.model);
 		return FALSE;
 	}
 
 	/* get running mode, portnum, bonding and flash dump location bit */
-	switch (self->spec.chip.model) {
+	switch (self->chip.model) {
 	case FU_GENESYS_ISP_MODEL_HUB_GL3523:
 	case FU_GENESYS_ISP_MODEL_HUB_GL3523_PLUS: {
 		g_autoptr(FuStructGenesysTsDynamicGl3523) st_dynamic_ts = NULL;
@@ -1273,7 +1269,7 @@ fu_genesys_usbhub_device_get_info_from_dynamic_ts(FuGenesysUsbhubDevice *self,
 		break;
 	}
 	case FU_GENESYS_ISP_MODEL_HUB_GL3590: {
-		if (self->spec.chip.revision == 30) {
+		if (self->chip.revision == 30) {
 			g_autoptr(FuStructGenesysTsDynamicGl359030) st_dynamic_ts = NULL;
 			st_dynamic_ts =
 			    fu_struct_genesys_ts_dynamic_gl359030_parse(buf, bufsz, 0, error);
@@ -1337,7 +1333,7 @@ fu_genesys_usbhub_device_get_info_from_dynamic_ts(FuGenesysUsbhubDevice *self,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
 			    "unsupported model 0x%02x",
-			    self->spec.chip.model);
+			    self->chip.model);
 		return FALSE;
 	}
 
@@ -1752,7 +1748,7 @@ fu_genesys_usbhub_device_setup(FuDevice *device, GError **error)
 	/* setup firmware parameters */
 	fu_device_set_firmware_size_max(
 	    device,
-	    MIN(self->spec.fw_data_max_count, fu_cfi_device_get_size(self->cfi_device)));
+	    MIN(self->fw_data_max_count, fu_cfi_device_get_size(self->cfi_device)));
 
 	/* has codesign */
 	if (fu_device_has_private_flag(FU_DEVICE(self), FU_GENESYS_USBHUB_FLAG_HAS_CODESIGN)) {
@@ -1896,7 +1892,7 @@ fu_genesys_usbhub_device_codesign_to_string(FuGenesysUsbhubDevice *self, guint i
 				  "CodesignCheck",
 				  fu_genesys_vs_codesign_check_to_string(self->codesign_check));
 
-	if (self->spec.support_dual_bank) {
+	if (self->support_dual_bank) {
 		fwupd_codec_string_append_hex(str, idt_detail, "Bank1Addr", bank_addr1);
 
 		if (fw_max_size <= bank_addr2) /* capacity too small */
@@ -1933,8 +1929,8 @@ fu_genesys_usbhub_device_to_string(FuDevice *device, guint idt, GString *str)
 				  idt,
 				  "RunningBank",
 				  fu_genesys_fw_status_to_string(self->running_bank));
-	fwupd_codec_string_append_bool(str, idt, "SupportDualBank", self->spec.support_dual_bank);
-	fwupd_codec_string_append_bool(str, idt, "SupportCodeSize", self->spec.support_code_size);
+	fwupd_codec_string_append_bool(str, idt, "SupportDualBank", self->support_dual_bank);
+	fwupd_codec_string_append_bool(str, idt, "SupportCodeSize", self->support_code_size);
 
 	for (guint i = 0; i < self->bank_infos->len; i++) {
 		FuGenesysBankInfo *bank_info = g_ptr_array_index(self->bank_infos, i);
@@ -1973,14 +1969,14 @@ fu_genesys_usbhub_device_to_string(FuDevice *device, guint idt, GString *str)
 					      "UpdateBank",
 					      bank_info->bank_num_to_update);
 
-		if (self->spec.chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523 &&
+		if (self->chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523 &&
 		    bank_info->fw_type == FU_GENESYS_FW_TYPE_HUB)
 			fwupd_codec_string_append_bool(str,
 						       idt_bank_detail,
 						       "BackupHubFwBank1",
 						       self->backup_hub_bank1);
 
-		if (self->spec.support_dual_bank) {
+		if (self->support_dual_bank) {
 			fwupd_codec_string_append_hex(str,
 						      idt_bank_detail,
 						      "Bank1Addr",
@@ -2124,7 +2120,7 @@ fu_genesys_usbhub_device_prepare(FuDevice *device,
 			return FALSE;
 		if (bank1->version > bank2->version) {
 			/* bank1 is more recent than bank2: write fw on bank2 */
-			if (self->spec.chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523) {
+			if (self->chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523) {
 				/* GL3523 unique dual bank mechanism */
 				self->backup_hub_bank1 = TRUE;
 				bank_info->bank_num_to_update = FU_GENESYS_BANK_NUM_ONE;
@@ -3336,14 +3332,14 @@ fu_genesys_usbhub_device_set_quirk_kv(FuDevice *device,
 
 	/* fw bank */
 	if (g_strcmp0(key, "GenesysSupportDualBank") == 0) {
-		if (!fu_strtobool(value, &self->spec.support_dual_bank, error))
+		if (!fu_strtobool(value, &self->support_dual_bank, error))
 			return FALSE;
 
 		/* success */
 		return TRUE;
 	}
 	if (g_strcmp0(key, "GenesysSupportCodeSize") == 0) {
-		if (!fu_strtobool(value, &self->spec.support_code_size, error))
+		if (!fu_strtobool(value, &self->support_code_size, error))
 			return FALSE;
 
 		/* success */
@@ -3518,7 +3514,7 @@ fu_genesys_usbhub_device_set_quirk_kv(FuDevice *device,
 	if (g_strcmp0(key, "GenesysFwDataMaxCount") == 0) {
 		if (!fu_strtoull(value, &tmp, 0, G_MAXUINT32, FU_INTEGER_BASE_AUTO, error))
 			return FALSE;
-		self->spec.fw_data_max_count = tmp;
+		self->fw_data_max_count = tmp;
 
 		/* success */
 		return TRUE;
