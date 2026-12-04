@@ -14,12 +14,13 @@
 #include "fu-synaptics-cxaudio-firmware.h"
 #include "fu-synaptics-cxaudio-struct.h"
 
+#define FU_SYNAPTICS_CXAUDIO_DEVICE_FLAG_SOFTWARE_RESET "software-reset"
+
 struct _FuSynapticsCxaudioDevice {
 	FuHidDevice parent_instance;
 	guint32 chip_id_base;
 	guint32 chip_id;
 	gboolean serial_number_set;
-	gboolean sw_reset_supported;
 	guint32 eeprom_layout_version;
 	guint32 eeprom_patch2_valid_addr;
 	guint32 eeprom_patch_valid_addr;
@@ -44,7 +45,6 @@ fu_synaptics_cxaudio_device_to_string(FuDevice *device, guint idt, GString *str)
 				      self->eeprom_storage_address);
 	fwupd_codec_string_append_hex(str, idt, "EepromStorageSz", self->eeprom_storage_sz);
 	fwupd_codec_string_append_hex(str, idt, "EepromSz", self->eeprom_sz);
-	fwupd_codec_string_append_bool(str, idt, "SwResetSupported", self->sw_reset_supported);
 	fwupd_codec_string_append_bool(str, idt, "SerialNumberSet", self->serial_number_set);
 }
 
@@ -597,8 +597,11 @@ fu_synaptics_cxaudio_device_setup(FuDevice *device, GError **error)
 		g_auto(GStrv) split = g_strsplit(cap_str, ";", -1);
 		for (guint i = 0; split[i] != NULL; i++) {
 			g_debug("capability: %s", split[i]);
-			if (g_strcmp0(split[i], "RESET") == 0)
-				self->sw_reset_supported = TRUE;
+			if (g_strcmp0(split[i], "RESET") == 0) {
+				fu_device_add_private_flag(
+				    device,
+				    FU_SYNAPTICS_CXAUDIO_DEVICE_FLAG_SOFTWARE_RESET);
+			}
 		}
 	}
 
@@ -807,7 +810,7 @@ fu_synaptics_cxaudio_device_attach(FuDevice *device, FuProgress *progress, GErro
 	g_autoptr(GError) error_local = NULL;
 
 	/* is disabled on EVK board using jumper */
-	if (!self->sw_reset_supported)
+	if (!fu_device_has_private_flag(device, FU_SYNAPTICS_CXAUDIO_DEVICE_FLAG_SOFTWARE_RESET))
 		return TRUE;
 
 	/* wait for re-enumeration */
@@ -845,8 +848,6 @@ fu_synaptics_cxaudio_device_set_quirk_kv(FuDevice *device,
 		self->chip_id_base = tmp;
 		return TRUE;
 	}
-	if (g_strcmp0(key, "CxaudioSoftwareReset") == 0)
-		return fu_strtobool(value, &self->sw_reset_supported, error);
 	if (g_strcmp0(key, "CxaudioPatch1ValidAddr") == 0) {
 		if (!fu_strtoull(value, &tmp, 0, G_MAXUINT32, FU_INTEGER_BASE_AUTO, error))
 			return FALSE;
@@ -880,7 +881,8 @@ fu_synaptics_cxaudio_device_set_progress(FuDevice *device, FuProgress *progress)
 static void
 fu_synaptics_cxaudio_device_init(FuSynapticsCxaudioDevice *self)
 {
-	self->sw_reset_supported = TRUE;
+	fu_device_add_private_flag(FU_DEVICE(self),
+				   FU_SYNAPTICS_CXAUDIO_DEVICE_FLAG_SOFTWARE_RESET);
 	fu_device_add_icon(FU_DEVICE(self), FU_DEVICE_ICON_AUDIO_CARD);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_UPDATABLE);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_UNSIGNED_PAYLOAD);
@@ -903,4 +905,6 @@ fu_synaptics_cxaudio_device_class_init(FuSynapticsCxaudioDeviceClass *klass)
 	device_class->attach = fu_synaptics_cxaudio_device_attach;
 	device_class->check_firmware = fu_synaptics_cxaudio_device_check_firmware;
 	device_class->set_progress = fu_synaptics_cxaudio_device_set_progress;
+	fu_device_register_private_flag(device_class,
+					FU_SYNAPTICS_CXAUDIO_DEVICE_FLAG_SOFTWARE_RESET);
 }

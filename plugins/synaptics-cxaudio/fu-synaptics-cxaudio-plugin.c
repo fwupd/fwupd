@@ -30,7 +30,6 @@ fu_synaptics_cxaudio_plugin_constructed(GObject *obj)
 	fu_context_add_quirk_key(ctx, "CxaudioChipIdBase");
 	fu_context_add_quirk_key(ctx, "CxaudioPatch1ValidAddr");
 	fu_context_add_quirk_key(ctx, "CxaudioPatch2ValidAddr");
-	fu_context_add_quirk_key(ctx, "CxaudioSoftwareReset");
 	fu_plugin_add_udev_subsystem(plugin, "usb");
 	fu_plugin_add_device_gtype(plugin, FU_TYPE_SYNAPTICS_CXAUDIO_DEVICE);
 	fu_plugin_add_firmware_gtype(plugin, FU_TYPE_SYNAPTICS_CXAUDIO_FIRMWARE);

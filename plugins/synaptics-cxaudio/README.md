@@ -45,11 +45,12 @@ Base integer for ChipID.
 
 Since: 1.3.2
 
-### CxaudioSoftwareReset
+### `Flags=software-reset`
 
-If the chip supports self-reset.
+The chip supports self-reset. This is set by default, and can be removed using
+`Flags = ~software-reset` for devices where it is disabled, e.g. by a jumper.
 
-Since: 1.3.2
+Since: 2027.0
 
 ### CxaudioPatch1ValidAddr
 
