@@ -137,6 +137,113 @@ fu_efi_test_composite_cert_new(void)
 }
 
 static void
+fu_efi_test_der_append_tlv(GByteArray *buf, guint8 tag, const guint8 *data, gsize datasz)
+{
+	fu_byte_array_append_uint8(buf, tag);
+	if (datasz < 0x80) {
+		fu_byte_array_append_uint8(buf, (guint8)datasz);
+	} else if (datasz <= G_MAXUINT16) {
+		fu_byte_array_append_uint8(buf, 0x82);
+		fu_byte_array_append_uint16(buf, (guint16)datasz, G_BIG_ENDIAN);
+	} else {
+		/* three byte length */
+		fu_byte_array_append_uint8(buf, 0x83);
+		fu_byte_array_append_uint8(buf, (guint8)(datasz >> 16));
+		fu_byte_array_append_uint16(buf, (guint16)datasz, G_BIG_ENDIAN);
+	}
+	g_byte_array_append(buf, data, datasz);
+}
+
+/* a bare SignedData, i.e. without the ContentInfo wrapper, as found in authenticated variables */
+static GByteArray *
+fu_efi_test_signed_data_new(GBytes *blob_cert, guint n_certs)
+{
+	const guint8 ver[] = {0x02, 0x01, 0x01};
+	const guint8 empty_set[] = {0x31, 0x00};
+	const guint8 encap[] =
+	    {0x30, 0x0b, 0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x07, 0x01};
+	g_autoptr(GByteArray) body = g_byte_array_new();
+	g_autoptr(GByteArray) certs = g_byte_array_new();
+	GByteArray *signed_data = g_byte_array_new();
+
+	for (guint i = 0; i < n_certs; i++) {
+		g_byte_array_append(certs,
+				    g_bytes_get_data(blob_cert, NULL),
+				    g_bytes_get_size(blob_cert));
+	}
+	g_byte_array_append(body, ver, sizeof(ver));
+	g_byte_array_append(body, empty_set, sizeof(empty_set));
+	g_byte_array_append(body, encap, sizeof(encap));
+	fu_efi_test_der_append_tlv(body, 0xA0, certs->data, certs->len);
+	g_byte_array_append(body, empty_set, sizeof(empty_set));
+	fu_efi_test_der_append_tlv(signed_data, 0x30, body->data, body->len);
+	return signed_data;
+}
+
+static void
+fu_efi_variable_authentication2_pqc_check(guint n_certs)
+{
+	gboolean ret;
+	g_autoptr(FuEfiSignature) sig = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_X509);
+	g_autoptr(FuFirmware) firmware = g_object_new(FU_TYPE_EFI_VARIABLE_AUTHENTICATION2, NULL);
+	g_autoptr(FuFirmware) siglist = fu_efi_signature_list_new();
+	g_autoptr(GByteArray) buf = g_byte_array_new();
+	g_autoptr(GByteArray) signed_data = NULL;
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GBytes) blob_cert = fu_efi_test_composite_cert_new();
+	g_autoptr(GBytes) blob_siglist = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GPtrArray) imgs = NULL;
+	g_autoptr(GPtrArray) signers = NULL;
+
+	/* the signature list being updated is a single PQC certificate */
+	fu_firmware_set_bytes(FU_FIRMWARE(sig), blob_cert);
+	ret = fu_firmware_add_image(siglist, FU_FIRMWARE(sig), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	blob_siglist = fu_firmware_write(siglist, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob_siglist);
+
+	/* EFI_TIME + WIN_CERTIFICATE + SignedData + EFI_SIGNATURE_LIST */
+	signed_data = fu_efi_test_signed_data_new(blob_cert, n_certs);
+	fu_byte_array_set_size(buf, FU_STRUCT_EFI_TIME_SIZE, 0x00);
+	fu_byte_array_append_uint32(buf, 24 + signed_data->len, G_LITTLE_ENDIAN);
+	fu_byte_array_append_uint16(buf, 0x0200, G_LITTLE_ENDIAN);
+	fu_byte_array_append_uint16(buf, 0x0EF1, G_LITTLE_ENDIAN);
+	g_byte_array_append(buf,
+			    (const guint8 *)FU_STRUCT_EFI_WIN_CERTIFICATE_DEFAULT_GUID,
+			    sizeof(fwupd_guid_t));
+	fu_byte_array_append_array(buf, signed_data);
+	fu_byte_array_append_bytes(buf, blob_siglist);
+	blob = g_bytes_new(buf->data, buf->len);
+
+	ret = fu_firmware_parse_bytes(firmware, blob, 0x0, FU_FIRMWARE_PARSE_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	signers =
+	    fu_efi_variable_authentication2_get_signers(FU_EFI_VARIABLE_AUTHENTICATION2(firmware));
+	g_assert_nonnull(signers);
+	g_assert_cmpint(signers->len, ==, n_certs);
+	imgs = fu_firmware_get_images(firmware);
+	g_assert_cmpint(imgs->len, ==, 1);
+}
+
+static void
+fu_efi_variable_authentication2_pqc_func(void)
+{
+	/* ~22KB, ASN.1 length encoded with two bytes */
+	fu_efi_variable_authentication2_pqc_check(3);
+}
+
+static void
+fu_efi_variable_authentication2_pqc_large_func(void)
+{
+	/* ~90KB, ASN.1 length no longer fits in two bytes */
+	fu_efi_variable_authentication2_pqc_check(12);
+}
+
+static void
 fu_efi_x509_certificate_composite_func(void)
 {
 	gboolean ret;
@@ -552,6 +659,10 @@ main(int argc, char **argv)
 #ifdef HAVE_GNUTLS
 	g_test_add_func("/fwupd/efi/variable-authentication2",
 			fu_efi_variable_authentication2_func);
+	g_test_add_func("/fwupd/efi/variable-authentication2/pqc",
+			fu_efi_variable_authentication2_pqc_func);
+	g_test_add_func("/fwupd/efi/variable-authentication2/pqc-large",
+			fu_efi_variable_authentication2_pqc_large_func);
 	g_test_add_func("/fwupd/efi/x509-certificate/composite",
 			fu_efi_x509_certificate_composite_func);
 #endif

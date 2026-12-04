@@ -75,6 +75,70 @@ fu_efi_variable_authentication2_validate(FuFirmware *firmware,
 	return fu_struct_efi_variable_authentication2_validate_stream(stream, offset, error);
 }
 
+/* reads the ASN.1 header of a SEQUENCE, supporting any DER length form up to 4 bytes */
+static gboolean
+fu_efi_variable_authentication2_read_sequence_header(const guint8 *buf,
+						     gsize bufsz,
+						     gsize *hdrsz,
+						     gsize *contentsz,
+						     GError **error)
+{
+	guint8 tag = 0;
+	guint8 len0 = 0;
+	gsize sz = 0;
+
+	if (!fu_memread_uint8_safe(buf, bufsz, 0x0, &tag, error))
+		return FALSE;
+	if (tag != 0x30) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "not ASN.1 SEQUENCE, got 0x%x",
+			    tag);
+		return FALSE;
+	}
+	if (!fu_memread_uint8_safe(buf, bufsz, 0x1, &len0, error))
+		return FALSE;
+	if ((len0 & 0x80) == 0) {
+		*hdrsz = 2;
+		*contentsz = len0;
+		return TRUE;
+	}
+	if (len0 == 0x80 || (len0 & 0x7F) > 4) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "unsupported ASN.1 length 0x%x",
+			    len0);
+		return FALSE;
+	}
+	for (guint i = 0; i < (guint)(len0 & 0x7F); i++) {
+		guint8 tmp = 0;
+		if (!fu_memread_uint8_safe(buf, bufsz, 0x2 + i, &tmp, error))
+			return FALSE;
+		sz = (sz << 8) | tmp;
+	}
+	*hdrsz = 2 + (len0 & 0x7F);
+	*contentsz = sz;
+	return TRUE;
+}
+
+/* appends a DER definite length, using the minimum number of bytes */
+static void
+fu_efi_variable_authentication2_append_der_length(GByteArray *buf, gsize sz)
+{
+	guint8 nbytes = 0;
+	for (gsize tmp = sz; tmp != 0; tmp >>= 8)
+		nbytes++;
+	if (sz < 0x80) {
+		fu_byte_array_append_uint8(buf, (guint8)sz);
+		return;
+	}
+	fu_byte_array_append_uint8(buf, 0x80 | nbytes);
+	for (guint8 i = nbytes; i > 0; i--)
+		fu_byte_array_append_uint8(buf, (guint8)(sz >> ((i - 1) * 8)));
+}
+
 /*
  * with ContentInfo:
  *    30 82 05 90 -- SEQUENCE (1424 BYTES) -- ContentInfo
@@ -94,46 +158,47 @@ fu_efi_variable_authentication2_validate(FuFirmware *firmware,
 static gboolean
 fu_efi_variable_authentication2_add_content_info_prefix(GByteArray *buf, GError **error)
 {
-	guint16 oid = 0;
-	guint16 sz = 0;
+	gsize hdrsz = 0;
+	gsize contentsz = 0;
+	gsize signed_data_sz = 0;
+	gsize explicit_sz = 0;
 	const guint8 buf_algorithm[] = {0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x07, 0x02};
 	g_autoptr(GByteArray) buf_prefix = g_byte_array_new();
+	g_autoptr(GByteArray) buf_explicit = g_byte_array_new();
 
 	/* check is ASN.1 SEQUENCE */
-	if (!fu_memread_uint16_safe(buf->data, buf->len, 0x0, &sz, G_BIG_ENDIAN, error)) {
+	if (!fu_efi_variable_authentication2_read_sequence_header(buf->data,
+								  buf->len,
+								  &hdrsz,
+								  &contentsz,
+								  error)) {
 		g_prefix_error_literal(error, "not ASN.1 SEQUENCE: ");
-		return FALSE;
-	}
-	if (sz != 0x3082) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_INVALID_DATA,
-			    "not ASN.1 SEQUENCE, got 0x%x",
-			    sz);
 		return FALSE;
 	}
 
 	/* this is wrapped in ContentInfo already? */
-	if (!fu_memread_uint16_safe(buf->data, buf->len, 0x4, &oid, G_BIG_ENDIAN, error))
-		return FALSE;
-	if (oid == 0x0609)
+	if (hdrsz + 1 < buf->len && buf->data[hdrsz] == 0x06 && buf->data[hdrsz + 1] == 0x09)
 		return TRUE;
 
-	/* get size of SignedData */
-	if (!fu_memread_uint16_safe(buf->data, buf->len, 0x2, &sz, G_BIG_ENDIAN, error))
+	/* total size of SignedData including its own header */
+	signed_data_sz = hdrsz;
+	if (!fu_size_checked_inc(&signed_data_sz, contentsz, error))
 		return FALSE;
 
+	/* add CONTEXT-SPECIFIC CONSTRUCTED TAG */
+	fu_byte_array_append_uint8(buf_explicit, 0xA0);
+	fu_efi_variable_authentication2_append_der_length(buf_explicit, signed_data_sz);
+	explicit_sz = buf_explicit->len + signed_data_sz;
+
 	/* add SEQUENCE */
-	fu_byte_array_append_uint16(buf_prefix, 0x3082, G_BIG_ENDIAN);
-	fu_byte_array_append_uint16(buf_prefix, sz + 19, G_BIG_ENDIAN);
+	fu_byte_array_append_uint8(buf_prefix, 0x30);
+	fu_efi_variable_authentication2_append_der_length(buf_prefix,
+							  2 + sizeof(buf_algorithm) + explicit_sz);
 
 	/* add OBJECT-IDENTIFIER */
 	fu_byte_array_append_uint16(buf_prefix, 0x0609, G_BIG_ENDIAN);
 	g_byte_array_append(buf_prefix, buf_algorithm, sizeof(buf_algorithm));
-
-	/* add CONTEXT-SPECIFIC CONSTRUCTED TAG */
-	fu_byte_array_append_uint16(buf_prefix, 0xA082, G_BIG_ENDIAN);
-	fu_byte_array_append_uint16(buf_prefix, sz + 4, G_BIG_ENDIAN);
+	g_byte_array_append(buf_prefix, buf_explicit->data, buf_explicit->len);
 
 	/* fix this up */
 	g_byte_array_prepend(buf, buf_prefix->data, buf_prefix->len);
