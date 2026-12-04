@@ -39,8 +39,6 @@ fu_strtoll(const gchar *str,
 	   gint64 max,
 	   FuIntegerBase base,
 	   GError **error);
-gboolean
-fu_strtobool(const gchar *str, gboolean *value, GError **error);
 gchar *
 fu_strstrip(const gchar *str) G_GNUC_NON_NULL(1);
 gsize

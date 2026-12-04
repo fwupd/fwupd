@@ -226,51 +226,6 @@ fu_strtoll(const gchar *str,
 }
 
 /**
- * fu_strtobool:
- * @str: a string, e.g. `true`
- * @value: (out) (nullable): parsed value
- * @error: (nullable): optional return location for an error
- *
- * Converts a string value to a boolean. Only `true` and `false` are accepted values.
- *
- * Returns: %TRUE if the value was parsed correctly, or %FALSE for error
- **/
-gboolean
-fu_strtobool(const gchar *str, gboolean *value, GError **error)
-{
-	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
-
-	/* sanity check */
-	if (str == NULL) {
-		g_set_error_literal(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_INVALID_DATA,
-				    "cannot parse NULL");
-		return FALSE;
-	}
-
-	/* be super strict */
-	if (g_strcmp0(str, "true") == 0) {
-		if (value != NULL)
-			*value = TRUE;
-		return TRUE;
-	}
-	if (g_strcmp0(str, "false") == 0) {
-		if (value != NULL)
-			*value = FALSE;
-		return TRUE;
-	}
-
-	/* invalid */
-	g_set_error(error,
-		    FWUPD_ERROR,
-		    FWUPD_ERROR_INVALID_DATA,
-		    "cannot parse %s as boolean, expected true|false",
-		    str);
-	return FALSE;
-}
-
-/**
  * fu_strstrip:
  * @str: a string, e.g. ` test `
  *
