@@ -1,6 +1,6 @@
 # GL3523
 [GENESYS_USBHUB\IC_3523]
-GenesysSupportDualBank = true
+Flags = support-dual-bank
 GenesysHubBank2Address = 0x8000
 GenesysHubBankCapacity = 0x6000
 GenesysCodesignBank1Address = 0x6000
@@ -13,7 +13,7 @@ GenesysFwDataMaxCount = 0x10000
 # hub code capacity
 # codesign bank addresses
 [GENESYS_USBHUB\IC_352350]
-GenesysSupportCodeSize = true
+Flags = support-code-size
 GenesysHubBankCapacity = 0x8000
 GenesysCodesignBank1Address = 0x7c00
 GenesysCodesignBank2Address = 0xfc00
@@ -22,15 +22,14 @@ GenesysCodesignBank2Address = 0xfc00
 # hub supports flexible code size
 # hub code capacity and bank2 address
 [GENESYS_USBHUB\IC_352360]
-GenesysSupportCodeSize = true
+Flags = support-code-size
 GenesysHubBank2Address = 0x10000
 GenesysHubBankCapacity = 0x10000
 GenesysFwDataMaxCount = 0x20000
 
 # GL3525
 [GENESYS_USBHUB\IC_3525]
-GenesysSupportDualBank = true
-GenesysSupportCodeSize = true
+Flags = support-dual-bank,support-code-size
 GenesysHubBank2Address = 0xb000
 GenesysHubBankCapacity = 0xb000
 GenesysPdBank1Address = 0x16000
@@ -60,8 +59,7 @@ GenesyswDataMaxCount = 0x80000
 
 # GL3590
 [GENESYS_USBHUB\IC_3590]
-GenesysSupportDualBank = true
-GenesysSupportCodeSize = true
+Flags = support-dual-bank,support-code-size
 GenesysHubBank2Address = 0x10000
 GenesysHubBankCapacity = 0x10000
 GenesysDevBank1Address = 0x20000

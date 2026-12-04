@@ -92,6 +92,18 @@ Verify the firmware project matches between device and firmware.
 
 Since 2027.0
 
+### `Flags=support-dual-bank`
+
+Device supports dual firmware banks.
+
+Since 2027.0
+
+### `Flags=support-code-size`
+
+Device supports flexible firmware code size.
+
+Since 2027.0
+
 ### GenesysUsbhubSwitchRequest
 
 USB Hub Switch Request value.
@@ -171,18 +183,6 @@ Since 1.8.2.
 These parameters are used to configure and manage Genesys firmware banks.
 
 This plugin uses the following plugin-specific quirks to indicate firmware bank detail:
-
-### GenesysSupportDualBank
-
-Indicates if dual-bank support is enabled.
-
-Since 2.0.17
-
-### GenesysSupportCodeSize
-
-Indicatess if code size support is enabled.
-
-Since 2.0.17
 
 ### GenesysHubBank1Address / GenesysHubBank2Address
 
