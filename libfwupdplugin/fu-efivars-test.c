@@ -396,6 +396,78 @@ fu_efivars_secure_boot_siglist_func(void)
 }
 
 static void
+fu_efivars_secure_boot_siglist_large_func(void)
+{
+	/* PQC Secure Boot requires variables of at least 128KB, a composite ML-DSA certificate
+	 * is around 7.5KB */
+	const guint n_sigs = 20;
+	gboolean ret;
+	gsize bufsz = 0;
+	g_autofree gchar *fn =
+	    g_test_build_filename(G_TEST_DIST, "tests", "efi-x509-composite-mldsa87.pem", NULL);
+	g_autofree gchar *str = NULL;
+	g_autofree guint8 *buf = NULL;
+	g_auto(GStrv) lines = NULL;
+	g_autoptr(GString) b64 = g_string_new(NULL);
+	g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new();
+	g_autoptr(FuFirmware) firmware = NULL;
+	g_autoptr(FuFirmware) siglist = fu_efi_signature_list_new();
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GBytes) blob_cert = NULL;
+	g_autoptr(GBytes) blob_var = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GPtrArray) images = NULL;
+
+	g_assert_true(g_file_get_contents(fn, &str, NULL, &error));
+	g_assert_no_error(error);
+	lines = g_strsplit(str, "\n", -1);
+	for (guint i = 0; lines[i] != NULL; i++) {
+		if (!g_str_has_prefix(lines[i], "-----"))
+			g_string_append(b64, lines[i]);
+	}
+	buf = g_base64_decode(b64->str, &bufsz);
+	g_assert_nonnull(buf);
+	blob_cert = g_bytes_new_take(g_steal_pointer(&buf), bufsz);
+	for (guint i = 0; i < n_sigs; i++) {
+		g_autoptr(FuEfiSignature) sig = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_X509);
+		fu_firmware_set_bytes(FU_FIRMWARE(sig), blob_cert);
+		ret = fu_firmware_add_image(siglist, FU_FIRMWARE(sig), &error);
+		g_assert_no_error(error);
+		g_assert_true(ret);
+	}
+	blob = fu_firmware_write(siglist, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob);
+	g_assert_cmpint(g_bytes_get_size(blob), >, 128 * FU_KB);
+
+	ret = fu_efivars_set_secure_boot_siglist(efivars,
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+						 siglist,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	blob_var = fu_efivars_get_data_bytes(efivars,
+					     FU_EFIVARS_GUID_SECURITY_DATABASE,
+					     "db",
+					     NULL,
+					     &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob_var);
+	g_assert_cmpint(g_bytes_get_size(blob_var), ==, g_bytes_get_size(blob));
+
+	firmware =
+	    fu_efivars_get_secure_boot_siglist(efivars, FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB, &error);
+	if (firmware == NULL && g_error_matches(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED)) {
+		g_test_skip("no GnuTLS support");
+		return;
+	}
+	g_assert_no_error(error);
+	g_assert_nonnull(firmware);
+	images = fu_firmware_get_images(firmware);
+	g_assert_cmpint(images->len, ==, n_sigs);
+}
+
+static void
 fu_efivars_secure_boot_siglist_cache_func(void)
 {
 	gboolean ret;
@@ -529,6 +601,8 @@ main(int argc, char **argv)
 	g_test_add_func("/fwupd/efivars/secure-boot-siglist", fu_efivars_secure_boot_siglist_func);
 	g_test_add_func("/fwupd/efivars/secure-boot-siglist/missing",
 			fu_efivars_secure_boot_siglist_missing_func);
+	g_test_add_func("/fwupd/efivars/secure-boot-siglist/large",
+			fu_efivars_secure_boot_siglist_large_func);
 	g_test_add_func("/fwupd/efivars/secure-boot-siglist/cache",
 			fu_efivars_secure_boot_siglist_cache_func);
 	g_test_add_func("/fwupd/efivars/secure-boot-siglist/invalid",
