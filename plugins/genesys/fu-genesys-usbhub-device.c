@@ -24,13 +24,27 @@
  * nocheck:magic-defines=16
  */
 
-#define FU_GENESYS_USBHUB_FLAG_HAS_MSTAR_SCALER "has-mstar-scaler"
-#define FU_GENESYS_USBHUB_FLAG_HAS_PUBLIC_KEY	"has-public-key"
-#define FU_GENESYS_USBHUB_FLAG_IS_GL352350	"is-gl352350" /* unique codesigning */
-#define FU_GENESYS_USBHUB_FLAG_HAS_CODESIGN	"has-codesign"
-#define FU_GENESYS_USBHUB_FLAG_HAS_HW_CODESIGN	"has-hw-codesign"
-#define FU_GENESYS_USBHUB_FLAG_PROXY_REQUIRED	"proxy-required"
-#define FU_GENESYS_USBHUB_FLAG_BUILD_PARENT_ID	"build-parent-id"
+#define FU_GENESYS_USBHUB_FLAG_HAS_MSTAR_SCALER	 "has-mstar-scaler"
+#define FU_GENESYS_USBHUB_FLAG_HAS_PUBLIC_KEY	 "has-public-key"
+#define FU_GENESYS_USBHUB_FLAG_IS_GL352350	 "is-gl352350" /* unique codesigning */
+#define FU_GENESYS_USBHUB_FLAG_HAS_CODESIGN	 "has-codesign"
+#define FU_GENESYS_USBHUB_FLAG_HAS_HW_CODESIGN	 "has-hw-codesign"
+#define FU_GENESYS_USBHUB_FLAG_PROXY_REQUIRED	 "proxy-required"
+#define FU_GENESYS_USBHUB_FLAG_BUILD_PARENT_ID	 "build-parent-id"
+#define FU_GENESYS_USBHUB_FLAG_SUPPORT_DUAL_BANK "support-dual-bank"
+#define FU_GENESYS_USBHUB_FLAG_SUPPORT_CODE_SIZE "support-code-size"
+
+/*
+ * GL3523 hub default boot up on fw bank1 - even bank2's version is higher.
+ * It only boots up on bank2 when bank1 is broken and bank2 is right.
+ *
+ * Therefore, we want bank1 always be last updated firmware.
+ * Also, to fulfill dual bank mechanism, we shall keep at last one fw bank is right.
+ *
+ * For this purpose, we usually backup bank1 (right fw) to bank2, and update fw to bank1.
+ * In rare case - boot-up on bank2, we can update fw to bank1 and skip backup.
+ */
+#define FU_GENESYS_USBHUB_FLAG_BACKUP_HUB_BANK1 "backup-hub-bank1"
 
 #define GENESYS_USBHUB_STATIC_TOOL_DESC_IDX_USB_3_0  0x84
 #define GENESYS_USBHUB_DYNAMIC_TOOL_DESC_IDX_USB_3_0 0x85
@@ -95,8 +109,6 @@ struct _FuGenesysUsbhubDevice {
 	FuStructGenesysTsBrandProject *st_project_ts;
 	FuGenesysVendorCommandSetting vcs;
 	FuGenesysChip chip;
-	gboolean support_dual_bank;
-	gboolean support_code_size;
 	guint32 fw_data_max_count;
 
 	FuGenesysTsVersion tool_string_version;
@@ -112,17 +124,6 @@ struct _FuGenesysUsbhubDevice {
 
 	GPtrArray *bank_infos; /* of FuGenesysBankInfo */
 
-	/**
-	 * GL3523 hub default boot up on fw bank1 - even bank2's version is higher.
-	 * It only boots up on bank2 when bank1 is broken and bank2 is right.
-	 *
-	 * Therefore, we want bank1 always be last updated firmware.
-	 * Also, to fulfill dual bank mechanism, we shall keep at last one fw bank is right.
-	 *
-	 * For this purpose, we usually backup bank1 (right fw) to bank2, and update fw to bank1.
-	 * In rare case - boot-up on bank2, we can update fw to bank1 and skip backup.
-	 */
-	gboolean backup_hub_bank1;
 	GBytes *hub_bank1_data; /* restore hub bank1 fw for backup */
 
 	/* codesign info */
@@ -861,7 +862,9 @@ fu_genesys_usbhub_device_get_bank_code_size(FuGenesysUsbhubDevice *self,
 	}
 
 	/* check bank 2 available */
-	if (!self->support_dual_bank && bank_num == FU_GENESYS_BANK_NUM_TWO) {
+	if (!fu_device_has_private_flag(FU_DEVICE(self),
+					FU_GENESYS_USBHUB_FLAG_SUPPORT_DUAL_BANK) &&
+	    bank_num == FU_GENESYS_BANK_NUM_TWO) {
 		g_set_error_literal(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
@@ -877,7 +880,8 @@ fu_genesys_usbhub_device_get_bank_code_size(FuGenesysUsbhubDevice *self,
 	bank = fu_genesys_usbhub_device_get_bank(self, fw_type, bank_num, error);
 	if (bank == NULL)
 		return FALSE;
-	if (!self->support_code_size) {
+	if (!fu_device_has_private_flag(FU_DEVICE(self),
+					FU_GENESYS_USBHUB_FLAG_SUPPORT_CODE_SIZE)) {
 		bank->code_size = bank_info->capacity;
 		return TRUE;
 	}
@@ -1892,7 +1896,7 @@ fu_genesys_usbhub_device_codesign_to_string(FuGenesysUsbhubDevice *self, guint i
 				  "CodesignCheck",
 				  fu_genesys_vs_codesign_check_to_string(self->codesign_check));
 
-	if (self->support_dual_bank) {
+	if (fu_device_has_private_flag(FU_DEVICE(self), FU_GENESYS_USBHUB_FLAG_SUPPORT_DUAL_BANK)) {
 		fwupd_codec_string_append_hex(str, idt_detail, "Bank1Addr", bank_addr1);
 
 		if (fw_max_size <= bank_addr2) /* capacity too small */
@@ -1929,8 +1933,6 @@ fu_genesys_usbhub_device_to_string(FuDevice *device, guint idt, GString *str)
 				  idt,
 				  "RunningBank",
 				  fu_genesys_fw_status_to_string(self->running_bank));
-	fwupd_codec_string_append_bool(str, idt, "SupportDualBank", self->support_dual_bank);
-	fwupd_codec_string_append_bool(str, idt, "SupportCodeSize", self->support_code_size);
 
 	for (guint i = 0; i < self->bank_infos->len; i++) {
 		FuGenesysBankInfo *bank_info = g_ptr_array_index(self->bank_infos, i);
@@ -1969,14 +1971,8 @@ fu_genesys_usbhub_device_to_string(FuDevice *device, guint idt, GString *str)
 					      "UpdateBank",
 					      bank_info->bank_num_to_update);
 
-		if (self->chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523 &&
-		    bank_info->fw_type == FU_GENESYS_FW_TYPE_HUB)
-			fwupd_codec_string_append_bool(str,
-						       idt_bank_detail,
-						       "BackupHubFwBank1",
-						       self->backup_hub_bank1);
-
-		if (self->support_dual_bank) {
+		if (fu_device_has_private_flag(FU_DEVICE(self),
+					       FU_GENESYS_USBHUB_FLAG_SUPPORT_DUAL_BANK)) {
 			fwupd_codec_string_append_hex(str,
 						      idt_bank_detail,
 						      "Bank1Addr",
@@ -2122,7 +2118,8 @@ fu_genesys_usbhub_device_prepare(FuDevice *device,
 			/* bank1 is more recent than bank2: write fw on bank2 */
 			if (self->chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523) {
 				/* GL3523 unique dual bank mechanism */
-				self->backup_hub_bank1 = TRUE;
+				fu_device_add_private_flag(FU_DEVICE(self),
+							   FU_GENESYS_USBHUB_FLAG_BACKUP_HUB_BANK1);
 				bank_info->bank_num_to_update = FU_GENESYS_BANK_NUM_ONE;
 			} else {
 				bank_info->bank_num_to_update = FU_GENESYS_BANK_NUM_TWO;
@@ -3202,7 +3199,7 @@ fu_genesys_usbhub_device_write_firmware(FuDevice *device,
 
 	/* progress */
 	fu_progress_set_id(progress, G_STRLOC);
-	if (self->backup_hub_bank1) {
+	if (fu_device_has_private_flag(FU_DEVICE(self), FU_GENESYS_USBHUB_FLAG_BACKUP_HUB_BANK1)) {
 		fu_progress_add_step(progress,
 				     FWUPD_STATUS_DEVICE_WRITE,
 				     100,
@@ -3228,7 +3225,7 @@ fu_genesys_usbhub_device_write_firmware(FuDevice *device,
 	}
 
 	/* backup fw to bank2 first */
-	if (self->backup_hub_bank1) {
+	if (fu_device_has_private_flag(FU_DEVICE(self), FU_GENESYS_USBHUB_FLAG_BACKUP_HUB_BANK1)) {
 		if (!fu_genesys_usbhub_device_backup_hub_bank1_to_bank2(
 			self,
 			fu_progress_get_child(progress),
@@ -3331,20 +3328,6 @@ fu_genesys_usbhub_device_set_quirk_kv(FuDevice *device,
 	}
 
 	/* fw bank */
-	if (g_strcmp0(key, "GenesysSupportDualBank") == 0) {
-		if (!fu_strtobool(value, &self->support_dual_bank, error))
-			return FALSE;
-
-		/* success */
-		return TRUE;
-	}
-	if (g_strcmp0(key, "GenesysSupportCodeSize") == 0) {
-		if (!fu_strtobool(value, &self->support_code_size, error))
-			return FALSE;
-
-		/* success */
-		return TRUE;
-	}
 	if (g_strcmp0(key, "GenesysHubBank1Address") == 0) {
 		FuGenesysBank *bank = fu_genesys_usbhub_device_get_bank(self,
 									FU_GENESYS_FW_TYPE_HUB,
@@ -3616,4 +3599,7 @@ fu_genesys_usbhub_device_class_init(FuGenesysUsbhubDeviceClass *klass)
 	fu_device_register_private_flag(device_class, FU_GENESYS_USBHUB_FLAG_PROXY_REQUIRED);
 	fu_device_register_private_flag(device_class, FU_GENESYS_USBHUB_FLAG_BUILD_PARENT_ID);
 	fu_device_register_private_flag(device_class, FU_GENESYS_USBHUB_FLAG_VERIFY_PROJECT);
+	fu_device_register_private_flag(device_class, FU_GENESYS_USBHUB_FLAG_SUPPORT_DUAL_BANK);
+	fu_device_register_private_flag(device_class, FU_GENESYS_USBHUB_FLAG_SUPPORT_CODE_SIZE);
+	fu_device_register_private_flag(device_class, FU_GENESYS_USBHUB_FLAG_BACKUP_HUB_BANK1);
 }
