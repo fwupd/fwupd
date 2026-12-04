@@ -621,7 +621,9 @@ fu_uefi_capsule_nvram_func(void)
 	guint16 bootnext = 0;
 	guint16 idx;
 	g_autofree gchar *testdatadir = NULL;
-	g_autofree gchar *fwupdx64_efi_signed = NULL;
+	g_autofree gchar *fwupd_efi_basename = NULL;
+	g_autofree gchar *fwupd_efi_signed = NULL;
+	g_autofree gchar *fwupd_efi_signed_basename = NULL;
 	g_autoptr(GBytes) blob = g_bytes_new_static("GUIDGUIDGUIDGUID", 16);
 	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_DUMMY_EFIVARS);
 	g_autoptr(FuDevice) device = NULL;
@@ -633,8 +635,8 @@ fu_uefi_capsule_nvram_func(void)
 	g_autoptr(GArray) bootorder = NULL;
 	g_autoptr(GError) error = NULL;
 
-#ifndef __x86_64__
-	g_test_skip("NVRAM binary is mocked only for x86_64");
+#if !defined(__x86_64__) && !defined(__aarch64__) && !(defined(__riscv) && __riscv_xlen == 64)
+	g_test_skip("NVRAM binary is mocked only for x86_64, aarch64 and riscv64");
 	return;
 #endif
 
@@ -654,8 +656,13 @@ fu_uefi_capsule_nvram_func(void)
 
 	/* also use the ESP for writes */
 	fu_context_set_path(ctx, FU_PATH_KIND_EFIAPPDIR, fu_temporary_directory_get_path(tmpdir));
-	fwupdx64_efi_signed = fu_temporary_directory_build(tmpdir, "fwupdx64.efi.signed", NULL);
-	ret = g_file_set_contents(fwupdx64_efi_signed, "PEBINARY", -1, &error);
+	fwupd_efi_basename =
+	    fu_uefi_capsule_build_app_basename(fu_context_get_path_store(ctx), "fwupd", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(fwupd_efi_basename);
+	fwupd_efi_signed_basename = g_strdup_printf("%s.signed", fwupd_efi_basename);
+	fwupd_efi_signed = fu_temporary_directory_build(tmpdir, fwupd_efi_signed_basename, NULL);
+	ret = g_file_set_contents(fwupd_efi_signed, "PEBINARY", -1, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
 
@@ -921,7 +928,9 @@ static void
 fu_uefi_capsule_grub_func(void)
 {
 	gboolean ret;
-	g_autofree gchar *fwupdx64_efi_signed = NULL;
+	g_autofree gchar *fwupd_efi_basename = NULL;
+	g_autofree gchar *fwupd_efi_signed = NULL;
+	g_autofree gchar *fwupd_efi_signed_basename = NULL;
 	g_autofree gchar *testdatadir = NULL;
 	g_autoptr(GBytes) blob = g_bytes_new_static("GUIDGUIDGUIDGUID", 16);
 	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_DUMMY_EFIVARS);
@@ -933,8 +942,8 @@ fu_uefi_capsule_grub_func(void)
 	g_autoptr(FuVolume) esp = NULL;
 	g_autoptr(GError) error = NULL;
 
-#ifndef __x86_64__
-	g_test_skip("ESRT is mocked only for x86_64");
+#if !defined(__x86_64__) && !defined(__aarch64__) && !(defined(__riscv) && __riscv_xlen == 64)
+	g_test_skip("ESRT is mocked only for x86_64, aarch64 and riscv64");
 	return;
 #endif
 
@@ -966,8 +975,13 @@ fu_uefi_capsule_grub_func(void)
 	fu_context_add_flag(ctx, FU_CONTEXT_FLAG_SMBIOS_UEFI_ENABLED);
 	fu_path_store_add_program_path(fu_context_get_path_store(ctx), testdatadir);
 
-	fwupdx64_efi_signed = fu_temporary_directory_build(tmpdir, "fwupdx64.efi.signed", NULL);
-	ret = g_file_set_contents(fwupdx64_efi_signed, "PEBINARY", -1, &error);
+	fwupd_efi_basename =
+	    fu_uefi_capsule_build_app_basename(fu_context_get_path_store(ctx), "fwupd", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(fwupd_efi_basename);
+	fwupd_efi_signed_basename = g_strdup_printf("%s.signed", fwupd_efi_basename);
+	fwupd_efi_signed = fu_temporary_directory_build(tmpdir, fwupd_efi_signed_basename, NULL);
+	ret = g_file_set_contents(fwupd_efi_signed, "PEBINARY", -1, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
 	fu_context_set_path(ctx,
