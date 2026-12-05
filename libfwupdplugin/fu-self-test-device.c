@@ -14,6 +14,12 @@ struct _FuSelfTestDevice {
 
 G_DEFINE_TYPE(FuSelfTestDevice, fu_self_test_device, FU_TYPE_DEVICE)
 
+static gboolean
+fu_self_test_device_reboot(FuDevice *device, GError **error)
+{
+	return TRUE;
+}
+
 static void
 fu_self_test_device_init(FuSelfTestDevice *self)
 {
@@ -22,4 +28,6 @@ fu_self_test_device_init(FuSelfTestDevice *self)
 static void
 fu_self_test_device_class_init(FuSelfTestDeviceClass *klass)
 {
+	FuDeviceClass *device_class = FU_DEVICE_CLASS(klass);
+	device_class->reboot = fu_self_test_device_reboot;
 }

@@ -6562,6 +6562,40 @@ fu_device_activate(FuDevice *self, FuProgress *progress, GError **error)
 }
 
 /**
+ * fu_device_reboot:
+ * @self: a #FuDevice
+ * @error: (nullable): optional return location for an error
+ *
+ * Restarts or power cycles the system using the device, for instance by asking a BMC to do so.
+ *
+ * Devices implementing the `->reboot` vfunc have the %FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT flag set
+ * automatically.
+ *
+ * Returns: %TRUE for success
+ **/
+gboolean
+fu_device_reboot(FuDevice *self, GError **error)
+{
+	FuDeviceClass *device_class = FU_DEVICE_GET_CLASS(self);
+
+	g_return_val_if_fail(FU_IS_DEVICE(self), FALSE);
+	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	/* not supported */
+	if (device_class->reboot == NULL) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "rebooting is not supported by %s",
+			    G_OBJECT_TYPE_NAME(self));
+		return FALSE;
+	}
+
+	/* subclassed */
+	return device_class->reboot(self, error);
+}
+
+/**
  * fu_device_probe_invalidate:
  * @self: a #FuDevice
  *
@@ -8567,7 +8601,10 @@ static void
 fu_device_constructed(GObject *obj)
 {
 	FuDevice *self = FU_DEVICE(obj);
+	FuDeviceClass *device_class = FU_DEVICE_GET_CLASS(self);
 	fu_device_ensure_poll_interval(self);
+	if (device_class->reboot != NULL)
+		fu_device_add_private_flag(self, FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT);
 	G_OBJECT_CLASS(fu_device_parent_class)->constructed(obj);
 }
 
@@ -8655,6 +8692,7 @@ fu_device_class_init(FuDeviceClass *klass)
 	    FU_DEVICE_PRIVATE_FLAG_MD_SET_REQUIRED_FREE,
 	    FU_DEVICE_PRIVATE_FLAG_LAZY_VERFMT,
 	    FU_DEVICE_PRIVATE_FLAG_NO_GENERIC_VERSION,
+	    FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT,
 	};
 
 	object_class->constructed = fu_device_constructed;
