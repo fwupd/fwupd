@@ -3763,6 +3763,20 @@ fu_engine_cli_sync_impl_activate(FwupdClient *client,
 }
 
 static gboolean
+fu_engine_cli_sync_impl_reboot(FwupdClient *client,
+			       gpointer user_data,
+			       GCancellable *cancellable,
+			       GError **error)
+{
+	FuEngineCli *self = FU_ENGINE_CLI(user_data);
+	return fu_engine_reboot(self->engine,
+				fu_engine_cli_get_uid(),
+				getpid(),
+				self->progress,
+				error);
+}
+
+static gboolean
 fu_engine_cli_sync_impl_clean_remote(FwupdClient *client,
 				     const gchar *remote_id,
 				     gpointer user_data,
@@ -4338,6 +4352,7 @@ fu_engine_cli_init(FuEngineCli *self)
 {
 	static FwupdClientSyncImpl impl = {
 	    .activate = fu_engine_cli_sync_impl_activate,
+	    .reboot = fu_engine_cli_sync_impl_reboot,
 	    .clean_remote = fu_engine_cli_sync_impl_clean_remote,
 	    .clear_results = fu_engine_cli_sync_impl_clear_results,
 	    .connect = fu_engine_cli_sync_impl_connect,

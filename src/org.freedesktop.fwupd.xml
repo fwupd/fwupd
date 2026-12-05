@@ -602,6 +602,22 @@
     </method>
 
     <!--***********************************************************-->
+    <method name='Reboot'>
+      <doc:doc>
+        <doc:description>
+          <doc:para>
+            Restart or shut down the system to complete the pending updates.
+            The daemon powers off the system if any updated device requires a
+            shutdown, and uses a device such as a BMC if it can restart the
+            system itself.
+            This fails if another user is logged in, or if the shutdown has
+            been inhibited.
+          </doc:para>
+        </doc:description>
+      </doc:doc>
+    </method>
+
+    <!--***********************************************************-->
     <method name='GetResults'>
       <doc:doc>
         <doc:description>

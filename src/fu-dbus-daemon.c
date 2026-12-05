@@ -1861,6 +1861,142 @@ fu_dbus_daemon_method_activate(FuDbusDaemon *self,
 				  g_steal_pointer(&helper));
 }
 
+static gboolean
+fu_dbus_daemon_get_caller_credentials(FuDbusDaemon *self,
+				      GDBusConnection *connection,
+				      const gchar *sender,
+				      guint *uid,
+				      guint *pid,
+				      GError **error)
+{
+	g_autoptr(GVariant) val = NULL;
+	g_autoptr(GVariant) dict = NULL;
+
+	/* if using FWUPD_DBUS_SOCKET... */
+	if (sender == NULL) {
+#ifdef HAVE_GIO_UNIX
+		GCredentials *credentials = g_dbus_connection_get_peer_credentials(connection);
+		if (credentials != NULL) {
+			*uid = g_credentials_get_unix_user(credentials, error);
+			if (*uid == (guint)-1)
+				return FALSE;
+			*pid = g_credentials_get_unix_pid(credentials, NULL);
+			if (*pid == (guint)-1)
+				*pid = 0;
+			return TRUE;
+		}
+#endif
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOT_SUPPORTED,
+				    "no credentials for the peer");
+		return FALSE;
+	}
+
+	/* ask the bus */
+	if (self->proxy_uid == NULL) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INTERNAL,
+				    "org.freedesktop.DBus is not available");
+		return FALSE;
+	}
+	val = g_dbus_proxy_call_sync(self->proxy_uid,
+				     "GetConnectionCredentials",
+				     g_variant_new("(s)", sender),
+				     G_DBUS_CALL_FLAGS_NONE,
+				     2000,
+				     NULL,
+				     error);
+	if (val == NULL) {
+		g_prefix_error_literal(error, "failed to read credentials of caller: ");
+		return FALSE;
+	}
+	dict = g_variant_get_child_value(val, 0);
+	if (!g_variant_lookup(dict, "UnixUserID", "u", uid)) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INTERNAL,
+				    "no UnixUserID for caller");
+		return FALSE;
+	}
+	if (!g_variant_lookup(dict, "ProcessID", "u", pid))
+		*pid = 0;
+	return TRUE;
+}
+
+static void
+fu_dbus_daemon_authorize_reboot_cb(GObject *source, GAsyncResult *res, gpointer user_data)
+{
+	g_autoptr(FuMainAuthHelper) helper = (FuMainAuthHelper *)user_data;
+	g_autoptr(GError) error = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	FuEngine *engine = fu_daemon_get_engine(FU_DAEMON(helper->self));
+	guint caller_pid = 0;
+	guint caller_uid = 0;
+
+	/* get result */
+	if (!fu_polkit_authority_check_finish(FU_POLKIT_AUTHORITY(source), res, &error)) {
+		fu_dbus_daemon_method_invocation_return_gerror(helper->invocation, error);
+		return;
+	}
+
+	/* used to check for other users */
+	if (!fu_dbus_daemon_get_caller_credentials(
+		helper->self,
+		g_dbus_method_invocation_get_connection(helper->invocation),
+		fu_engine_request_get_sender(helper->request),
+		&caller_uid,
+		&caller_pid,
+		&error)) {
+		fu_dbus_daemon_method_invocation_return_gerror(helper->invocation, error);
+		return;
+	}
+
+	/* progress */
+	fu_progress_set_profile(progress, g_log_get_debug_enabled());
+	g_signal_connect(FU_PROGRESS(progress),
+			 "percentage-changed",
+			 G_CALLBACK(fu_dbus_daemon_progress_percentage_changed_cb),
+			 helper->self);
+	g_signal_connect(FU_PROGRESS(progress),
+			 "status-changed",
+			 G_CALLBACK(fu_dbus_daemon_progress_status_changed_cb),
+			 helper->self);
+
+	/* authenticated */
+	if (!fu_engine_reboot(engine, caller_uid, caller_pid, progress, &error)) {
+		fu_dbus_daemon_method_invocation_return_gerror(helper->invocation, error);
+		return;
+	}
+
+	/* success */
+	g_dbus_method_invocation_return_value(helper->invocation, NULL);
+}
+
+static void
+fu_dbus_daemon_method_reboot(FuDbusDaemon *self,
+			     GVariant *parameters,
+			     FuEngineRequest *request,
+			     GDBusMethodInvocation *invocation)
+{
+	g_autoptr(FuMainAuthHelper) helper = NULL;
+
+	/* authenticate */
+	fu_daemon_set_status(FU_DAEMON(self), FWUPD_STATUS_WAITING_FOR_AUTH);
+	helper = g_new0(FuMainAuthHelper, 1);
+	helper->self = self;
+	helper->request = g_object_ref(request);
+	helper->invocation = g_object_ref(invocation);
+	fu_polkit_authority_check(self->authority,
+				  fu_engine_request_get_sender(request),
+				  "org.freedesktop.fwupd.reboot",
+				  fu_dbus_daemon_engine_request_get_authority_check_flags(request),
+				  NULL,
+				  fu_dbus_daemon_authorize_reboot_cb,
+				  g_steal_pointer(&helper));
+}
+
 static void
 fu_dbus_daemon_method_modify_config(FuDbusDaemon *self,
 				    GVariant *parameters,
@@ -2748,6 +2884,7 @@ fu_dbus_daemon_method_call(GDBusConnection *connection,
 	    {"UpdateMetadata", fu_dbus_daemon_method_update_metadata},
 	    {"Unlock", fu_dbus_daemon_method_unlock},
 	    {"Activate", fu_dbus_daemon_method_activate},
+	    {"Reboot", fu_dbus_daemon_method_reboot},
 	    {"ModifyConfig", fu_dbus_daemon_method_modify_config},
 	    {"ResetConfig", fu_dbus_daemon_method_reset_config},
 	    {"ModifyRemote", fu_dbus_daemon_method_modify_remote},

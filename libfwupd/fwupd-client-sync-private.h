@@ -208,6 +208,11 @@ fwupd_client_sync_impl_quit(FwupdClient *self,
 			    GCancellable *cancellable,
 			    GError **error);
 gboolean
+fwupd_client_sync_impl_reboot(FwupdClient *self,
+			      gpointer user_data,
+			      GCancellable *cancellable,
+			      GError **error);
+gboolean
 fwupd_client_sync_impl_reset_config(FwupdClient *self,
 				    const gchar *section,
 				    gpointer user_data,

@@ -185,6 +185,17 @@
     </defaults>
   </action>
 
+  <action id="org.freedesktop.fwupd.reboot">
+    <description>Restart the system to complete a firmware update</description>
+    <!-- TRANSLATORS: this is the PolicyKit modal dialog -->
+    <message>Authentication is required to restart the system to complete a firmware update</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+
   <action id="org.freedesktop.fwupd.clear-results">
     <description>Clear stored firmware update results</description>
     <!-- TRANSLATORS: this is the PolicyKit modal dialog -->

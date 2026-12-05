@@ -195,6 +195,71 @@ fwupd_client_quit(FwupdClient *self, GCancellable *cancellable, GError **error)
 }
 
 static void
+fwupd_client_reboot_cb(GObject *source, GAsyncResult *res, gpointer user_data)
+{
+	FwupdClientHelper *helper = (FwupdClientHelper *)user_data;
+	helper->ret = fwupd_client_reboot_finish(FWUPD_CLIENT(source), res, &helper->error);
+	g_main_loop_quit(helper->loop);
+}
+
+gboolean
+fwupd_client_sync_impl_reboot(FwupdClient *self,
+			      gpointer user_data,
+			      GCancellable *cancellable,
+			      GError **error)
+{
+	g_autoptr(FwupdClientHelper) helper = fwupd_client_helper_new(self);
+
+	/* call async version and run loop until complete */
+	fwupd_client_reboot_async(self, cancellable, fwupd_client_reboot_cb, helper);
+	g_main_loop_run(helper->loop);
+	if (!helper->ret) {
+		g_propagate_error(error, g_steal_pointer(&helper->error));
+		return FALSE;
+	}
+	return TRUE;
+}
+
+/**
+ * fwupd_client_reboot:
+ * @self: a #FwupdClient
+ * @cancellable: (nullable): optional #GCancellable
+ * @error: (nullable): optional return location for an error
+ *
+ * Asks the daemon to restart or shut down the system to complete the pending updates.
+ *
+ * The daemon decides if the system should be restarted or powered off, and may ask a device such
+ * as a BMC to power cycle the system if that is required to apply the update.
+ *
+ * Returns: %TRUE for success
+ *
+ * Since: 2027.0
+ **/
+gboolean
+fwupd_client_reboot(FwupdClient *self, GCancellable *cancellable, GError **error)
+{
+	gpointer impl_userdata = NULL;
+	const FwupdClientSyncImpl *impl = fwupd_client_get_sync_impl(self, &impl_userdata);
+
+	g_return_val_if_fail(FWUPD_IS_CLIENT(self), FALSE);
+	g_return_val_if_fail(cancellable == NULL || G_IS_CANCELLABLE(cancellable), FALSE);
+	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	/* connect */
+	if (!fwupd_client_connect(self, cancellable, error))
+		return FALSE;
+
+	if (impl->reboot == NULL) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOT_SUPPORTED,
+				    "no FwupdClientSyncImpl->reboot");
+		return FALSE;
+	}
+	return impl->reboot(self, impl_userdata, cancellable, error);
+}
+
+static void
 fwupd_client_get_devices_cb(GObject *source, GAsyncResult *res, gpointer user_data)
 {
 	FwupdClientHelper *helper = (FwupdClientHelper *)user_data;
