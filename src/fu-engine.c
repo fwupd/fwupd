@@ -6692,6 +6692,13 @@ fu_engine_get_upgrades(FuEngine *self,
 				    "A reboot is pending");
 		return NULL;
 	}
+	if (fu_device_has_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING)) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOTHING_TO_DO,
+				    "An update is already pending");
+		return NULL;
+	}
 
 	/* get all the releases for the device */
 	releases_tmp = fu_engine_get_releases_for_device(self, request, device, error);
