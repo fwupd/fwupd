@@ -1941,6 +1941,15 @@ fu_dbus_daemon_authorize_reboot_cb(GObject *source, GAsyncResult *res, gpointer 
 		return;
 	}
 
+	/* the main loop is still running, so another client may have started an update */
+	if (fu_daemon_get_update_in_progress(FU_DAEMON(helper->self))) {
+		g_dbus_method_invocation_return_error_literal(helper->invocation,
+							      FWUPD_ERROR,
+							      FWUPD_ERROR_BUSY,
+							      "An update is in progress");
+		return;
+	}
+
 	/* used to check for other users */
 	if (!fu_dbus_daemon_get_caller_credentials(
 		helper->self,

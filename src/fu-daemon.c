@@ -153,6 +153,14 @@ fu_daemon_set_update_in_progress(FuDaemon *self, gboolean update_in_progress)
 }
 
 gboolean
+fu_daemon_get_update_in_progress(FuDaemon *self)
+{
+	FuDaemonPrivate *priv = GET_PRIVATE(self);
+	g_return_val_if_fail(FU_IS_DAEMON(self), FALSE);
+	return priv->update_in_progress;
+}
+
+gboolean
 fu_daemon_get_pending_stop(FuDaemon *self)
 {
 	FuDaemonPrivate *priv = GET_PRIVATE(self);
