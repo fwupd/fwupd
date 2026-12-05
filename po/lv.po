@@ -2,320 +2,321 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the fwupd package.
 # "ℂ𝕠𝕠𝕠𝕝 (𝕘𝕚𝕥𝕙𝕦𝕓.𝕔𝕠𝕞/ℂ𝕠𝕠𝕠𝕝)" <coool@mail.lv>, 2026.
+# Rihards Prieditis <rprieditis@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-29 16:01+0100\n"
-"PO-Revision-Date: 2026-05-09 05:11+0000\n"
-"Last-Translator: \"ℂ𝕠𝕠𝕠𝕝 (𝕘𝕚𝕥𝕙𝕦𝕓.𝕔𝕠𝕞/ℂ𝕠𝕠𝕠𝕝)\" <coool@mail.lv>\n"
+"PO-Revision-Date: 2026-12-05 11:29+0000\n"
+"Last-Translator: Rihards Prieditis <rprieditis@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Latvian <https://hosted.weblate.org/projects/fwupd/fwupd/lv/>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= 19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.5-dev\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
-msgstr ""
+msgstr "Linux Vendor Firmware Service (stabila aparātprogrammatūra)"
 
 #. TRANSLATORS: do not translate the variables marked using $
 msgid "The LVFS is a free service that operates as an independent legal entity and has no connection with $OS_RELEASE:NAME$. Your distributor may not have verified any of the firmware updates for compatibility with your system or connected devices. All firmware is provided only by the original equipment manufacturer."
-msgstr ""
+msgstr "LVFS ir bezmaksas pakalpojums, kas darbojas kā neatkarīga juridiska persona un nav saistīts ar $OS_RELEASE:NAME$. Iespējams, ka jūsu izplatītājs nav pārbaudījis aparātprogrammatūras atjauninājumu saderību ar jūsu sistēmu vai pievienotajām ierīcēm. Visu aparātprogrammatūru nodrošina tikai sākotnējais iekārtu ražotājs."
 
 msgid "Enabling this functionality is done at your own risk, which means you have to contact your original equipment manufacturer regarding any problems caused by these updates. Only problems with the update process itself should be filed at $OS_RELEASE:BUG_REPORT_URL$."
-msgstr ""
+msgstr "Šīs funkcijas ieslēgšana notiek uz jūsu pašu atbildību, tāpēc par jebkurām šo atjauninājumu izraisītām problēmām jāsazinās ar sākotnējo iekārtu ražotāju. Uz $OS_RELEASE:BUG_REPORT_URL$ jāziņo tikai par problēmām ar pašu atjaunināšanas procesu."
 
 msgid "Linux Vendor Firmware Service (testing firmware)"
-msgstr ""
+msgstr "Linux Vendor Firmware Service (testējamā aparātprogrammatūra)"
 
 msgid "This remote contains firmware which is not embargoed, but is still being tested by the hardware vendor. You should ensure you have a way to manually downgrade the firmware if the firmware update fails."
-msgstr ""
+msgstr "Šajā attālajā repozitorijā ir aparātprogrammatūra, uz kuru vairs neattiecas embargo, bet kuru aparatūras ražotājs vēl testē. Pārliecinieties, ka varat manuāli pazemināt aparātprogrammatūras versiju, ja atjaunināšana neizdodas."
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "Secure Boot"
 
 msgid "Firmware Update Opt-in"
-msgstr ""
+msgstr "Piekrišana aparātprogrammatūras atjauninājumiem"
 
 msgid "Wake on LAN"
-msgstr ""
+msgstr "Wake on LAN"
 
 msgid "Num Lock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid "Memory Encryption"
-msgstr ""
+msgstr "Atmiņas šifrēšana"
 
 msgid "Dedicated Video Memory"
-msgstr ""
+msgstr "Atvēlētā video atmiņa"
 
 msgid "Camera"
-msgstr ""
+msgstr "Kamera"
 
 msgid "Microphone"
-msgstr ""
+msgstr "Mikrofons"
 
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 msgid "Wireless LAN"
-msgstr ""
+msgstr "Bezvadu LAN"
 
 msgid "Fingerprint Reader"
-msgstr ""
+msgstr "Pirkstu nospieduma lasītājs"
 
 msgid "Touchscreen"
-msgstr ""
+msgstr "Skārienekrāns"
 
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 msgid "Media Card Reader"
-msgstr ""
+msgstr "Atmiņas karšu lasītājs"
 
 msgid "Keyboard Backlight"
-msgstr ""
+msgstr "Tastatūras apgaismojums"
 
 #. TRANSLATORS: description of a BIOS firmware update setting
 msgid "BIOS updates delivered via LVFS or Windows Update"
-msgstr ""
+msgstr "BIOS atjauninājumi, kas tiek piegādāti ar LVFS vai Windows Update"
 
 #. TRANSLATORS: description of a BIOS setting
 msgid "Settings will apply after system reboots"
-msgstr ""
+msgstr "Iestatījumi stāsies spēkā pēc sistēmas pārstartēšanas"
 
 msgid "Stop the fwupd service"
-msgstr ""
+msgstr "Apturēt fwupd pakalpojumu"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to stop the firmware update service"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai apturētu aparātprogrammatūras atjaunināšanas pakalpojumu"
 
 msgid "Install signed system firmware"
-msgstr ""
+msgstr "Instalēt parakstītu sistēmas aparātprogrammatūru"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the firmware on this machine"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai atjauninātu šī datora aparātprogrammatūru"
 
 msgid "Install unsigned system firmware"
-msgstr ""
+msgstr "Instalēt neparakstītu sistēmas aparātprogrammatūru"
 
 msgid "Install old version of signed system firmware"
-msgstr ""
+msgstr "Instalēt parakstītas sistēmas aparātprogrammatūras vecāku versiju"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to downgrade the firmware on this machine"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai pazeminātu šī datora aparātprogrammatūras versiju"
 
 msgid "Install old version of unsigned system firmware"
-msgstr ""
+msgstr "Instalēt neparakstītas sistēmas aparātprogrammatūras vecāku versiju"
 
 msgid "Install signed device firmware"
-msgstr ""
+msgstr "Instalēt parakstītu ierīces aparātprogrammatūru"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the firmware on a removable device"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai atjauninātu noņemamas ierīces aparātprogrammatūru"
 
 msgid "Install unsigned device firmware"
-msgstr ""
+msgstr "Instalēt neparakstītu ierīces aparātprogrammatūru"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to downgrade the firmware on a removable device"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai pazeminātu noņemamas ierīces aparātprogrammatūras versiju"
 
 msgid "Unlock the device to allow access"
-msgstr ""
+msgstr "Atslēgt ierīci, lai atļautu piekļuvi"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to unlock a device"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai atslēgtu ierīci"
 
 msgid "Modify daemon configuration"
-msgstr ""
+msgstr "Modificēt dēmona konfigurāciju"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify daemon configuration"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai modificētu dēmona konfigurāciju"
 
 msgid "Reset daemon configuration"
-msgstr ""
+msgstr "Atiestatīt dēmona konfigurāciju"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to reset daemon configuration to defaults"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai atiestatītu dēmona konfigurāciju uz noklusējuma vērtībām"
 
 msgid "Modify a device property"
-msgstr ""
+msgstr "Modificēt ierīces īpašību"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify a device property"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai modificētu ierīces īpašību"
 
 msgid "Activate the new firmware on the device"
-msgstr ""
+msgstr "Aktivizēt ierīcē jauno aparātprogrammatūru"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai pārslēgtos uz jauno aparātprogrammatūras versiju"
 
 msgid "Clear stored firmware update results"
-msgstr ""
+msgstr "Notīrīt saglabātos aparātprogrammatūras atjauninājumu rezultātus"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to clear firmware update results"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai notīrītu aparātprogrammatūras atjauninājumu rezultātus"
 
 msgid "Verify device firmware"
-msgstr ""
+msgstr "Pārbaudīt ierīces aparātprogrammatūru"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to verify firmware on a device"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai pārbaudītu ierīces aparātprogrammatūru"
 
 msgid "Update the stored device verification information"
-msgstr ""
+msgstr "Atjaunināt saglabāto ierīces verifikācijas informāciju"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the stored checksums for the device"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai atjauninātu ierīces saglabātās kontrolsummas"
 
 msgid "Get configured remotes"
-msgstr ""
+msgstr "Iegūt konfigurētos attālos repozitorijus"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to get the list of configured remotes used for firmware updates"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai iegūtu konfigurēto attālo repozitoriju sarakstu, ko izmanto aparātprogrammatūras atjauninājumiem"
 
 msgid "Update the metadata for a configured remote"
-msgstr ""
+msgstr "Atjaunināt konfigurēta attālā repozitorija metadatus"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the metadata for a configured remote used for firmware updates"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai atjauninātu aparātprogrammatūras atjauninājumiem izmantota konfigurēta attālā repozitorija metadatus"
 
 msgid "Modify a configured remote"
-msgstr ""
+msgstr "Modificēt konfigurētu attālo repozitoriju"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to enable or disable a configured remote used for firmware updates"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai iespējotu vai atspējotu aparātprogrammatūras atjauninājumiem izmantotu konfigurētu attālo repozitoriju"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify a configured remote used for firmware updates"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai modificētu aparātprogrammatūras atjauninājumiem izmantotu konfigurētu attālo repozitoriju"
 
 msgid "Clean a configured remote"
-msgstr ""
+msgstr "Iztīrīt konfigurētu attālo repozitoriju"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to delete metadata from a remote"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai dzēstu attālā repozitorija metadatus"
 
 #. TRANSLATORS: firmware approved by the admin
 msgid "Sets the list of approved firmware"
-msgstr ""
+msgstr "Iestata apstiprināto aparātprogrammatūru sarakstu"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to set the list of approved firmware"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai iestatītu apstiprināto aparātprogrammatūru sarakstu"
 
 msgid "Sign data using the client certificate"
-msgstr ""
+msgstr "Parakstīt datus, izmantojot klienta sertifikātu"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to sign data using the client certificate"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai parakstītu datus, izmantojot klienta sertifikātu"
 
 msgid "Get BIOS settings"
-msgstr ""
+msgstr "Iegūt BIOS iestatījumus"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to read BIOS settings"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai lasītu BIOS iestatījumus"
 
 msgid "Set one or more BIOS settings"
-msgstr ""
+msgstr "Iestatīt vienu vai vairākus BIOS iestatījumus"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify BIOS settings"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai mainītu BIOS iestatījumus"
 
 msgid "Security hardening for HSI"
-msgstr ""
+msgstr "HSI drošības pastiprināšana"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to fix a host security issue"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai novērstu resursdatora drošības problēmu"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to undo the fix for a host security issue"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai atsauktu resursdatora drošības problēmas novēršanu"
 
 #. TRANSLATORS: command description
 msgid "Load device emulation data"
-msgstr ""
+msgstr "Ielādēt ierīces emulācijas datus"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to load hardware emulation data"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai ielādētu aparatūras emulācijas datus"
 
 #. TRANSLATORS: command description
 msgid "Save device emulation data"
-msgstr ""
+msgstr "Saglabāt ierīces emulācijas datus"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to save hardware emulation data"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai saglabātu aparatūras emulācijas datus"
 
 msgid "Enable emulation data collection"
-msgstr ""
+msgstr "Iespējot emulācijas datu vākšanu"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to enable emulation data collection"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai iespējotu emulācijas datu vākšanu"
 
 msgid "Install firmware on emulated device"
-msgstr ""
+msgstr "Instalēt aparātprogrammatūru emulētā ierīcē"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware on an emulated device"
-msgstr ""
+msgstr "Nepieciešama autentifikācija, lai instalētu aparātprogrammatūru emulētā ierīcē"
 
 #. TRANSLATORS: this is shown when updating the firmware after the reboot
 msgid "Installing firmware update…"
-msgstr ""
+msgstr "Instalē aparātprogrammatūras atjauninājumu…"
 
 #. TRANSLATORS: command line option
 msgid "Show extra debugging information"
-msgstr ""
+msgstr "Rādīt papildu atkļūdošanas informāciju"
 
 #. TRANSLATORS: command line option
 msgid "Show the calculated version of the dbx"
-msgstr ""
+msgstr "Rādīt aprēķināto dbx versiju"
 
 #. TRANSLATORS: command line option
 msgid "List entries in dbx"
-msgstr ""
+msgstr "Uzskaitīt dbx ierakstus"
 
 #. TRANSLATORS: command line option
 msgid "Apply update files"
-msgstr ""
+msgstr "Lietot atjauninājumu datnes"
 
 #. TRANSLATORS: command line option
 msgid "Specify the dbx database file"
-msgstr ""
+msgstr "Norādīt dbx datubāzes datni"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME"
-msgstr "DATNES_NOSAUKUMS"
+msgstr "DATNES-NOSAUKUMS"
 
 #. TRANSLATORS: command line option
 msgid "Override the default ESP path"
-msgstr ""
+msgstr "Pārrakstīt noklusējuma ESP ceļu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "PATH"
@@ -323,32 +324,32 @@ msgstr "CEĻŠ"
 
 #. TRANSLATORS: command line option
 msgid "Apply update even when not advised"
-msgstr ""
+msgstr "Lietot atjauninājumu pat tad, ja tas nav ieteicams"
 
 #. TRANSLATORS: description of dbxtool
 msgid "This tool allows an administrator to apply UEFI dbx updates."
-msgstr ""
+msgstr "Šis rīks ļauj administratoram lietot UEFI dbx atjauninājumus."
 
 #. TRANSLATORS: program name
 msgid "UEFI dbx Utility"
-msgstr ""
+msgstr "UEFI dbx rīks"
 
 #. TRANSLATORS: the user didn't read the man page
 msgid "Failed to parse arguments"
-msgstr ""
+msgstr "Neizdevās apstrādāt argumentus"
 
 #. TRANSLATORS: could not do the most basic of setup tasks
 msgid "Failed to load context"
-msgstr ""
+msgstr "Neizdevās ielādēt kontekstu"
 
 #. TRANSLATORS: could not read existing system data
 #. TRANSLATORS: could not read file
 msgid "Failed to load local dbx"
-msgstr ""
+msgstr "Neizdevās ielādēt lokālo dbx"
 
 #. TRANSLATORS: could not read existing system data
 msgid "Failed to load system dbx"
-msgstr ""
+msgstr "Neizdevās ielādēt sistēmas dbx"
 
 #. TRANSLATORS: the detected version number of the dbx
 #. TRANSLATORS: device field label: firmware version
@@ -357,143 +358,143 @@ msgstr "Versija"
 
 #. TRANSLATORS: we're poking around as a power user
 msgid "This program may only work correctly as root"
-msgstr ""
+msgstr "Šī programma, iespējams, pareizi darbosies tikai ar root tiesībām"
 
 #. TRANSLATORS: user did not include a filename parameter
 msgid "Filename required"
-msgstr ""
+msgstr "Nepieciešams datnes nosaukums"
 
 #. TRANSLATORS: reading existing dbx from the system
 msgid "Parsing system dbx…"
-msgstr ""
+msgstr "Parsē sistēmas dbx…"
 
 #. TRANSLATORS: reading new dbx from the update
 msgid "Parsing dbx update…"
-msgstr ""
+msgstr "Parsē dbx atjauninājumu…"
 
 #. TRANSLATORS: could not parse file
 msgid "Failed to parse local dbx"
-msgstr ""
+msgstr "Neizdevās parsēt lokālo dbx"
 
 #. TRANSLATORS: same or newer update already applied
 msgid "Cannot apply as dbx update has already been applied."
-msgstr ""
+msgstr "Nevar lietot, jo dbx atjauninājums jau ir lietots."
 
 #. TRANSLATORS: ESP refers to the EFI System Partition
 msgid "Validating ESP contents…"
-msgstr ""
+msgstr "Pārbauda ESP saturu…"
 
 #. TRANSLATORS: something with a blocked hash exists
 #. * in the users ESP -- which would be bad!
 msgid "Failed to validate ESP contents"
-msgstr ""
+msgstr "Neizdevās pārbaudīt ESP saturu"
 
 #. TRANSLATORS: actually sending the update to the hardware
 msgid "Applying update…"
-msgstr ""
+msgstr "Lieto atjauninājumu…"
 
 #. TRANSLATORS: dbx file failed to be applied as an update
 msgid "Failed to apply update"
-msgstr ""
+msgstr "Neizdevās lietot atjauninājumu"
 
 #. TRANSLATORS: success
 msgid "Done!"
-msgstr ""
+msgstr "Gatavs!"
 
 #. TRANSLATORS: user did not tell the tool what to do
 msgid "No action specified!"
-msgstr ""
+msgstr "Nav norādīta darbība!"
 
 #. TRANSLATORS: fallback name shown when a BIOS setting has no name
 msgid "Unnamed setting"
-msgstr ""
+msgstr "Iestatījums bez nosaukuma"
 
 #. TRANSLATORS: error shown when an invalid value is entered
 msgid "Choose one of the available values"
-msgstr ""
+msgstr "Izvēlieties vienu no pieejamajām vērtībām"
 
 #. TRANSLATORS: error shown when a non-numeric value is entered
 msgid "Enter a valid integer"
-msgstr ""
+msgstr "Ievadiet derīgu veselu skaitli"
 
 #. TRANSLATORS: error shown when a number is out of range
 #, python-brace-format
 msgid "Value must be between {lower} and {upper}"
-msgstr ""
+msgstr "Vērtībai jābūt no {lower} līdz {upper}"
 
 #. TRANSLATORS: error shown when a number is not a valid increment
 #, python-brace-format
 msgid "Value must use an increment of {increment}"
-msgstr ""
+msgstr "Vērtībai jāizmanto solis {increment}"
 
 #. TRANSLATORS: error shown when text is the wrong length
 #, python-brace-format
 msgid "Text length must be between {lower} and {upper}"
-msgstr ""
+msgstr "Teksta garumam jābūt no {lower} līdz {upper}"
 
 #. TRANSLATORS: error shown when a setting type cannot be edited
 msgid "This setting type cannot be changed"
-msgstr ""
+msgstr "Šo iestatījumu tipu nevar mainīt"
 
 #. TRANSLATORS: button to close the editor without saving
 #. TRANSLATORS: button to cancel the confirmation dialog
 #. TRANSLATORS: button to cancel the dialog
 #. TRANSLATORS: this is to abort the interactive prompt
 msgid "Cancel"
-msgstr ""
+msgstr "Atcelt"
 
 #. TRANSLATORS: button to save the edited setting value
 msgid "Save"
-msgstr ""
+msgstr "Saglabāt"
 
 #. TRANSLATORS: dialog title for installing a local firmware file
 msgid "Install Local Firmware"
-msgstr ""
+msgstr "Instalēt lokālu aparātprogrammatūru"
 
 #. TRANSLATORS: input placeholder for the firmware archive path
 msgid "Path to a .cab firmware archive"
-msgstr ""
+msgstr "Ceļš uz .cab aparātprogrammatūras arhīvu"
 
 #. TRANSLATORS: button to proceed with the entered path
 msgid "Continue"
-msgstr ""
+msgstr "Turpināt"
 
 #. TRANSLATORS: error shown when the entered path does not exist
 msgid "File not found"
-msgstr ""
+msgstr "Datne nav atrasta"
 
 #. TRANSLATORS: units for displaying a file size (bytes, kilobytes, etc.)
 msgid "bytes"
-msgstr ""
+msgstr "baiti"
 
 msgid "KB"
-msgstr ""
+msgstr "KB"
 
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 msgid "GB"
-msgstr ""
+msgstr "GB"
 
 #. TRANSLATORS: a duration in seconds
 #, python-brace-format
 msgid "{seconds} seconds"
-msgstr ""
+msgstr "{seconds} s"
 
 #. TRANSLATORS: a duration in minutes
 #, python-brace-format
 msgid "{minutes} minutes"
-msgstr ""
+msgstr "{minutes} min"
 
 #. TRANSLATORS: host security attribute result: the check passed
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Valid"
-msgstr ""
+msgstr "Derīgs"
 
 #. TRANSLATORS: host security attribute result: the check failed
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Invalid"
-msgstr ""
+msgstr "Nederīgs"
 
 #. TRANSLATORS: host security attribute result: the feature is enabled
 #. TRANSLATORS: if the remote is enabled
@@ -505,349 +506,349 @@ msgstr "Iespējots"
 #. TRANSLATORS: Plugin is inactive and not used
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Disabled"
-msgstr ""
+msgstr "Atspējots"
 
 #. TRANSLATORS: host security attribute result: the feature is locked
 #. TRANSLATORS: device flag label: the device is locked
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Locked"
-msgstr ""
+msgstr "Aizslēgts"
 
 #. TRANSLATORS: host security attribute result: the feature is unlocked
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Unlocked"
-msgstr ""
+msgstr "Atslēgts"
 
 #. TRANSLATORS: host security attribute result: the data is encrypted
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Encrypted"
-msgstr ""
+msgstr "Šifrēts"
 
 #. TRANSLATORS: host security attribute result: the data is not encrypted
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Unencrypted"
-msgstr ""
+msgstr "Nešifrēts"
 
 #. TRANSLATORS: host security attribute result: the system is tainted
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Tainted"
-msgstr ""
+msgstr "Aptraipīts"
 
 #. TRANSLATORS: host security attribute result: the system is not tainted
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Untainted"
-msgstr ""
+msgstr "Neaptraipīts"
 
 #. TRANSLATORS: host security attribute result: the feature was found
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Found"
-msgstr ""
+msgstr "Atrasts"
 
 #. TRANSLATORS: host security attribute result: the feature was not found
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Not found"
-msgstr ""
+msgstr "Nav atrasts"
 
 #. TRANSLATORS: host security attribute result: the feature is supported
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Supported"
-msgstr ""
+msgstr "Atbalstīts"
 
 #. TRANSLATORS: host security attribute result: the feature is not supported
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Not supported"
-msgstr ""
+msgstr "Nav atbalstīts"
 
 #. TRANSLATORS: host security level label (HSI-1)
 msgid "HSI-1 Critical"
-msgstr ""
+msgstr "HSI-1 Kritisks"
 
 #. TRANSLATORS: host security level label (HSI-2)
 msgid "HSI-2 Important"
-msgstr ""
+msgstr "HSI-2 Svarīgs"
 
 #. TRANSLATORS: host security level label (HSI-3)
 msgid "HSI-3 Theoretical"
-msgstr ""
+msgstr "HSI-3 Teorētisks"
 
 #. TRANSLATORS: host security level label (HSI-4)
 msgid "HSI-4 System Protection"
-msgstr ""
+msgstr "HSI-4 Sistēmas aizsardzība"
 
 #. TRANSLATORS: host security level label (HSI-5)
 msgid "HSI-5 System Attestation"
-msgstr ""
+msgstr "HSI-5 Sistēmas apliecināšana"
 
 #. TRANSLATORS: application title shown in the header
 msgid "fwupd"
-msgstr ""
+msgstr "fwupd"
 
 #. TRANSLATORS: application subtitle shown in the header
 msgid "Firmware management"
-msgstr ""
+msgstr "Aparātprogrammatūras pārvaldība"
 
 #. TRANSLATORS: footer label for the key that quits the application
 #. TRANSLATORS: button to quit the application
 msgid "Quit"
-msgstr ""
+msgstr "Iziet"
 
 #. TRANSLATORS: footer label for the key that returns to the home screen
 #. TRANSLATORS: button to return to the home screen
 msgid "Home"
-msgstr ""
+msgstr "Sākums"
 
 #. TRANSLATORS: footer label for the key that focuses the search box
 msgid "Search"
-msgstr ""
+msgstr "Meklēt"
 
 #. TRANSLATORS: footer label for the key that edits the selected setting
 #. TRANSLATORS: button to edit the selected setting
 msgid "Edit"
-msgstr ""
+msgstr "Rediģēt"
 
 #. TRANSLATORS: footer label for the key that applies pending changes
 #. TRANSLATORS: button to apply pending BIOS changes
 msgid "Apply"
-msgstr ""
+msgstr "Lietot"
 
 #. TRANSLATORS: footer label for the key that refreshes the current view
 #. TRANSLATORS: button to reload the list of devices
 #. TRANSLATORS: button to reload the security attributes
 msgid "Refresh"
-msgstr ""
+msgstr "Atsvaidzināt"
 
 #. TRANSLATORS: title of the home menu
 msgid "Firmware Management"
-msgstr ""
+msgstr "Aparātprogrammatūras pārvaldība"
 
 #. TRANSLATORS: home screen introductory text
 msgid "Choose what you would like to inspect or change."
-msgstr ""
+msgstr "Izvēlieties, ko vēlaties pārbaudīt vai mainīt."
 
 #. TRANSLATORS: home screen hint on how to navigate the menu
 msgid "Use ↑/↓ and Enter, or press 1, 2, or 3."
-msgstr ""
+msgstr "Izmantojiet ↑/↓ un Enter vai nospiediet 1, 2 vai 3."
 
 #. TRANSLATORS: button to open the BIOS settings view
 msgid "Manage BIOS Settings"
-msgstr ""
+msgstr "Pārvaldīt BIOS iestatījumus"
 
 #. TRANSLATORS: button to open the devices view
 msgid "Manage Devices"
-msgstr ""
+msgstr "Pārvaldīt ierīces"
 
 #. TRANSLATORS: button to open the host security view
 msgid "View Security Measurement"
-msgstr ""
+msgstr "Skatīt drošības mērījumus"
 
 #. TRANSLATORS: search box placeholder for BIOS settings
 msgid "Search BIOS settings"
-msgstr ""
+msgstr "Meklēt BIOS iestatījumus"
 
 #. TRANSLATORS: tree root label for the BIOS settings list
 msgid "BIOS Settings"
-msgstr ""
+msgstr "BIOS iestatījumi"
 
 #. TRANSLATORS: placeholder shown before a setting is selected
 msgid "Select a setting to view its details."
-msgstr ""
+msgstr "Atlasiet iestatījumu, lai skatītu sīkāku informāciju."
 
 #. TRANSLATORS: search box placeholder for devices
 msgid "Search devices"
-msgstr ""
+msgstr "Meklēt ierīces"
 
 #. TRANSLATORS: tree root label for the devices list
 msgid "Devices"
-msgstr ""
+msgstr "Ierīces"
 
 #. TRANSLATORS: button to refresh firmware metadata
 msgid "Refresh Metadata"
-msgstr ""
+msgstr "Atsvaidzināt metadatus"
 
 #. TRANSLATORS: button to enable the LVFS remote
 msgid "Enable LVFS"
-msgstr ""
+msgstr "Iespējot LVFS"
 
 #. TRANSLATORS: button to install firmware from a local file
 msgid "Install Local File"
-msgstr ""
+msgstr "Instalēt lokālu datni"
 
 #. TRANSLATORS: placeholder shown before a device is selected
 msgid "Select a device to view its details."
-msgstr ""
+msgstr "Atlasiet ierīci, lai skatītu sīkāku informāciju."
 
 #. TRANSLATORS: tree root label for the list of releases
 msgid "Available Releases"
-msgstr ""
+msgstr "Pieejamie laidieni"
 
 #. TRANSLATORS: button to unlock the selected device
 msgid "Unlock"
-msgstr ""
+msgstr "Atslēgt"
 
 #. TRANSLATORS: button to verify the device firmware
 msgid "Verify"
-msgstr ""
+msgstr "Pārbaudīt"
 
 #. TRANSLATORS: button to store the device verification data
 msgid "Store"
-msgstr ""
+msgstr "Saglabāt"
 
 #. TRANSLATORS: button to activate staged device firmware
 msgid "Activate"
-msgstr ""
+msgstr "Aktivizēt"
 
 #. TRANSLATORS: button to install the selected release
 msgid "Install"
-msgstr ""
+msgstr "Instalēt"
 
 #. TRANSLATORS: tree root label for host security attributes
 msgid "Security Attributes"
-msgstr ""
+msgstr "Drošības atribūti"
 
 #. TRANSLATORS: placeholder shown before an attribute is selected
 msgid "Select a security attribute to view its details."
-msgstr ""
+msgstr "Atlasiet drošības atribūtu, lai skatītu sīkāku informāciju."
 
 #. TRANSLATORS: status message when the fwupd daemon is unavailable
 msgid "fwupd is not connected"
-msgstr ""
+msgstr "Nav savienojuma ar fwupd"
 
 #. TRANSLATORS: error message when BIOS settings cannot be read
 #, python-brace-format
 msgid "Failed to load BIOS settings: {error}"
-msgstr ""
+msgstr "Neizdevās ielādēt BIOS iestatījumus: {error}"
 
 #. TRANSLATORS: status message showing how many settings are listed
 #, python-brace-format
 msgid "{count} settings"
-msgstr ""
+msgstr "Iestatījumi: {count}"
 
 #. TRANSLATORS: status message when the system has no BIOS settings
 msgid "This system does not expose BIOS settings"
-msgstr ""
+msgstr "Šī sistēma nenodrošina piekļuvi BIOS iestatījumiem"
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
-msgstr ""
+msgstr "Pašreizējā vērtība"
 
 #. TRANSLATORS: field label for a not-yet-applied setting value
 msgid "Pending value"
-msgstr ""
+msgstr "Vēl nelietotā vērtība"
 
 #. TRANSLATORS: heading for the list of values a setting accepts
 msgid "Available values"
-msgstr ""
+msgstr "Pieejamās vērtības"
 
 #. TRANSLATORS: dialog text describing the allowed integer range
 #, python-brace-format
 msgid "Range: {lower}–{upper}, increment {increment}"
-msgstr ""
+msgstr "Diapazons: {lower}–{upper}, solis {increment}"
 
 #. TRANSLATORS: dialog text describing the allowed text length
 #, python-brace-format
 msgid "Length: {lower}–{upper} characters"
-msgstr ""
+msgstr "Garums: {lower}–{upper} rakstzīmes"
 
 #. TRANSLATORS: dialog text shown when a setting cannot be changed
 msgid "This setting is read-only."
-msgstr ""
+msgstr "Šis iestatījums ir tikai lasāms."
 
 #. TRANSLATORS: error message when BIOS settings cannot be changed
 #, python-brace-format
 msgid "Failed to modify BIOS settings: {error}"
-msgstr ""
+msgstr "Neizdevās mainīt BIOS iestatījumus: {error}"
 
 #. TRANSLATORS: status message after a change that needs a reboot
 msgid "BIOS settings changed successfully; reboot required"
-msgstr ""
+msgstr "BIOS iestatījumi veiksmīgi mainīti; nepieciešama pārstartēšana"
 
 #. TRANSLATORS: status message after BIOS settings are changed
 msgid "BIOS settings changed successfully"
-msgstr ""
+msgstr "BIOS iestatījumi veiksmīgi mainīti"
 
 #. TRANSLATORS: error message when the device list cannot be read
 #, python-brace-format
 msgid "Failed to load devices: {error}"
-msgstr ""
+msgstr "Neizdevās ielādēt ierīces: {error}"
 
 #. TRANSLATORS: status message showing how many devices are listed
 #, python-brace-format
 msgid "{count} devices"
-msgstr ""
+msgstr "Ierīces: {count}"
 
 #. TRANSLATORS: status message when no devices are available
 msgid "No supported devices were found"
-msgstr ""
+msgstr "Netika atrastas atbalstītas ierīces"
 
 #. TRANSLATORS: device flag label: built into the machine
 #. TRANSLATORS: Device cannot be removed easily
 msgid "Internal device"
-msgstr ""
+msgstr "Iekšējā ierīce"
 
 #. TRANSLATORS: device flag label: firmware can be updated
 #. TRANSLATORS: Device is updatable in this or any other mode
 msgid "Updatable"
-msgstr ""
+msgstr "Atjaunināma"
 
 #. TRANSLATORS: device flag label: needs mains power to update
 msgid "Requires AC power"
-msgstr ""
+msgstr "Nepieciešama barošana no elektrotīkla"
 
 #. TRANSLATORS: device flag label: available from a remote
 msgid "Supported by a remote"
-msgstr ""
+msgstr "Atbalsta attālais repozitorijs"
 
 #. TRANSLATORS: device flag label: a reboot is required
 #. TRANSLATORS: the update state of the specific device
 msgid "Needs reboot"
-msgstr ""
+msgstr "Nepieciešama pārstartēšana"
 
 #. TRANSLATORS: device flag label: a shutdown is required
 msgid "Needs shutdown"
-msgstr ""
+msgstr "Nepieciešama izslēgšana"
 
 #. TRANSLATORS: device flag label: an activation step is required
 msgid "Needs activation"
-msgstr ""
+msgstr "Nepieciešama aktivizēšana"
 
 #. TRANSLATORS: device flag label: updates are staged before use
 msgid "Stages updates"
-msgstr ""
+msgstr "Sagatavo atjauninājumus"
 
 #. TRANSLATORS: device flag label: the device can self-recover
 msgid "Supports self-recovery"
-msgstr ""
+msgstr "Atbalsta pašatkopšanu"
 
 #. TRANSLATORS: device flag label: no longer supported by the vendor
 #. TRANSLATORS: the vendor is no longer supporting the device
 msgid "End of life"
-msgstr ""
+msgstr "Atbalsts beidzies"
 
 #. TRANSLATORS: device flag label: firmware is cryptographically signed
 msgid "Signed payload"
-msgstr ""
+msgstr "Parakstīta aparātprogrammatūra"
 
 #. TRANSLATORS: device flag label: firmware is not signed
 msgid "Unsigned payload"
-msgstr ""
+msgstr "Neparakstīta aparātprogrammatūra"
 
 #. TRANSLATORS: device flag label: the device is emulated
 msgid "Emulated device"
-msgstr ""
+msgstr "Emulēta ierīce"
 
 #. TRANSLATORS: fallback name shown when a device has no name
 msgid "Unnamed device"
-msgstr ""
+msgstr "Ierīce bez nosaukuma"
 
 #. TRANSLATORS: device field label: lowest allowed version
 #. TRANSLATORS: smallest version number installable on device
 msgid "Minimum Version"
-msgstr ""
+msgstr "Minimālā versija"
 
 #. TRANSLATORS: device field label: bootloader version
 #. TRANSLATORS: firmware version of bootloader
 msgid "Bootloader Version"
-msgstr ""
+msgstr "Sāknētāja versija"
 
 #. TRANSLATORS: device field label: hardware vendor
 #. TRANSLATORS: release field label: firmware vendor
@@ -859,49 +860,49 @@ msgstr "Ražotājs"
 #. TRANSLATORS: release field label: firmware branch
 #. TRANSLATORS: the stream of firmware, e.g. nonfree
 msgid "Branch"
-msgstr ""
+msgstr "Atzars"
 
 #. TRANSLATORS: device field label: serial number
 #. TRANSLATORS: serial number of hardware
 msgid "Serial Number"
-msgstr ""
+msgstr "Sērijas numurs"
 
 #. TRANSLATORS: device field label: estimated install time
 #. TRANSLATORS: release field label: estimated install time
 #. TRANSLATORS: length of time the update takes to apply
 msgid "Install Duration"
-msgstr ""
+msgstr "Instalēšanas ilgums"
 
 #. TRANSLATORS: device field label: remaining firmware writes
 msgid "Flashes Left"
-msgstr ""
+msgstr "Atlikušās ierakstīšanas reizes"
 
 #. TRANSLATORS: device field label: last update error
 #. TRANSLATORS: error message from last update attempt
 msgid "Update Error"
-msgstr ""
+msgstr "Atjaunināšanas kļūda"
 
 #. TRANSLATORS: heading for the list of device checksums
 #. TRANSLATORS: heading for the list of release checksums
 msgid "Checksums"
-msgstr ""
+msgstr "Kontrolsummas"
 
 #. TRANSLATORS: heading for the list of device GUIDs
 msgid "GUIDs"
-msgstr ""
+msgstr "GUID"
 
 #. TRANSLATORS: heading for the list of device instance IDs
 msgid "Instance IDs"
-msgstr ""
+msgstr "Instanču ID"
 
 #. TRANSLATORS: heading for the list of device security issues
 msgid "Security Issues"
-msgstr ""
+msgstr "Drošības problēmas"
 
 #. TRANSLATORS: heading for the list of device flags
 #. TRANSLATORS: description of plugin state, e.g. disabled
 msgid "Flags"
-msgstr ""
+msgstr "Karogi"
 
 #. TRANSLATORS: shown in the release list when a version is unknown
 #. TRANSLATORS: shown when the previous security result is unknown
@@ -911,32 +912,32 @@ msgstr ""
 #. TRANSLATORS: Suffix: the fallback HSI result
 #. TRANSLATORS: current daemon status is unknown
 msgid "Unknown"
-msgstr ""
+msgstr "Nezināms"
 
 #. TRANSLATORS: tree root label showing the number of releases
 #, python-brace-format
 msgid "Available Releases ({count})"
-msgstr ""
+msgstr "Pieejamie laidieni ({count})"
 
 #. TRANSLATORS: action label for installing a newer release
 msgid "Update"
-msgstr ""
+msgstr "Atjaunināt"
 
 #. TRANSLATORS: action label for installing an older release
 msgid "Downgrade"
-msgstr ""
+msgstr "Pazemināt versiju"
 
 #. TRANSLATORS: action label for reinstalling the current release
 msgid "Reinstall"
-msgstr ""
+msgstr "Pārinstalēt"
 
 #. TRANSLATORS: fallback title shown when a release has no name
 msgid "Firmware"
-msgstr ""
+msgstr "Aparātprogrammatūra"
 
 #. TRANSLATORS: release field label: the action to perform
 msgid "Action"
-msgstr ""
+msgstr "Darbība"
 
 #. TRANSLATORS: release field label: short summary
 #. TRANSLATORS: one line summary of device
@@ -945,7 +946,7 @@ msgstr "Kopsavilkums"
 
 #. TRANSLATORS: release field label: source remote
 msgid "Remote"
-msgstr ""
+msgstr "Attālais repozitorijs"
 
 #. TRANSLATORS: release field label: download size
 #. TRANSLATORS: file size of the download
@@ -955,495 +956,495 @@ msgstr "Izmērs"
 #. TRANSLATORS: release field label: message shown after updating
 #. TRANSLATORS: helpful messages for the update
 msgid "Update Message"
-msgstr ""
+msgstr "Atjauninājuma ziņojums"
 
 #. TRANSLATORS: heading for the list of known release issues
 msgid "Issues"
-msgstr ""
+msgstr "Problēmas"
 
 #. TRANSLATORS: warning shown before updating an encrypted device
 msgid "Suspend full-disk encryption protection before continuing."
-msgstr ""
+msgstr "Pirms turpināt, apturiet visa diska šifrēšanas aizsardzību."
 
 #. TRANSLATORS: warning that the update changes firmware branch
 msgid "This release switches to an alternate firmware branch."
-msgstr ""
+msgstr "Šis laidiens pārslēdz uz citu aparātprogrammatūras atzaru."
 
 #. TRANSLATORS: warning that the firmware is community-built
 msgid "This firmware was built by the community."
-msgstr ""
+msgstr "Šo aparātprogrammatūru ir izveidojusi kopiena."
 
 #. TRANSLATORS: confirmation dialog text before installing a release
 #, python-brace-format
 msgid "{action} {device} to version {version}?"
-msgstr ""
+msgstr "{action}: {device}, versija {version}?"
 
 #. TRANSLATORS: status message while firmware is being installed
 msgid "Installing firmware"
-msgstr ""
+msgstr "Instalē aparātprogrammatūru"
 
 #. TRANSLATORS: status message after firmware is installed
 msgid "Firmware installation completed"
-msgstr ""
+msgstr "Aparātprogrammatūras instalēšana pabeigta"
 
 #. TRANSLATORS: error message format, "<operation>: <error text>"
 #, python-brace-format
 msgid "{prefix}: {error}"
-msgstr ""
+msgstr "{prefix}: {error}"
 
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
-msgstr ""
+msgstr "{operation}…"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
-msgstr ""
+msgstr "Neizdevās pārbaudīt aparātprogrammatūras datni"
 
 #. TRANSLATORS: status message when a firmware file has no releases
 msgid "The firmware archive contains no installable releases"
-msgstr ""
+msgstr "Aparātprogrammatūras arhīvā nav instalējamo laidienu"
 
 #. TRANSLATORS: placeholder for an unknown firmware version
 msgid "unknown"
-msgstr ""
+msgstr "nezināms"
 
 #. TRANSLATORS: fallback name for firmware from a local file
 msgid "firmware"
-msgstr ""
+msgstr "aparātprogrammatūra"
 
 #. TRANSLATORS: confirmation dialog text before installing a local file
 #, python-brace-format
 msgid "Install {name} version {version} from {path}?"
-msgstr ""
+msgstr "Vai instalēt {name} versiju {version} no {path}?"
 
 #. TRANSLATORS: status message after a local file is installed
 msgid "Local firmware installation completed"
-msgstr ""
+msgstr "Lokālās aparātprogrammatūras instalēšana pabeigta"
 
 #. TRANSLATORS: dialog title and button for installing firmware
 msgid "Install Firmware"
-msgstr ""
+msgstr "Instalēt aparātprogrammatūru"
 
 #. TRANSLATORS: status message while firmware metadata is refreshed
 msgid "Refreshing metadata"
-msgstr ""
+msgstr "Atsvaidzina metadatus"
 
 #. TRANSLATORS: status message after firmware metadata is refreshed
 msgid "Firmware metadata refreshed"
-msgstr ""
+msgstr "Aparātprogrammatūras metadati atsvaidzināti"
 
 #. TRANSLATORS: status message while enabling the LVFS remote
 msgid "Enabling LVFS"
-msgstr ""
+msgstr "Iespējo LVFS"
 
 #. TRANSLATORS: status message after the LVFS remote is enabled
 msgid "LVFS was enabled and its metadata refreshed"
-msgstr ""
+msgstr "LVFS tika iespējots un tā metadati atsvaidzināti"
 
 #. TRANSLATORS: fallback security results: passed ("OK") or unknown
 #. TRANSLATORS: Suffix: the HSI result
 msgid "OK"
-msgstr ""
+msgstr "Labi"
 
 #. TRANSLATORS: error message when security attributes cannot be read
 #, python-brace-format
 msgid "Failed to load security attributes: {error}"
-msgstr ""
+msgstr "Neizdevās ielādēt drošības atribūtus: {error}"
 
 #. TRANSLATORS: tree group label for runtime security attributes
 #. TRANSLATORS:  this is the HSI suffix
 msgid "Runtime Suffix"
-msgstr ""
+msgstr "Izpildlaika piedēklis"
 
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Unknown attribute"
-msgstr ""
+msgstr "Nezināms atribūts"
 
 #. TRANSLATORS: shown when the host security ID cannot be determined
 msgid "Unavailable"
-msgstr ""
+msgstr "Nav pieejams"
 
 #. TRANSLATORS: field label for the host security ID (HSI)
 msgid "Host Security ID"
-msgstr ""
+msgstr "Resursdatora drošības ID (HSI)"
 
 #. TRANSLATORS: status message showing the number of attributes
 #, python-brace-format
 msgid "{count} security attributes"
-msgstr ""
+msgstr "Drošības atribūti: {count}"
 
 #. TRANSLATORS: heading for the list of recent security events
 msgid "Recent Security Events"
-msgstr ""
+msgstr "Nesenie drošības notikumi"
 
 #. TRANSLATORS: fallback name for a security event with no name
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
-msgstr ""
+msgstr "Drošības atribūts"
 
 #. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
 #, python-brace-format
 msgid "{time} {name}: {old} → {new}"
-msgstr ""
+msgstr "{time} {name}: {old} → {new}"
 
 #. TRANSLATORS: security issue line "<device>: <issue>"
 #, python-brace-format
 msgid "{device}: {issue}"
-msgstr ""
+msgstr "{device}: {issue}"
 
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
-msgstr ""
+msgstr "Nezināma ierīce"
 
 #. TRANSLATORS: heading for the list of per-device security issues
 msgid "Device Security Issues"
-msgstr ""
+msgstr "Ierīču drošības problēmas"
 
 #. TRANSLATORS: shown when there are no recent security events
 msgid "No recent security events"
-msgstr ""
+msgstr "Nav neseno drošības notikumu"
 
 #. TRANSLATORS: field label for a security attribute's result
 msgid "Result"
-msgstr ""
+msgstr "Rezultāts"
 
 #. TRANSLATORS: security attribute field label: HSI level
 msgid "Level"
-msgstr ""
+msgstr "Līmenis"
 
 #. TRANSLATORS: security attribute field label: providing plugin
 msgid "Plugin"
-msgstr ""
+msgstr "Spraudnis"
 
 #. TRANSLATORS: security attribute field label: related BIOS setting
 msgid "Firmware Setting"
-msgstr ""
+msgstr "Aparātprogrammatūras iestatījums"
 
 #. TRANSLATORS: security attribute field label: current firmware value
 msgid "Current Firmware Value"
-msgstr ""
+msgstr "Pašreizējā aparātprogrammatūras vērtība"
 
 #. TRANSLATORS: security attribute field label: desired firmware value
 msgid "Target Firmware Value"
-msgstr ""
+msgstr "Mērķa aparātprogrammatūras vērtība"
 
 #. TRANSLATORS: security attribute field label: current kernel value
 msgid "Current Kernel Value"
-msgstr ""
+msgstr "Pašreizējā kodola vērtība"
 
 #. TRANSLATORS: security attribute field label: desired kernel value
 msgid "Target Kernel Value"
-msgstr ""
+msgstr "Mērķa kodola vērtība"
 
 #. TRANSLATORS: security attribute field label: link to more info
 msgid "More Information"
-msgstr ""
+msgstr "Vairāk informācijas"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Change the firmware configuration"
-msgstr ""
+msgstr "Mainīt aparātprogrammatūras konfigurāciju"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Change the operating system configuration"
-msgstr ""
+msgstr "Mainīt operētājsistēmas konfigurāciju"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Contact the hardware vendor"
-msgstr ""
+msgstr "Sazināties ar aparatūras ražotāju"
 
 #. TRANSLATORS: heading for the list of suggested actions
 msgid "Suggested Actions"
-msgstr ""
+msgstr "Ieteiktās darbības"
 
 #. TRANSLATORS: status message while the device is being unlocked
 msgid "Unlocking device"
-msgstr ""
+msgstr "Atslēdz ierīci"
 
 #. TRANSLATORS: status message after the device is unlocked
 msgid "Device unlocked"
-msgstr ""
+msgstr "Ierīce atslēgta"
 
 #. TRANSLATORS: status message while firmware is being verified
 msgid "Verifying firmware"
-msgstr ""
+msgstr "Pārbauda aparātprogrammatūru"
 
 #. TRANSLATORS: status message after firmware verification succeeds
 msgid "Firmware verification succeeded"
-msgstr ""
+msgstr "Aparātprogrammatūras pārbaude izdevās"
 
 #. TRANSLATORS: status message while verification data is updated
 msgid "Updating verification data"
-msgstr ""
+msgstr "Atjaunina pārbaudes datus"
 
 #. TRANSLATORS: status message after verification data is updated
 msgid "Verification data updated"
-msgstr ""
+msgstr "Pārbaudes dati atjaunināti"
 
 #. TRANSLATORS: status message while firmware is being activated
 msgid "Activating firmware"
-msgstr ""
+msgstr "Aktivizē aparātprogrammatūru"
 
 #. TRANSLATORS: status message after firmware is activated
 msgid "Device firmware activated"
-msgstr ""
+msgstr "Ierīces aparātprogrammatūra aktivizēta"
 
 #. TRANSLATORS: command-line help description for the application
 msgid "Manage firmware and platform security in a terminal interface"
-msgstr ""
+msgstr "Pārvaldīt aparātprogrammatūru un platformas drošību termināla saskarnē"
 
 #. TRANSLATORS: error printed when the fwupd daemon cannot be reached
 #, python-brace-format
 msgid "Failed to initialize fwupd: {error}"
-msgstr ""
+msgstr "Neizdevās inicializēt fwupd: {error}"
 
 #. TRANSLATORS: the vendor did not upload this
 msgid "This firmware is provided by LVFS community members and is not provided (or supported) by the original hardware vendor."
-msgstr ""
+msgstr "Šo aparātprogrammatūru nodrošina LVFS kopienas dalībnieki, nevis sākotnējais aparatūras ražotājs, un ražotājs to neatbalsta."
 
 #. TRANSLATORS: if it breaks, you get to keep both pieces
 msgid "Installing this update may also void any device warranty."
-msgstr ""
+msgstr "Šī atjauninājuma instalēšana var arī anulēt ierīces garantiju."
 
 #. TRANSLATORS: naughty vendor
 msgid "The vendor did not supply any release notes."
-msgstr ""
+msgstr "Ražotājs nav sniedzis laidiena piezīmes."
 
 #. TRANSLATORS: this is the default branch name when unset
 msgid "default"
-msgstr ""
+msgstr "noklusējuma"
 
 #. TRANSLATORS: a specific part of hardware,
 #. * the first %s is the device name, e.g. 'Unifying Receiver`
 #, c-format
 msgid "%s Device Update"
-msgstr ""
+msgstr "%s ierīces atjauninājums"
 
 #. TRANSLATORS: a specific part of hardware,
 #. * the first %s is the device name, e.g. 'Secure Boot`
 #, c-format
 msgid "%s Configuration Update"
-msgstr ""
+msgstr "%s konfigurācijas atjauninājums"
 
 #. TRANSLATORS: the entire system, e.g. all internal devices,
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s System Update"
-msgstr ""
+msgstr "%s sistēmas atjauninājums"
 
 #. TRANSLATORS: the EC is typically the keyboard controller chip,
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s Embedded Controller Update"
-msgstr ""
+msgstr "%s iegultā kontroliera atjauninājums"
 
 #. TRANSLATORS: ME stands for Management Engine, the Intel AMT thing,
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s ME Update"
-msgstr ""
+msgstr "%s ME atjauninājums"
 
 #. TRANSLATORS: ME stands for Management Engine (with Intel AMT),
 #. * where the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s Corporate ME Update"
-msgstr ""
+msgstr "%s korporatīvā ME atjauninājums"
 
 #. TRANSLATORS: ME stands for Management Engine, where
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s Consumer ME Update"
-msgstr ""
+msgstr "%s patērētāja ME atjauninājums"
 
 #. TRANSLATORS: the controller is a device that has other devices
 #. * plugged into it, for example ThunderBolt, FireWire or USB,
 #. * the first %s is the device name, e.g. 'Intel ThunderBolt`
 #, c-format
 msgid "%s Controller Update"
-msgstr ""
+msgstr "%s kontroliera atjauninājums"
 
 #. TRANSLATORS: the Thunderbolt controller is a device that
 #. * has other high speed Thunderbolt devices plugged into it;
 #. * the first %s is the system name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s Thunderbolt Controller Update"
-msgstr ""
+msgstr "%s Thunderbolt kontroliera atjauninājums"
 
 #. TRANSLATORS: the CPU microcode is firmware loaded onto the CPU
 #. * at system boot-up
 #, c-format
 msgid "%s CPU Microcode Update"
-msgstr ""
+msgstr "%s CPU mikrokoda atjauninājums"
 
 #. TRANSLATORS: battery refers to the system power source
 #, c-format
 msgid "%s Battery Update"
-msgstr ""
+msgstr "%s akumulatora atjauninājums"
 
 #. TRANSLATORS: camera can refer to the laptop internal
 #. * camera in the bezel or external USB webcam
 #, c-format
 msgid "%s Camera Update"
-msgstr ""
+msgstr "%s kameras atjauninājums"
 
 #. TRANSLATORS: TPM refers to a Trusted Platform Module
 #, c-format
 msgid "%s TPM Update"
-msgstr ""
+msgstr "%s TPM atjauninājums"
 
 #. TRANSLATORS: TouchPad refers to a flat input device
 #, c-format
 msgid "%s Touchpad Update"
-msgstr ""
+msgstr "%s skārienpaliktņa atjauninājums"
 
 #. TRANSLATORS: Mouse refers to a handheld input device
 #, c-format
 msgid "%s Mouse Update"
-msgstr ""
+msgstr "%s peles atjauninājums"
 
 #. TRANSLATORS: Keyboard refers to an input device for typing
 #, c-format
 msgid "%s Keyboard Update"
-msgstr ""
+msgstr "%s tastatūras atjauninājums"
 
 #. TRANSLATORS: Storage Controller is typically a RAID or SAS adapter
 #, c-format
 msgid "%s Storage Controller Update"
-msgstr ""
+msgstr "%s krātuves kontroliera atjauninājums"
 
 #. TRANSLATORS: Network Interface refers to the physical
 #. * PCI card, not the logical wired connection
 #, c-format
 msgid "%s Network Interface Update"
-msgstr ""
+msgstr "%s tīkla saskarnes atjauninājums"
 
 #. TRANSLATORS: Video Display refers to the laptop internal display or
 #. * external monitor
 #, c-format
 msgid "%s Display Update"
-msgstr ""
+msgstr "%s displeja atjauninājums"
 
 #. TRANSLATORS: BMC refers to baseboard management controller which
 #. * is the device that updates all the other firmware on the system
 #, c-format
 msgid "%s BMC Update"
-msgstr ""
+msgstr "%s BMC atjauninājums"
 
 #. TRANSLATORS: Receiver refers to a radio device, e.g. a tiny Bluetooth
 #. * device that stays in the USB port so the wireless peripheral works
 #, c-format
 msgid "%s USB Receiver Update"
-msgstr ""
+msgstr "%s USB uztvērēja atjauninājums"
 
 #. TRANSLATORS: drive refers to a storage device, e.g. SATA disk
 #, c-format
 msgid "%s Drive Update"
-msgstr ""
+msgstr "%s diska atjauninājums"
 
 #. TRANSLATORS: flash refers to solid state storage, e.g. UFS or eMMC
 #, c-format
 msgid "%s Flash Drive Update"
-msgstr ""
+msgstr "%s zibatmiņas diska atjauninājums"
 
 #. TRANSLATORS: SSD refers to a Solid State Drive, e.g. non-rotating
 #. * SATA or NVMe disk
 #, c-format
 msgid "%s SSD Update"
-msgstr ""
+msgstr "%s SSD atjauninājums"
 
 #. TRANSLATORS: GPU refers to a Graphics Processing Unit, e.g.
 #. * the "video card"
 #, c-format
 msgid "%s GPU Update"
-msgstr ""
+msgstr "%s GPU atjauninājums"
 
 #. TRANSLATORS: Dock refers to the port replicator hardware laptops are
 #. * cradled in, or lowered onto
 #, c-format
 msgid "%s Dock Update"
-msgstr ""
+msgstr "%s dokstacijas atjauninājums"
 
 #. TRANSLATORS: Dock refers to the port replicator device connected
 #. * by plugging in a USB cable -- which may or may not also provide power
 #, c-format
 msgid "%s USB Dock Update"
-msgstr ""
+msgstr "%s USB dokstacijas atjauninājums"
 
 #. TRANSLATORS: a device that can read your fingerprint pattern
 #, c-format
 msgid "%s Fingerprint Reader Update"
-msgstr ""
+msgstr "%s pirkstu nospieduma lasītāja atjauninājums"
 
 #. TRANSLATORS: a large pressure-sensitive drawing area typically used
 #. * by artists and digital artists
 #, c-format
 msgid "%s Graphics Tablet Update"
-msgstr ""
+msgstr "%s grafiskās planšetes atjauninājums"
 
 #. TRANSLATORS: an input device used by gamers, e.g. a joystick
 #, c-format
 msgid "%s Input Controller Update"
-msgstr ""
+msgstr "%s ievades kontroliera atjauninājums"
 
 #. TRANSLATORS: two miniature speakers attached to your ears
 #, c-format
 msgid "%s Headphones Update"
-msgstr ""
+msgstr "%s austiņu atjauninājums"
 
 #. TRANSLATORS: headphones with an integrated microphone
 #, c-format
 msgid "%s Headset Update"
-msgstr ""
+msgstr "%s austiņu ar mikrofonu atjauninājums"
 
 #. TRANSLATORS: a display that can detect touch input from a user
 #, c-format
 msgid "%s Touchscreen Update"
-msgstr ""
+msgstr "%s skārienekrāna atjauninājums"
 
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s Update"
-msgstr ""
+msgstr "%s atjauninājums"
 
 #. TRANSLATORS: The BIOS setting can only be changed to fixed values
 msgid "Enumeration"
-msgstr ""
+msgstr "Uzskaitījums"
 
 #. TRANSLATORS: The BIOS setting only accepts integers in a fixed range
 msgid "Integer"
-msgstr ""
+msgstr "Vesels skaitlis"
 
 #. TRANSLATORS: The BIOS setting accepts strings
 msgid "String"
-msgstr ""
+msgstr "Virkne"
 
 #. TRANSLATORS: type of BIOS setting
 msgid "Setting type"
-msgstr ""
+msgstr "Iestatījuma tips"
 
 #. TRANSLATORS: tell a user how to get information
 #, c-format
 msgid "Run without '%s' to see"
-msgstr ""
+msgstr "Palaidiet bez „%s”, lai redzētu"
 
 #. TRANSLATORS: current value of a BIOS setting
 msgid "Current Value"
-msgstr ""
+msgstr "Pašreizējā vērtība"
 
 #. TRANSLATORS: description of BIOS setting
 #. TRANSLATORS: multiline description of device
 msgid "Description"
-msgstr ""
+msgstr "Apraksts"
 
 #. TRANSLATORS: vendor-neutral AppStream identifier of a BIOS setting
 msgid "AppStream ID"
-msgstr ""
+msgstr "AppStream ID"
 
 #. TRANSLATORS: icon name for a BIOS setting
 msgid "Icon"
-msgstr ""
+msgstr "Ikona"
 
 #. TRANSLATORS: item is TRUE
 msgid "True"
@@ -1455,183 +1456,187 @@ msgstr "Nepatiess"
 
 #. TRANSLATORS: BIOS setting is read only
 msgid "Read Only"
-msgstr ""
+msgstr "Tikai lasāms"
 
 #. TRANSLATORS: Lowest valid integer for BIOS setting
 msgid "Minimum value"
-msgstr ""
+msgstr "Minimālā vērtība"
 
 #. TRANSLATORS: Highest valid integer for BIOS setting
 msgid "Maximum value"
-msgstr ""
+msgstr "Maksimālā vērtība"
 
 #. TRANSLATORS: Scalar increment for integer BIOS setting
 msgid "Scalar Increment"
-msgstr ""
+msgstr "Skalārais solis"
 
 #. TRANSLATORS: Shortest valid string for BIOS setting
 msgid "Minimum length"
-msgstr ""
+msgstr "Minimālais garums"
 
 #. TRANSLATORS: Longest valid string for BIOS setting
 msgid "Maximum length"
-msgstr ""
+msgstr "Maksimālais garums"
 
 #. TRANSLATORS: Possible values for a bios setting
 msgid "Possible Values"
-msgstr ""
+msgstr "Iespējamās vērtības"
 
 #. TRANSLATORS: duration in seconds
 #, c-format
 msgid "%u second"
 msgid_plural "%u seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u sekunžu"
+msgstr[1] "%u sekunde"
+msgstr[2] "%u sekundes"
 
 #. TRANSLATORS: duration in minutes
 #, c-format
 msgid "%u minute"
 msgid_plural "%u minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u minūšu"
+msgstr[1] "%u minūte"
+msgstr[2] "%u minūtes"
 
 #. TRANSLATORS: duration in minutes
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u stundu"
+msgstr[1] "%u stunda"
+msgstr[2] "%u stundas"
 
 #. TRANSLATORS: duration in days!
 #, c-format
 msgid "%u day"
 msgid_plural "%u days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u dienu"
+msgstr[1] "%u diena"
+msgstr[2] "%u dienas"
 
 #. TRANSLATORS: Must be plugged into an outlet
 msgid "System requires external power source"
-msgstr ""
+msgstr "Sistēmai nepieciešams ārējs barošanas avots"
 
 #. TRANSLATORS: Is locked and can be unlocked
 msgid "Device is locked"
-msgstr ""
+msgstr "Ierīce ir aizslēgta"
 
 #. TRANSLATORS: Is found in current metadata
 msgid "Supported on remote server"
-msgstr ""
+msgstr "Atbalstīta attālajā serverī"
 
 #. TRANSLATORS: Requires a bootloader mode to be manually enabled by the user
 msgid "Requires a bootloader"
-msgstr ""
+msgstr "Nepieciešams sāknētāja režīms"
 
 #. TRANSLATORS: Requires a reboot to apply firmware or to reload hardware
 msgid "Needs a reboot after installation"
-msgstr ""
+msgstr "Pēc instalēšanas nepieciešama pārstartēšana"
 
 #. TRANSLATORS: Requires system shutdown to apply firmware
 msgid "Needs shutdown after installation"
-msgstr ""
+msgstr "Pēc instalēšanas nepieciešama sistēmas izslēgšana"
 
 #. TRANSLATORS: Has been reported to a metadata server
 msgid "Reported to remote server"
-msgstr ""
+msgstr "Ziņots attālajam serverim"
 
 #. TRANSLATORS: User has been notified
 msgid "User has been notified"
-msgstr ""
+msgstr "Lietotājs ir informēts"
 
 #. TRANSLATORS: Is currently in bootloader mode
 msgid "Is in bootloader mode"
-msgstr ""
+msgstr "Atrodas sāknētāja režīmā"
 
 #. TRANSLATORS: the hardware is waiting for the user to do something
 msgid "Device is waiting to be plugged back in"
-msgstr ""
+msgstr "Ierīce gaida, līdz tā tiks atkal pievienota"
 
 #. TRANSLATORS: Device update needs to be separately activated
 msgid "Device update needs activation"
-msgstr ""
+msgstr "Ierīces atjauninājumam nepieciešama aktivizēšana"
 
 #. TRANSLATORS: Device will not return after update completes
 msgid "Device will not re-appear after update completes"
-msgstr ""
+msgstr "Pēc atjaunināšanas ierīce vairs neparādīsies"
 
 #. TRANSLATORS: Device supports some form of checksum verification
 msgid "Cryptographic hash verification is available"
-msgstr ""
+msgstr "Pieejama kriptogrāfiskās jaucējvērtības pārbaude"
 
 #. TRANSLATORS: Device supports a safety mechanism for flashing
 msgid "Device stages updates"
-msgstr ""
+msgstr "Ierīce sagatavo atjauninājumus"
 
 #. TRANSLATORS: Device supports a safety mechanism for flashing
 msgid "Device can recover flash failures"
-msgstr ""
+msgstr "Ierīce var atkopties pēc neveiksmīgas ierakstīšanas"
 
 #. TRANSLATORS: Device remains usable during update
 msgid "Device is usable for the duration of the update"
-msgstr ""
+msgstr "Ierīce ir lietojama atjaunināšanas laikā"
 
 #. TRANSLATORS: a version check is required for all firmware
 msgid "Device firmware is required to have a version check"
-msgstr ""
+msgstr "Ierīces aparātprogrammatūrai ir nepieciešama versijas pārbaude"
 
 #. TRANSLATORS: the device cannot update from A->C and has to go A->B->C
 msgid "Device is required to install all provided releases"
-msgstr ""
+msgstr "Ierīcei jāinstalē visi piedāvātie laidieni"
 
 #. TRANSLATORS: there is more than one supplier of the firmware
 msgid "Device supports switching to a different branch of firmware"
-msgstr ""
+msgstr "Ierīce atbalsta pārslēgšanos uz citu aparātprogrammatūras atzaru"
 
 #. TRANSLATORS: save the old firmware to disk before installing the new one
 msgid "Device will backup firmware before installing"
-msgstr ""
+msgstr "Pirms instalēšanas ierīce izveidos aparātprogrammatūras dublējumu"
 
 #. TRANSLATORS: on some systems certain devices have to have matching versions,
 #. * e.g. the EFI driver for a given network card cannot be different
 msgid "All devices of the same type will be updated at the same time"
-msgstr ""
+msgstr "Visas viena veida ierīces tiks atjauninātas vienlaicīgi"
 
 #. TRANSLATORS: some devices can only be updated to a new semver and cannot
 #. * be downgraded or reinstalled with the existing version
 msgid "Only version upgrades are allowed"
-msgstr ""
+msgstr "Atļauta tikai versijas paaugstināšana"
 
 #. TRANSLATORS: currently unreachable, perhaps because it is in a lower power state
 #. * or is out of wireless range
 msgid "Device is unreachable"
-msgstr ""
+msgstr "Ierīce nav sasniedzama"
 
 #. TRANSLATORS: we might ask the user the recovery key when next booting Windows
 msgid "Full disk encryption secrets may be invalidated when updating"
-msgstr ""
+msgstr "Atjauninot pilna diska šifrēšanas atslēgas var kļūt nederīgas"
 
 #. TRANSLATORS: firmware is verified on-device the payload using strong crypto
 msgid "Signed Payload"
-msgstr ""
+msgstr "Parakstīts saturs"
 
 #. TRANSLATORS: firmware payload is unsigned and it is possible to modify it
 msgid "Unsigned Payload"
-msgstr ""
+msgstr "Neparakstīts saturs"
 
 #. TRANSLATORS: this device is not actually real
 msgid "Emulated"
-msgstr ""
+msgstr "Emulēts"
 
 #. TRANSLATORS: we're saving all USB events for emulation
 msgid "Tagged for emulation"
-msgstr ""
+msgstr "Atzīmēts emulācijai"
 
 #. TRANSLATORS: stay on one firmware version unless the new version is explicitly
 #. * specified
 msgid "Installing a specific release is explicitly required"
-msgstr ""
+msgstr "Ir skaidri pieprasīta konkrēta laidiena instalēšana"
 
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
-msgstr ""
+msgstr "Var atzīmēt emulācijai"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1643,135 +1648,135 @@ msgstr "Attēls"
 
 #. TRANSLATORS: ask the user a question, and it will not be translated
 msgid "Message (custom)"
-msgstr ""
+msgstr "Ziņojums (pielāgots)"
 
 #. TRANSLATORS: show the user a random image from the internet
 msgid "Image (custom)"
-msgstr ""
+msgstr "Attēls (pielāgots)"
 
 #. TRANSLATORS: the update state of the specific device
 msgid "Pending"
-msgstr ""
+msgstr "Gaida"
 
 #. TRANSLATORS: the update state of the specific device
 msgid "Success"
-msgstr ""
+msgstr "Veiksmīgi"
 
 #. TRANSLATORS: the update state of the specific device
 msgid "Failed"
-msgstr ""
+msgstr "Neizdevās"
 
 #. TRANSLATORS: the update state of the specific device
 msgid "Transient failure"
-msgstr ""
+msgstr "Pārejoša kļūme"
 
 #. TRANSLATORS: as in laptop battery power
 msgid "System power is too low"
-msgstr ""
+msgstr "Sistēmas akumulatora lādiņš ir pārāk zems"
 
 #. TRANSLATORS: as in laptop battery power
 #, c-format
 msgid "System power is too low (%u%%, requires %u%%)"
-msgstr ""
+msgstr "Sistēmas akumulatora lādiņš ir pārāk zems (%u%%, nepieciešams %u%%)"
 
 #. TRANSLATORS: for example, a Bluetooth mouse that is in powersave mode
 msgid "Device is unreachable, or out of wireless range"
-msgstr ""
+msgstr "Ierīce nav sasniedzama vai ārpus bezvadu darbības zonas"
 
 #. TRANSLATORS: for example the batteries *inside* the Bluetooth mouse
 msgid "Device battery power is too low"
-msgstr ""
+msgstr "Ierīces akumulatora lādiņš ir pārāk zems"
 
 #. TRANSLATORS: for example the batteries *inside* the Bluetooth mouse
 #, c-format
 msgid "Device battery power is too low (%u%%, requires %u%%)"
-msgstr ""
+msgstr "Ierīces akumulatora lādiņš ir pārāk zems (%u%%, nepieciešams %u%%)"
 
 #. TRANSLATORS: usually this is when we're waiting for a reboot
 msgid "Device is waiting for the update to be applied"
-msgstr ""
+msgstr "Ierīce gaida atjauninājuma lietošanu"
 
 #. TRANSLATORS: as in, wired mains power for a laptop
 msgid "Device requires AC power to be connected"
-msgstr ""
+msgstr "Ierīcei jābūt pievienotai elektrotīklam"
 
 #. TRANSLATORS: lid means "laptop top cover"
 msgid "Device cannot be updated while the lid is closed"
-msgstr ""
+msgstr "Ierīci nevar atjaunināt, kamēr vāks ir aizvērts"
 
 #. TRANSLATORS: emulated means we are pretending to be a different model
 msgid "Device is emulated"
-msgstr ""
+msgstr "Ierīce ir emulēta"
 
 #. TRANSLATORS: The device cannot be updated due to missing vendor's license.
 msgid "Device requires a software license to update"
-msgstr ""
+msgstr "Ierīces atjaunināšanai nepieciešama programmatūras licence"
 
 #. TRANSLATORS: an application is preventing system updates
 msgid "All devices are prevented from update by system inhibit"
-msgstr ""
+msgstr "Sistēmas aizliegums bloķē visu ierīču atjaunināšanu"
 
 #. TRANSLATORS: another application is updating the device already
 msgid "An update is in progress"
-msgstr ""
+msgstr "Notiek atjaunināšana"
 
 #. TRANSLATORS: device cannot be interrupted, for instance taking a phone call
 msgid "Device is in use"
-msgstr ""
+msgstr "Ierīce tiek izmantota"
 
 #. TRANSLATORS: device does not have a display connected
 msgid "Device requires a display to be plugged in"
-msgstr ""
+msgstr "Ierīcei nepieciešams pieslēgts displejs"
 
 #. TRANSLATORS: we have two ways of communicating with the device, so we hide one
 msgid "Device is lower priority than an equivalent device"
-msgstr ""
+msgstr "Ierīcei ir zemāka prioritāte nekā līdzvērtīgai ierīcei"
 
 #. TRANSLATORS: firmware is signed with insecure key
 msgid "System has been signed with an insecure key"
-msgstr ""
+msgstr "Sistēma ir parakstīta ar nedrošu atslēgu"
 
 #. TRANSLATORS: firmware is locked from the BIOS
 msgid "Device firmware has been locked"
-msgstr ""
+msgstr "Ierīces aparātprogrammatūra ir aizslēgta"
 
 #. TRANSLATORS: Name of hardware
 msgid "Unknown Device"
-msgstr ""
+msgstr "Nezināma ierīce"
 
 #. TRANSLATORS: ID for hardware, typically a SHA1 sum
 msgid "Device ID"
-msgstr ""
+msgstr "Ierīces ID"
 
 #. TRANSLATORS: version number of previous firmware
 msgid "Previous version"
-msgstr ""
+msgstr "Iepriekšējā versija"
 
 #. TRANSLATORS: version number of current firmware
 msgid "Current version"
-msgstr ""
+msgstr "Pašreizējā versija"
 
 #. TRANSLATORS: largest version number installable on device
 msgid "Maximum Version"
-msgstr ""
+msgstr "Maksimālā versija"
 
 #. TRANSLATORS: webpage for the specific device
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #. TRANSLATORS: the stream of firmware, e.g. nonfree
 msgid "Release Branch"
-msgstr ""
+msgstr "Laidiena atzars"
 
 #. TRANSLATORS: hardware state, e.g. "pending"
 msgid "Update State"
-msgstr ""
+msgstr "Atjaunināšanas stāvoklis"
 
 #. TRANSLATORS: first percentage is current value, 2nd percentage is the
 #. * lowest limit the firmware update is allowed for the update to happen
 #, c-format
 msgid "%u%% (threshold %u%%)"
-msgstr ""
+msgstr "%u%% (slieksnis %u%%)"
 
 #. TRANSLATORS: refers to the battery inside the peripheral device
 msgid "Battery"
@@ -1779,173 +1784,175 @@ msgstr "Akumulators"
 
 #. TRANSLATORS: reasons the device is not updatable
 msgid "Problems"
-msgstr ""
+msgstr "Problēmas"
 
 #. TRANSLATORS: the original time/date the device was modified
 msgid "Last modified"
-msgstr ""
+msgstr "Pēdējoreiz modificēts"
 
 #. TRANSLATORS: global ID common to all similar hardware
 msgid "GUID"
 msgid_plural "GUIDs"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "GUID"
+msgstr[1] "GUID"
+msgstr[2] "GUID"
 
 #. TRANSLATORS: description of device ability
 msgid "Device Flags"
-msgstr ""
+msgstr "Ierīces karogi"
 
 #. TRANSLATORS: description of the device requests
 msgid "Device Requests"
-msgstr ""
+msgstr "Ierīces pieprasījumi"
 
 #. TRANSLATORS: issue fixed with the release, e.g. CVE
 msgid "Issue"
 msgid_plural "Issues"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Problēmas"
+msgstr[1] "Problēma"
+msgstr[2] "Problēmas"
 
 #. TRANSLATORS: Plugin is active only if hardware is found
 msgid "Enabled if hardware matches"
-msgstr ""
+msgstr "Iespējots, ja atrasta atbilstoša aparatūra"
 
 #. TRANSLATORS: Plugin is active and in use
 msgid "Ready"
-msgstr ""
+msgstr "Gatavs"
 
 #. TRANSLATORS: not required for this system
 msgid "Required hardware was not found"
-msgstr ""
+msgstr "Nepieciešamā aparatūra netika atrasta"
 
 #. TRANSLATORS: system is not booted in UEFI mode
 msgid "UEFI firmware can not be updated in legacy BIOS mode"
-msgstr ""
+msgstr "UEFI aparātprogrammatūru nevar atjaunināt vecajā BIOS režīmā"
 
 #. TRANSLATORS: capsule updates are an optional BIOS feature
 msgid "UEFI capsule updates not available or enabled in firmware setup"
-msgstr ""
+msgstr "UEFI kapsulu atjauninājumi nav pieejami vai nav iespējoti aparātprogrammatūras iestatījumos"
 
 #. TRANSLATORS: user needs to run a command, %1 is 'fwupdmgr unlock'
 #, c-format
 msgid "Firmware updates disabled; run '%s' to enable"
-msgstr ""
+msgstr "Aparātprogrammatūras atjauninājumi atspējoti; lai iespējotu, palaidiet „%s”"
 
 #. TRANSLATORS: user needs to run a command
 msgid "Authentication details are required"
-msgstr ""
+msgstr "Nepieciešami autentifikācijas dati"
 
 #. TRANSLATORS: no peeking
 msgid "Configuration is only readable by the system administrator"
-msgstr ""
+msgstr "Konfigurāciju var lasīt tikai sistēmas administrators"
 
 #. TRANSLATORS: the plugin was created from a .so object, and was not built-in
 msgid "Loaded from an external module"
-msgstr ""
+msgstr "Ielādēts no ārēja moduļa"
 
 #. TRANSLATORS: check various UEFI and ACPI tables are unchanged after the update
 msgid "Will measure elements of system integrity around an update"
-msgstr ""
+msgstr "Mērīs sistēmas integritātes elementus pirms un pēc atjaunināšanas"
 
 #. TRANSLATORS: the user is using Gentoo/Arch and has screwed something up
 msgid "Required efivarfs filesystem was not found"
-msgstr ""
+msgstr "Nepieciešamā efivarfs datņu sistēma netika atrasta"
 
 #. TRANSLATORS: partition refers to something on disk, again, hey Arch users
 msgid "UEFI ESP partition not detected or configured"
-msgstr ""
+msgstr "UEFI ESP nodalījums nav noteikts vai nav konfigurēts"
 
 #. TRANSLATORS: partition refers to something on disk, again, hey Arch users
 msgid "UEFI ESP partition may not be set up correctly"
-msgstr ""
+msgstr "UEFI ESP nodalījums var būt nepareizi iestatīts"
 
 #. TRANSLATORS: Failed to open plugin, hey Arch users
 msgid "Plugin dependencies missing"
-msgstr ""
+msgstr "Trūkst spraudņa atkarību"
 
 #. TRANSLATORS: The kernel does not support this plugin
 msgid "Running kernel is too old"
-msgstr ""
+msgstr "Darbojošā kodola versija ir pārāk veca"
 
 #. TRANSLATORS: The plugin is only for testing
 msgid "Plugin is only for testing"
-msgstr ""
+msgstr "Spraudnis ir paredzēts tikai testēšanai"
 
 #. TRANSLATORS: The plugin enumeration might change the device current mode
 msgid "Plugin enumeration may change device state"
-msgstr ""
+msgstr "Spraudņa uzskaitīšana var mainīt ierīces stāvokli"
 
 #. TRANSLATORS: a non-free software license
 msgid "Proprietary"
-msgstr ""
+msgstr "Patentēta"
 
 #. TRANSLATORS: the release urgency
 msgid "Low"
-msgstr "Zems"
+msgstr "Zema"
 
 #. TRANSLATORS: the release urgency
 msgid "Medium"
-msgstr "Vidējs"
+msgstr "Vidēja"
 
 #. TRANSLATORS: the release urgency
 msgid "High"
-msgstr "Augsts"
+msgstr "Augsta"
 
 #. TRANSLATORS: the release urgency
 msgid "Critical"
-msgstr "Kritisks"
+msgstr "Kritiska"
 
 #. TRANSLATORS: We verified the payload against the server
 msgid "Trusted payload"
-msgstr ""
+msgstr "Uzticams saturs"
 
 #. TRANSLATORS: We verified the metadata against the server
 msgid "Trusted metadata"
-msgstr ""
+msgstr "Uzticami metadati"
 
 #. TRANSLATORS: version is newer
 msgid "Is upgrade"
-msgstr ""
+msgstr "Ir jaunāka versija"
 
 #. TRANSLATORS: version is older
 msgid "Is downgrade"
-msgstr ""
+msgstr "Ir vecāka versija"
 
 #. TRANSLATORS: version cannot be installed due to policy
 msgid "Blocked version"
-msgstr ""
+msgstr "Bloķēta versija"
 
 #. TRANSLATORS: version cannot be installed due to policy
 msgid "Not approved"
-msgstr ""
+msgstr "Neapstiprināta"
 
 #. TRANSLATORS: is not the main firmware stream
 msgid "Alternate branch"
-msgstr ""
+msgstr "Alternatīvs atzars"
 
 #. TRANSLATORS: is not supported by the vendor
 msgid "Community supported"
-msgstr ""
+msgstr "Kopienas atbalstīta"
 
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
-msgstr ""
+msgstr "Testējis uzticams ražotājs"
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
 msgid "Tested by %s"
-msgstr ""
+msgstr "Testējis %s"
 
 #. TRANSLATORS: when the release was tested
 msgid "Tested"
-msgstr ""
+msgstr "Testēts"
 
 #. TRANSLATORS: the OS the release was tested on
 msgid "Distribution"
-msgstr ""
+msgstr "Distributīvs"
 
 #. TRANSLATORS: the firmware old version
 msgid "Old version"
-msgstr ""
+msgstr "Vecā versija"
 
 #. TRANSLATORS: the fwupd version the release was tested on
 msgid "Version[fwupd]"
@@ -1953,16 +1960,16 @@ msgstr "Versija[fwupd]"
 
 #. TRANSLATORS: version number of new firmware
 msgid "New version"
-msgstr ""
+msgstr "Jaunā versija"
 
 #. TRANSLATORS: the server the file is coming from
 #. TRANSLATORS: remote identifier, e.g. lvfs-testing
 msgid "Remote ID"
-msgstr ""
+msgstr "Attālā repozitorija ID"
 
 #. TRANSLATORS: the exact component on the server
 msgid "Release ID"
-msgstr ""
+msgstr "Laidiena ID"
 
 #. TRANSLATORS: one line variant of release (e.g. 'China')
 msgid "Variant"
@@ -1977,21 +1984,20 @@ msgid "Created"
 msgstr "Izveidots"
 
 #. TRANSLATORS: how important the release is
-#, fuzzy
 msgid "Urgency"
 msgstr "Steidzamība"
 
 #. TRANSLATORS: more details about the update link
 msgid "Details"
-msgstr ""
+msgstr "Sīkāka informācija"
 
 #. TRANSLATORS: source (as in code) link
 msgid "Source"
-msgstr ""
+msgstr "Avots"
 
 #. TRANSLATORS: Software Bill of Materials link
 msgid "SBOM"
-msgstr ""
+msgstr "SBOM"
 
 #. TRANSLATORS: length of time the update takes to apply
 msgid "Duration"
@@ -1999,17 +2005,18 @@ msgstr "Ilgums"
 
 #. TRANSLATORS: helpful image for the update
 msgid "Update Image"
-msgstr ""
+msgstr "Atjauninājuma attēls"
 
 #. TRANSLATORS: release attributes
 msgid "Release Flags"
-msgstr ""
+msgstr "Laidiena karogi"
 
 #. TRANSLATORS: release tag set for release, e.g. lenovo-2021q3
 msgid "Tag"
 msgid_plural "Tags"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Birkas"
+msgstr[1] "Birka"
+msgstr[2] "Birkas"
 
 #. TRANSLATORS: hash to that exact firmware archive
 #. TRANSLATORS: remote checksum
@@ -2022,11 +2029,11 @@ msgstr "Tips"
 
 #. TRANSLATORS: if we can get metadata from peer-to-peer clients
 msgid "P2P Metadata"
-msgstr ""
+msgstr "P2P metadati"
 
 #. TRANSLATORS: if we can get metadata from peer-to-peer clients
 msgid "P2P Firmware"
-msgstr ""
+msgstr "P2P aparātprogrammatūra"
 
 #. TRANSLATORS: the age of the metadata
 msgid "Age"
@@ -2034,7 +2041,7 @@ msgstr "Vecums"
 
 #. TRANSLATORS: how often we should refresh the metadata
 msgid "Refresh Interval"
-msgstr ""
+msgstr "Atsvaidzināšanas intervāls"
 
 #. TRANSLATORS: the numeric priority
 msgid "Priority"
@@ -2042,1319 +2049,1325 @@ msgstr "Prioritāte"
 
 #. TRANSLATORS: a username or password is required
 msgid "Requires Auth"
-msgstr ""
+msgstr "Nepieciešama autentifikācija"
 
 #. TRANSLATORS: remote filename base
 msgid "Username"
-msgstr ""
+msgstr "Lietotājvārds"
 
 #. TRANSLATORS: the account token, a bit like a password
 msgid "Token"
-msgstr ""
+msgstr "Marķieris"
 
 #. TRANSLATORS: filename of the local file
 msgid "Filename"
-msgstr ""
+msgstr "Datnes nosaukums"
 
 #. TRANSLATORS: filename of the local file
 msgid "Filename Signature"
-msgstr ""
+msgstr "Datnes paraksts"
 
 #. TRANSLATORS: full path of the remote.conf file
 msgid "Filename Source"
-msgstr ""
+msgstr "Datnes avots"
 
 #. TRANSLATORS: remote URI
 msgid "Metadata URI"
-msgstr ""
+msgstr "Metadatu URI"
 
 #. TRANSLATORS: remote URI
 msgid "Metadata Signature"
-msgstr ""
+msgstr "Metadatu paraksts"
 
 #. TRANSLATORS: remote URI
 msgid "Firmware Base URI"
-msgstr ""
+msgstr "Aparātprogrammatūras bāzes URI"
 
 #. TRANSLATORS: URI to send success/failure reports
 msgid "Report URI"
-msgstr ""
+msgstr "Ziņojumu URI"
 
 #. TRANSLATORS: Boolean value to automatically send reports
 msgid "Automatic Reporting"
-msgstr ""
+msgstr "Automātiska ziņošana"
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when %s has been unplugged and plugged back in."
-msgstr ""
+msgstr "Atjauninājums turpināsies, kad %s būs atvienots un atkal pievienots."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device has been unplugged and plugged back in."
-msgstr ""
+msgstr "Atjauninājums turpināsies, kad ierīce būs atvienota un atkal pievienota."
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when the USB cable of %s has been unplugged."
-msgstr ""
+msgstr "Atjauninājums turpināsies, kad %s USB kabelis būs atvienots."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device USB cable has been unplugged."
-msgstr ""
+msgstr "Atjauninājums turpināsies, kad ierīces USB kabelis būs atvienots."
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when the USB cable of %s has been plugged back in."
-msgstr ""
+msgstr "Atjauninājums turpināsies, kad %s USB kabelis būs atkal pievienots."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device USB cable has been plugged back in."
-msgstr ""
+msgstr "Atjauninājums turpināsies, kad ierīces USB kabelis būs atkal pievienots."
 
 #. TRANSLATORS: warning message
 msgid "Press unlock on the device to continue the update process."
-msgstr ""
+msgstr "Nospiediet ierīcē atslēgšanas pogu, lai turpinātu atjaunināšanu."
 
 #. TRANSLATORS: warning message shown after update has been scheduled
 msgid "Do not turn off your computer or remove the AC adaptor while the update is in progress."
-msgstr ""
+msgstr "Neizslēdziet datoru un neatvienojiet barošanas adapteri, kamēr notiek atjaunināšana."
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "Unplug %s and replug it to continue the update process."
-msgstr ""
+msgstr "Atvienojiet %s un atkal pievienojiet to, lai turpinātu atjaunināšanas procesu."
 
 #. TRANSLATORS: message text
 msgid "Unplug the device and replug it to continue the update process."
-msgstr ""
+msgstr "Atvienojiet ierīci un atkal pievienojiet to, lai turpinātu atjaunināšanas procesu."
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when the power cable of %s has been removed and plugged back in."
-msgstr ""
+msgstr "Atjauninājums turpināsies, kad %s barošanas kabelis būs atvienots un atkal pievienots."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device power cable has been removed and plugged back in."
-msgstr ""
+msgstr "Atjauninājums turpināsies, kad ierīces barošanas kabelis būs atvienots un atkal pievienots."
 
 #. TRANSLATORS: this is shown as a suffix for obsoleted tests
 msgid "(obsoleted)"
-msgstr ""
+msgstr "(novecojis)"
 
 #. TRANSLATORS: HSI event title
 msgid "IOMMU device protection enabled"
-msgstr ""
+msgstr "IOMMU ierīču aizsardzība iespējota"
 
 #. TRANSLATORS: HSI event title
 msgid "IOMMU device protection disabled"
-msgstr ""
+msgstr "IOMMU ierīču aizsardzība atspējota"
 
 #. TRANSLATORS: HSI event title
 msgid "Kernel is no longer tainted"
-msgstr ""
+msgstr "Kodols vairs nav aptraipīts"
 
 #. TRANSLATORS: HSI event title
 msgid "Kernel is tainted"
-msgstr ""
+msgstr "Kodols ir aptraipīts"
 
 #. TRANSLATORS: HSI event title
 msgid "Kernel lockdown disabled"
-msgstr ""
+msgstr "Kodola bloķēšana atspējota"
 
 #. TRANSLATORS: HSI event title
 msgid "Kernel lockdown enabled"
-msgstr ""
+msgstr "Kodola bloķēšana iespējota"
 
 #. TRANSLATORS: HSI event title
 msgid "Pre-boot DMA protection is disabled"
-msgstr ""
+msgstr "DMA aizsardzība pirms sāknēšanas ir atspējota"
 
 #. TRANSLATORS: HSI event title
 msgid "Pre-boot DMA protection is enabled"
-msgstr ""
+msgstr "DMA aizsardzība pirms sāknēšanas ir iespējota"
 
 #. TRANSLATORS: HSI event title
 msgid "Secure Boot disabled"
-msgstr ""
+msgstr "Secure Boot atspējots"
 
 #. TRANSLATORS: HSI event title
 msgid "Secure Boot enabled"
-msgstr ""
+msgstr "Secure Boot iespējots"
 
 #. TRANSLATORS: HSI event title
 msgid "All TPM PCRs are valid"
-msgstr ""
+msgstr "Visi TPM PCR ir derīgi"
 
 #. TRANSLATORS: HSI event title
 msgid "A TPM PCR is now an invalid value"
-msgstr ""
+msgstr "TPM PCR tagad ir nederīga vērtība"
 
 #. TRANSLATORS: HSI event title
 msgid "All TPM PCRs are now valid"
-msgstr ""
+msgstr "Visi TPM PCR tagad ir derīgi"
 
 #. TRANSLATORS: HSI event title
 msgid "TPM PCR0 reconstruction is invalid"
-msgstr ""
+msgstr "TPM PCR0 rekonstrukcija ir nederīga"
 
 #. TRANSLATORS: HSI event title
 msgid "TPM PCR0 reconstruction is now valid"
-msgstr ""
+msgstr "TPM PCR0 rekonstrukcija tagad ir derīga"
 
 #. TRANSLATORS: HSI event title
 msgid "UEFI memory protection is now locked"
-msgstr ""
+msgstr "UEFI atmiņas aizsardzība tagad ir aizslēgta"
 
 #. TRANSLATORS: HSI event title
 msgid "UEFI memory protection is now unlocked"
-msgstr ""
+msgstr "UEFI atmiņas aizsardzība tagad ir atslēgta"
 
 #. TRANSLATORS: HSI event title
 msgid "UEFI NX bootloader protection is now enabled"
-msgstr ""
+msgstr "UEFI NX sāknētāja aizsardzība tagad ir iespējota"
 
 #. TRANSLATORS: HSI event title
 msgid "UEFI NX bootloader protection is now disabled"
-msgstr ""
+msgstr "UEFI NX sāknētāja aizsardzība tagad ir atspējota"
 
 #. TRANSLATORS: HSI event title
 msgid "The UEFI certificate store is now up to date"
-msgstr ""
+msgstr "UEFI sertifikātu krātuve tagad ir aktuāla"
 
 #. TRANSLATORS: HSI event title
 msgid "The UEFI certificate store no longer contains a test key"
-msgstr ""
+msgstr "UEFI sertifikātu krātuve vairs nesatur testa atslēgu"
 
 #. TRANSLATORS: HSI event title
 msgid "The UEFI certificate store now contains a test key"
-msgstr ""
+msgstr "UEFI sertifikātu krātuve tagad satur testa atslēgu"
 
 #. TRANSLATORS: HSI event title
 msgid "HP SureStart is enabled"
-msgstr ""
+msgstr "HP SureStart ir iespējots"
 
 #. TRANSLATORS: HSI event title
 msgid "AMD microcode signature vulnerability fixed"
-msgstr ""
+msgstr "AMD mikrokoda paraksta ievainojamība novērsta"
 
 #. TRANSLATORS: %1 refers to some kind of security test, e.g. "SPI BIOS region".
 #. %2 refers to a result value, e.g. "Invalid"
 #, c-format
 msgid "%s disappeared: %s"
-msgstr ""
+msgstr "%s pazuda: %s"
 
 #. TRANSLATORS: %1 refers to some kind of security test, e.g. "Encrypted RAM".
 #. %2 refers to a result value, e.g. "Invalid"
 #, c-format
 msgid "%s appeared: %s"
-msgstr ""
+msgstr "%s parādījās: %s"
 
 #. TRANSLATORS: %1 refers to some kind of security test, e.g. "UEFI platform key".
 #. * %2 and %3 refer to results value, e.g. "Valid" and "Invalid"
 #, c-format
 msgid "%s changed: %s → %s"
-msgstr ""
+msgstr "%s mainījās: %s → %s"
 
 #. TRANSLATORS: title for host security events
 msgid "Host Security Events"
-msgstr ""
+msgstr "Resursdatora drošības notikumi"
 
 #. TRANSLATORS: now list devices with unfixed high-priority issues
 msgid "There are devices with issues:"
-msgstr ""
+msgstr "Ir ierīces ar problēmām:"
 
 #. TRANSLATORS: this is instructions on how to improve the HSI security level
 msgid "This system has a low HSI security level."
-msgstr ""
+msgstr "Šai sistēmai ir zems HSI drošības līmenis."
 
 #. TRANSLATORS: this is instructions on how to improve the HSI suffix
 msgid "This system has HSI runtime issues."
-msgstr ""
+msgstr "Šai sistēmai ir HSI izpildlaika problēmas."
 
 #. TRANSLATORS: this is more background on a security measurement problem
 msgid "The TPM PCR0 differs from reconstruction."
-msgstr ""
+msgstr "TPM PCR0 atšķiras no rekonstrukcijas."
 
 #. TRANSLATORS: CLI description
 msgid "This tool allows an administrator to query and control the fwupd daemon, allowing them to perform actions such as installing or downgrading firmware."
-msgstr ""
+msgstr "Šis rīks ļauj administratoram veikt vaicājumus fwupd dēmonam un to vadīt, piemēram, instalēt aparātprogrammatūru vai pazemināt tās versiju."
 
 #. TRANSLATORS: program name
 msgid "Firmware Utility"
-msgstr ""
+msgstr "Aparātprogrammatūras rīks"
 
 #. TRANSLATORS: error message
 msgid "Unable to connect to service"
-msgstr ""
+msgstr "Neizdevās savienoties ar pakalpojumu"
 
 #. TRANSLATORS: error message
 #, c-format
 msgid "Unsupported daemon version %s, client version is %s"
-msgstr ""
+msgstr "Neatbalstīta dēmona versija %s, klienta versija ir %s"
 
 #. TRANSLATORS: the user needs to do something, e.g. remove the device
 msgid "Action Required:"
-msgstr ""
+msgstr "Nepieciešama darbība:"
 
 #. TRANSLATORS: %1 is a device name
 #, c-format
 msgid "Updating %s…"
-msgstr ""
+msgstr "Atjaunina %s…"
 
 #. TRANSLATORS: %1 is a device name
 #, c-format
 msgid "Downgrading %s…"
-msgstr ""
+msgstr "Pazemina %s versiju…"
 
 #. TRANSLATORS: %1 is a device name
 #, c-format
 msgid "Installing on %s…"
-msgstr ""
+msgstr "Instalē ierīcē %s…"
 
 #. TRANSLATORS: device has been chosen by the daemon for the user
 msgid "Selected device"
-msgstr ""
+msgstr "Atlasītā ierīce"
 
 #. TRANSLATORS: get interactive prompt
 msgid "Choose device"
-msgstr ""
+msgstr "Izvēlieties ierīci"
 
 #. TRANSLATORS: BKC is the industry name for the best known configuration and is a set
 #. * of firmware that works together
 #, c-format
 msgid "Your system is set up to the BKC of %s."
-msgstr ""
+msgstr "Jūsu sistēma ir iestatīta atbilstoši %s BKC (labākajai zināmajai konfigurācijai)."
 
 #. TRANSLATORS: %1 is the current device version number, and %2 is the
 #. command name, e.g. `fwupdmgr sync`
 #, c-format
 msgid "This device will be reverted back to %s when the %s command is performed."
-msgstr ""
+msgstr "Šī ierīce tiks atjaunota uz versiju %s, kad tiks izpildīta komanda %s."
 
 #. TRANSLATORS: the best known configuration is a set of software that we know works
 #. * well together. In the OEM and ODM industries it is often called a BKC
 msgid "Deviate from the best known configuration?"
-msgstr ""
+msgstr "Atkāpties no labākās zināmās konfigurācijas?"
 
 #. TRANSLATORS: prompt to apply the update
 msgid "Perform operation?"
-msgstr ""
+msgstr "Veikt darbību?"
 
 #. TRANSLATORS: message letting the user know an downgrade is available
 #. * %1 is the device name and %2 and %3 are version strings
 #, c-format
 msgid "Downgrade %s from %s to %s?"
-msgstr ""
+msgstr "Pazemināt %s versiju no %s uz %s?"
 
 #. TRANSLATORS: message letting the user know an upgrade is available
 #. * %1 is the device name and %2 and %3 are version strings
 #, c-format
 msgid "Upgrade %s from %s to %s?"
-msgstr ""
+msgstr "Atjaunināt %s no %s uz %s?"
 
 #. TRANSLATORS: message letting the user know an upgrade is available
 #. * %1 is the device name and %2 is a version string
 #, c-format
 msgid "Reinstall %s to %s?"
-msgstr ""
+msgstr "Pārinstalēt %s versiju %s?"
 
 #. TRANSLATORS: warn the user before updating, %1 is a device name
 #, c-format
 msgid "%s and all connected devices may not be usable while updating."
-msgstr ""
+msgstr "%s un visas pievienotās ierīces var nebūt lietojamas atjaunināšanas laikā."
 
 #. TRANSLATORS: warn the user before
 #. * updating, %1 is a device name
 #.
 #, c-format
 msgid "%s must remain connected for the duration of the update to avoid damage."
-msgstr ""
+msgstr "Ierīcei %s visu atjaunināšanas laiku jāpaliek pievienotai, lai izvairītos no bojājumiem."
 
 #. TRANSLATORS: warn the user before updating, %1 is a machine
 #. * name
 #.
 #, c-format
 msgid "%s must remain plugged into a power source for the duration of the update to avoid damage."
-msgstr ""
+msgstr "Datoram %s visu atjaunināšanas laiku jābūt pievienotam barošanas avotam, lai izvairītos no bojājumiem."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
-msgstr ""
+msgstr "Atjauninot šo aparātprogrammatūru, dažas platformas slepenās vērtības var kļūt nederīgas."
 
 #. TRANSLATORS: 'recovery key' here refers to a code, rather than a physical
 #. metal thing
 msgid "Please ensure you have the volume recovery key before continuing."
-msgstr ""
+msgstr "Pirms turpināt, lūdzu, pārliecinieties, ka jums ir sējuma atkopšanas atslēga."
 
 #. TRANSLATORS: the %1 is a URL to a wiki page
 #, c-format
 msgid "See %s for more details."
-msgstr ""
+msgstr "Sīkākai informācijai skatiet %s."
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Full Disk Encryption Detected"
-msgstr ""
+msgstr "Konstatēta pilna diska šifrēšana"
 
 #. TRANSLATORS: %1 is the firmware vendor, %2 is the device vendor name
 #, c-format
 msgid "The firmware from %s is not supplied by %s, the hardware vendor."
-msgstr ""
+msgstr "Aparātprogrammatūru no %s nepiegādā aparatūras ražotājs %s."
 
 #. TRANSLATORS: %1 is the device vendor name
 #, c-format
 msgid "Your hardware may be damaged using this firmware, and installing this release may void any warranty with %s."
-msgstr ""
+msgstr "Šī aparātprogrammatūra var sabojāt jūsu aparatūru, un šī laidiena instalēšana var anulēt %s garantiju."
 
 #. TRANSLATORS: show and ask user to confirm --
 #. * %1 is the old branch name, %2 is the new branch name
 #, c-format
 msgid "Switch branch from %s to %s?"
-msgstr ""
+msgstr "Pārslēgt atzaru no %s uz %s?"
 
 #. TRANSLATORS: should the branch be changed
 msgid "Do you understand the consequences of changing the firmware branch?"
-msgstr ""
+msgstr "Vai saprotat aparātprogrammatūras atzara maiņas sekas?"
 
 #. TRANSLATORS: a remote here is like a 'repo' or software source
 msgid "Enable new remote?"
-msgstr ""
+msgstr "Iespējot jauno attālo repozitoriju?"
 
 #. TRANSLATORS: should the remote still be enabled
 msgid "Agree and enable the remote?"
-msgstr ""
+msgstr "Piekrist un iespējot attālo repozitoriju?"
 
 #. TRANSLATORS: unsupported build of the package
 msgid "This package has not been validated, it may not work properly."
-msgstr ""
+msgstr "Šī pakotne nav pārbaudīta; tā var nedarboties pareizi."
 
 #. TRANSLATORS: a list of failed updates
 msgid "Devices that were previously not updated correctly:"
-msgstr ""
+msgstr "Ierīces, kuras iepriekš netika atjauninātas pareizi:"
 
 #. TRANSLATORS: a list of successful updates
 msgid "Devices that have previously been updated successfully:"
-msgstr ""
+msgstr "Ierīces, kuras iepriekš tika veiksmīgi atjauninātas:"
 
 #. TRANSLATORS: explain why we want to upload
 msgid "Uploading firmware reports helps hardware vendors to quickly identify failing and successful updates on real devices."
-msgstr ""
+msgstr "Aparātprogrammatūras ziņojumu augšupielāde palīdz aparatūras ražotājiem ātri noteikt neveiksmīgus un veiksmīgus atjauninājumus reālās ierīcēs."
 
 #. TRANSLATORS: ask the user to upload
 msgid "Review and upload report now?"
-msgstr ""
+msgstr "Pārskatīt un augšupielādēt ziņojumu tagad?"
 
 #. TRANSLATORS: metadata is downloaded
 msgid "Requires internet connection"
-msgstr ""
+msgstr "Nepieciešams interneta savienojums"
 
 #. TRANSLATORS: offer to disable this nag
 msgid "Do you want to disable this feature for future updates?"
-msgstr ""
+msgstr "Vai vēlaties atspējot šo funkciju turpmākajiem atjauninājumiem?"
 
 #. TRANSLATORS: offer to stop asking the question
 msgid "Do you want to upload reports automatically for future updates?"
-msgstr ""
+msgstr "Vai turpmāk vēlaties automātiski augšupielādēt ziņojumus par atjauninājumiem?"
 
 #. TRANSLATORS: explain why
 msgid "An update requires the system to shutdown to complete."
-msgstr ""
+msgstr "Lai pabeigtu atjaunināšanu, sistēma jāizslēdz."
 
 #. TRANSLATORS: shutdown to apply the update
 msgid "Shutdown now?"
-msgstr ""
+msgstr "Vai izslēgt tagad?"
 
 #. TRANSLATORS: explain why we want to reboot
 msgid "An update requires a reboot to complete."
-msgstr ""
+msgstr "Lai pabeigtu atjaunināšanu, nepieciešama pārstartēšana."
 
 #. TRANSLATORS: reboot to apply the update
 msgid "Restart now?"
-msgstr ""
+msgstr "Vai pārstartēt tagad?"
 
 #. TRANSLATORS: no rebooting needed
 msgid "No reboot is necessary"
-msgstr ""
+msgstr "Pārstartēšana nav nepieciešama"
 
 #. TRANSLATORS: nothing attached that can be upgraded
 msgid "No hardware detected with firmware update capability"
-msgstr ""
+msgstr "Nav atrasta aparatūra, kuras aparātprogrammatūru var atjaunināt"
 
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
-msgstr ""
+msgstr "Netika atrastas ierīces ar atbilstošiem GUID"
 
 #. TRANSLATORS: this is for the device tests
 msgid "OK!"
-msgstr ""
+msgstr "Labi!"
 
 #. TRANSLATORS: the inhibit ID is a short string like dbus-123456
 #, c-format
 msgid "Inhibit ID is %s."
-msgstr ""
+msgstr "Aizlieguma ID ir %s."
 
 #. TRANSLATORS: we can auto-uninhibit after a timeout
 #, c-format
 msgid "Automatically uninhibiting in %ums…"
-msgstr ""
+msgstr "Aizliegums tiks automātiski atcelts pēc %ums…"
 
 #. TRANSLATORS: CTRL^C [holding control, and then pressing C] will exit the program
 msgid "Use CTRL^C to cancel."
-msgstr ""
+msgstr "Lai atceltu, izmantojiet CTRL^C."
 
 #. TRANSLATORS: this CLI tool is now preventing system updates
 msgid "System Update Inhibited"
-msgstr ""
+msgstr "Sistēmas atjaunināšana aizliegta"
 
 #. TRANSLATORS: the device is already connected
 msgid "Device already exists"
-msgstr ""
+msgstr "Ierīce jau pastāv"
 
 #. TRANSLATORS: the device showed up in time
 #, c-format
 msgid "Successfully waited %.0fms for device"
-msgstr ""
+msgstr "Ierīce veiksmīgi sagaidīta %.0fms laikā"
 
 #. TRANSLATORS: device tests can be specific to a CPU type
 #, c-format
 msgid "%u test was skipped"
 msgid_plural "%u tests were skipped"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Izlaists %u testu"
+msgstr[1] "Izlaists %u tests"
+msgstr[2] "Izlaisti %u testi"
 
 #. TRANSLATORS: success message
 msgid "Successfully installed firmware"
-msgstr ""
+msgstr "Aparātprogrammatūra veiksmīgi instalēta"
 
 #. show the user the entire data blob
 msgid "Target"
-msgstr ""
+msgstr "Mērķis"
 
 msgid "Payload"
-msgstr ""
+msgstr "Saturs"
 
 msgid "Signature"
-msgstr ""
+msgstr "Paraksts"
 
 msgid "Proceed with upload?"
-msgstr ""
+msgstr "Turpināt augšupielādi?"
 
 #. TRANSLATORS: the server sent the user a small message
 msgid "Update failure is a known issue, visit this URL for more information:"
-msgstr ""
+msgstr "Atjaunināšanas kļūme ir zināma problēma; plašāka informācija šajā URL:"
 
 #. TRANSLATORS: success message -- where the user has uploaded
 #. * success and/or failure reports to the remote server
 #, c-format
 msgid "Successfully uploaded %u report"
 msgid_plural "Successfully uploaded %u reports"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Veiksmīgi augšupielādēti %u ziņojumu"
+msgstr[1] "Veiksmīgi augšupielādēts %u ziņojums"
+msgstr[2] "Veiksmīgi augšupielādēti %u ziņojumi"
 
 #. TRANSLATORS: key for a offline report filename
 msgid "Saved report"
-msgstr ""
+msgstr "Saglabāts ziņojums"
 
 #. TRANSLATORS: %1 is a device name, e.g. "ThinkPad Universal
 #. * ThunderBolt 4 Dock" and %2 is "fwupdmgr activate"
 #, c-format
 msgid "%s is pending activation; use %s to complete the update."
-msgstr ""
+msgstr "%s gaida aktivizēšanu; izmantojiet %s, lai pabeigtu atjaunināšanu."
 
 #. TRANSLATORS: where the user has uploaded success and/or failure report to the server
 msgid "Successfully uploaded report"
-msgstr ""
+msgstr "Ziņojums veiksmīgi augšupielādēts"
 
 #. TRANSLATORS: success message when user refreshes device checksums
 msgid "Successfully updated device checksums"
-msgstr ""
+msgstr "Ierīces kontrolsummas veiksmīgi atjauninātas"
 
 #. TRANSLATORS: explain why no metadata available
 msgid "No remotes are currently enabled so no metadata is available."
-msgstr ""
+msgstr "Pašlaik nav iespējots neviens attālais repozitorijs, tāpēc metadati nav pieejami."
 
 #. TRANSLATORS: explain why no metadata available
 msgid "Metadata can be obtained from the Linux Vendor Firmware Service."
-msgstr ""
+msgstr "Metadatus var iegūt no Linux Vendor Firmware Service."
 
 #. TRANSLATORS: Turn on the remote
 msgid "Enable this remote?"
-msgstr ""
+msgstr "Vai iespējot šo attālo repozitoriju?"
 
 msgid "Updating"
-msgstr ""
+msgstr "Atjaunina"
 
 #. TRANSLATORS: error message for a user who ran fwupdmgr
 #. * refresh recently -- %1 is '--force'
 #, c-format
 msgid "Metadata is up to date; use %s to refresh again."
-msgstr ""
+msgstr "Metadati ir aktuāli; izmantojiet %s, lai atsvaidzinātu vēlreiz."
 
 #. TRANSLATORS: success message -- where 'metadata' is information
 #. * about available firmware on the remote server
 msgid "Successfully downloaded new metadata:"
-msgstr ""
+msgstr "Veiksmīgi lejupielādēti jauni metadati:"
 
 #. TRANSLATORS: no devices that can be upgraded with new firmware
 msgid "No devices are updatable"
-msgstr ""
+msgstr "Nav ierīču, kuras varētu atjaunināt"
 
 #. TRANSLATORS: how many devices could be updated in theory if
 #. we had the firmware locally
 #, c-format
 msgid "%u device is updatable"
 msgid_plural "%u devices are updatable"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u ierīču ir atjaunināmas"
+msgstr[1] "%u ierīce ir atjaunināma"
+msgstr[2] "%u ierīces ir atjaunināmas"
 
 #. TRANSLATORS: how many devices have published updates on
 #. something like the LVFS
 #, c-format
 msgid "%u device is supported in the enabled remotes (an update has been published)"
 msgid_plural "%u devices are supported in the enabled remotes (an update has been published)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u ierīču ir atbalstītas iespējotajos attālajos repozitorijos (ir publicēts atjauninājums)"
+msgstr[1] "%u ierīce ir atbalstīta iespējotajos attālajos repozitorijos (ir publicēts atjauninājums)"
+msgstr[2] "%u ierīces ir atbalstītas iespējotajos attālajos repozitorijos (ir publicēts atjauninājums)"
 
 #. TRANSLATORS: success message -- the user can do this by-hand too
 msgid "Successfully refreshed metadata manually"
-msgstr ""
+msgstr "Metadati veiksmīgi atsvaidzināti manuāli"
 
 #. TRANSLATORS: no repositories to download from
 msgid "No releases available"
-msgstr ""
+msgstr "Nav pieejamu laidienu"
 
 #. TRANSLATORS: no repositories to download from
 msgid "No matching releases for search token"
-msgstr ""
+msgstr "Meklētajam vārdam nav atbilstošu laidienu"
 
 #. TRANSLATORS: get interactive prompt
 msgid "Choose release"
-msgstr ""
+msgstr "Izvēlieties laidienu"
 
 #. TRANSLATORS: success message when user verified device checksums
 msgid "Successfully verified device checksums"
-msgstr ""
+msgstr "Ierīces kontrolsummas veiksmīgi pārbaudītas"
 
 #. TRANSLATORS: the metadata is very out of date; %u is a number > 1
 #, c-format
 msgid "Firmware metadata has not been updated for %u day and may not be up to date."
 msgid_plural "Firmware metadata has not been updated for %u days and may not be up to date."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Aparātprogrammatūras metadati nav atjaunināti %u dienu un var būt novecojuši."
+msgstr[1] "Aparātprogrammatūras metadati nav atjaunināti %u dienu un var būt novecojuši."
+msgstr[2] "Aparātprogrammatūras metadati nav atjaunināti %u dienas un var būt novecojuši."
 
 #. TRANSLATORS: ask if we can update metadata
 msgid "Update now?"
-msgstr ""
+msgstr "Atjaunināt tagad?"
 
 #. TRANSLATORS: message letting the user know no device
 #. * upgrade available due to missing on LVFS
 #. TRANSLATORS: message letting the user know no
 #. * device upgrade available due to missing on LVFS
 msgid "Devices with no available firmware updates:"
-msgstr ""
+msgstr "Ierīces bez pieejamiem aparātprogrammatūras atjauninājumiem:"
 
 #. TRANSLATORS: message letting the user know no device upgrade available
 #. TRANSLATORS: message letting the user know no device
 #. * upgrade available
 msgid "Devices with the latest available firmware version:"
-msgstr ""
+msgstr "Ierīces ar jaunāko pieejamo aparātprogrammatūras versiju:"
 
 #. TRANSLATORS: this is an error string
 msgid "No updatable devices"
-msgstr ""
+msgstr "Nav atjaunināmu ierīču"
 
 #. TRANSLATORS: this is an error string
 msgid "No updates available"
-msgstr ""
+msgstr "Nav pieejamu atjauninājumu"
 
 #. TRANSLATORS: no repositories to download from
 msgid "No remotes available"
-msgstr ""
+msgstr "Nav pieejamu attālo repozitoriju"
 
 #. TRANSLATORS: there are reasons the device can't update
 #, c-format
 msgid "%s is not currently updatable:"
-msgstr ""
+msgstr "%s pašlaik nevar atjaunināt:"
 
 #. TRANSLATORS: no update can be installed
 msgid "Nothing to do"
-msgstr ""
+msgstr "Nekas nav jādara"
 
 #. TRANSLATORS: message letting the user there is an update
 #. * waiting, but there is a reason it cannot be deployed
 msgid "Devices with firmware updates that need user action:"
-msgstr ""
+msgstr "Ierīces ar aparātprogrammatūras atjauninājumiem, kuriem nepieciešama lietotāja darbība:"
 
 #. TRANSLATORS: success message for a per-remote setting change
 msgid "Successfully modified remote"
-msgstr ""
+msgstr "Attālais repozitorijs veiksmīgi modificēts"
 
 #. TRANSLATORS: success message
 msgid "Successfully enabled remote"
-msgstr ""
+msgstr "Attālais repozitorijs veiksmīgi iespējots"
 
 #. TRANSLATORS: ask if we can update the metadata
 msgid "Do you want to refresh this remote now?"
-msgstr ""
+msgstr "Vai vēlaties atsvaidzināt šo attālo repozitoriju tagad?"
 
 #. TRANSLATORS: success message
 msgid "Successfully enabled and refreshed remote"
-msgstr ""
+msgstr "Attālais repozitorijs veiksmīgi iespējots un atsvaidzināts"
 
 #. TRANSLATORS: success message
 msgid "Successfully cleaned remote"
-msgstr ""
+msgstr "Attālais repozitorijs veiksmīgi iztīrīts"
 
 #. TRANSLATORS: success message
 msgid "Successfully disabled remote"
-msgstr ""
+msgstr "Attālais repozitorijs veiksmīgi atspējots"
 
 #. TRANSLATORS: this is now useless
 msgid "Delete the now-unused remote cache files?"
-msgstr ""
+msgstr "Dzēst vairs neizmantotās attālā repozitorija kešatmiņas datnes?"
 
 #. TRANSLATORS: message letting the user know no device downgrade available
 #. * %1 is the device name
 #, c-format
 msgid "No downgrades for %s"
-msgstr ""
+msgstr "Ierīcei %s nav vecāku versiju"
 
 #. TRANSLATORS: get interactive prompt, where branch is the
 #. * supplier of the firmware, e.g. "non-free" or "free"
 msgid "Choose branch"
-msgstr ""
+msgstr "Izvēlieties atzaru"
 
 #. TRANSLATORS: shown when shutting down to switch to the new version
 msgid "Activating firmware update for"
-msgstr ""
+msgstr "Aktivizē aparātprogrammatūras atjauninājumu ierīcei"
 
 #. TRANSLATORS: success message -- where activation is making the new
 #. * firmware take effect, usually after updating offline
 msgid "Successfully activated all devices"
-msgstr ""
+msgstr "Visas ierīces veiksmīgi aktivizētas"
 
 #. TRANSLATORS: approved firmware has been checked by
 #. * the domain administrator
 msgid "There is no approved firmware."
-msgstr ""
+msgstr "Nav apstiprinātas aparātprogrammatūras."
 
 #. TRANSLATORS: approved firmware has been checked by
 #. * the domain administrator
 msgid "Approved firmware:"
 msgid_plural "Approved firmware:"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Apstiprinātā aparātprogrammatūra:"
+msgstr[1] "Apstiprinātā aparātprogrammatūra:"
+msgstr[2] "Apstiprinātā aparātprogrammatūra:"
 
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
-msgstr ""
+msgstr "Vai pārstartēt dēmonu, lai izmaiņas stātos spēkā?"
 
 #. TRANSLATORS: success message -- a per-system setting value
 msgid "Successfully modified configuration value"
-msgstr ""
+msgstr "Konfigurācijas vērtība veiksmīgi modificēta"
 
 #. TRANSLATORS: success message -- a per-system setting value
 msgid "Successfully reset configuration values"
-msgstr ""
+msgstr "Konfigurācijas vērtības veiksmīgi atiestatītas"
 
 #. TRANSLATORS: ask the user to share, %s is something
 #. * like: "Linux Vendor Firmware Service"
 #, c-format
 msgid "Upload these anonymous results to the %s to help other users?"
-msgstr ""
+msgstr "Vai augšupielādēt šos anonīmos rezultātus pakalpojumā %s, lai palīdzētu citiem lietotājiem?"
 
 #. TRANSLATORS: success, so say thank you to the user
 msgid "Host Security ID attributes uploaded successfully, thanks!"
-msgstr ""
+msgstr "Resursdatora drošības ID atribūti veiksmīgi augšupielādēti, paldies!"
 
 #. TRANSLATORS: can we JFDI?
 msgid "Automatically upload every time?"
-msgstr ""
+msgstr "Augšupielādēt automātiski katru reizi?"
 
 #. TRANSLATORS: title prefix for the BIOS settings dialog
 msgid "Configuration Change Suggested"
-msgstr ""
+msgstr "Ieteikta konfigurācijas izmaiņa"
 
 #. TRANSLATORS: the %1 is a BIOS setting name.
 #. * %2 and %3 are the values, e.g. "True" or "Windows10"
 #, c-format
 msgid "This tool can change the BIOS setting '%s' from '%s' to '%s' automatically, but it will only be active after restarting the computer."
-msgstr ""
+msgstr "Šis rīks var automātiski mainīt BIOS iestatījumu „%s” no „%s” uz „%s”, taču izmaiņa stāsies spēkā tikai pēc datora pārstartēšanas."
 
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from the system firmware setup, as this change may cause the system to not boot into Linux or cause other system instability."
-msgstr ""
+msgstr "Pārliecinieties, ka spējat atjaunot šo iestatījumu sistēmas aparātprogrammatūras iestatījumos, jo šī izmaiņa var neļaut sistēmai sāknēt Linux vai izraisīt citu sistēmas nestabilitāti."
 
 #. TRANSLATORS: the %1 is a kernel command line key=value
 #, c-format
 msgid "This tool can change the kernel argument from '%s' to '%s', but it will only be active after restarting the computer."
-msgstr ""
+msgstr "Šis rīks var mainīt kodola argumentu no „%s” uz „%s”, taču izmaiņa stāsies spēkā tikai pēc datora pārstartēšanas."
 
 #. TRANSLATORS: the %1 is a kernel command line key=value
 #, c-format
 msgid "This tool can add a kernel argument of '%s', but it will only be active after restarting the computer."
-msgstr ""
+msgstr "Šis rīks var pievienot kodola argumentu „%s”, taču izmaiņa stāsies spēkā tikai pēc datora pārstartēšanas."
 
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
-msgstr ""
+msgstr "Pārliecinieties, ka spējat atjaunot šo iestatījumu no atkopšanas vai instalēšanas diska, jo šī izmaiņa var neļaut sistēmai sāknēt Linux vai izraisīt citu sistēmas nestabilitāti."
 
 #. TRANSLATORS: error message for unsupported feature
 msgid "Host Security ID (HSI) is not supported"
-msgstr ""
+msgstr "Resursdatora drošības ID (HSI) netiek atbalstīts"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
-msgstr ""
+msgstr "Resursdatora drošības ID:"
 
 #. TRANSLATORS: command line option
 msgid "Show client and daemon versions"
-msgstr ""
+msgstr "Rādīt klienta un dēmona versijas"
 
 #. TRANSLATORS: command line option
 msgid "Set the download retries for transient errors"
-msgstr ""
+msgstr "Iestatīt lejupielādes mēģinājumu skaitu pārejošām kļūdām"
 
 #. TRANSLATORS: command line option
 msgid "Only use peer-to-peer networking when downloading files"
-msgstr ""
+msgstr "Lejupielādējot datnes, izmantot tikai vienādranga (peer-to-peer) tīklu"
 
 #. TRANSLATORS: command line option
 msgid "Don't prompt for authentication (less details may be shown)"
-msgstr ""
+msgstr "Neprasīt autentifikāciju (var tikt parādīts mazāk informācijas)"
 
 #. TRANSLATORS: command line option
 msgid "Output in JSON format (disables all interactive prompts)"
-msgstr ""
+msgstr "Izvade JSON formātā (atspējo visas interaktīvās uzvednes)"
 
 #. TRANSLATORS: command line option
 msgid "Allow reinstalling existing firmware versions"
-msgstr ""
+msgstr "Atļaut esošo aparātprogrammatūras versiju pārinstalēšanu"
 
 #. TRANSLATORS: command line option
 msgid "Allow downgrading firmware versions"
-msgstr ""
+msgstr "Atļaut aparātprogrammatūras versiju pazemināšanu"
 
 #. TRANSLATORS: command line option
 msgid "Allow switching firmware branch"
-msgstr ""
+msgstr "Atļaut pārslēgt aparātprogrammatūras atzaru"
 
 #. TRANSLATORS: command line option
 msgid "Force the action by relaxing some runtime checks"
-msgstr ""
+msgstr "Veikt darbību piespiedu kārtā, atvieglojot dažas izpildlaika pārbaudes"
 
 #. TRANSLATORS: command line option
 msgid "Answer yes to all questions"
-msgstr ""
+msgstr "Atbildēt „jā” uz visiem jautājumiem"
 
 #. TRANSLATORS: command line option
 msgid "Sign the uploaded data with the client certificate"
-msgstr ""
+msgstr "Parakstīt augšupielādētos datus ar klienta sertifikātu"
 
 #. TRANSLATORS: command line option
 msgid "Do not check for unreported history"
-msgstr ""
+msgstr "Nepārbaudīt, vai vēsturē ir nenosūtīti ziņojumi"
 
 #. TRANSLATORS: command line option
 msgid "Do not check for old metadata"
-msgstr ""
+msgstr "Nepārbaudīt vecus metadatus"
 
 #. TRANSLATORS: command line option
 msgid "Do not check if download remotes should be enabled"
-msgstr ""
+msgstr "Nepārbaudīt, vai jāiespējo lejupielādes attālie repozitoriji"
 
 #. TRANSLATORS: command line option
 msgid "Do not check or prompt for reboot after update"
-msgstr ""
+msgstr "Pēc atjaunināšanas nepārbaudīt un neprasīt pārstartēšanu"
 
 #. TRANSLATORS: command line option
 msgid "Do not perform device safety checks"
-msgstr ""
+msgstr "Neveikt ierīču drošības pārbaudes"
 
 #. TRANSLATORS: command line option
 msgid "Do not prompt for devices"
-msgstr ""
+msgstr "Nevaicāt izvēlēties ierīces"
 
 #. TRANSLATORS: command line option
 msgid "Show all results"
-msgstr ""
+msgstr "Rādīt visus rezultātus"
 
 #. TRANSLATORS: command line option
 msgid "Show devices that are not updatable"
-msgstr ""
+msgstr "Rādīt ierīces, kuras nevar atjaunināt"
 
 #. TRANSLATORS: command line option
 msgid "Ignore SSL strict checks when downloading files"
-msgstr ""
+msgstr "Ignorēt stingrās SSL pārbaudes, lejupielādējot datnes"
 
 #. TRANSLATORS: command line option
 msgid "Do not prompt to fix security issues"
-msgstr ""
+msgstr "Neprasīt novērst drošības problēmas"
 
 #. TRANSLATORS: command line option
 msgid "Only install onto emulated devices"
-msgstr ""
+msgstr "Instalēt tikai emulētās ierīcēs"
 
 #. TRANSLATORS: command line option
 msgid "Do not write to the history database"
-msgstr ""
+msgstr "Nerakstīt vēstures datubāzē"
 
 #. TRANSLATORS: command line option
 msgid "Filter with a set of device flags using a ~ prefix to exclude, e.g. 'internal,~needs-reboot'"
-msgstr ""
+msgstr "Filtrēt pēc ierīču karogu kopas; lai izslēgtu, izmantojiet priedēkli ~, piemēram, „internal,~needs-reboot”"
 
 #. TRANSLATORS: command line option
 msgid "Filter with a set of release flags using a ~ prefix to exclude, e.g. 'trusted-release,~trusted-metadata'"
-msgstr ""
+msgstr "Filtrēt pēc laidiena karogu kopas; lai izslēgtu, izmantojiet priedēkli ~, piemēram, „trusted-release,~trusted-metadata”"
 
 #. TRANSLATORS: command line option
 msgid "Filter to specific protocols, e.g. '~org.uefi.capsule' or 'org.nvmexpress'"
-msgstr ""
+msgstr "Filtrēt pēc konkrētiem protokoliem, piemēram, „~org.uefi.capsule” vai „org.nvmexpress”"
 
 #. TRANSLATORS: the user didn't read the man page, %1 is '--filter'
 #. TRANSLATORS: the user didn't read the man page,
 #. * %1 is '--filter-release'
 #, c-format
 msgid "Failed to parse flags for %s"
-msgstr ""
+msgstr "Neizdevās parsēt %s karogus"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "CLI Options"
-msgstr ""
+msgstr "CLI opcijas"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "Show CLI options"
-msgstr ""
+msgstr "Rādīt CLI opcijas"
 
 #. TRANSLATORS: this is a command alias, e.g. 'get-devices'
 #, c-format
 msgid "Alias to %s"
-msgstr ""
+msgstr "%s aizstājvārds"
 
 #. TRANSLATORS: error message
 msgid "Command not found"
-msgstr ""
+msgstr "Komanda nav atrasta"
 
 #. TRANSLATORS: the user is SOL for support...
 msgid "The daemon has loaded 3rd party code and is no longer supported by the upstream developers!"
-msgstr ""
+msgstr "Dēmons ir ielādējis trešās puses kodu, un augšteces izstrādātāji to vairs neatbalsta!"
 
 #. TRANSLATORS: %s is a link to a website
 #, c-format
 msgid "See %s for more information."
-msgstr ""
+msgstr "Plašāku informāciju skatiet %s."
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments"
-msgstr ""
+msgstr "Nederīgi argumenti"
 
 #. TRANSLATORS: Configured a BIOS setting to a value
 #, c-format
 msgid "Set BIOS setting '%s' using '%s'."
-msgstr ""
+msgstr "Iestatīts BIOS iestatījums „%s”, izmantojot „%s”."
 
 #. TRANSLATORS: error message
 msgid "This system doesn't support firmware settings"
-msgstr ""
+msgstr "Šī sistēma neatbalsta aparātprogrammatūras iestatījumus"
 
 #. TRANSLATORS: error message
 msgid "Unable to find attribute"
-msgstr ""
+msgstr "Neizdevās atrast atribūtu"
 
 #. TRANSLATOR: This is the error message for
 #. * incorrect parameter
 msgid "Invalid arguments, expected an AppStream ID"
-msgstr ""
+msgstr "Nederīgi argumenti, gaidīts AppStream ID"
 
 #. TRANSLATORS: we've fixed a security problem on the machine
 msgid "Fixed successfully"
-msgstr ""
+msgstr "Veiksmīgi novērsts"
 
 #. TRANSLATORS: explain why we want to upload
 #, c-format
 msgid "Uploading a device list allows the %s team to know what hardware exists, and allows us to put pressure on vendors that do not upload firmware updates for their hardware."
-msgstr ""
+msgstr "Ierīču saraksta augšupielāde ļauj %s komandai uzzināt, kāda aparatūra pastāv, un ļauj mums izdarīt spiedienu uz ražotājiem, kuri savai aparatūrai neaugšupielādē aparātprogrammatūras atjauninājumus."
 
 #. TRANSLATORS: ask the user to upload
 msgid "Upload data now?"
-msgstr ""
+msgstr "Augšupielādēt datus tagad?"
 
 #. TRANSLATORS: success, so say thank you to the user
 msgid "Device list uploaded successfully, thanks!"
-msgstr ""
+msgstr "Ierīču saraksts veiksmīgi augšupielādēts, paldies!"
 
 #. TRANSLATORS: we've fixed a security problem on the machine
 msgid "Fix reverted successfully"
-msgstr ""
+msgstr "Labojums veiksmīgi atsaukts"
 
 #. TRANSLATORS: remote refers to a website
 #. distributing fw, %1 is a name e.g. 'lvfs'
 #, c-format
 msgid "Enter your email address for remote '%s'"
-msgstr ""
+msgstr "Ievadiet savu e-pasta adresi attālajam repozitorijam „%s”"
 
 #. TRANSLATORS: token refers to a password thing; %1 is a URL
 #, c-format
 msgid "To get a new token please go to %s and click 'Generate Token'"
-msgstr ""
+msgstr "Lai iegūtu jaunu marķieri, dodieties uz %s un noklikšķiniet uz „Generate Token”"
 
 #. TRANSLATORS: remote refers to a website
 #. distributing fw, %1 is a name e.g. 'lvfs'
 #, c-format
 msgid "Enter your token for remote '%s'"
-msgstr ""
+msgstr "Ievadiet attālā repozitorija „%s” marķieri"
 
 #. TRANSLATORS: we've gained access to a new firmware remote
 msgid "Remote enabled and refreshed successfully"
-msgstr ""
+msgstr "Attālais repozitorijs veiksmīgi iespējots un atsvaidzināts"
 
 #. TRANSLATORS: this is from ctrl+c
 msgid "Cancelled"
-msgstr ""
+msgstr "Atcelts"
 
 #. TRANSLATORS: this is when a device is hotplugged
 msgid "Device added:"
-msgstr ""
+msgstr "Pievienota ierīce:"
 
 #. TRANSLATORS: this is when a device is hotplugged
 msgid "Device removed:"
-msgstr ""
+msgstr "Noņemta ierīce:"
 
 #. TRANSLATORS: this is when a device has been updated
 msgid "Device changed:"
-msgstr ""
+msgstr "Mainīta ierīce:"
 
 #. TRANSLATORS: this is when the daemon state changes
 msgid "Changed"
-msgstr ""
+msgstr "Mainīts"
 
 #. TRANSLATORS: command description
 msgid "Get all enabled plugins registered with the system"
-msgstr ""
+msgstr "Iegūt visus sistēmā reģistrētos iespējotos spraudņus"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[DEVICE-ID|GUID]"
-msgstr ""
+msgstr "[IERĪCES-ID|GUID]"
 
 #. TRANSLATORS: command description
 msgid "Check if any devices are pending a reboot to complete update"
-msgstr ""
+msgstr "Pārbaudīt, vai kāda ierīce gaida pārstartēšanu, lai pabeigtu atjaunināšanu"
 
 #. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
-msgstr ""
+msgstr "Iegūt visas ierīces, kas atbalsta aparātprogrammatūras atjauninājumus"
 
 #. TRANSLATORS: command description
 msgid "Show history of firmware updates"
-msgstr ""
+msgstr "Rādīt aparātprogrammatūras atjauninājumu vēsturi"
 
 #. TRANSLATORS: command description
 msgid "Share firmware history with the developers"
-msgstr ""
+msgstr "Koplietot aparātprogrammatūras vēsturi ar izstrādātājiem"
 
 #. TRANSLATORS: command description
 msgid "Export firmware history for manual upload"
-msgstr ""
+msgstr "Eksportēt aparātprogrammatūras vēsturi manuālai augšupielādei"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[DEVICE-ID|GUID] [VERSION]"
-msgstr ""
+msgstr "[IERĪCES-ID|GUID] [VERSIJA]"
 
 #. TRANSLATORS: command description
 msgid "Install a specific firmware file on all devices that match"
-msgstr ""
+msgstr "Instalēt konkrētu aparātprogrammatūras datni visās atbilstošajās ierīcēs"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE [DEVICE-ID|GUID]"
-msgstr ""
+msgstr "DATNE [IERĪCES-ID|GUID]"
 
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
-msgstr ""
+msgstr "Instalēt šajā aparatūrā aparātprogrammatūras datni cabinet formātā"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
-msgstr ""
+msgstr "DATNE"
 
 #. TRANSLATORS: command description
 msgid "Gets details about a firmware file"
-msgstr ""
+msgstr "Iegūt informāciju par aparātprogrammatūras datni"
 
 #. TRANSLATORS: command description
 msgid "Gets the list of updates for all specified devices, or all devices if unspecified"
-msgstr ""
+msgstr "Iegūt atjauninājumu sarakstu visām norādītajām ierīcēm vai visām ierīcēm, ja tās nav norādītas"
 
 #. TRANSLATORS: command description
 msgid "Updates all specified devices to latest firmware version, or all devices if unspecified"
-msgstr ""
+msgstr "Atjaunināt visas norādītās ierīces uz jaunāko aparātprogrammatūras versiju vai visas ierīces, ja tās nav norādītas"
 
 #. TRANSLATORS: command description
 msgid "Checks cryptographic hash matches firmware"
-msgstr ""
+msgstr "Pārbaudīt, vai kriptogrāfiskā jaucējvērtība atbilst aparātprogrammatūrai"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "DEVICE-ID|GUID"
-msgstr ""
+msgstr "IERĪCES-ID|GUID"
 
 #. TRANSLATORS: command description
 msgid "Unlocks the device for firmware access"
-msgstr ""
+msgstr "Atslēgt ierīci piekļuvei aparātprogrammatūrai"
 
 #. TRANSLATORS: command description
 msgid "Clears the results from the last update"
-msgstr ""
+msgstr "Notīrīt pēdējās atjaunināšanas rezultātus"
 
 #. TRANSLATORS: command description
 msgid "Gets the results from the last update"
-msgstr ""
+msgstr "Iegūt pēdējās atjaunināšanas rezultātus"
 
 #. TRANSLATORS: command description
 msgid "Gets the releases for a device"
-msgstr ""
+msgstr "Iegūt ierīces laidienus"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "WORD"
-msgstr ""
+msgstr "VĀRDS"
 
 #. TRANSLATORS: command description
 msgid "Finds firmware releases from the metadata"
-msgstr ""
+msgstr "Meklēt aparātprogrammatūras laidienus metadatos"
 
 #. TRANSLATORS: command description
 msgid "Gets the configured remotes"
-msgstr ""
+msgstr "Iegūt konfigurētos attālos repozitorijus"
 
 #. TRANSLATORS: command description
 msgid "Downgrades the firmware on a device"
-msgstr ""
+msgstr "Pazemināt ierīces aparātprogrammatūras versiju"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[FILE FILE_SIG REMOTE-ID]"
-msgstr ""
+msgstr "[DATNE DATNES-PARAKSTS ATTĀLAIS-ID]"
 
 #. TRANSLATORS: command description
 msgid "Refresh metadata from remote server"
-msgstr ""
+msgstr "Atsvaidzināt metadatus no attālā servera"
 
 #. TRANSLATORS: command description
 msgid "Update the stored cryptographic hash with current ROM contents"
-msgstr ""
+msgstr "Atjaunināt saglabāto kriptogrāfisko jaucējvērtību ar pašreizējo ROM saturu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "REMOTE-ID KEY VALUE"
-msgstr ""
+msgstr "ATTĀLAIS-ID ATSLĒGA VĒRTĪBA"
 
 #. TRANSLATORS: command description
 msgid "Modifies a given remote"
-msgstr ""
+msgstr "Modificēt norādīto attālo repozitoriju"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "REMOTE-ID"
-msgstr ""
+msgstr "ATTĀLAIS-ID"
 
 #. TRANSLATORS: command description
 msgid "Enables a given remote"
-msgstr ""
+msgstr "Iespējot norādīto attālo repozitoriju"
 
 #. TRANSLATORS: command description
 msgid "Cleans a given remote"
-msgstr ""
+msgstr "Iztīrīt norādīto attālo repozitoriju"
 
 #. TRANSLATORS: command description
 msgid "Disables a given remote"
-msgstr ""
+msgstr "Atspējot norādīto attālo repozitoriju"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[REMOTE-ID] [USERNAME] [TOKEN]"
-msgstr ""
+msgstr "[ATTĀLAIS-ID] [LIETOTĀJS] [MARĶIERIS]"
 
 #. TRANSLATORS: command description
 msgid "Enable an authenticated remote"
-msgstr ""
+msgstr "Iespējot autentificētu attālo repozitoriju"
 
 #. TRANSLATORS: command description
 msgid "Activate devices"
-msgstr ""
+msgstr "Aktivizēt ierīces"
 
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
-msgstr ""
+msgstr "Iegūt apstiprinātās aparātprogrammatūras sarakstu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS|KONTROLSUMMA1[,KONTROLSUMMA2][,KONTROLSUMMA3]"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[SECTION] KEY VALUE"
-msgstr ""
+msgstr "[SADAĻA] ATSLĒGA VĒRTĪBA"
 
 #. TRANSLATORS: sets something in the daemon configuration file
 msgid "Modifies a daemon configuration value"
-msgstr ""
+msgstr "Modificēt dēmona konfigurācijas vērtību"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "SECTION"
-msgstr ""
+msgstr "SADAĻA"
 
 #. TRANSLATORS: sets something in the daemon configuration file
 msgid "Resets a daemon configuration section"
-msgstr ""
+msgstr "Atiestatīt dēmona konfigurācijas sadaļu"
 
 #. TRANSLATORS: command description
 msgid "Reinstall current firmware on the device"
-msgstr ""
+msgstr "Pārinstalēt ierīces pašreizējo aparātprogrammatūru"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[DEVICE-ID|GUID] [BRANCH]"
-msgstr ""
+msgstr "[IERĪCES-ID|GUID] [ATZARS]"
 
 #. TRANSLATORS: command description
 msgid "Switch the firmware branch on the device"
-msgstr ""
+msgstr "Pārslēgt ierīces aparātprogrammatūras atzaru"
 
 #. TRANSLATORS: command description
 msgid "Gets the host security attributes"
-msgstr ""
+msgstr "Iegūt resursdatora drošības atribūtus"
 
 #. TRANSLATORS: command description
 msgid "Sync firmware versions to the chosen configuration"
-msgstr ""
+msgstr "Sinhronizēt aparātprogrammatūras versijas ar izvēlēto konfigurāciju"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "LOCATION"
-msgstr ""
+msgstr "ATRAŠANĀS-VIETA"
 
 #. TRANSLATORS: command description
 msgid "Download a file"
-msgstr ""
+msgstr "Lejupielādēt datni"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[FILENAME1] [FILENAME2]"
-msgstr ""
+msgstr "[DATNES-NOSAUKUMS1] [DATNES-NOSAUKUMS2]"
 
 #. TRANSLATORS: command description
 msgid "Test a device using a JSON manifest"
-msgstr ""
+msgstr "Testēt ierīci, izmantojot JSON manifestu"
 
 #. TRANSLATORS: command description
 msgid "Emulate a device using a JSON manifest"
-msgstr ""
+msgstr "Emulēt ierīci, izmantojot JSON manifestu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[REASON] [TIMEOUT]"
-msgstr ""
+msgstr "[IEMESLS] [NOILDZE]"
 
 #. TRANSLATORS: command description
 msgid "Inhibit the system to prevent upgrades"
-msgstr ""
+msgstr "Aizliegt sistēmas atjaunināšanu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "INHIBIT-ID"
-msgstr ""
+msgstr "AIZLIEGUMA-ID"
 
 #. TRANSLATORS: command description
 msgid "Uninhibit the system to allow upgrades"
-msgstr ""
+msgstr "Atcelt sistēmas atjaunināšanas aizliegumu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "GUID|DEVICE-ID"
-msgstr ""
+msgstr "GUID|IERĪCES-ID"
 
 #. TRANSLATORS: command description
 msgid "Wait for a device to appear"
-msgstr ""
+msgstr "Gaidīt, kamēr parādīsies ierīce"
 
 #. TRANSLATORS: command description
 msgid "Asks the daemon to quit"
-msgstr ""
+msgstr "Pieprasīt dēmonam beigt darbību"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[SETTING1] [SETTING2] [--no-authenticate]"
-msgstr ""
+msgstr "[IESTATĪJUMS1] [IESTATĪJUMS2] [--no-authenticate]"
 
 #. TRANSLATORS: command description
 msgid "Retrieve BIOS settings.  If no arguments are passed all settings are returned"
-msgstr ""
+msgstr "Iegūt BIOS iestatījumus. Ja nav norādīti argumenti, tiek atgriezti visi iestatījumi"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "SETTING1 VALUE1 [SETTING2] [VALUE2]"
-msgstr ""
+msgstr "IESTATĪJUMS1 VĒRTĪBA1 [IESTATĪJUMS2] [VĒRTĪBA2]"
 
 #. TRANSLATORS: command description
 msgid "Sets one or more BIOS settings"
-msgstr ""
+msgstr "Iestatīt vienu vai vairākus BIOS iestatījumus"
 
 #. TRANSLATORS: command description
 msgid "Adds devices to watch for future emulation"
-msgstr ""
+msgstr "Pievienot ierīces, kuras uzraudzīt turpmākai emulācijai"
 
 #. TRANSLATORS: command description
 msgid "Removes devices to watch for future emulation"
-msgstr ""
+msgstr "Noņemt ierīces no turpmākas emulācijas uzraudzības"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[APPSTREAM_ID]"
-msgstr ""
+msgstr "[APPSTREAM-ID]"
 
 #. TRANSLATORS: command description
 msgid "Fix a specific host security attribute"
-msgstr ""
+msgstr "Izlabot konkrētu resursdatora drošības atribūtu"
 
 #. TRANSLATORS: command description
 msgid "Undo the host security attribute fix"
-msgstr ""
+msgstr "Atsaukt resursdatora drošības atribūta labojumu"
 
 #. TRANSLATORS: command description
 msgid "Upload the list of updatable devices to a remote server"
-msgstr ""
+msgstr "Augšupielādēt atjaunināmo ierīču sarakstu uz attālo serveri"
 
 #. TRANSLATORS: command description
 msgid "Return all the hardware IDs for the machine"
-msgstr ""
+msgstr "Atgriezt visus datora aparatūras ID"
 
 #. TRANSLATORS: command description
 msgid "Monitor the daemon for events"
-msgstr ""
+msgstr "Uzraudzīt dēmona notikumus"
 
 #. TRANSLATORS: try to help
 msgid "Ignoring SSL strict checks, to do this automatically in the future export DISABLE_SSL_STRICT in your environment"
-msgstr ""
+msgstr "Ignorē stingrās SSL pārbaudes; lai turpmāk to darītu automātiski, eksportējiet vidē DISABLE_SSL_STRICT"
 
 #. TRANSLATORS: try to help
 msgid "The system clock has not been set correctly and downloading files may fail."
-msgstr ""
+msgstr "Sistēmas pulkstenis nav pareizi iestatīts, un datņu lejupielāde var neizdoties."
 
 #. TRANSLATORS: explain how to get help,
 #. * where $1 is something like 'fwupdmgr --help'
 #, c-format
 msgid "Use %s for help"
-msgstr ""
+msgstr "Izmantojiet %s, lai saņemtu palīdzību"
 
 #. TRANSLATORS: the user just typed in fwupdmgr with no command
 msgid "No command specified"
-msgstr ""
+msgstr "Nav norādīta komanda"
 
 #. TRANSLATORS: a feature is something like "can show an image"
 msgid "Failed to set front-end features"
-msgstr ""
+msgstr "Neizdevās iestatīt saskarnes funkcijas"
 
 #. TRANSLATORS: the user isn't reading the question
 #, c-format
 msgid "Please enter a number from 0 to %u:"
-msgstr ""
+msgstr "Lūdzu, ievadiet skaitli no 0 līdz %u:"
 
 #. TRANSLATORS: the user isn't reading the question
 #. -- %1 is 'Y' and %2 is 'N'
 #, c-format
 msgid "Please enter either %s or %s:"
-msgstr ""
+msgstr "Lūdzu, ievadiet vai nu %s, vai %s:"
 
 #. TRANSLATORS: daemon is inactive
 msgid "Idle…"
-msgstr ""
+msgstr "Dīkstāvē…"
 
 #. TRANSLATORS: decompressing the firmware file
 msgid "Decompressing…"
-msgstr ""
+msgstr "Atspiež…"
 
 #. TRANSLATORS: parsing the firmware information
 msgid "Loading…"
@@ -3362,7 +3375,7 @@ msgstr "Ielādē…"
 
 #. TRANSLATORS: restarting the device to pick up new F/W
 msgid "Restarting device…"
-msgstr ""
+msgstr "Pārstartē ierīci…"
 
 #. TRANSLATORS: reading from the flash chips
 msgid "Reading…"
@@ -3370,11 +3383,11 @@ msgstr "Lasa…"
 
 #. TRANSLATORS: writing to the flash chips
 msgid "Writing…"
-msgstr ""
+msgstr "Raksta…"
 
 #. TRANSLATORS: erasing contents of the flash chips
 msgid "Erasing…"
-msgstr ""
+msgstr "Dzēš…"
 
 #. TRANSLATORS: verifying we wrote the firmware correctly
 msgid "Verifying…"
@@ -3382,7 +3395,7 @@ msgstr "Pārbauda…"
 
 #. TRANSLATORS: scheduling an update to be done on the next boot
 msgid "Scheduling…"
-msgstr ""
+msgstr "Ieplāno…"
 
 #. TRANSLATORS: downloading from a remote server
 msgid "Downloading…"
@@ -3390,1140 +3403,1144 @@ msgstr "Lejupielādē…"
 
 #. TRANSLATORS: waiting for user to authenticate
 msgid "Authenticating…"
-msgstr ""
+msgstr "Autentificē…"
 
 #. TRANSLATORS: waiting for device to do something
 msgid "Waiting…"
-msgstr ""
+msgstr "Gaida…"
 
 #. TRANSLATORS: time remaining for completing firmware flash
 msgid "Less than one minute remaining"
-msgstr ""
+msgstr "Atlicis mazāk par minūti"
 
 #. TRANSLATORS: more than a minute
 #, c-format
 msgid "%.0f minute remaining"
 msgid_plural "%.0f minutes remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Atlicis %.0f minūšu"
+msgstr[1] "Atlikusi %.0f minūte"
+msgstr[2] "Atlikušas %.0f minūtes"
 
 #. TRANSLATORS: this is a prefix on the console
 msgid "WARNING"
-msgstr ""
+msgstr "BRĪDINĀJUMS"
 
 #. TRANSLATORS: turn on all debugging
 msgid "Show debugging information for all domains"
-msgstr ""
+msgstr "Rādīt atkļūdošanas informāciju visiem domēniem"
 
 #. TRANSLATORS: turn on all debugging
 msgid "Do not include timestamp prefix"
-msgstr ""
+msgstr "Neiekļaut laika zīmoga priedēkli"
 
 #. TRANSLATORS: turn on all debugging
 msgid "Do not include log domain prefix"
-msgstr ""
+msgstr "Neiekļaut žurnāla domēna priedēkli"
 
 #. TRANSLATORS: this is for daemon development
 msgid "Show daemon verbose information for a particular domain"
-msgstr ""
+msgstr "Rādīt detalizētu dēmona informāciju konkrētam domēnam"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "Debugging Options"
-msgstr ""
+msgstr "Atkļūdošanas opcijas"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "Show debugging options"
-msgstr ""
+msgstr "Rādīt atkļūdošanas opcijas"
 
 #. TRANSLATORS: another fwupdtool instance is already running
 msgid "Failed to lock"
-msgstr ""
+msgstr "Neizdevās bloķēt"
 
 #. TRANSLATORS: comment explaining result of command
 msgid "Successfully disabled test devices"
-msgstr ""
+msgstr "Testa ierīces veiksmīgi atspējotas"
 
 #. TRANSLATORS: comment explaining result of command
 msgid "Successfully enabled test devices"
-msgstr ""
+msgstr "Testa ierīces veiksmīgi iespējotas"
 
 #. TRANSLATORS: nothing found
 msgid "No firmware IDs found"
-msgstr ""
+msgstr "Netika atrasts neviens aparātprogrammatūras ID"
 
 #. TRANSLATORS: nothing found
 msgid "No firmware found"
-msgstr ""
+msgstr "Aparātprogrammatūra netika atrasta"
 
 #. TRANSLATORS: get interactive prompt
 msgid "Choose firmware"
-msgstr ""
+msgstr "Izvēlieties aparātprogrammatūru"
 
 #. TRANSLATORS: decompressing images from a container firmware
 msgid "Writing file:"
-msgstr ""
+msgstr "Raksta datni:"
 
 #. TRANSLATORS: Volume has been chosen by the user
 msgid "Selected volume"
-msgstr ""
+msgstr "Izvēlētais sējums"
 
 #. TRANSLATORS: get interactive prompt
 msgid "Choose volume"
-msgstr ""
+msgstr "Izvēlieties sējumu"
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments, expected INDEX NAME TARGET [MOUNTPOINT]"
-msgstr ""
+msgstr "Nederīgi argumenti, gaidīts INDEKSS NOSAUKUMS MĒRĶIS [MONTĒŠANAS-PUNKTS]"
 
 #. TRANSLATORS: error message
 msgid "Already exists, and no --force specified"
-msgstr ""
+msgstr "Jau pastāv, un nav norādīts --force"
 
 #. TRANSLATORS: error message
 #, c-format
 msgid "No volume matched %s"
-msgstr ""
+msgstr "Neviens sējums neatbilst %s"
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments, expected base-16 integer"
-msgstr ""
+msgstr "Nederīgi argumenti, gaidīts vesels skaitlis sešpadsmitnieku sistēmā"
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments, expected INDEX KEY [VALUE]"
-msgstr ""
+msgstr "Nederīgi argumenti, gaidīts INDEKSS ATSLĒGA [VĒRTĪBA]"
 
 #. TRANSLATORS: try to treat the legacy format as a hive
 msgid "The EFI boot entry was not in hive format, falling back"
-msgstr ""
+msgstr "EFI sāknēšanas ieraksts nebija hive formātā; izmanto rezerves variantu"
 
 #. TRANSLATORS: the boot entry was in a legacy format
 msgid "The EFI boot entry is not in hive format, and shim may not be new enough to read it."
-msgstr ""
+msgstr "EFI sāknēšanas ieraksts nav hive formātā, un shim, iespējams, nav pietiekami jauns, lai to nolasītu."
 
 #. TRANSLATORS: ask the user if it's okay to convert,
 #. * "it" being the data contained in the EFI boot entry
 msgid "Do you want to convert it now?"
-msgstr ""
+msgstr "Vai vēlaties to pārveidot tagad?"
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments, expected GUID"
-msgstr ""
+msgstr "Nederīgi argumenti, gaidīts GUID"
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments, expected at least ARCHIVE FIRMWARE METAINFO"
-msgstr ""
+msgstr "Nederīgi argumenti, gaidīts vismaz ARHĪVS APARĀTPROGRAMMATŪRA METAINFO"
 
 #. TRANSLATORS: command line option
 msgid "Ignore firmware checksum failures"
-msgstr ""
+msgstr "Ignorēt aparātprogrammatūras kontrolsummas kļūmes"
 
 #. TRANSLATORS: command line option
 msgid "Ignore firmware hardware mismatch failures"
-msgstr ""
+msgstr "Ignorēt aparātprogrammatūras un aparatūras neatbilstības kļūmes"
 
 #. TRANSLATORS: command line option
 msgid "Ignore non-critical firmware requirements"
-msgstr ""
+msgstr "Ignorēt nekritiskās aparātprogrammatūras prasības"
 
 #. TRANSLATORS: command line option
 msgid "Do not search the firmware when parsing"
-msgstr ""
+msgstr "Parsējot nemeklēt aparātprogrammatūru"
 
 #. TRANSLATORS: command line option
 msgid "Manually enable specific plugins"
-msgstr ""
+msgstr "Manuāli iespējot noteiktus spraudņus"
 
 msgid "Location of public key directories used for JCat verification"
-msgstr ""
+msgstr "Publisko atslēgu mapju atrašanās vieta JCat pārbaudei"
 
 #. TRANSLATORS: command line option
 msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr ""
+msgstr "Palaist spraudņa kompozīta sagatavošanas rutīnu, izmantojot install-blob"
 
 #. TRANSLATORS: command line option
 msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr ""
+msgstr "Palaist spraudņa kompozīta tīrīšanas rutīnu, izmantojot install-blob"
 
 msgid "Prefix for import and output files"
-msgstr ""
+msgstr "Priedēklis importa un izvades datnēm"
 
 #. TRANSLATORS: command description
 msgid "Dump SMBIOS data from a file"
-msgstr ""
+msgstr "Izgāzt SMBIOS datus no datnes"
 
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
-msgstr ""
+msgstr "Iegūt visus fwupd atbalstītos ierīču karogus"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS IERĪCES-ID [VERSIJA]"
 
 #. TRANSLATORS: command description
 msgid "Install a raw firmware blob on a device"
-msgstr ""
+msgstr "Instalēt ierīcē neapstrādātu aparātprogrammatūras blobu"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
-msgstr ""
+msgstr "Pārslēgt uz aparātprogrammatūras režīmu"
 
 #. TRANSLATORS: command description
 msgid "Get device report metadata"
-msgstr ""
+msgstr "Iegūt ierīces ziņojuma metadatus"
 
 #. TRANSLATORS: command description
 msgid "Detach to bootloader mode"
-msgstr ""
+msgstr "Pārslēgt uz sāknētāja režīmu"
 
 #. TRANSLATORS: command description
 msgid "Unbind current driver"
-msgstr ""
+msgstr "Atsaistīt pašreizējo draiveri"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "SUBSYSTEM DRIVER [DEVICE-ID|GUID]"
-msgstr ""
+msgstr "APAKŠSISTĒMA DRAIVERIS [IERĪCES-ID|GUID]"
 
 #. TRANSLATORS: command description
 msgid "Bind new kernel driver"
-msgstr ""
+msgstr "Piesaistīt jaunu kodola draiveri"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "HWIDS-FILE"
-msgstr ""
+msgstr "HWIDS-DATNE"
 
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
-msgstr ""
+msgstr "Saglabāt datni, kas ļauj ģenerēt aparatūras ID"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
-msgstr ""
+msgstr "TEKSTS"
 
 #. TRANSLATORS: command description
 msgctxt "command-description"
 msgid "Sign data using the client certificate"
-msgstr ""
+msgstr "Parakstīt datus, izmantojot klienta sertifikātu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME CERTIFICATE PRIVATE-KEY"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS SERTIFIKĀTS PRIVĀTĀ-ATSLĒGA"
 
 #. TRANSLATORS: command description
 msgid "Sign a firmware with a new key"
-msgstr ""
+msgstr "Parakstīt aparātprogrammatūru ar jaunu atslēgu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME [DEVICE-ID|GUID]"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS [IERĪCES-ID|GUID]"
 
 #. TRANSLATORS: command description
 msgid "Read a firmware blob from a device"
-msgstr ""
+msgstr "Nolasīt no ierīces aparātprogrammatūras blobu"
 
 #. TRANSLATORS: command description
 msgid "Read a firmware from a device"
-msgstr ""
+msgstr "Nolasīt no ierīces aparātprogrammatūru"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME OFFSET DATA [FIRMWARE-TYPE]"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS NOBĪDE DATI [APARĀTPROGRAMMATŪRAS-TIPS]"
 
 #. TRANSLATORS: command description
 msgid "Patch a firmware blob at a known offset"
-msgstr ""
+msgstr "Labot aparātprogrammatūras blobu zināmā nobīdē"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME-SRC FILENAME-DST [FIRMWARE-TYPE-SRC] [FIRMWARE-TYPE-DST]"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS-SRC DATNES-NOSAUKUMS-DST [APARĀTPROGRAMMATŪRAS-TIPS-SRC] [APARĀTPROGRAMMATŪRAS-TIPS-DST]"
 
 #. TRANSLATORS: command description
 msgid "Convert a firmware file"
-msgstr ""
+msgstr "Pārveidot aparātprogrammatūras datni"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "BUILDER-XML FILENAME-DST"
-msgstr ""
+msgstr "BŪVĒTĀJA-XML DATNES-NOSAUKUMS-DST"
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
-msgstr ""
+msgstr "Būvēt aparātprogrammatūras datni"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME [FIRMWARE-TYPE]"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS [APARĀTPROGRAMMATŪRAS-TIPS]"
 
 #. TRANSLATORS: command description
 msgid "Parse and show details about a firmware file"
-msgstr ""
+msgstr "Parsēt un rādīt sīkāku informāciju par aparātprogrammatūras datni"
 
 #. TRANSLATORS: command description
 msgid "Export a firmware file structure to XML"
-msgstr ""
+msgstr "Eksportēt aparātprogrammatūras datnes struktūru XML formātā"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
-msgstr ""
+msgstr "Izvilkt aparātprogrammatūras bloba attēlus"
 
 #. TRANSLATORS: command description
 msgid "List the available firmware types"
-msgstr ""
+msgstr "Uzskaitīt pieejamos aparātprogrammatūras tipus"
 
 #. TRANSLATORS: command description
 msgid "List the available firmware GTypes"
-msgstr ""
+msgstr "Uzskaitīt pieejamos aparātprogrammatūras GType"
 
 #. TRANSLATORS: command description
 msgid "Mounts the ESP"
-msgstr ""
+msgstr "Montēt ESP"
 
 #. TRANSLATORS: command description
 msgid "Unmounts the ESP"
-msgstr ""
+msgstr "Atmontēt ESP"
 
 #. TRANSLATORS: command description
 msgid "Lists files on the ESP"
-msgstr ""
+msgstr "Uzskaitīt ESP datnes"
 
 #. TRANSLATORS: command description
 msgid "Erase all firmware update history"
-msgstr ""
+msgstr "Dzēst visu aparātprogrammatūras atjauninājumu vēsturi"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "ARCHIVE FIRMWARE METAINFO [FIRMWARE] [METAINFO] [JCATFILE]"
-msgstr ""
+msgstr "ARHĪVS APARĀTPROGRAMMATŪRA METAINFO [APARĀTPROGRAMMATŪRA] [METAINFO] [JCAT-DATNE]"
 
 #. TRANSLATORS: command description
 msgid "Build a cabinet archive from a firmware blob and XML metadata"
-msgstr ""
+msgstr "Izveidot cabinet arhīvu no aparātprogrammatūras bloba un XML metadatiem"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgctxt "command-argument"
 msgid "GUID"
-msgstr ""
+msgstr "GUID"
 
 #. TRANSLATORS: command description
 msgid "List EFI variables with a specific GUID"
-msgstr ""
+msgstr "Uzskaitīt EFI mainīgos ar noteiktu GUID"
 
 #. TRANSLATORS: command description
 msgid "List EFI boot parameters"
-msgstr ""
+msgstr "Uzskaitīt EFI sāknēšanas parametrus"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "INDEX"
-msgstr ""
+msgstr "INDEKSS"
 
 #. TRANSLATORS: command description
 msgid "Set the EFI boot next"
-msgstr ""
+msgstr "Iestatīt EFI nākamās sāknēšanas ierakstu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "INDEX1,INDEX2"
-msgstr ""
+msgstr "INDEKSS1,INDEKSS2"
 
 #. TRANSLATORS: command description
 msgid "Set the EFI boot order"
-msgstr ""
+msgstr "Iestatīt EFI sāknēšanas secību"
 
 #. TRANSLATORS: command description
 msgid "Delete an EFI boot entry"
-msgstr ""
+msgstr "Dzēst EFI sāknēšanas ierakstu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "INDEX NAME TARGET [MOUNTPOINT]"
-msgstr ""
+msgstr "INDEKSS NOSAUKUMS MĒRĶIS [MONTĒŠANAS-PUNKTS]"
 
 #. TRANSLATORS: command description
 msgid "Create an EFI boot entry"
-msgstr ""
+msgstr "Izveidot EFI sāknēšanas ierakstu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "INDEX KEY [VALUE]"
-msgstr ""
+msgstr "INDEKSS ATSLĒGA [VĒRTĪBA]"
 
 #. TRANSLATORS: command description
 msgid "Set or remove an EFI boot hive entry"
-msgstr ""
+msgstr "Iestatīt vai noņemt EFI sāknēšanas hive ierakstu"
 
 #. TRANSLATORS: command description
 msgid "List EFI boot files"
-msgstr ""
+msgstr "Uzskaitīt EFI sāknēšanas datnes"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[DEVICE]"
-msgstr ""
+msgstr "[IERĪCE]"
 
 #. TRANSLATORS: command description
 msgid "Run the post-reboot cleanup action"
-msgstr ""
+msgstr "Izpildīt tīrīšanas darbību pēc pārstartēšanas"
 
 #. TRANSLATORS: command description
 msgid "Enables virtual testing devices"
-msgstr ""
+msgstr "Iespējot virtuālās testa ierīces"
 
 #. TRANSLATORS: command description
 msgid "Disables virtual testing devices"
-msgstr ""
+msgstr "Atspējot virtuālās testa ierīces"
 
 #. TRANSLATORS: command description
 msgid "Get all known version formats"
-msgstr ""
+msgstr "Iegūt visus zināmos versiju formātus"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "VERSION1 VERSION2 [FORMAT]"
-msgstr ""
+msgstr "VERSIJA1 VERSIJA2 [FORMĀTS]"
 
 #. TRANSLATORS: command description
 msgid "Compares two versions for equality"
-msgstr ""
+msgstr "Salīdzināt divas versijas"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "KIND FILENAME"
-msgstr ""
+msgstr "VEIDS DATNES-NOSAUKUMS"
 
 #. TRANSLATORS: command description
 msgid "Calculates a CRC of a file"
-msgstr ""
+msgstr "Aprēķināt datnes CRC"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "CRC FILENAME"
-msgstr ""
+msgstr "CRC DATNES-NOSAUKUMS"
 
 #. TRANSLATORS: command description
 msgid "Finds an algorithm that matches the file CRC"
-msgstr ""
+msgstr "Atrast algoritmu, kas atbilst datnes CRC"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[PCR]"
-msgstr ""
+msgstr "[PCR]"
 
 #. TRANSLATORS: command description
 msgid "Parse the system PCR eventlog"
-msgstr ""
+msgstr "Parsēt sistēmas PCR notikumu žurnālu"
 
 #. TRANSLATORS: command description
 msgid "Show information about a JCat file"
-msgstr ""
+msgstr "Rādīt informāciju par JCat datni"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME ID ALIAS_ID"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS ID AIZSTĀJVĀRDA-ID"
 
 #. TRANSLATORS: command description
 msgid "Add an alias for a specific JCat item"
-msgstr ""
+msgstr "Pievienot aizstājvārdu konkrētam JCat vienumam"
 
 #. TRANSLATORS: command description
 msgid "Remove an alias for a specific JCat item"
-msgstr ""
+msgstr "Noņemt konkrēta JCat vienuma aizstājvārdu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME [KIND]"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS [VEIDS]"
 
 #. TRANSLATORS: command description
 msgid "Exports all embedded signatures to files"
-msgstr ""
+msgstr "Eksportēt visus iegultos parakstus datnēs"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME DATA DETACHED_KEY"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS DATI ATDALĪTĀ-ATSLĒGA"
 
 #. TRANSLATORS: command description
 msgid "Import an existing signature to a JCat file"
-msgstr ""
+msgstr "Importēt esošu parakstu JCat datnē"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME SOURCE [KIND[:VARIANT]] [TARGET]"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS AVOTS [VEIDS[:VARIANTS]] [MĒRĶIS]"
 
 #. TRANSLATORS: command description
 msgid "Add a self-signed signature to a JCat file"
-msgstr ""
+msgstr "Pievienot pašparakstītu parakstu JCat datnē"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME SOURCE CERT PRIVKEY [KIND[:VARIANT]] [TARGET]"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS AVOTS SERTIFIKĀTS PRIVĀTĀ-ATSLĒGA [VEIDS[:VARIANTS]] [MĒRĶIS]"
 
 #. TRANSLATORS: command description
 msgid "Add a signature to a JCat file"
-msgstr ""
+msgstr "Pievienot parakstu JCat datnē"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME [SOURCE]"
-msgstr ""
+msgstr "DATNES-NOSAUKUMS [AVOTS]"
 
 #. TRANSLATORS: command description
 msgid "Verify a signature from a JCat file"
-msgstr ""
+msgstr "Pārbaudīt parakstu JCat datnē"
 
 #. TRANSLATORS: CLI description
 msgid "This tool allows an administrator to use the fwupd plugins without being installed on the host system."
-msgstr ""
+msgstr "Šis rīks ļauj administratoram izmantot fwupd spraudņus, neinstalējot tos resursdatora sistēmā."
 
 #. TRANSLATORS: this is shown in the MOTD
 #, c-format
 msgid "%u device has been updated and needs a reboot."
 msgid_plural "%u devices have been updated and need a reboot."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u ierīču ir atjauninātas, un nepieciešama pārstartēšana."
+msgstr[1] "%u ierīce ir atjaunināta, un nepieciešama pārstartēšana."
+msgstr[2] "%u ierīces ir atjauninātas, un nepieciešama pārstartēšana."
 
 #. TRANSLATORS: this is shown in the MOTD
 #, c-format
 msgid "Reboot to complete the update."
-msgstr ""
+msgstr "Pārstartējiet, lai pabeigtu atjaunināšanu."
 
 #. TRANSLATORS: this is shown in the MOTD
 #, c-format
 msgid "%u device is not the best known configuration."
 msgid_plural "%u devices are not the best known configuration."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u ierīču nav labākajā zināmajā konfigurācijā."
+msgstr[1] "%u ierīce nav labākajā zināmajā konfigurācijā."
+msgstr[2] "%u ierīces nav labākajā zināmajā konfigurācijā."
 
 #. TRANSLATORS: this is shown in the MOTD -- %1 is the
 #. * command name, e.g. `fwupdmgr sync`
 #, c-format
 msgid "Run `%s` to complete this action."
-msgstr ""
+msgstr "Izpildiet `%s`, lai pabeigtu šo darbību."
 
 #. TRANSLATORS: this is shown in the MOTD
 #, c-format
 msgid "%u device has a firmware upgrade available."
 msgid_plural "%u devices have a firmware upgrade available."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u ierīcēm ir pieejams aparātprogrammatūras atjauninājums."
+msgstr[1] "%u ierīcei ir pieejams aparātprogrammatūras atjauninājums."
+msgstr[2] "%u ierīcēm ir pieejams aparātprogrammatūras atjauninājums."
 
 #. TRANSLATORS: this is shown in the MOTD -- %1 is the
 #. * command name, e.g. `fwupdmgr get-upgrades`
 #, c-format
 msgid "Run `%s` for more information."
-msgstr ""
+msgstr "Izpildiet `%s`, lai iegūtu vairāk informācijas."
 
 #. TRANSLATORS: exit after we've started up, used for user profiling
 msgid "Exit after a small delay"
-msgstr ""
+msgstr "Iziet pēc nelielas aiztures"
 
 #. TRANSLATORS: exit straight away, used for automatic profiling
 msgid "Exit after the engine has loaded"
-msgstr ""
+msgstr "Iziet pēc dzinēja ielādes"
 
 #. TRANSLATORS: program name
 msgid "Firmware Update Daemon"
-msgstr ""
+msgstr "Aparātprogrammatūras atjaunināšanas dēmons"
 
 #. TRANSLATORS: program summary
 msgid "Firmware Update D-Bus Service"
-msgstr ""
+msgstr "Aparātprogrammatūras atjaunināšanas D-Bus pakalpojums"
 
 #. TRANSLATORS: show the user a warning
 msgid "Your distributor may not have verified any of the firmware updates for compatibility with your system or connected devices."
-msgstr ""
+msgstr "Iespējams, ka jūsu izplatītājs nav pārbaudījis aparātprogrammatūras atjauninājumu saderību ar jūsu sistēmu vai pievienotajām ierīcēm."
 
 #. TRANSLATORS: show the user a warning
 msgid "Enabling this remote is done at your own risk."
-msgstr ""
+msgstr "Šī attālā repozitorija iespējošana notiek uz jūsu pašu atbildību."
 
 #. TRANSLATORS: Title: SPI refers to the flash chip in the computer
 msgid "SPI write"
-msgstr ""
+msgstr "SPI rakstīšana"
 
 #. TRANSLATORS: Title: SPI refers to the flash chip in the computer
 msgid "SPI lock"
-msgstr ""
+msgstr "SPI aizslēgšana"
 
 #. TRANSLATORS: Title: SPI refers to the flash chip in the computer
 msgid "SPI BIOS region"
-msgstr ""
+msgstr "SPI BIOS reģions"
 
 #. TRANSLATORS: Title: SPI refers to the flash chip in the computer
 msgid "SPI BIOS Descriptor"
-msgstr ""
+msgstr "SPI BIOS deskriptors"
 
 #. TRANSLATORS: Title: MTD is the acronym for Memory Technology Device
 msgid "Locked MTD"
-msgstr ""
+msgstr "Aizslēgts MTD"
 
 #. TRANSLATORS: Title: TCG is the acronym for 'Trusted Computing Group'
 msgid "Hardware disk encryption"
-msgstr ""
+msgstr "Aparatūras diska šifrēšana"
 
 #. TRANSLATORS: Title: DMA as in https://en.wikipedia.org/wiki/DMA_attack
 msgid "Pre-boot DMA protection"
-msgstr ""
+msgstr "DMA aizsardzība pirms sāknēšanas"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel
 msgid "Intel BootGuard"
-msgstr ""
+msgstr "Intel BootGuard"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * verified boot refers to the way the boot process is verified
 msgid "Intel BootGuard verified boot"
-msgstr ""
+msgstr "Intel BootGuard pārbaudītā sāknēšana"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * ACM means to verify the integrity of Initial Boot Block
 msgid "Intel BootGuard ACM protected"
-msgstr ""
+msgstr "Intel BootGuard ACM aizsargāts"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * error policy is what to do on failure
 msgid "Intel BootGuard error policy"
-msgstr ""
+msgstr "Intel BootGuard kļūdu politika"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * OTP = one time programmable
 msgid "Intel BootGuard OTP fuse"
-msgstr ""
+msgstr "Intel BootGuard OTP drošinātājs"
 
 #. TRANSLATORS: Title: CET = Control-flow Enforcement Technology,
 #. * enabled means supported by the processor
 msgid "CET Platform"
-msgstr ""
+msgstr "CET platforma"
 
 #. TRANSLATORS: Title: CET = Control-flow Enforcement Technology,
 #. * Utilized by OS means the distribution enabled it
 msgid "CET OS Support"
-msgstr ""
+msgstr "CET OS atbalsts"
 
 #. TRANSLATORS: Title: SMAP = Supervisor Mode Access Prevention
 msgid "SMAP"
-msgstr ""
+msgstr "SMAP"
 
 #. TRANSLATORS: Title: Memory contents are encrypted, e.g. Intel TME
 msgid "Encrypted RAM"
-msgstr ""
+msgstr "Šifrēta RAM"
 
 #. TRANSLATORS: Title:
 #. * https://en.wikipedia.org/wiki/Input%E2%80%93output_memory_management_unit
 msgid "IOMMU"
-msgstr ""
+msgstr "IOMMU"
 
 #. TRANSLATORS: Title: lockdown is a security mode of the kernel
 msgid "Linux kernel lockdown"
-msgstr ""
+msgstr "Linux kodola bloķēšana"
 
 #. TRANSLATORS: Title: if it's tainted or not
 msgid "Linux kernel"
-msgstr ""
+msgstr "Linux kodols"
 
 #. TRANSLATORS: Title: swap space or swap partition
 msgid "Linux swap"
-msgstr ""
+msgstr "Linux maiņatmiņa"
 
 #. TRANSLATORS: Title: sleep state
 msgid "Suspend-to-ram"
-msgstr ""
+msgstr "Iesnaudināšana RAM atmiņā"
 
 #. TRANSLATORS: Title: a better sleep state
 msgid "Suspend-to-idle"
-msgstr ""
+msgstr "Iesnaudināšana dīkstāvē"
 
 #. TRANSLATORS: Title: PK is the 'platform key' for the machine
 msgid "UEFI platform key"
-msgstr ""
+msgstr "UEFI platformas atslēga"
 
 #. TRANSLATORS: Title: SB is a way of locking down UEFI
 msgid "UEFI secure boot"
-msgstr ""
+msgstr "UEFI Secure Boot"
 
 #. TRANSLATORS: Title: Bootservice is when only readable from early-boot
 msgid "UEFI bootservice variables"
-msgstr ""
+msgstr "UEFI sāknēšanas pakalpojumu mainīgie"
 
 #. TRANSLATORS: Title: PCRs (Platform Configuration Registers) shouldn't be empty
 msgid "TPM empty PCRs"
-msgstr ""
+msgstr "TPM tukšie PCR"
 
 #. TRANSLATORS: Title: the PCR is rebuilt from the TPM event log
 msgid "TPM PCR0 reconstruction"
-msgstr ""
+msgstr "TPM PCR0 rekonstrukcija"
 
 #. TRANSLATORS: Title: TPM = Trusted Platform Module
 msgid "TPM v2.0"
-msgstr ""
+msgstr "TPM v2.0"
 
 #. TRANSLATORS: Title: %s is ME kind, e.g. CSME/TXT
 #, c-format
 msgid "%s manufacturing mode"
-msgstr ""
+msgstr "%s ražošanas režīms"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine
 msgid "MEI manufacturing mode"
-msgstr ""
+msgstr "MEI ražošanas režīms"
 
 #. TRANSLATORS: Title: %s is ME kind, e.g. CSME/TXT
 #, c-format
 msgid "%s override"
-msgstr ""
+msgstr "%s pārrakstīšana"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine, and the
 #. * "override" is the physical PIN that can be driven to
 #. * logic high -- luckily it is probably not accessible to
 #. * end users on consumer boards
 msgid "MEI override"
-msgstr ""
+msgstr "MEI pārrakstīšana"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine, and key refer
 #. * to the private/public key used to secure loading of firmware
 msgid "MEI key manifest"
-msgstr ""
+msgstr "MEI atslēgu manifests"
 
 #. TRANSLATORS: Title: %1 is ME kind, e.g. CSME/TXT, %2 is a version number
 #.
 #, c-format
 msgid "%s v%s"
-msgstr ""
+msgstr "%s v%s"
 
 #. TRANSLATORS: Title: %s is ME kind, e.g. CSME/TXT
 #, c-format
 msgid "%s version"
-msgstr ""
+msgstr "%s versija"
 
 msgid "MEI version"
-msgstr ""
+msgstr "MEI versija"
 
 #. TRANSLATORS: Title: if firmware updates are available
 msgid "Firmware updates"
-msgstr ""
+msgstr "Aparātprogrammatūras atjauninājumi"
 
 #. TRANSLATORS: Title: if we can verify the firmware checksums
 msgid "Firmware attestation"
-msgstr ""
+msgstr "Aparātprogrammatūras apliecināšana"
 
 #. TRANSLATORS: Title: if the fwupd plugins are all present and correct
 msgid "fwupd plugins"
-msgstr ""
+msgstr "fwupd spraudņi"
 
 #. TRANSLATORS: Title: Allows debugging of parts using proprietary hardware
 msgid "Platform debugging"
-msgstr ""
+msgstr "Platformas atkļūdošana"
 
 #. TRANSLATORS: Title: if fwupd supports HSI on this chip
 msgid "Supported CPU"
-msgstr ""
+msgstr "Atbalstītais CPU"
 
 #. TRANSLATORS: Title: if firmware enforces rollback protection
 msgid "Processor rollback protection"
-msgstr ""
+msgstr "Procesora aizsardzība pret versijas atgriešanu"
 
 #. TRANSLATORS: Title: APU is root of trust
 msgid "Platform secure boot"
-msgstr ""
+msgstr "Platform Secure Boot"
 
 #. TRANSLATORS: Title: if hardware enforces control of SPI replays
 msgid "SPI replay protection"
-msgstr ""
+msgstr "SPI aizsardzība pret atkārtošanu"
 
 #. TRANSLATORS: Title: if hardware enforces control of SPI writes
 msgid "SPI write protection"
-msgstr ""
+msgstr "SPI rakstīšanas aizsardzība"
 
 #. TRANSLATORS: Title: if firmware verifies the next firmware stage
 msgid "coreboot verified boot"
-msgstr ""
+msgstr "coreboot pārbaudītā sāknēšana"
 
 #. TRANSLATORS: Title: if the part has been fused
 msgid "Fused platform"
-msgstr ""
+msgstr "Fiksēta platforma (fused)"
 
 #. TRANSLATORS: Title: if we are emulating a different host
 msgid "Emulated host"
-msgstr ""
+msgstr "Emulēts resursdators"
 
 #. TRANSLATORS: Title: if firmware enforces rollback protection
 msgid "BIOS rollback protection"
-msgstr ""
+msgstr "BIOS aizsardzība pret versijas atgriešanu"
 
 #. TRANSLATORS: Title: GDS is where the CPU leaks information
 msgid "Intel GDS mitigation"
-msgstr ""
+msgstr "Intel GDS mazināšana"
 
 #. TRANSLATORS: Title: Whether BIOS Firmware updates is enabled
 msgid "BIOS firmware updates"
-msgstr ""
+msgstr "BIOS aparātprogrammatūras atjauninājumi"
 
 #. TRANSLATORS: Title: Whether firmware is locked down
 msgid "SMM locked down"
-msgstr ""
+msgstr "SMM aizslēgts"
 
 #. TRANSLATORS: Title: is UEFI early-boot memory protection turned on
 msgid "UEFI memory protection"
-msgstr ""
+msgstr "UEFI atmiņas aizsardzība"
 
 #. TRANSLATORS: Title: is UEFI early-boot memory protection turned on
 msgid "UEFI NX protection"
-msgstr ""
+msgstr "UEFI NX aizsardzība"
 
 #. TRANSLATORS: Title: is UEFI db up-to-date
 msgid "UEFI db (Microsoft UEFI)"
-msgstr ""
+msgstr "UEFI db (Microsoft UEFI)"
 
 #. TRANSLATORS: Title: is UEFI db does not have a test key
 #. TRANSLATORS: Title: is UEFI db up-to-date
 msgid "UEFI db"
-msgstr ""
+msgstr "UEFI db"
 
 #. TRANSLATORS: Title: HP SureStart is a firmware security feature
 msgid "HP SureStart"
-msgstr ""
+msgstr "HP SureStart"
 
 #. TRANSLATORS: Title: can a user load malicious CPU microcode patches
 msgid "AMD microcode signature"
-msgstr ""
+msgstr "AMD mikrokoda paraksts"
 
 #. TRANSLATORS: Title: firmware refers to the flash chip in the computer
 msgid "Firmware Write Protection"
-msgstr ""
+msgstr "Aparātprogrammatūras rakstīšanas aizsardzība"
 
 #. TRANSLATORS: Title: firmware refers to the flash chip in the computer
 msgid "Firmware Write Protection Lock"
-msgstr ""
+msgstr "Aparātprogrammatūras rakstīšanas aizsardzības aizslēgs"
 
 #. TRANSLATORS: Title: SPI refers to the flash chip in the computer
 msgid "Firmware BIOS Region"
-msgstr ""
+msgstr "Aparātprogrammatūras BIOS reģions"
 
 #. TRANSLATORS: Title: firmware refers to the flash chip in the computer
 msgid "Firmware BIOS Descriptor"
-msgstr ""
+msgstr "Aparātprogrammatūras BIOS deskriptors"
 
 #. TRANSLATORS: Title: TCG is the acronym for 'Trusted Computing Group'
 msgid "Hardware Disk Encryption"
-msgstr ""
+msgstr "Aparatūras diska šifrēšana"
 
 #. TRANSLATORS: Title: DMA as in https://en.wikipedia.org/wiki/DMA_attack
 msgid "Pre-boot DMA Protection"
-msgstr ""
+msgstr "DMA aizsardzība pirms sāknēšanas"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * verified boot refers to the way the boot process is verified
 msgid "Intel BootGuard Verified Boot"
-msgstr ""
+msgstr "Intel BootGuard pārbaudītā sāknēšana"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * ACM means to verify the integrity of Initial Boot Block
 msgid "Intel BootGuard ACM Protected"
-msgstr ""
+msgstr "Intel BootGuard ACM aizsargāts"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * error policy is what to do on failure
 msgid "Intel BootGuard Error Policy"
-msgstr ""
+msgstr "Intel BootGuard kļūdu politika"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel
 msgid "Intel BootGuard Fuse"
-msgstr ""
+msgstr "Intel BootGuard drošinātājs"
 
 #. TRANSLATORS: Title: CET = Control-flow Enforcement Technology
 msgid "Control-flow Enforcement Technology"
-msgstr ""
+msgstr "Vadības plūsmas nodrošināšanas tehnoloģija (CET)"
 
 #. TRANSLATORS: Title: SMAP = Supervisor Mode Access Prevention
 msgid "Supervisor Mode Access Prevention"
-msgstr ""
+msgstr "Uzrauga režīma piekļuves novēršana (SMAP)"
 
 #. TRANSLATORS: Title:
 #. * https://en.wikipedia.org/wiki/Input%E2%80%93output_memory_management_unit
 msgid "IOMMU Protection"
-msgstr ""
+msgstr "IOMMU aizsardzība"
 
 #. TRANSLATORS: Title: lockdown is a security mode of the kernel
 msgid "Linux Kernel Lockdown"
-msgstr ""
+msgstr "Linux kodola bloķēšana"
 
 #. TRANSLATORS: Title: if it's tainted or not
 msgid "Linux Kernel Verification"
-msgstr ""
+msgstr "Linux kodola pārbaude"
 
 #. TRANSLATORS: Title: swap space or swap partition
 msgid "Linux Swap"
-msgstr ""
+msgstr "Linux maiņatmiņa"
 
 #. TRANSLATORS: Title: sleep state
 msgid "Suspend To RAM"
-msgstr ""
+msgstr "Iesnaudināšana RAM atmiņā"
 
 #. TRANSLATORS: Title: a better sleep state
 msgid "Suspend To Idle"
-msgstr ""
+msgstr "Iesnaudināšana dīkstāvē"
 
 #. TRANSLATORS: Title: PK is the 'platform key' for the machine
 msgid "UEFI Platform Key"
-msgstr ""
+msgstr "UEFI platformas atslēga"
 
 #. TRANSLATORS: Title: SB is a way of locking down UEFI
 msgid "UEFI Secure Boot"
-msgstr ""
+msgstr "UEFI Secure Boot"
 
 #. TRANSLATORS: Title: Bootservice is when only readable from early-boot
 msgid "UEFI Bootservice Variables"
-msgstr ""
+msgstr "UEFI sāknēšanas pakalpojumu mainīgie"
 
 #. TRANSLATORS: Title: PCRs (Platform Configuration Registers) shouldn't be empty
 msgid "TPM Platform Configuration"
-msgstr ""
+msgstr "TPM platformas konfigurācija"
 
 #. TRANSLATORS: Title: the PCR is rebuilt from the TPM event log
 msgid "TPM Reconstruction"
-msgstr ""
+msgstr "TPM rekonstrukcija"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine
 msgid "Intel Management Engine Manufacturing Mode"
-msgstr ""
+msgstr "Intel Management Engine ražošanas režīms"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine, and the "override" is enabled
 #. * with a jumper -- luckily it is probably not accessible to end users on consumer
 #. * boards
 msgid "Intel Management Engine Override"
-msgstr ""
+msgstr "Intel Management Engine pārrakstīšana"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine, and key refers
 #. * to the private/public key used to secure loading of firmware
 msgid "MEI Key Manifest"
-msgstr ""
+msgstr "MEI atslēgu manifests"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine
 msgid "Intel Management Engine Version"
-msgstr ""
+msgstr "Intel Management Engine versija"
 
 #. TRANSLATORS: Title: if firmware updates are available
 msgid "Firmware Updates"
-msgstr ""
+msgstr "Aparātprogrammatūras atjauninājumi"
 
 #. TRANSLATORS: Title: if we can verify the firmware checksums
 msgid "Firmware Attestation"
-msgstr ""
+msgstr "Aparātprogrammatūras apliecināšana"
 
 #. TRANSLATORS: Title: if the fwupd plugins are all present and correct
 msgid "Firmware Updater Verification"
-msgstr ""
+msgstr "Aparātprogrammatūras atjauninātāja pārbaude"
 
 #. TRANSLATORS: Title: Allows debugging of parts using proprietary hardware
 msgid "Platform Debugging"
-msgstr ""
+msgstr "Platformas atkļūdošana"
 
 #. TRANSLATORS: Title: if fwupd supports HSI on this chip
 msgid "Processor Security Checks"
-msgstr ""
+msgstr "Procesora drošības pārbaudes"
 
 #. TRANSLATORS: Title: if firmware enforces rollback protection
 msgid "AMD Secure Processor Rollback Protection"
-msgstr ""
+msgstr "AMD Secure Processor aizsardzība pret versijas atgriešanu"
 
 #. TRANSLATORS: Title: APU is root of trust
 msgid "AMD Platform Secure Boot"
-msgstr ""
+msgstr "AMD Platform Secure Boot"
 
 #. TRANSLATORS: Title: if hardware enforces control of SPI replays
 msgid "AMD Firmware Replay Protection"
-msgstr ""
+msgstr "AMD aparātprogrammatūras aizsardzība pret atkārtošanu"
 
 #. TRANSLATORS: Title: if hardware enforces control of SPI writes
 msgid "AMD Firmware Write Protection"
-msgstr ""
+msgstr "AMD aparātprogrammatūras rakstīšanas aizsardzība"
 
 #. TRANSLATORS: Title: if firmware verifies the next firmware stage
 msgid "coreboot Verified Boot"
-msgstr ""
+msgstr "coreboot pārbaudītā sāknēšana"
 
 #. TRANSLATORS: Title: if the part has been fused
 msgid "Fused Platform"
-msgstr ""
+msgstr "Fiksēta platforma (fused)"
 
 #. TRANSLATORS: Title: if firmware enforces rollback protection
 msgid "BIOS Rollback Protection"
-msgstr ""
+msgstr "BIOS aizsardzība pret versijas atgriešanu"
 
 #. TRANSLATORS: Title: GDS is where the CPU leaks information
 msgid "Intel GDS Mitigation"
-msgstr ""
+msgstr "Intel GDS mazināšana"
 
 #. TRANSLATORS: Title: Whether BIOS Firmware updates is enabled
 msgid "BIOS Firmware Updates"
-msgstr ""
+msgstr "BIOS aparātprogrammatūras atjauninājumi"
 
 #. TRANSLATORS: Title: Whether firmware is locked down
 msgid "System Management Mode"
-msgstr ""
+msgstr "Sistēmas pārvaldības režīms"
 
 #. TRANSLATORS: Title: is UEFI early-boot memory protection turned on
 msgid "UEFI Memory Protection"
-msgstr ""
+msgstr "UEFI atmiņas aizsardzība"
 
 #. TRANSLATORS: Title: is UEFI early-boot memory protection turned on
 msgid "UEFI NX Protection"
-msgstr ""
+msgstr "UEFI NX aizsardzība"
 
 #. TRANSLATORS: Title: can a user load malicious CPU microcode patches
 msgid "AMD Microcode Signature"
-msgstr ""
+msgstr "AMD mikrokoda paraksts"
 
 #. TRANSLATORS: longer description
 msgid "Firmware Write Protection protects device firmware memory from being tampered with."
-msgstr ""
+msgstr "Aparātprogrammatūras rakstīšanas aizsardzība pasargā ierīces aparātprogrammatūras atmiņu no nesankcionētām izmaiņām."
 
 #. TRANSLATORS: longer description
 msgid "Firmware BIOS Region protects device firmware memory from being tampered with."
-msgstr ""
+msgstr "Aparātprogrammatūras BIOS reģions pasargā ierīces aparātprogrammatūras atmiņu no nesankcionētām izmaiņām."
 
 #. TRANSLATORS: longer description
 msgid "Firmware BIOS Descriptor protects device firmware memory from being tampered with."
-msgstr ""
+msgstr "Aparātprogrammatūras BIOS deskriptors pasargā ierīces aparātprogrammatūras atmiņu no nesankcionētām izmaiņām."
 
 #. TRANSLATORS: longer description
 msgid "Locked MTD prevents device firmware from being changed after the device has started."
-msgstr ""
+msgstr "Aizslēgts MTD neļauj mainīt ierīces aparātprogrammatūru pēc ierīces startēšanas."
 
 #. TRANSLATORS: longer description
 msgid "Hardware disk encryption means that an attacker with physical access cannot read data from removed NVMe drives."
-msgstr ""
+msgstr "Aparatūras diska šifrēšana nozīmē, ka uzbrucējam ar fizisku piekļuvi neizdosies nolasīt datus no noņemtiem NVMe diskiem."
 
 #. TRANSLATORS: longer description
 msgid "Pre-boot DMA protection prevents devices from accessing system memory after being connected to the computer."
-msgstr ""
+msgstr "DMA aizsardzība pirms sāknēšanas neļauj ierīcēm piekļūt sistēmas atmiņai pēc pievienošanas datoram."
 
 #. TRANSLATORS: longer description
 msgid "Intel BootGuard prevents unauthorized device software from operating when the device is started."
-msgstr ""
+msgstr "Intel BootGuard neļauj darboties neautorizētai ierīces programmatūrai, kad ierīce startē."
 
 msgid "Intel BootGuard Error Policy ensures the device does not continue to start if its device software has been tampered with."
-msgstr ""
+msgstr "Intel BootGuard kļūdu politika nodrošina, ka ierīce neturpina startēšanu, ja tās programmatūra ir nesankcionēti mainīta."
 
 #. TRANSLATORS: longer description
 msgid "Control-Flow Enforcement Technology detects and prevents certain methods for running malicious software on the device."
-msgstr ""
+msgstr "Vadības plūsmas nodrošināšanas tehnoloģija atklāj un novērš dažus ļaunprātīgas programmatūras palaišanas paņēmienus ierīcē."
 
 #. TRANSLATORS: longer description
 msgid "Supervisor Mode Access Prevention ensures critical parts of device memory are not accessed by less secure programs."
-msgstr ""
+msgstr "Uzrauga režīma piekļuves novēršana nodrošina, ka mazāk drošas programmas nepiekļūst kritiskām ierīces atmiņas daļām."
 
 msgid "Encrypted RAM makes it impossible for information that is stored in device memory to be read if the memory chip is removed and accessed."
-msgstr ""
+msgstr "Šifrēta RAM padara neiespējamu ierīces atmiņā glabātās informācijas nolasīšanu, ja atmiņas mikroshēma tiek izņemta un nolasīta."
 
 #. TRANSLATORS: longer description
 msgid "IOMMU Protection prevents connected devices from accessing unauthorized parts of system memory."
-msgstr ""
+msgstr "IOMMU aizsardzība neļauj pievienotajām ierīcēm piekļūt neautorizētām sistēmas atmiņas daļām."
 
 #. TRANSLATORS: longer description
 msgid "Linux Kernel Lockdown mode prevents administrator (root) accounts from accessing and changing critical parts of system software."
-msgstr ""
+msgstr "Linux kodola bloķēšanas režīms neļauj administratora (root) kontiem piekļūt kritiskām sistēmas programmatūras daļām un tās mainīt."
 
 msgid "Linux Kernel Verification makes sure that critical system software has not been tampered with. Using device drivers which are not provided with the system can prevent this security feature from working correctly."
-msgstr ""
+msgstr "Linux kodola pārbaude pārliecinās, ka kritiskā sistēmas programmatūra nav nesankcionēti mainīta. Ierīču draiveri, kas nav iekļauti sistēmā, var traucēt šai drošības funkcijai darboties pareizi."
 
 msgid "Linux Kernel Swap temporarily saves information to disk as you work. If the information is not protected, it could be accessed by someone if they obtained the disk."
-msgstr ""
+msgstr "Linux maiņatmiņa darba laikā īslaicīgi saglabā informāciju diskā. Ja informācija nav aizsargāta, tai varētu piekļūt ikviens, kas iegūst disku."
 
 #. TRANSLATORS: longer description
 msgid "Suspend to RAM allows the device to quickly go to sleep in order to save power. While the device has been suspended, its memory could be physically removed and its information accessed."
-msgstr ""
+msgstr "Iesnaudināšana RAM atmiņā ļauj ierīcei ātri pāriet miega režīmā, lai taupītu enerģiju. Kamēr ierīce ir iesnaudināta, tās atmiņu var fiziski izņemt un piekļūt tajā esošajai informācijai."
 
 #. TRANSLATORS: longer description
 msgid "Suspend to Idle allows the device to quickly go to sleep in order to save power. While the device has been suspended, its memory could be physically removed and its information accessed."
-msgstr ""
+msgstr "Iesnaudināšana dīkstāvē ļauj ierīcei ātri pāriet miega režīmā, lai taupītu enerģiju. Kamēr ierīce ir iesnaudināta, tās atmiņu var fiziski izņemt un piekļūt tajā esošajai informācijai."
 
 #. TRANSLATORS: longer description
 msgid "The UEFI Platform Key is used to determine if device software comes from a trusted source."
-msgstr ""
+msgstr "UEFI platformas atslēga tiek izmantota, lai noteiktu, vai ierīces programmatūra nāk no uzticama avota."
 
 #. TRANSLATORS: longer description
 msgid "UEFI Secure Boot prevents malicious software from being loaded when the device starts."
-msgstr ""
+msgstr "UEFI Secure Boot neļauj ielādēt ļaunprātīgu programmatūru, kad ierīce startē."
 
 #. TRANSLATORS: longer description
 msgid "UEFI boot service variables should not be readable from runtime mode."
-msgstr ""
+msgstr "UEFI sāknēšanas pakalpojumu mainīgajiem nevajadzētu būt lasāmiem izpildlaika režīmā."
 
 #. TRANSLATORS: longer description
 msgid "The TPM (Trusted Platform Module) Platform Configuration is used to check whether the device start process has been modified."
-msgstr ""
+msgstr "TPM (Trusted Platform Module) platformas konfigurāciju izmanto, lai pārbaudītu, vai ierīces startēšanas process nav mainīts."
 
 #. TRANSLATORS: longer description
 msgid "The TPM (Trusted Platform Module) Reconstruction is used to check whether the device start process has been modified."
-msgstr ""
+msgstr "TPM (Trusted Platform Module) rekonstrukciju izmanto, lai pārbaudītu, vai ierīces startēšanas process nav mainīts."
 
 #. TRANSLATORS: longer description
 msgid "TPM (Trusted Platform Module) is a computer chip that detects when hardware components have been tampered with."
-msgstr ""
+msgstr "TPM (Trusted Platform Module) ir datora mikroshēma, kas konstatē, vai aparatūras komponenti ir nesankcionēti mainīti."
 
 #. TRANSLATORS: longer description
 msgid "Manufacturing Mode is used when the device is manufactured and security features are not yet enabled."
-msgstr ""
+msgstr "Ražošanas režīms tiek izmantots, kad ierīce tiek ražota un drošības funkcijas vēl nav iespējotas."
 
 #. TRANSLATORS: longer description
 msgid "Intel Management Engine Override disables checks for device software tampering."
-msgstr ""
+msgstr "Intel Management Engine pārrakstīšana atspējo ierīces programmatūras nesankcionētu izmaiņu pārbaudes."
 
 #. TRANSLATORS: longer description
 msgid "The Intel Management Engine Key Manifest must be valid so that the device firmware can be trusted by the CPU."
-msgstr ""
+msgstr "Intel Management Engine atslēgu manifestam jābūt derīgam, lai CPU varētu uzticēties ierīces aparātprogrammatūrai."
 
 #. TRANSLATORS: longer description
 msgid "The Intel Management Engine controls device components and needs to have a recent version to avoid security issues."
-msgstr ""
+msgstr "Intel Management Engine vada ierīces komponentus, un tam jābūt nesenai versijai, lai izvairītos no drošības problēmām."
 
 #. TRANSLATORS: longer description
 msgid "Device software updates are provided for this device."
-msgstr ""
+msgstr "Šai ierīcei tiek nodrošināti ierīces programmatūras atjauninājumi."
 
 #. TRANSLATORS: longer description
 msgid "Firmware Attestation checks device software using a reference copy, to make sure that it has not been changed."
-msgstr ""
+msgstr "Aparātprogrammatūras apliecināšana pārbauda ierīces programmatūru, izmantojot atsauces kopiju, lai pārliecinātos, ka tā nav mainīta."
 
 msgid "Firmware Updater Verification checks that software used for updating has not been tampered with."
-msgstr ""
+msgstr "Aparātprogrammatūras atjauninātāja pārbaude pārliecinās, ka atjaunināšanai izmantotā programmatūra nav nesankcionēti mainīta."
 
 #. TRANSLATORS: longer description
 msgid "Platform Debugging allows device security features to be disabled. This should only be used by hardware manufacturers."
-msgstr ""
+msgstr "Platformas atkļūdošana ļauj atspējot ierīces drošības funkcijas. To vajadzētu izmantot tikai aparatūras ražotājiem."
 
 #. TRANSLATORS: longer description
 msgid "Each system should have tests to ensure firmware security."
-msgstr ""
+msgstr "Katrai sistēmai jābūt pārbaudēm, kas nodrošina aparātprogrammatūras drošību."
 
 #. TRANSLATORS: longer description
 msgid "Rollback Protection prevents device software from being downgraded to an older version that has security problems."
-msgstr ""
+msgstr "Aizsardzība pret versijas atgriešanu neļauj pazemināt ierīces programmatūras versiju uz vecāku, kurā ir drošības problēmas."
 
 #. TRANSLATORS: longer description
 msgid "Platform Secure Boot prevents unsigned software from being loaded when the device starts."
-msgstr ""
+msgstr "Platform Secure Boot neļauj ielādēt neparakstītu programmatūru, kad ierīce startē."
 
 #. TRANSLATORS: longer description
 msgid "coreboot verified boot prevents unsigned firmware from being loaded when the device starts."
-msgstr ""
+msgstr "coreboot pārbaudītā sāknēšana neļauj ielādēt neparakstītu aparātprogrammatūru, kad ierīce startē."
 
 #. TRANSLATORS: longer description
 msgid "CPU Microcode must be updated to mitigate against various information-disclosure security issues."
-msgstr ""
+msgstr "CPU mikrokods ir jāatjaunina, lai mazinātu dažādas drošības problēmas, kas saistītas ar informācijas noplūdi."
 
 #. TRANSLATORS: longer description
 msgid "Enabling firmware updates for the BIOS allows fixing security issues."
-msgstr ""
+msgstr "BIOS aparātprogrammatūras atjauninājumu iespējošana ļauj novērst drošības problēmas."
 
 #. TRANSLATORS: longer description
 msgid "System management mode is used by the firmware to access resident BIOS code and data."
-msgstr ""
+msgstr "Sistēmas pārvaldības režīmu aparātprogrammatūra izmanto, lai piekļūtu BIOS rezidentajam kodam un datiem."
 
 #. TRANSLATORS: longer description
 msgid "The UEFI system can set up memory attributes at boot which prevent common exploits from running."
-msgstr ""
+msgstr "UEFI sistēma sāknēšanas laikā var iestatīt atmiņas atribūtus, kas neļauj darboties izplatītiem ekspluatācijas rīkiem."
 
 #. TRANSLATORS: longer description
 msgid "The UEFI bootloader compiled with Data Execution Prevention support."
-msgstr ""
+msgstr "UEFI sāknētājs ir kompilēts ar datu izpildes novēršanas (DEP) atbalstu."
 
 #. TRANSLATORS: longer description
 msgid "The UEFI db contains the list of valid certificates that can be used to authorize what EFI binaries are allowed to run."
-msgstr ""
+msgstr "UEFI db satur derīgo sertifikātu sarakstu, ko var izmantot, lai autorizētu, kādas EFI binārās datnes drīkst palaist."
 
 #. TRANSLATORS: longer description
 msgid "HP SureStart is a firmware security feature that protects the BIOS from tampering."
-msgstr ""
+msgstr "HP SureStart ir aparātprogrammatūras drošības funkcija, kas aizsargā BIOS no nesankcionētām izmaiņām."
 
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
-msgstr ""
+msgstr "AMD mikrokoda paraksta pārbaude nodrošina, ka CPU mikrokods ir autentisks un nav nesankcionēti mainīts."
 
 #~ msgid "Enable"
 #~ msgstr "Iespējot"
