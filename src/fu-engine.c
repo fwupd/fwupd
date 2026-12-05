@@ -1281,6 +1281,9 @@ fu_engine_modify_bios_settings(FuEngine *self,
 				    "no BIOS settings needed to be changed");
 		return FALSE;
 	}
+
+	/* the new values are only used when the system restarts */
+	fu_context_add_flag(self->ctx, FU_CONTEXT_FLAG_PENDING_REBOOT);
 	return TRUE;
 }
 
@@ -7792,25 +7795,13 @@ fu_engine_get_previous_bios_security_attr(FuEngine *self,
 	return NULL;
 }
 
-/**
- * fu_engine_fix_host_security_attr:
- * @self: a #FuEngine
- * @appstream_id: the Appstream ID
- * @error: (nullable): optional return location for an error
- *
- * Fix one specific security attribute.
- *
- * Returns: %TRUE for success
- **/
-gboolean
-fu_engine_fix_host_security_attr(FuEngine *self, const gchar *appstream_id, GError **error)
+static gboolean
+fu_engine_fix_host_security_attr_impl(FuEngine *self, const gchar *appstream_id, GError **error)
 {
 	FuPlugin *plugin;
 	FuBiosSetting *bios_attr;
 	g_autoptr(FuSecurityAttr) hsi_attr = NULL;
 	g_autoptr(GError) error_local = NULL;
-
-	g_return_val_if_fail(FU_IS_ENGINE(self), FALSE);
 
 	fu_engine_ensure_security_attrs(self);
 	hsi_attr =
@@ -7863,6 +7854,29 @@ fu_engine_fix_host_security_attr(FuEngine *self, const gchar *appstream_id, GErr
 	return fu_bios_setting_write_value(bios_attr,
 					   fu_security_attr_get_bios_setting_target_value(hsi_attr),
 					   error);
+}
+
+/**
+ * fu_engine_fix_host_security_attr:
+ * @self: a #FuEngine
+ * @appstream_id: the Appstream ID
+ * @error: (nullable): optional return location for an error
+ *
+ * Fix one specific security attribute.
+ *
+ * Returns: %TRUE for success
+ **/
+gboolean
+fu_engine_fix_host_security_attr(FuEngine *self, const gchar *appstream_id, GError **error)
+{
+	g_return_val_if_fail(FU_IS_ENGINE(self), FALSE);
+
+	if (!fu_engine_fix_host_security_attr_impl(self, appstream_id, error))
+		return FALSE;
+
+	/* the fix is only applied when the system restarts */
+	fu_context_add_flag(self->ctx, FU_CONTEXT_FLAG_PENDING_REBOOT);
+	return TRUE;
 }
 
 /**

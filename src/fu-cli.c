@@ -5177,8 +5177,11 @@ fu_cli_security_fix_attr(FuCli *self, FuSecurityAttr *attr, GError **error)
 						 error))
 		return FALSE;
 
-	/* do not offer to upload the report */
-	priv->completion_flags |= FWUPD_DEVICE_FLAG_NEEDS_REBOOT;
+	/* the daemon knows if the fix is only applied when the system restarts */
+	if (fwupd_client_get_pending_reboot(priv->client))
+		priv->completion_flags |= FWUPD_DEVICE_FLAG_NEEDS_REBOOT;
+
+	/* success */
 	return TRUE;
 }
 
@@ -6381,7 +6384,10 @@ fu_cli_set_bios_setting(FuCli *self, gchar **values, GError **error)
 			fu_console_print_literal(priv->console, msg);
 		}
 	}
-	priv->completion_flags |= FWUPD_DEVICE_FLAG_NEEDS_REBOOT;
+
+	/* the daemon knows if the new values are only used when the system restarts */
+	if (fwupd_client_get_pending_reboot(priv->client))
+		priv->completion_flags |= FWUPD_DEVICE_FLAG_NEEDS_REBOOT;
 
 	if (fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_NO_REBOOT_CHECK)) {
 		g_debug("skipping reboot check");

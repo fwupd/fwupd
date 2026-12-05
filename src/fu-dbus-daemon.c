@@ -38,6 +38,7 @@ struct _FuDbusDaemon {
 	FuPolkitAuthority *authority;
 	guint owner_id;
 	GPtrArray *system_inhibits;
+	gboolean pending_reboot;
 };
 
 G_DEFINE_TYPE(FuDbusDaemon, fu_dbus_daemon, FU_TYPE_DAEMON)
@@ -165,6 +166,21 @@ fu_dbus_daemon_emit_property_changed(FuDbusDaemon *self,
 	    NULL);
 	g_variant_builder_clear(&builder);
 	g_variant_builder_clear(&invalidated_builder);
+}
+
+static void
+fu_dbus_daemon_context_flags_notify_cb(FuContext *ctx, GParamSpec *pspec, FuDbusDaemon *self)
+{
+	gboolean pending_reboot = fu_context_has_flag(ctx, FU_CONTEXT_FLAG_PENDING_REBOOT);
+
+	/* clients cache the property, so tell them before any method returns */
+	if (self->pending_reboot == pending_reboot)
+		return;
+	self->pending_reboot = pending_reboot;
+	g_debug("emitting PropertyChanged('PendingReboot'=%s)", pending_reboot ? "true" : "false");
+	fu_dbus_daemon_emit_property_changed(self,
+					     "PendingReboot",
+					     g_variant_new_boolean(pending_reboot));
 }
 
 static void
@@ -3117,6 +3133,10 @@ fu_dbus_daemon_setup(FuDaemon *daemon,
 	g_signal_connect(FU_ENGINE(engine),
 			 "changed",
 			 G_CALLBACK(fu_dbus_daemon_engine_changed_cb),
+			 self);
+	g_signal_connect(fu_engine_get_context(engine),
+			 "notify::flags",
+			 G_CALLBACK(fu_dbus_daemon_context_flags_notify_cb),
 			 self);
 	g_signal_connect(FU_ENGINE(engine),
 			 "device-added",
