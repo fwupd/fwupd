@@ -1,0 +1,5 @@
+# Realtek scaler controller
+[USB\VID_0BDA&PID_2722]
+Plugin = realtek_scaler_hid
+Summary = Realtek USB scaler controller
+InstallDuration = 10
