@@ -110,6 +110,140 @@ fu_efi_variable_authentication2_func(void)
 			==,
 			fu_x509_certificate_get_subject(FU_X509_CERTIFICATE(signer)));
 }
+
+static void
+fu_efi_test_der_append_tlv(GByteArray *buf, guint8 tag, const guint8 *data, gsize datasz)
+{
+	fu_byte_array_append_uint8(buf, tag);
+	if (datasz < 0x80) {
+		fu_byte_array_append_uint8(buf, (guint8)datasz);
+	} else if (datasz <= G_MAXUINT8) {
+		fu_byte_array_append_uint8(buf, 0x81);
+		fu_byte_array_append_uint8(buf, (guint8)datasz);
+	} else if (datasz <= G_MAXUINT16) {
+		fu_byte_array_append_uint8(buf, 0x82);
+		fu_byte_array_append_uint16(buf, (guint16)datasz, G_BIG_ENDIAN);
+	} else {
+		/* three byte length */
+		fu_byte_array_append_uint8(buf, 0x83);
+		fu_byte_array_append_uint8(buf, (guint8)(datasz >> 16));
+		fu_byte_array_append_uint16(buf, (guint16)datasz, G_BIG_ENDIAN);
+	}
+	g_byte_array_append(buf, data, datasz);
+}
+
+static void
+fu_efi_test_der_append_rdn(GByteArray *buf,
+			   const guint8 *oid,
+			   gsize oidsz,
+			   guint8 val_tag,
+			   const gchar *val)
+{
+	g_autoptr(GByteArray) atv = g_byte_array_new();
+	g_autoptr(GByteArray) rdn = g_byte_array_new();
+
+	fu_efi_test_der_append_tlv(atv, 0x06, oid, oidsz);
+	fu_efi_test_der_append_tlv(atv, val_tag, (const guint8 *)val, strlen(val));
+	fu_efi_test_der_append_tlv(rdn, 0x30, atv->data, atv->len);
+	fu_efi_test_der_append_tlv(buf, 0x31, rdn->data, rdn->len);
+}
+
+/*
+ * Build a minimal DER X.509 v3 certificate in memory using composite MLDSA87-ECDSA-P384-SHA512
+ * (OID 1.3.6.1.5.5.7.6.49). GnuTLS supports standalone ML-DSA in recent releases but has no
+ * support for composite ML-DSA yet, so we construct the ~7.5KB DER structure directly rather
+ * than checking a binary PEM blob into git.
+ */
+static GBytes *
+fu_efi_test_composite_cert_new(void)
+{
+	/* 1.3.6.1.5.5.7.6.49 (id-MLDSA87-ECDSA-P384-SHA512) */
+	const guint8 oid_composite[] = {0x2b, 0x06, 0x01, 0x05, 0x05, 0x07, 0x06, 0x31};
+	const guint8 oid_country[] = {0x55, 0x04, 0x06};
+	const guint8 oid_org[] = {0x55, 0x04, 0x0a};
+	const guint8 oid_cn[] = {0x55, 0x04, 0x03};
+	const guint8 ver_v3[] = {0xa0, 0x03, 0x02, 0x01, 0x02};
+	const guint8 serial[] = {0x02, 0x01, 0x01};
+	const gchar *not_before = "261204000000Z";
+	const gchar *not_after = "371231235959Z";
+	g_autoptr(GByteArray) alg_id = g_byte_array_new();
+	g_autoptr(GByteArray) alg_body = g_byte_array_new();
+	g_autoptr(GByteArray) cert = g_byte_array_new();
+	g_autoptr(GByteArray) cert_body = g_byte_array_new();
+	g_autoptr(GByteArray) name = g_byte_array_new();
+	g_autoptr(GByteArray) name_body = g_byte_array_new();
+	g_autoptr(GByteArray) pubkey = g_byte_array_new();
+	g_autoptr(GByteArray) sigval = g_byte_array_new();
+	g_autoptr(GByteArray) spki = g_byte_array_new();
+	g_autoptr(GByteArray) tbs = g_byte_array_new();
+	g_autoptr(GByteArray) validity = g_byte_array_new();
+
+	/* AlgorithmIdentifier */
+	fu_efi_test_der_append_tlv(alg_body, 0x06, oid_composite, sizeof(oid_composite));
+	fu_efi_test_der_append_tlv(alg_id, 0x30, alg_body->data, alg_body->len);
+
+	/* subject and issuer name: C=US, O=fwupd, CN=Composite PQC Test CA */
+	fu_efi_test_der_append_rdn(name_body, oid_country, sizeof(oid_country), 0x13, "US");
+	fu_efi_test_der_append_rdn(name_body, oid_org, sizeof(oid_org), 0x0c, "fwupd");
+	fu_efi_test_der_append_rdn(name_body,
+				   oid_cn,
+				   sizeof(oid_cn),
+				   0x0c,
+				   "Composite PQC Test CA");
+	fu_efi_test_der_append_tlv(name, 0x30, name_body->data, name_body->len);
+
+	/* validity */
+	fu_efi_test_der_append_tlv(validity, 0x17, (const guint8 *)not_before, strlen(not_before));
+	fu_efi_test_der_append_tlv(validity, 0x17, (const guint8 *)not_after, strlen(not_after));
+
+	/* SubjectPublicKeyInfo: ~2.7KB (ML-DSA-87 2592B + ECDSA P-384 97B), 0 unused bits */
+	fu_byte_array_set_size(pubkey, 1 + 2689, 0x42);
+	pubkey->data[0] = 0x00;
+	fu_byte_array_append_array(spki, alg_id);
+	fu_efi_test_der_append_tlv(spki, 0x03, pubkey->data, pubkey->len);
+
+	/* TBSCertificate */
+	g_byte_array_append(tbs, ver_v3, sizeof(ver_v3));
+	g_byte_array_append(tbs, serial, sizeof(serial));
+	fu_byte_array_append_array(tbs, alg_id);
+	fu_byte_array_append_array(tbs, name);
+	fu_efi_test_der_append_tlv(tbs, 0x30, validity->data, validity->len);
+	fu_byte_array_append_array(tbs, name);
+	fu_efi_test_der_append_tlv(tbs, 0x30, spki->data, spki->len);
+
+	/* signatureValue: ~4.7KB (ML-DSA-87 4627B + ECDSA P-384 ~96B), 0 unused bits */
+	fu_byte_array_set_size(sigval, 1 + 4723, 0x24);
+	sigval->data[0] = 0x00;
+
+	/* certificate */
+	fu_efi_test_der_append_tlv(cert_body, 0x30, tbs->data, tbs->len);
+	fu_byte_array_append_array(cert_body, alg_id);
+	fu_efi_test_der_append_tlv(cert_body, 0x03, sigval->data, sigval->len);
+	fu_efi_test_der_append_tlv(cert, 0x30, cert_body->data, cert_body->len);
+	return g_bytes_new(cert->data, cert->len);
+}
+
+static void
+fu_efi_x509_certificate_composite_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuX509Certificate) cert = fu_x509_certificate_new();
+	g_autoptr(GBytes) blob = fu_efi_test_composite_cert_new();
+	g_autoptr(GError) error = NULL;
+
+	/* MLDSA87-ECDSA-P384-SHA512, OID 1.3.6.1.5.5.7.6.49, unknown to GnuTLS */
+	ret = fu_firmware_parse_bytes(FU_FIRMWARE(cert),
+				      blob,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_NONE,
+				      &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpstr(fu_x509_certificate_get_subject(cert),
+			==,
+			"C=US,O=fwupd,CN=Composite PQC Test CA");
+	g_assert_nonnull(fu_firmware_get_id(FU_FIRMWARE(cert)));
+}
 #endif
 
 static void
@@ -505,6 +639,8 @@ main(int argc, char **argv)
 #ifdef HAVE_GNUTLS
 	g_test_add_func("/fwupd/efi/variable-authentication2",
 			fu_efi_variable_authentication2_func);
+	g_test_add_func("/fwupd/efi/x509-certificate/composite",
+			fu_efi_x509_certificate_composite_func);
 #endif
 	g_test_add_func("/fwupd/efi/lz77/decompressor", fu_efi_lz77_decompressor_func);
 	g_test_add_func("/fwupd/efi/timestamp/roundtrip", fu_efi_timestamp_roundtrip_func);
