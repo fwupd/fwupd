@@ -500,7 +500,20 @@ fu_binder_cli_sync_impl_modify_bios_setting(FwupdClient *client,
 					    GError **error)
 {
 	FuBinderCli *self = FU_BINDER_CLI(user_data);
-	return fu_binder_cli_bridge_modify_bios_settings(self->fwupd_binder, settings, error);
+	g_autoptr(GError) error_local = NULL;
+
+	if (!fu_binder_cli_bridge_modify_bios_settings(self->fwupd_binder, settings, error))
+		return FALSE;
+
+	/* the daemon emits onPropertiesChanged from its event worker, which may not have run yet,
+	 * so refresh PendingReboot now so that the caller can check if a reboot is required */
+	if (fwupd_client_get_pending_reboot(client))
+		return TRUE;
+	if (!fu_binder_cli_bridge_refresh_properties(self->fwupd_binder, client, &error_local))
+		g_warning("failed to refresh properties: %s", error_local->message);
+
+	/* success */
+	return TRUE;
 }
 
 static GPtrArray *

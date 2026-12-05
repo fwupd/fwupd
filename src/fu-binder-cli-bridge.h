@@ -98,6 +98,8 @@ GPtrArray *
 fu_binder_cli_bridge_get_bios_settings(AIBinder *binder, GError **error);
 gboolean
 fu_binder_cli_bridge_modify_bios_settings(AIBinder *binder, GHashTable *settings, GError **error);
+gboolean
+fu_binder_cli_bridge_refresh_properties(AIBinder *binder, FwupdClient *client, GError **error);
 GPtrArray *
 fu_binder_cli_bridge_get_host_security_attrs(AIBinder *binder, GError **error);
 GPtrArray *
