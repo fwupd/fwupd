@@ -184,6 +184,14 @@ fu_engine_install_releases(FuEngine *self,
 gboolean
 fu_engine_activate(FuEngine *self, const gchar *device_id, FuProgress *progress, GError **error)
     G_GNUC_NON_NULL(1, 2, 3);
+FwupdDeviceFlags
+fu_engine_get_pending_reboot_flags(FuEngine *self) G_GNUC_NON_NULL(1);
+gboolean
+fu_engine_reboot(FuEngine *self,
+		 guint caller_uid,
+		 guint caller_pid,
+		 FuProgress *progress,
+		 GError **error) G_GNUC_NON_NULL(1, 4);
 GPtrArray *
 fu_engine_get_approved_firmware(FuEngine *self) G_GNUC_NON_NULL(1);
 GPtrArray *
