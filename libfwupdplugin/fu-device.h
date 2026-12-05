@@ -105,6 +105,9 @@ struct _FuDeviceClass {
 				   GError **error) G_GNUC_WARN_UNUSED_RESULT;
 	void (*incorporate_from_proxy)(FuDevice *self, FuDevice *donor);
 	void (*set_version_raw)(FuDevice *self, guint64 *version_raw);
+	gboolean (*reboot)(FuDevice *self,
+			   FuProgress *progress,
+			   GError **error) G_GNUC_WARN_UNUSED_RESULT;
 #endif
 };
 
@@ -639,6 +642,16 @@ fu_device_new(FuContext *ctx);
  */
 #define FU_DEVICE_PRIVATE_FLAG_HAS_DS20 "has-ds20"
 
+/**
+ * FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT:
+ *
+ * The device can restart or power cycle the system itself, for instance using a BMC.
+ *
+ * This is set automatically when the device implements the `FuDevice->reboot()` vfunc, and can
+ * be removed in `FuDevice->probe()` if the specific hardware does not support it.
+ */
+#define FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT "can-reboot"
+
 /* standard icons */
 
 /**
@@ -1131,6 +1144,9 @@ fu_device_rescan(FuDevice *self, GError **error) G_GNUC_WARN_UNUSED_RESULT G_GNU
 gboolean
 fu_device_activate(FuDevice *self, FuProgress *progress, GError **error) G_GNUC_WARN_UNUSED_RESULT
     G_GNUC_NON_NULL(1);
+gboolean
+fu_device_reboot(FuDevice *self, FuProgress *progress, GError **error) G_GNUC_WARN_UNUSED_RESULT
+    G_GNUC_NON_NULL(1, 2);
 void
 fu_device_probe_invalidate(FuDevice *self) G_GNUC_NON_NULL(1);
 void
