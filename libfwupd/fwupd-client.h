@@ -63,6 +63,15 @@ fwupd_client_quit_finish(FwupdClient *self,
 			 GAsyncResult *res,
 			 GError **error) G_GNUC_WARN_UNUSED_RESULT G_GNUC_NON_NULL(1, 2);
 void
+fwupd_client_reboot_async(FwupdClient *self,
+			  GCancellable *cancellable,
+			  GAsyncReadyCallback callback,
+			  gpointer callback_data) G_GNUC_NON_NULL(1);
+gboolean
+fwupd_client_reboot_finish(FwupdClient *self,
+			   GAsyncResult *res,
+			   GError **error) G_GNUC_WARN_UNUSED_RESULT G_GNUC_NON_NULL(1, 2);
+void
 fwupd_client_get_devices_async(FwupdClient *self,
 			       GCancellable *cancellable,
 			       GAsyncReadyCallback callback,

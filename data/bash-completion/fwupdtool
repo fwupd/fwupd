@@ -71,6 +71,7 @@ _fwupdtool_cmd_list=(
 	'bind-driver'
 	'export-hwids'
 	'import-hwids'
+	'reboot'
 	'reboot-cleanup'
 	'vercmp'
 )
@@ -299,7 +300,7 @@ _fwupdtool()
 			_filedir
 		fi
 		;;
-	attach|detach|activate|verify-update|reinstall|get-updates)
+	attach|detach|activate|verify-update|reinstall|get-updates|reboot)
 		#device ID
 		if [[ "$args" = "2" ]]; then
 			_show_device_ids

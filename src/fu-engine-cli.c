@@ -36,6 +36,7 @@
 #include "fu-engine.h"
 #include "fu-history.h"
 #include "fu-jcat-context.h"
+#include "fu-logind.h"
 #include "fu-plugin-private.h"
 #include "fu-security-attrs-private.h"
 #include "fu-smbios-private.h"
@@ -804,6 +805,67 @@ fu_engine_cli_detach(FuCli *cli, gchar **values, GError **error)
 		return FALSE;
 	fu_progress_step_done(self->progress);
 	return TRUE;
+}
+
+static guint
+fu_engine_cli_get_uid(void)
+{
+#ifdef HAVE_GETUID
+	return getuid();
+#else
+	return 0;
+#endif
+}
+
+static gboolean
+fu_engine_cli_reboot(FuCli *cli, gchar **values, GError **error)
+{
+	FuEngineCli *self = FU_ENGINE_CLI(cli);
+	FuDevice *proxy;
+	g_autoptr(FwupdDevice) device = NULL;
+	g_autoptr(FuDeviceLocker) locker = NULL;
+
+	/* restart or shut down to complete the pending updates, as the daemon would */
+	if (g_strv_length(values) == 0) {
+		return fwupd_client_reboot(fu_cli_get_client(cli),
+					   fu_cli_get_cancellable(cli),
+					   error);
+	}
+
+	/* load engine */
+	if (!fu_engine_cli_start_engine(self,
+					FU_ENGINE_LOAD_FLAG_COLDPLUG |
+					    FU_ENGINE_LOAD_FLAG_DEVICE_HOTPLUG |
+					    FU_ENGINE_LOAD_FLAG_HWINFO,
+					self->progress,
+					error))
+		return FALSE;
+
+	/* use the device even if no update is pending, which is useful for testing */
+	device = fu_engine_cli_get_device(self, values[0], error);
+	if (device == NULL)
+		return FALSE;
+	if (!fu_device_has_private_flag(FU_DEVICE(device), FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT)) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "%s cannot restart the system",
+			    fwupd_device_get_name(device));
+		return FALSE;
+	}
+
+	/* the same checks as the daemon */
+	if (!fu_logind_check_sessions(fu_engine_cli_get_uid(), getpid(), error))
+		return FALSE;
+	if (!fu_logind_check_inhibitors(error))
+		return FALSE;
+
+	/* run vfunc */
+	proxy = fu_device_get_proxy_with_fallback(FU_DEVICE(device));
+	locker = fu_device_locker_new(proxy, error);
+	if (locker == NULL)
+		return FALSE;
+	return fu_device_reboot(FU_DEVICE(device), self->progress, error);
 }
 
 static gboolean
@@ -3701,6 +3763,20 @@ fu_engine_cli_sync_impl_activate(FwupdClient *client,
 }
 
 static gboolean
+fu_engine_cli_sync_impl_reboot(FwupdClient *client,
+			       gpointer user_data,
+			       GCancellable *cancellable,
+			       GError **error)
+{
+	FuEngineCli *self = FU_ENGINE_CLI(user_data);
+	return fu_engine_reboot(self->engine,
+				fu_engine_cli_get_uid(),
+				getpid(),
+				self->progress,
+				error);
+}
+
+static gboolean
 fu_engine_cli_sync_impl_clean_remote(FwupdClient *client,
 				     const gchar *remote_id,
 				     gpointer user_data,
@@ -4276,6 +4352,7 @@ fu_engine_cli_init(FuEngineCli *self)
 {
 	static FwupdClientSyncImpl impl = {
 	    .activate = fu_engine_cli_sync_impl_activate,
+	    .reboot = fu_engine_cli_sync_impl_reboot,
 	    .clean_remote = fu_engine_cli_sync_impl_clean_remote,
 	    .clear_results = fu_engine_cli_sync_impl_clear_results,
 	    .connect = fu_engine_cli_sync_impl_connect,
@@ -4668,6 +4745,13 @@ main(int argc, char *argv[])
 			     /* TRANSLATORS: command description */
 			     _("List EFI boot files"),
 			     fu_engine_cli_efivar_files);
+	fu_cli_cmd_array_add(FU_CLI(self),
+			     "reboot",
+			     /* TRANSLATORS: command argument: uppercase, spaces->dashes */
+			     _("[DEVICE-ID|GUID]"),
+			     /* TRANSLATORS: command description */
+			     _("Restart or shut down the system to complete the pending updates"),
+			     fu_engine_cli_reboot);
 	fu_cli_cmd_array_add(FU_CLI(self),
 			     "reboot-cleanup",
 			     /* TRANSLATORS: command argument: uppercase, spaces->dashes */

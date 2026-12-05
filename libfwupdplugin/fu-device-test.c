@@ -455,6 +455,22 @@ fu_device_func(void)
 }
 
 static void
+fu_device_reboot_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = fu_context_new();
+	g_autoptr(FuDevice) device = g_object_new(FU_TYPE_SELF_TEST_DEVICE, "context", ctx, NULL);
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+
+	/* set automatically as the vfunc is implemented */
+	g_assert_true(fu_device_has_private_flag(device, FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT));
+	ret = fu_device_reboot(device, progress, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+}
+
+static void
 fu_device_vfuncs_func(void)
 {
 	gboolean ret;
@@ -489,6 +505,12 @@ fu_device_vfuncs_func(void)
 	blob = fu_device_dump_firmware(device, progress, &error);
 	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
 	g_assert_null(blob);
+	g_clear_error(&error);
+
+	g_assert_false(fu_device_has_private_flag(device, FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT));
+	ret = fu_device_reboot(device, progress, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+	g_assert_false(ret);
 	g_clear_error(&error);
 
 	ret = fu_device_unbind_driver(device, &error);
@@ -1398,6 +1420,7 @@ main(int argc, char **argv)
 	g_test_add_func("/fwupd/device/id-for-display", fu_device_id_display_func);
 	g_test_add_func("/fwupd/device/possible-plugin", fu_device_possible_plugin_func);
 	g_test_add_func("/fwupd/device/vfuncs", fu_device_vfuncs_func);
+	g_test_add_func("/fwupd/device/reboot", fu_device_reboot_func);
 	g_test_add_func("/fwupd/device/instance-ids", fu_device_instance_ids_func);
 	g_test_add_func("/fwupd/device/instance-id-namespace",
 			fu_device_instance_id_namespace_func);
