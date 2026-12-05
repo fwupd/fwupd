@@ -14,6 +14,6 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE(FuDummyEfivars, fu_dummy_efivars, FU, DUMMY_EFIVARS, FuEfivars)
 
 FuEfivars *
-fu_dummy_efivars_new(void);
+fu_dummy_efivars_new(FuContext *ctx);
 
 G_END_DECLS

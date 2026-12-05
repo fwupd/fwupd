@@ -23,7 +23,7 @@ fu_efivars_func(void)
 	guint64 total;
 	guint8 buf[] = {};
 	g_autofree guint8 *data = NULL;
-	g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new();
+	g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new(NULL);
 	g_autoptr(GError) error = NULL;
 	g_autoptr(GPtrArray) names = NULL;
 
@@ -162,7 +162,7 @@ fu_efivars_secure_boot_func(void)
 	for (guint i = 0; i < G_N_ELEMENTS(tests); i++) {
 		gboolean ret;
 		FuEfiSecureBootState state = FU_EFI_SECURE_BOOT_STATE_DISABLED;
-		g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new();
+		g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new(NULL);
 		g_autoptr(GError) error = NULL;
 
 		ret = fu_efivars_set_data(efivars,
@@ -315,7 +315,7 @@ fu_efivars_test_siglist_new(guint n_sigs)
 static void
 fu_efivars_secure_boot_siglist_missing_func(void)
 {
-	g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new();
+	g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new(NULL);
 
 	for (guint kind = FU_EFI_SECURE_BOOT_SIGLIST_KIND_PK;
 	     kind <= FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX;
@@ -352,7 +352,7 @@ fu_efivars_secure_boot_siglist_func(void)
 	    {FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB, FU_EFIVARS_GUID_SECURITY_DATABASE, "db", 4},
 	    {FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX, FU_EFIVARS_GUID_SECURITY_DATABASE, "dbx", 5},
 	};
-	g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new();
+	g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new(NULL);
 
 	/* write each kind */
 	for (guint i = 0; i < G_N_ELEMENTS(tests); i++) {
@@ -396,10 +396,38 @@ fu_efivars_secure_boot_siglist_func(void)
 }
 
 static void
+fu_efivars_secure_boot_siglist_no_space_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_DUMMY_EFIVARS);
+	g_autoptr(FuFirmware) siglist = fu_efivars_test_siglist_new(256);
+	g_autoptr(GError) error = NULL;
+
+	/* the siglist payload (256 SHA-256 signatures, ~12KB) is bigger than the free space
+	 * reported by FuDummyEfivars (10KB), so the write is refused before reaching the backend */
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+						 siglist,
+						 &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_BROKEN_SYSTEM);
+	g_assert_false(ret);
+	g_clear_error(&error);
+
+	/* succeeds when ignoring efivars free space */
+	fu_context_add_flag(ctx, FU_CONTEXT_FLAG_IGNORE_EFIVARS_FREE_SPACE);
+	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
+						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+						 siglist,
+						 &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+}
+
+static void
 fu_efivars_secure_boot_siglist_cache_func(void)
 {
 	gboolean ret;
-	g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new();
+	g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new(NULL);
 	g_autoptr(FuFirmware) firmware1 = NULL;
 	g_autoptr(FuFirmware) firmware2 = NULL;
 	g_autoptr(FuFirmware) firmware3 = NULL;
@@ -478,7 +506,7 @@ fu_efivars_secure_boot_siglist_invalid_func(void)
 {
 	gboolean ret;
 	const guint8 buf[] = {0xFF};
-	g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new();
+	g_autoptr(FuEfivars) efivars = fu_dummy_efivars_new(NULL);
 	g_autoptr(FuFirmware) firmware = NULL;
 	g_autoptr(FuFirmware) firmware2 = NULL;
 	g_autoptr(FuFirmware) siglist = fu_efivars_test_siglist_new(1);
@@ -529,6 +557,8 @@ main(int argc, char **argv)
 	g_test_add_func("/fwupd/efivars/secure-boot-siglist", fu_efivars_secure_boot_siglist_func);
 	g_test_add_func("/fwupd/efivars/secure-boot-siglist/missing",
 			fu_efivars_secure_boot_siglist_missing_func);
+	g_test_add_func("/fwupd/efivars/secure-boot-siglist/no-space",
+			fu_efivars_secure_boot_siglist_no_space_func);
 	g_test_add_func("/fwupd/efivars/secure-boot-siglist/cache",
 			fu_efivars_secure_boot_siglist_cache_func);
 	g_test_add_func("/fwupd/efivars/secure-boot-siglist/invalid",

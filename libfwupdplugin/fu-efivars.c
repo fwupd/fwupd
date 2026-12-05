@@ -10,41 +10,27 @@
 #include "fwupd-error.h"
 
 #include "fu-byte-array.h"
+#include "fu-context.h"
 #include "fu-dummy-efivars.h"
 #include "fu-efi-device-path-list.h"
 #include "fu-efi-file-path-device-path.h"
 #include "fu-efi-hard-drive-device-path.h"
 #include "fu-efi-signature-list.h"
+#include "fu-efi-variable-authentication2.h"
 #include "fu-efivars-private.h"
 #include "fu-mem.h"
 #include "fu-pefile-firmware.h"
 
 typedef struct {
-	FuPathStore *pstore;
+	FuContext *ctx;		    /* weak, as the context owns us */
 	GHashTable *auth_variables; /* FuEfiSecureBootSiglistKind:FuEfiSignatureList */
 } FuEfivarsPrivate;
 
-enum { PROP_0, PROP_PATH_STORE, PROP_LAST };
+enum { PROP_0, PROP_CONTEXT, PROP_LAST };
 
 G_DEFINE_TYPE_WITH_PRIVATE(FuEfivars, fu_efivars, G_TYPE_OBJECT);
 
 #define GET_PRIVATE(o) (fu_efivars_get_instance_private(o))
-
-/**
- * fu_efivars_get_path_store:
- * @self: a #FuEfivars
- *
- * Gets the well-known path store.
- *
- * Returns: (transfer none): a #FuPathStore, or %NULL if not set
- **/
-FuPathStore *
-fu_efivars_get_path_store(FuEfivars *self)
-{
-	FuEfivarsPrivate *priv = GET_PRIVATE(self);
-	g_return_val_if_fail(FU_IS_EFIVARS(self), NULL);
-	return priv->pstore;
-}
 
 /**
  * fu_efivars_supported:
@@ -457,6 +443,7 @@ fu_efivars_set_secure_boot_siglist(FuEfivars *self,
 	FuEfivarsPrivate *priv = GET_PRIVATE(self);
 	const gchar *guid = fu_efivars_secure_boot_siglist_kind_to_guid(kind);
 	const gchar *name = fu_efivars_secure_boot_siglist_kind_to_name(kind);
+	gsize payload_sz;
 	g_autoptr(GBytes) fw = NULL;
 	g_autoptr(GError) error_local = NULL;
 
@@ -493,6 +480,30 @@ fu_efivars_set_secure_boot_siglist(FuEfivars *self,
 			    name,
 			    guid);
 		return FALSE;
+	}
+
+	/* check the NVRAM has enough space for the actual payload, e.g. large PQC siglists; the
+	 * firmware does not store the EFI_VARIABLE_AUTHENTICATION_2 descriptor, so exclude that */
+	g_clear_error(&error_local);
+	payload_sz = g_bytes_get_size(fw);
+	if (FU_IS_EFI_VARIABLE_AUTHENTICATION2(firmware)) {
+		guint32 wincert_sz = 0;
+		if (fu_memread_uint32_safe(g_bytes_get_data(fw, NULL),
+					   g_bytes_get_size(fw),
+					   FU_STRUCT_EFI_TIME_SIZE,
+					   &wincert_sz,
+					   G_LITTLE_ENDIAN,
+					   NULL) &&
+		    wincert_sz <= g_bytes_get_size(fw) - FU_STRUCT_EFI_TIME_SIZE)
+			payload_sz -= FU_STRUCT_EFI_TIME_SIZE + wincert_sz;
+	}
+	if (!fu_efivars_check_free_space(self, payload_sz, &error_local)) {
+		/* backends without a capacity query keep their previous behavior */
+		if (!g_error_matches(error_local, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED)) {
+			g_propagate_error(error, g_steal_pointer(&error_local));
+			return FALSE;
+		}
+		g_clear_error(&error_local);
 	}
 
 	/* this is no longer valid */
@@ -566,6 +577,38 @@ fu_efivars_space_free(FuEfivars *self, GError **error)
 		return G_MAXUINT64;
 	}
 	return efivars_class->space_free(self, error);
+}
+
+/* private */
+gboolean
+fu_efivars_check_free_space(FuEfivars *self, gsize count, GError **error)
+{
+	FuEfivarsPrivate *priv = GET_PRIVATE(self);
+	guint64 total;
+
+	g_return_val_if_fail(FU_IS_EFIVARS(self), FALSE);
+	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	/* escape hatch */
+	if (priv->ctx != NULL &&
+	    fu_context_has_flag(priv->ctx, FU_CONTEXT_FLAG_IGNORE_EFIVARS_FREE_SPACE))
+		return TRUE;
+
+	total = fu_efivars_space_free(self, error);
+	if (total == G_MAXUINT64)
+		return FALSE;
+	if (total < count) {
+		g_autofree gchar *countstr = g_format_size(count);
+		g_autofree gchar *totalstr = g_format_size(total);
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_BROKEN_SYSTEM,
+			    "Not enough efivarfs space, requested %s and got %s",
+			    countstr,
+			    totalstr);
+		return FALSE;
+	}
+	return TRUE;
 }
 
 /**
@@ -1200,8 +1243,8 @@ fu_efivars_get_property(GObject *object, guint prop_id, GValue *value, GParamSpe
 	FuEfivars *self = FU_EFIVARS(object);
 	FuEfivarsPrivate *priv = GET_PRIVATE(self);
 	switch (prop_id) {
-	case PROP_PATH_STORE:
-		g_value_set_object(value, priv->pstore);
+	case PROP_CONTEXT:
+		g_value_set_object(value, priv->ctx);
 		break;
 	default:
 		G_OBJECT_WARN_INVALID_PROPERTY_ID(object, prop_id, pspec);
@@ -1215,8 +1258,10 @@ fu_efivars_set_property(GObject *object, guint prop_id, const GValue *value, GPa
 	FuEfivars *self = FU_EFIVARS(object);
 	FuEfivarsPrivate *priv = GET_PRIVATE(self);
 	switch (prop_id) {
-	case PROP_PATH_STORE:
-		g_set_object(&priv->pstore, g_value_get_object(value));
+	case PROP_CONTEXT:
+		priv->ctx = g_value_get_object(value);
+		if (priv->ctx != NULL)
+			g_object_add_weak_pointer(G_OBJECT(priv->ctx), (gpointer *)&priv->ctx);
 		break;
 	default:
 		G_OBJECT_WARN_INVALID_PROPERTY_ID(object, prop_id, pspec);
@@ -1240,8 +1285,8 @@ fu_efivars_finalize(GObject *object)
 	FuEfivars *self = FU_EFIVARS(object);
 	FuEfivarsPrivate *priv = GET_PRIVATE(self);
 
-	if (priv->pstore != NULL)
-		g_object_unref(priv->pstore);
+	if (priv->ctx != NULL)
+		g_object_remove_weak_pointer(G_OBJECT(priv->ctx), (gpointer *)&priv->ctx);
 	g_hash_table_unref(priv->auth_variables);
 
 	G_OBJECT_CLASS(fu_efivars_parent_class)->finalize(object);
@@ -1257,10 +1302,11 @@ fu_efivars_class_init(FuEfivarsClass *klass)
 	object_class->set_property = fu_efivars_set_property;
 	object_class->finalize = fu_efivars_finalize;
 
-	pspec = g_param_spec_object("path-store",
-				    NULL,
-				    NULL,
-				    FU_TYPE_PATH_STORE,
-				    G_PARAM_READWRITE | G_PARAM_CONSTRUCT | G_PARAM_STATIC_NAME);
-	g_object_class_install_property(object_class, PROP_PATH_STORE, pspec);
+	pspec =
+	    g_param_spec_object("context",
+				NULL,
+				NULL,
+				FU_TYPE_CONTEXT,
+				G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_NAME);
+	g_object_class_install_property(object_class, PROP_CONTEXT, pspec);
 }
