@@ -82,7 +82,14 @@ Since 1.7.6
 
 ### `Flags=proxy-required`
 
-A HID proxy must be found to use the USB hub device.
+A HID proxy must be found to use the USB hub device. When set, vendor control transfers fail
+closed instead of falling back to the USB control pipe if no connected proxy is bound.
+
+Since 2027.0
+
+### `Flags=build-parent-id`
+
+Include the parent USB hub `VID` and `PID` (`PVID` and `PPID`) in an extended instance ID.
 
 Since 2027.0
 

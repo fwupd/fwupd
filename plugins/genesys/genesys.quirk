@@ -6,6 +6,25 @@ Plugin = genesys
 [USB\VID_05E3&PID_0630]
 Plugin = genesys
 
+# Lenovo P34WD-40 USB2.0 Hubs (L1 1121 > L2 1122 > L3 1123)
+[USB\VID_17EF&PID_1121]
+Plugin = genesys
+Flags = verify-project,proxy-required,dual-image,auto-parent-children
+GenesysUsbhubHidProxyId = USB\VID_17EF&PID_F00F
+RemoveDelay = 40000
+
+[USB\VID_17EF&PID_1122]
+Plugin = genesys
+Flags = verify-project,proxy-required,dual-image,auto-parent-children,build-parent-id,enforce-requires
+GenesysUsbhubHidProxyId = USB\VID_17EF&PID_4C41
+RemoveDelay = 40000
+
+[USB\VID_17EF&PID_1123]
+Plugin = genesys
+Flags = verify-project,proxy-required,dual-image,auto-parent-children,build-parent-id,enforce-requires
+GenesysUsbhubHidProxyId = USB\VID_17EF&PID_4C42
+RemoveDelay = 40000
+
 # Brand Products
 
 # Google Servo Dock
