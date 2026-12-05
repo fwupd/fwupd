@@ -12,6 +12,9 @@
 #include "fu-path-store.h"
 #include "fu-volume.h"
 
+/* fu-context.h includes this header */
+typedef struct _FuContext FuContext;
+
 G_BEGIN_DECLS
 
 #define FU_TYPE_EFIVARS (fu_efivars_get_type())
@@ -63,7 +66,7 @@ struct _FuEfivarsClass {
 #define FU_EFIVARS_GUID_SHIM		   "605dab50-e046-4300-abb6-3dd810dd8b23"
 
 FuEfivars *
-fu_efivars_new(FuPathStore *pstore);
+fu_efivars_new(FuContext *ctx);
 gboolean
 fu_efivars_supported(FuEfivars *self, GError **error) G_GNUC_NON_NULL(1);
 guint64

@@ -24,6 +24,7 @@
 
 #include "fwupd-error.h"
 
+#include "fu-context.h"
 #include "fu-efivars-private.h"
 #include "fu-input-stream.h"
 #include "fu-linux-efivars.h"
@@ -39,13 +40,19 @@ G_DEFINE_TYPE(FuLinuxEfivars, fu_linux_efivars, FU_TYPE_EFIVARS)
 static gchar *
 fu_linux_efivars_get_path(FuEfivars *efivars, GError **error)
 {
-	FuPathStore *pstore = fu_efivars_get_path_store(efivars);
-	return fu_path_store_build_filename(pstore,
-					    error,
-					    FU_PATH_KIND_SYSFSDIR_FW,
-					    "efi",
-					    "efivars",
-					    NULL);
+	g_autoptr(FuContext) ctx = NULL;
+
+	g_object_get(efivars, "context", &ctx, NULL);
+	if (ctx == NULL) {
+		g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_INTERNAL, "no context set");
+		return NULL;
+	}
+	return fu_context_build_filename(ctx,
+					 error,
+					 FU_PATH_KIND_SYSFSDIR_FW,
+					 "efi",
+					 "efivars",
+					 NULL);
 }
 
 static gchar *
@@ -532,7 +539,7 @@ fu_linux_efivars_class_init(FuLinuxEfivarsClass *klass)
 }
 
 FuEfivars *
-fu_efivars_new(FuPathStore *pstore)
+fu_efivars_new(FuContext *ctx)
 {
-	return FU_EFIVARS(g_object_new(FU_TYPE_LINUX_EFIVARS, "path-store", pstore, NULL));
+	return FU_EFIVARS(g_object_new(FU_TYPE_LINUX_EFIVARS, "context", ctx, NULL));
 }

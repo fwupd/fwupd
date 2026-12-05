@@ -20,6 +20,7 @@
 #include "fu-efi-device-path-list.h"
 #include "fu-efi-file-path-device-path.h"
 #include "fu-efi-hard-drive-device-path.h"
+#include "fu-efivars-private.h"
 #include "fu-fdt-firmware.h"
 #include "fu-hwids-private.h"
 #include "fu-path-store.h"
@@ -239,30 +240,11 @@ gboolean
 fu_context_efivars_check_free_space(FuContext *self, gsize count, GError **error)
 {
 	FuContextPrivate *priv = GET_PRIVATE(self);
-	guint64 total;
 
 	g_return_val_if_fail(FU_IS_CONTEXT(self), FALSE);
 	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
 
-	/* escape hatch */
-	if (fu_context_has_flag(self, FU_CONTEXT_FLAG_IGNORE_EFIVARS_FREE_SPACE))
-		return TRUE;
-
-	total = fu_efivars_space_free(priv->efivars, error);
-	if (total == G_MAXUINT64)
-		return FALSE;
-	if (total < count) {
-		g_autofree gchar *countstr = g_format_size(count);
-		g_autofree gchar *totalstr = g_format_size(total);
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_BROKEN_SYSTEM,
-			    "Not enough efivarfs space, requested %s and got %s",
-			    countstr,
-			    totalstr);
-		return FALSE;
-	}
-	return TRUE;
+	return fu_efivars_check_free_space(priv->efivars, count, error);
 }
 
 /**
@@ -2999,8 +2981,8 @@ fu_context_constructed(GObject *obj)
 	FuContext *self = FU_CONTEXT(obj);
 	FuContextPrivate *priv = GET_PRIVATE(self);
 	priv->efivars = (priv->flags & FU_CONTEXT_FLAG_DUMMY_EFIVARS) > 0
-			    ? fu_dummy_efivars_new()
-			    : fu_efivars_new(priv->pstore);
+			    ? fu_dummy_efivars_new(self)
+			    : fu_efivars_new(self);
 
 	/* chain up to parent */
 	G_OBJECT_CLASS(fu_context_parent_class)->constructed(obj);

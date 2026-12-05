@@ -150,9 +150,10 @@ fu_efi_test_der_append_rdn(GByteArray *buf,
 
 /*
  * Build a minimal DER X.509 v3 certificate in memory using composite MLDSA87-ECDSA-P384-SHA512
- * (OID 1.3.6.1.5.5.7.6.49). GnuTLS supports standalone ML-DSA in recent releases but has no
- * support for composite ML-DSA yet, so we construct the ~7.5KB DER structure directly rather
- * than checking a binary PEM blob into git.
+ * (OID 1.3.6.1.5.5.7.6.49). We only need a certificate with a large (~7.5KB) public key and
+ * signature to exercise the parser, and a certificate generator able to emit this algorithm is
+ * not generally available (GnuTLS has no composite ML-DSA support at the time of writing), so
+ * construct the DER structure directly rather than checking a binary blob into git.
  */
 static GBytes *
 fu_efi_test_composite_cert_new(void)
@@ -612,12 +613,13 @@ fu_efi_load_option_hive_func(void)
 static void
 fu_efi_load_option_func(void)
 {
-	g_autoptr(FuPathStore) pstore = fu_path_store_new();
-	g_autoptr(FuEfivars) efivars = NULL;
+	g_autoptr(FuContext) ctx = fu_context_new();
+	FuEfivars *efivars = fu_context_get_efivars(ctx);
+
+	/* the sysfs path is needed to read the boot entries */
+	fu_path_store_load_defaults(fu_context_get_path_store(ctx));
 
 	/* load actual data from the hardware */
-	fu_path_store_load_defaults(pstore);
-	efivars = fu_efivars_new(pstore);
 
 	/*
 	 * 0000 = Linux-Firmware-Updater
