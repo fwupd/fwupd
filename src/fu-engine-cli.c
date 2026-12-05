@@ -209,6 +209,8 @@ fu_engine_cli_smbios_dump(FuCli *cli, gchar **values, GError **error)
 static void
 fu_engine_cli_context_flags_notify_cb(FuContext *ctx, GParamSpec *pspec, FuEngineCli *self)
 {
+	fwupd_client_set_pending_reboot(fu_cli_get_client(FU_CLI(self)),
+					fu_context_has_flag(ctx, FU_CONTEXT_FLAG_PENDING_REBOOT));
 	if (fu_context_has_flag(ctx, FU_CONTEXT_FLAG_SYSTEM_INHIBIT)) {
 		fu_cli_watch_sigint_start(FU_CLI(self));
 	} else {
