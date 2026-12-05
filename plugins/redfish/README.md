@@ -56,9 +56,11 @@ The firmware will be deployed as appropriate. The Redfish API does not specify
 when the firmware will actually be written to the SPI device.
 
 On the NVIDIA DGX Station GB300 the BMC stages the firmware, and it becomes active at the next AC
-power cycle. The components that the BMC reports as `PendingActivation` need activation, by
-unplugging the power cable. Until then, the other components are only updated when a release is
-named explicitly, so that `fwupdmgr update` does not upload the bundle again.
+power cycle. The components that the BMC reports as `PendingActivation` need activation, which the
+devices provide with the `can-reboot` flag: rather than shutting down using logind, the front-end
+asks the BMC to shut the host down and cycle the standby power, using the `AuxPowerCycleForce` reset
+of its `NvidiaChassis.AuxPowerReset` action. Until then, the other components are only updated when
+a release is named explicitly, so that `fwupdmgr update` does not upload the bundle again.
 
 ## Vendor ID Security
 

@@ -730,6 +730,7 @@ fu_redfish_nvidia_devices_func(void)
 	g_assert_true(fu_device_has_guid(dev, "REDFISH\\VENDOR_NVIDIA&ID_FW_BMC_0"));
 	g_assert_true(fu_device_has_flag(dev, FWUPD_DEVICE_FLAG_UPDATABLE));
 	g_assert_true(fu_device_has_flag(dev, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD));
+	g_assert_true(fu_device_has_private_flag(dev, FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT));
 	g_assert_true(fu_device_has_private_flag(dev, FU_DEVICE_PRIVATE_FLAG_AUTO_PARENT_CHILDREN));
 
 	/* a component behind the BMC */
@@ -912,6 +913,7 @@ fu_redfish_nvidia_activate_func(void)
 	GPtrArray *devices;
 	gboolean ret;
 	g_autoptr(FuPlugin) plugin = NULL;
+	g_autoptr(FuPlugin) plugin_rebooted = NULL;
 	g_autoptr(FuPlugin) plugin_restarted = NULL;
 	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
 	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
@@ -952,6 +954,20 @@ fu_redfish_nvidia_activate_func(void)
 	for (guint i = 0; i < 3; i++) {
 		FuDevice *dev = g_ptr_array_index(devices, i);
 		g_assert_true(fu_device_has_problem(dev, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+	}
+
+	/* the BMC power cycles the system, which activates the staged firmware */
+	ret = fu_device_reboot(g_ptr_array_index(devices, 0), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	plugin_rebooted = fu_redfish_nvidia_plugin_new(tmpdir, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(plugin_rebooted);
+	devices = fu_plugin_get_devices(plugin_rebooted);
+	g_assert_cmpint(devices->len, ==, 3);
+	for (guint i = 0; i < 3; i++) {
+		FuDevice *dev = g_ptr_array_index(devices, i);
+		g_assert_false(fu_device_has_problem(dev, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
 	}
 
 	/* clear for the next test */

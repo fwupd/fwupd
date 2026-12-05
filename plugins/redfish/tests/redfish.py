@@ -40,6 +40,7 @@ app._hpeupdatestate: str = "Idle"
 app._hpeupdateresult = None
 app._nvidia_polls: int = 0
 app._nvidia_staged: bool = False
+app._nvidia_resets: int = 0
 
 
 def _failure(msg: str, status=400):
@@ -153,6 +154,21 @@ def system():
             }
         }
     return Response(json.dumps(res), status=200, mimetype="application/json")
+
+
+@app.route(
+    "/redfish/v1/Chassis/BMC_0/Actions/Oem/NvidiaChassis.AuxPowerReset",
+    methods=["POST"],
+)
+def nvidia_aux_power_reset():
+    data = json.loads(request.data.decode())
+    if data.get("ResetType") != "AuxPowerCycleForce":
+        return _failure("reset type invalid")
+
+    # an AC power cycle activates the staged firmware
+    app._nvidia_resets += 1
+    app._nvidia_staged = False
+    return Response(status=200)
 
 
 @app.route("/redfish/v1/UpdateService")
