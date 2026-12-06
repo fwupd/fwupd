@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-29 16:01+0100\n"
-"PO-Revision-Date: 2026-11-08 13:51+0000\n"
+"PO-Revision-Date: 2026-12-06 18:51+0000\n"
 "Last-Translator: Pierfrancesco Passerini <passero@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/fwupd/fwupd/it/>\n"
 "Language: it\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
 msgstr "Linux Vendor Firmware Service (firmware stabile)"
@@ -51,7 +51,6 @@ msgstr ""
 msgid "Num Lock"
 msgstr "Bloc Num"
 
-#, fuzzy
 msgid "Memory Encryption"
 msgstr "Cifratura della memoria"
 
@@ -212,7 +211,6 @@ msgid "Authentication is required to enable or disable a configured remote used 
 msgstr ""
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
-#, fuzzy
 msgid "Authentication is required to modify a configured remote used for firmware updates"
 msgstr "È richiesta l'autenticazione per modificare un server remoto configurato per gli aggiornamenti del firmware"
 
@@ -252,9 +250,8 @@ msgstr "Configura una o più impostazioni BIOS"
 msgid "Authentication is required to modify BIOS settings"
 msgstr "È richiesta l'autenticazione per modificare le impostazioni del BIOS"
 
-#, fuzzy
 msgid "Security hardening for HSI"
-msgstr "Miglioramento della sicurezza di HSI"
+msgstr "Rafforzamento della sicurezza di HSI"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to fix a host security issue"
@@ -340,7 +337,7 @@ msgstr "Questo strumento consente a un amministratore di applicare aggiornamenti
 
 #. TRANSLATORS: program name
 msgid "UEFI dbx Utility"
-msgstr "Strumento EUFI dbx"
+msgstr "Strumento UEFI dbx"
 
 #. TRANSLATORS: the user didn't read the man page
 msgid "Failed to parse arguments"
@@ -933,7 +930,7 @@ msgstr ""
 
 #. TRANSLATORS: action label for installing an older release
 msgid "Downgrade"
-msgstr ""
+msgstr "Downgrade"
 
 #. TRANSLATORS: action label for reinstalling the current release
 msgid "Reinstall"
@@ -1256,7 +1253,7 @@ msgstr "Aggiornamento ME di %s"
 #. * where the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s Corporate ME Update"
-msgstr "Aggiornamento Coporate ME di %s"
+msgstr "Aggiornamento Corporate ME di %s"
 
 #. TRANSLATORS: ME stands for Management Engine, where
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1588,11 +1585,12 @@ msgstr "Il dispositivo è utilizzabile per la durata dell'aggiornamento"
 
 #. TRANSLATORS: a version check is required for all firmware
 msgid "Device firmware is required to have a version check"
-msgstr "È richiesto il firmware dispositivo per eseguire un controllo della versione"
+msgstr "Il firmware del dispositivo richiede un controllo della versione"
 
 #. TRANSLATORS: the device cannot update from A->C and has to go A->B->C
+#, fuzzy
 msgid "Device is required to install all provided releases"
-msgstr "È richiesto un dispositivo per installare tutti i rilasci forniti"
+msgstr "Il dispositivo richiede l'installazione di tutti i rilasci forniti"
 
 #. TRANSLATORS: there is more than one supplier of the firmware
 msgid "Device supports switching to a different branch of firmware"
@@ -1855,7 +1853,7 @@ msgstr "La configurazione può essere letta solamente dall'amministratore"
 
 #. TRANSLATORS: the plugin was created from a .so object, and was not built-in
 msgid "Loaded from an external module"
-msgstr "Caricato da un module esterno"
+msgstr "Caricato da un modulo esterno"
 
 #. TRANSLATORS: check various UEFI and ACPI tables are unchanged after the update
 msgid "Will measure elements of system integrity around an update"
@@ -1867,7 +1865,7 @@ msgstr "Il file system richiesto efivarfs non è stato trovato"
 
 #. TRANSLATORS: partition refers to something on disk, again, hey Arch users
 msgid "UEFI ESP partition not detected or configured"
-msgstr "Partizione ESP UEFI non rilavata o non configurata"
+msgstr "Partizione ESP UEFI non rilevata o non configurata"
 
 #. TRANSLATORS: partition refers to something on disk, again, hey Arch users
 msgid "UEFI ESP partition may not be set up correctly"
@@ -2013,7 +2011,7 @@ msgstr "Durata"
 
 #. TRANSLATORS: helpful image for the update
 msgid "Update Image"
-msgstr "Aggiorna immagine"
+msgstr "Immagine aggiornamento"
 
 #. TRANSLATORS: release attributes
 msgid "Release Flags"
@@ -2206,7 +2204,7 @@ msgstr "Un PCR TPM è ora un valore non valido"
 
 #. TRANSLATORS: HSI event title
 msgid "All TPM PCRs are now valid"
-msgstr "Tutti i PCR TPM non sono validi"
+msgstr "Tutti i PCR TPM sono ora validi"
 
 #. TRANSLATORS: HSI event title
 msgid "TPM PCR0 reconstruction is invalid"
@@ -2357,9 +2355,9 @@ msgstr "Eseguire l'operazione?"
 
 #. TRANSLATORS: message letting the user know an downgrade is available
 #. * %1 is the device name and %2 and %3 are version strings
-#, c-format
+#, c-format, fuzzy
 msgid "Downgrade %s from %s to %s?"
-msgstr "Arretrare %s da %s a %s?"
+msgstr "Effettuare il downgrade di %s da %s a %s?"
 
 #. TRANSLATORS: message letting the user know an upgrade is available
 #. * %1 is the device name and %2 and %3 are version strings
@@ -3145,8 +3143,9 @@ msgid "Gets the configured remotes"
 msgstr "Ottiene i remoti configurati"
 
 #. TRANSLATORS: command description
+#, fuzzy
 msgid "Downgrades the firmware on a device"
-msgstr "Torna a una vecchia versione del firmware su un dispositivo"
+msgstr "Torna a una versione precedente del firmware su un dispositivo"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[FILE FILE_SIG REMOTE-ID]"
@@ -4508,7 +4507,7 @@ msgstr ""
 
 #. TRANSLATORS: longer description
 msgid "Rollback Protection prevents device software from being downgraded to an older version that has security problems."
-msgstr ""
+msgstr "La protezione rollback impedisce che il software del dispositivo venga riportato a una versione precedente che presenta problemi di sicurezza."
 
 #. TRANSLATORS: longer description
 msgid "Platform Secure Boot prevents unsigned software from being loaded when the device starts."
