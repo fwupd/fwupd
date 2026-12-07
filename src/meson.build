@@ -35,6 +35,7 @@ fwupd_engine_src = [
   'fu-engine-request.c',
   'fu-history.c',
   'fu-idle.c',
+  'fu-logind.c',
   'fu-polkit-authority.c',
   'fu-release.c',
   'fu-engine-requirements.c',

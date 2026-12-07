@@ -204,6 +204,10 @@ The following actions may be for from non-interactive scripts or use in CI:
 
 **check-reboot-needed**: Check if any devices are pending a reboot to complete update.
 
+**reboot**: Restart or shut down the system to complete the pending updates.
+The daemon decides if the system should be restarted or powered off, and may ask a device such as a BMC to power cycle the system if that is required.
+This fails if another user is logged in, or if something is blocking a system shutdown.
+
 **device-wait**: Wait for a device to appear in the daemon device list.
 
 **download**: Download a file using the same mechanisms that firmware and metadata are used.

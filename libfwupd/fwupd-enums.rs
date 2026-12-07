@@ -77,6 +77,9 @@ enum FwupdFeatureFlags {
     // Can handle showing non-generic request message text.
     // Since: 1.9.8
     RequestsNonGeneric = 1 << 9,
+    // Can ask the daemon to restart or shut down the system to complete the pending updates.
+    // Since: 2027.0
+    CanReboot = 1 << 10,
     // Unknown flag.
     Unknown = u64::MAX,
 }

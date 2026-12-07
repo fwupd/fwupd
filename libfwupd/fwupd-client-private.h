@@ -179,6 +179,10 @@ struct FwupdClientSyncImpl {
 			 gpointer user_data,
 			 GCancellable *cancellable,
 			 GError **error);
+	gboolean (*reboot)(FwupdClient *self,
+			   gpointer user_data,
+			   GCancellable *cancellable,
+			   GError **error);
 	gboolean (*reset_config)(FwupdClient *self,
 				 const gchar *section,
 				 gpointer user_data,

@@ -808,6 +808,16 @@ fu_engine_cli_detach(FuCli *cli, gchar **values, GError **error)
 	return TRUE;
 }
 
+static guint
+fu_engine_cli_get_uid(void)
+{
+#ifdef HAVE_GETUID
+	return getuid();
+#else
+	return 0;
+#endif
+}
+
 static gboolean
 fu_engine_cli_unbind_driver(FuCli *cli, gchar **values, GError **error)
 {
@@ -3703,6 +3713,16 @@ fu_engine_cli_sync_impl_activate(FwupdClient *client,
 }
 
 static gboolean
+fu_engine_cli_sync_impl_reboot(FwupdClient *client,
+			       gpointer user_data,
+			       GCancellable *cancellable,
+			       GError **error)
+{
+	FuEngineCli *self = FU_ENGINE_CLI(user_data);
+	return fu_engine_reboot(self->engine, fu_engine_cli_get_uid(), getpid(), error);
+}
+
+static gboolean
 fu_engine_cli_sync_impl_clean_remote(FwupdClient *client,
 				     const gchar *remote_id,
 				     gpointer user_data,
@@ -4213,7 +4233,8 @@ fu_engine_cli_sync_impl_set_feature_flags(FwupdClient *client,
 		fu_engine_request_set_feature_flags(
 		    self->request,
 		    FWUPD_FEATURE_FLAG_SWITCH_BRANCH | FWUPD_FEATURE_FLAG_FDE_WARNING |
-			FWUPD_FEATURE_FLAG_COMMUNITY_TEXT | FWUPD_FEATURE_FLAG_SHOW_PROBLEMS);
+			FWUPD_FEATURE_FLAG_COMMUNITY_TEXT | FWUPD_FEATURE_FLAG_SHOW_PROBLEMS |
+			FWUPD_FEATURE_FLAG_CAN_REBOOT);
 		return TRUE;
 	}
 
@@ -4223,7 +4244,8 @@ fu_engine_cli_sync_impl_set_feature_flags(FwupdClient *client,
 	    FWUPD_FEATURE_FLAG_DETACH_ACTION | FWUPD_FEATURE_FLAG_SWITCH_BRANCH |
 		FWUPD_FEATURE_FLAG_FDE_WARNING | FWUPD_FEATURE_FLAG_UPDATE_ACTION |
 		FWUPD_FEATURE_FLAG_COMMUNITY_TEXT | FWUPD_FEATURE_FLAG_SHOW_PROBLEMS |
-		FWUPD_FEATURE_FLAG_REQUESTS | FWUPD_FEATURE_FLAG_REQUESTS_NON_GENERIC);
+		FWUPD_FEATURE_FLAG_REQUESTS | FWUPD_FEATURE_FLAG_REQUESTS_NON_GENERIC |
+		FWUPD_FEATURE_FLAG_CAN_REBOOT);
 	return TRUE;
 }
 
@@ -4278,6 +4300,7 @@ fu_engine_cli_init(FuEngineCli *self)
 {
 	static FwupdClientSyncImpl impl = {
 	    .activate = fu_engine_cli_sync_impl_activate,
+	    .reboot = fu_engine_cli_sync_impl_reboot,
 	    .clean_remote = fu_engine_cli_sync_impl_clean_remote,
 	    .clear_results = fu_engine_cli_sync_impl_clear_results,
 	    .connect = fu_engine_cli_sync_impl_connect,

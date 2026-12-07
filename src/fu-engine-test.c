@@ -489,6 +489,66 @@ fu_engine_partial_hash_func(void)
 }
 
 static void
+fu_engine_pending_reboot_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuDevice) device = fu_device_new(ctx);
+	g_autoptr(FuEngine) engine = fu_engine_new(ctx);
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+
+	ret = fu_engine_load(engine, FU_ENGINE_LOAD_FLAG_NO_CACHE, progress, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* nothing pending */
+	g_assert_cmpint(fu_engine_get_pending_reboot_flags(engine), ==, FWUPD_DEVICE_FLAG_NONE);
+	ret = fu_engine_reboot(engine, 0, 0, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOTHING_TO_DO);
+	g_assert_false(ret);
+	g_clear_error(&error);
+
+	/* busy */
+	fu_context_add_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
+	ret = fu_engine_reboot(engine, 0, 0, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_BUSY);
+	g_assert_false(ret);
+	g_clear_error(&error);
+	fu_context_remove_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
+
+	/* not updated yet */
+	fu_device_set_id(device, "dummy-dev0");
+	fu_device_build_vendor_id_u16(device, "USB", 0xFFFF);
+	fu_device_add_protocol(device, "com.acme");
+	fu_device_add_instance_id(device, "2d47f29b-83a2-4f31-a2e8-63474f4d4c2e");
+	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_UPDATABLE);
+	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_UNSIGNED_PAYLOAD);
+	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN);
+	fu_engine_add_device(engine, device);
+	g_assert_cmpint(fu_engine_get_pending_reboot_flags(engine), ==, FWUPD_DEVICE_FLAG_NONE);
+
+	/* updated, and needs a shutdown */
+	fu_device_set_update_state(device, FWUPD_UPDATE_STATE_NEEDS_REBOOT);
+	g_assert_cmpint(fu_engine_get_pending_reboot_flags(engine),
+			==,
+			FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN);
+
+	/* updated, and only needs a reboot */
+	fu_device_remove_flag(device, FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN);
+	g_assert_cmpint(fu_engine_get_pending_reboot_flags(engine),
+			==,
+			FWUPD_DEVICE_FLAG_NEEDS_REBOOT);
+
+	/* disconnecting the device does not power cycle it */
+	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN);
+	fu_device_add_private_flag(device, FU_DEVICE_PRIVATE_FLAG_UNCONNECTED);
+	g_assert_cmpint(fu_engine_get_pending_reboot_flags(engine),
+			==,
+			FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN);
+}
+
+static void
 fu_engine_device_unlock_func(void)
 {
 	FwupdRelease *rel;
@@ -4151,6 +4211,7 @@ main(int argc, char **argv)
 	g_test_init(&argc, &argv, NULL);
 	(void)g_setenv("FWUPD_SELF_TEST", "1", TRUE);
 	g_test_add_func("/fwupd/engine/codec", fu_engine_codec_func);
+	g_test_add_func("/fwupd/engine/pending-reboot", fu_engine_pending_reboot_func);
 	g_test_add_func("/fwupd/engine/get-protocols", fu_engine_get_protocols_func);
 	g_test_add_func("/fwupd/engine/plugin/module", fu_engine_plugin_module_func);
 	g_test_add_func("/fwupd/engine/get-details-added", fu_engine_get_details_added_func);

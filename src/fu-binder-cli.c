@@ -153,6 +153,9 @@ fu_binder_cli_sync_impl_set_feature_flags(FwupdClient *client,
 					  GError **error)
 {
 	FuBinderCli *self = FU_BINDER_CLI(user_data);
+
+	/* there is no way to ask the binder daemon to restart the system */
+	feature_flags &= ~FWUPD_FEATURE_FLAG_CAN_REBOOT;
 	return fu_binder_cli_bridge_set_feature_flags(self->fwupd_binder, feature_flags, error);
 }
 

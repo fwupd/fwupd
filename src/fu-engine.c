@@ -53,6 +53,7 @@
 #include "fu-engine.h"
 #include "fu-history.h"
 #include "fu-idle.h"
+#include "fu-logind.h"
 #include "fu-plugin-builtin.h"
 #include "fu-plugin-list.h"
 #include "fu-plugin-private.h"
@@ -3682,6 +3683,118 @@ fu_engine_activate(FuEngine *self, const gchar *device_id, FuProgress *progress,
 	fu_engine_emit_changed(self);
 
 	return TRUE;
+}
+
+/**
+ * fu_engine_get_pending_reboot_flags:
+ * @self: a #FuEngine
+ *
+ * Gets what is required to complete the pending updates.
+ *
+ * Returns: %FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN, %FWUPD_DEVICE_FLAG_NEEDS_REBOOT or
+ * %FWUPD_DEVICE_FLAG_NONE if nothing is pending
+ **/
+FwupdDeviceFlags
+fu_engine_get_pending_reboot_flags(FuEngine *self)
+{
+	g_autoptr(GPtrArray) devices = NULL;
+
+	g_return_val_if_fail(FU_IS_ENGINE(self), FWUPD_DEVICE_FLAG_NONE);
+
+	/* a shutdown is also enough for any device that only needs a reboot -- this includes
+	 * devices that are no longer connected, as that does not power cycle them */
+	devices = fu_device_list_get_all(self->device_list);
+	for (guint i = 0; i < devices->len; i++) {
+		FuDevice *device = g_ptr_array_index(devices, i);
+		if (fu_device_get_update_state(device) == FWUPD_UPDATE_STATE_NEEDS_REBOOT &&
+		    fu_device_has_flag(device, FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN))
+			return FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN;
+	}
+	if (fu_context_has_flag(self->ctx, FU_CONTEXT_FLAG_PENDING_REBOOT))
+		return FWUPD_DEVICE_FLAG_NEEDS_REBOOT;
+	return FWUPD_DEVICE_FLAG_NONE;
+}
+
+static FuDevice *
+fu_engine_get_pending_reboot_device(FuEngine *self)
+{
+	g_autoptr(GPtrArray) devices = fu_device_list_get_active(self->device_list);
+	for (guint i = 0; i < devices->len; i++) {
+		FuDevice *device = g_ptr_array_index(devices, i);
+		if (fu_device_get_update_state(device) == FWUPD_UPDATE_STATE_NEEDS_REBOOT &&
+		    fu_device_has_private_flag(device, FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT))
+			return g_object_ref(device);
+	}
+	return NULL;
+}
+
+/**
+ * fu_engine_reboot:
+ * @self: a #FuEngine
+ * @caller_uid: the UID of the user requesting the action
+ * @caller_pid: the PID of the process requesting the action, or 0 if unknown
+ * @error: (nullable): optional return location for an error
+ *
+ * Restarts or shuts down the system to complete the pending updates. If a device with a pending
+ * update can do this itself, for instance using a BMC, it is used rather than logind.
+ *
+ * This fails if a firmware update is in progress, if another user is logged in, or if something has
+ * asked logind to block a shutdown.
+ *
+ * Returns: %TRUE for success
+ **/
+gboolean
+fu_engine_reboot(FuEngine *self, guint caller_uid, guint caller_pid, GError **error)
+{
+	FwupdDeviceFlags device_flag;
+	g_autoptr(FuDevice) device = NULL;
+
+	g_return_val_if_fail(FU_IS_ENGINE(self), FALSE);
+	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	/* the daemon main loop is still running, so another client may have started an update */
+	if (fu_context_has_flag(self->ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS)) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_BUSY,
+				    "An update is in progress");
+		return FALSE;
+	}
+
+	/* nothing to do */
+	device_flag = fu_engine_get_pending_reboot_flags(self);
+	if (device_flag == FWUPD_DEVICE_FLAG_NONE) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOTHING_TO_DO,
+				    "No reboot is necessary");
+		return FALSE;
+	}
+
+	/* do not end the session of another user */
+	if (!fu_logind_check_sessions(caller_uid, caller_pid, error))
+		return FALSE;
+
+	/* the device can do this itself */
+	device = fu_engine_get_pending_reboot_device(self);
+	if (device != NULL) {
+		FuDevice *proxy = fu_device_get_proxy_with_fallback(device);
+		g_autoptr(FuDeviceLocker) locker = NULL;
+
+		/* logind is not involved, so check the inhibitors ourselves */
+		if (!fu_logind_check_inhibitors(error))
+			return FALSE;
+		g_info("rebooting using %s", fu_device_get_id(device));
+		locker = fu_device_locker_new(proxy, error);
+		if (locker == NULL)
+			return FALSE;
+		return fu_device_reboot(device, error);
+	}
+
+	/* use logind */
+	if (device_flag == FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN)
+		return fu_logind_shutdown(error);
+	return fu_logind_reboot(error);
 }
 
 static gboolean
