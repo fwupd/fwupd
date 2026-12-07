@@ -129,6 +129,8 @@ fu_io_channel_flush_input(FuIOChannel *self, GError **error)
 	while (g_poll(&poll, 1, 0) > 0) {
 		gchar c;
 		gint r = read(self->fd, &c, 1);
+		if (r == 0)
+			break;
 		if (r < 0 && errno != EINTR)
 			break;
 	}
