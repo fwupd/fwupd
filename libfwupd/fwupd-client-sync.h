@@ -18,6 +18,10 @@ gboolean
 fwupd_client_quit(FwupdClient *self,
 		  GCancellable *cancellable,
 		  GError **error) G_GNUC_WARN_UNUSED_RESULT G_GNUC_NON_NULL(1);
+gboolean
+fwupd_client_reboot(FwupdClient *self,
+		    GCancellable *cancellable,
+		    GError **error) G_GNUC_WARN_UNUSED_RESULT G_GNUC_NON_NULL(1);
 GPtrArray *
 fwupd_client_get_devices(FwupdClient *self,
 			 GCancellable *cancellable,

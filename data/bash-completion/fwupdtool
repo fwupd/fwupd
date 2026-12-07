@@ -71,6 +71,7 @@ _fwupdtool_cmd_list=(
 	'bind-driver'
 	'export-hwids'
 	'import-hwids'
+	'reboot'
 	'reboot-cleanup'
 	'vercmp'
 )

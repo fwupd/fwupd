@@ -65,11 +65,6 @@ gchar *
 fu_cli_bios_setting_to_string(FwupdBiosSetting *setting, guint idt) G_GNUC_NON_NULL(1);
 
 gboolean
-fu_cli_update_shutdown(GError **error);
-gboolean
-fu_cli_update_reboot(GError **error);
-
-gboolean
 fu_cli_is_url(const gchar *perhaps_url) G_GNUC_NON_NULL(1);
 gchar *
 fu_cli_convert_description(const gchar *xml, GError **error) G_GNUC_NON_NULL(1);

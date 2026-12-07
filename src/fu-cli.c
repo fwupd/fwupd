@@ -1173,7 +1173,7 @@ fu_cli_prompt_complete(FuCli *self, gboolean prompt, GError **error)
 						   _("Shutdown now?")))
 				return TRUE;
 		}
-		return fu_cli_update_shutdown(error);
+		return fwupd_client_reboot(priv->client, priv->cancellable, error);
 	}
 	if (priv->completion_flags & FWUPD_DEVICE_FLAG_NEEDS_REBOOT) {
 		if (prompt) {
@@ -1186,7 +1186,7 @@ fu_cli_prompt_complete(FuCli *self, gboolean prompt, GError **error)
 						   _("Restart now?")))
 				return TRUE;
 		}
-		return fu_cli_update_reboot(error);
+		return fwupd_client_reboot(priv->client, priv->cancellable, error);
 	}
 
 	return TRUE;
@@ -2061,6 +2061,13 @@ fu_cli_quit(FuCli *self, gchar **values, GError **error)
 {
 	FuCliPrivate *priv = GET_PRIVATE(self);
 	return fwupd_client_quit(priv->client, priv->cancellable, error);
+}
+
+static gboolean
+fu_cli_reboot(FuCli *self, gchar **values, GError **error)
+{
+	FuCliPrivate *priv = GET_PRIVATE(self);
+	return fwupd_client_reboot(priv->client, priv->cancellable, error);
 }
 
 static gboolean
@@ -3441,10 +3448,9 @@ fu_cli_unlock(FuCli *self, gchar **values, GError **error)
 	if (!fwupd_client_unlock(priv->client, fwupd_device_get_id(dev), priv->cancellable, error))
 		return FALSE;
 
-	/* check flags after unlocking in case the operation changes them */
-	if (fwupd_device_has_flag(dev, FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN))
-		priv->completion_flags |= FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN;
-	if (fwupd_device_has_flag(dev, FWUPD_DEVICE_FLAG_NEEDS_REBOOT))
+	/* the device flags say what is required after an update, but the daemon knows if the
+	 * unlock itself is only applied when the system restarts */
+	if (fwupd_client_get_pending_reboot(priv->client))
 		priv->completion_flags |= FWUPD_DEVICE_FLAG_NEEDS_REBOOT;
 
 	return fu_cli_prompt_complete(self, TRUE, error);
@@ -7101,6 +7107,12 @@ fu_cli_cmd_array_add_common(FuCli *self)
 			     _("Check if any devices are pending a reboot to complete update"),
 			     fu_cli_check_reboot_needed);
 	fu_cli_cmd_array_add(self,
+			     "reboot",
+			     NULL,
+			     /* TRANSLATORS: command description */
+			     _("Restart or shut down the system to complete the pending updates"),
+			     fu_cli_reboot);
+	fu_cli_cmd_array_add(self,
 			     "get-devices,get-topology",
 			     NULL,
 			     /* TRANSLATORS: command description */
@@ -7473,7 +7485,7 @@ fu_cli_main(FuCli *self, gint argc, gchar **argv)
 	FwupdFeatureFlags feature_flags =
 	    FWUPD_FEATURE_FLAG_CAN_REPORT | FWUPD_FEATURE_FLAG_SWITCH_BRANCH |
 	    FWUPD_FEATURE_FLAG_FDE_WARNING | FWUPD_FEATURE_FLAG_COMMUNITY_TEXT |
-	    FWUPD_FEATURE_FLAG_SHOW_PROBLEMS;
+	    FWUPD_FEATURE_FLAG_SHOW_PROBLEMS | FWUPD_FEATURE_FLAG_CAN_REBOOT;
 	g_autoptr(GError) error = NULL;
 	g_autoptr(GError) error_console = NULL;
 	g_autoptr(GDateTime) dt_now = g_date_time_new_now_utc();

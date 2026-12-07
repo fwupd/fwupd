@@ -56,6 +56,7 @@ function __fish_fwupdmgr_subcommands --description 'Get fwupdmgr subcommands'
         monitor 'Monitor the daemon for events' \
         clean-remote 'Clean a given remote' \
         quit 'Asks the daemon to quit' \
+        reboot 'Restart or shut down the system to complete the pending updates' \
         refresh 'Refresh metadata from remote server' \
         reinstall 'Reinstall current firmware on the device' \
         report-devices 'Upload the list of updatable devices to a remote server' \
