@@ -956,6 +956,11 @@ fu_redfish_nvidia_activate_func(void)
 		g_assert_true(fu_device_has_problem(dev, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
 	}
 
+	/* the staged GPU needs the BMC to power cycle the system */
+	g_assert_cmpint(fu_device_get_update_state(g_ptr_array_index(devices, 2)),
+			==,
+			FWUPD_UPDATE_STATE_NEEDS_REBOOT);
+
 	/* the BMC power cycles the system, which activates the staged firmware */
 	ret = fu_device_reboot(g_ptr_array_index(devices, 0), &error);
 	g_assert_no_error(error);
@@ -968,6 +973,9 @@ fu_redfish_nvidia_activate_func(void)
 	for (guint i = 0; i < 3; i++) {
 		FuDevice *dev = g_ptr_array_index(devices, i);
 		g_assert_false(fu_device_has_problem(dev, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING));
+		g_assert_cmpint(fu_device_get_update_state(dev),
+				!=,
+				FWUPD_UPDATE_STATE_NEEDS_REBOOT);
 	}
 
 	/* clear for the next test */
