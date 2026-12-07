@@ -331,10 +331,16 @@ fu_engine_ensure_device_problem_priority(FuEngine *self, FuDevice *device)
 }
 
 static void
-fu_engine_device_update_state_notify_cb(FuDevice *device, GParamSpec *pspec, FuEngine *self)
+fu_engine_device_ensure_pending_reboot(FuEngine *self, FuDevice *device)
 {
 	if (fu_device_get_update_state(device) == FWUPD_UPDATE_STATE_NEEDS_REBOOT)
 		fu_context_add_flag(self->ctx, FU_CONTEXT_FLAG_PENDING_REBOOT);
+}
+
+static void
+fu_engine_device_update_state_notify_cb(FuDevice *device, GParamSpec *pspec, FuEngine *self)
+{
+	fu_engine_device_ensure_pending_reboot(self, device);
 }
 
 static void
@@ -561,6 +567,9 @@ fu_engine_watch_device(FuEngine *self, FuDevice *device)
 			 "request",
 			 G_CALLBACK(fu_engine_device_request_cb),
 			 self);
+
+	/* the plugin may have set this when probing the device, e.g. for staged firmware */
+	fu_engine_device_ensure_pending_reboot(self, device);
 }
 
 static void

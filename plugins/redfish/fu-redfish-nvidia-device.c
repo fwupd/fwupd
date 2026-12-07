@@ -162,6 +162,9 @@ fu_redfish_nvidia_device_ensure_update_pending(FuRedfishNvidiaDevice *self, GErr
 	if (g_strcmp0(state, "PendingActivation") == 0) {
 		g_debug("setting update-pending as PendingActivation");
 		fu_device_add_problem(FU_DEVICE(self), FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+
+		/* the BMC can power cycle the system to activate the staged firmware */
+		fu_device_set_update_state(FU_DEVICE(self), FWUPD_UPDATE_STATE_NEEDS_REBOOT);
 		return TRUE;
 	}
 
