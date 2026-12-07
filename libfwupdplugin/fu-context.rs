@@ -25,6 +25,7 @@ enum FuContextFlags {
     DualBootWindows         = 1 << 18,
     FdeSystemdPcrlock       = 1 << 19, // full disk encryption
     PendingReboot           = 1 << 20, // system changes are pending a reboot
+    UpdateInProgress        = 1 << 21, // a firmware update is being deployed
 }
 
 enum FuContextLoadFlags {

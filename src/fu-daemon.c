@@ -22,7 +22,6 @@ typedef struct {
 	FuEngine *engine;
 	GMainLoop *loop;
 	GSource *housekeeping_source;
-	gboolean update_in_progress;
 	gboolean pending_stop;
 	guint process_quit_id;
 	FwupdStatus status; /* last emitted */
@@ -144,14 +143,6 @@ fu_daemon_get_engine(FuDaemon *self)
 	return priv->engine;
 }
 
-void
-fu_daemon_set_update_in_progress(FuDaemon *self, gboolean update_in_progress)
-{
-	FuDaemonPrivate *priv = GET_PRIVATE(self);
-	g_return_if_fail(FU_IS_DAEMON(self));
-	priv->update_in_progress = update_in_progress;
-}
-
 gboolean
 fu_daemon_get_pending_stop(FuDaemon *self)
 {
@@ -187,7 +178,7 @@ fu_daemon_schedule_housekeeping(FuDaemon *self)
 	FuEngine *engine = fu_daemon_get_engine(self);
 	FuContext *ctx = fu_engine_get_context(engine);
 	guint delay = FU_DAEMON_HOUSEKEEPING_DELAY;
-	if (priv->update_in_progress)
+	if (fu_context_has_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS))
 		return;
 	if (priv->housekeeping_source != NULL) {
 		g_source_destroy(priv->housekeeping_source);
@@ -217,9 +208,10 @@ gboolean
 fu_daemon_schedule_process_quit(FuDaemon *self, GError **error)
 {
 	FuDaemonPrivate *priv = GET_PRIVATE(self);
+	FuContext *ctx = fu_engine_get_context(priv->engine);
 
 	/* busy? */
-	if (priv->update_in_progress) {
+	if (fu_context_has_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS)) {
 		g_set_error_literal(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_BUSY,
@@ -335,7 +327,8 @@ fu_daemon_stop(FuDaemon *self, GError **error)
 	g_return_val_if_fail(FU_IS_DAEMON(self), FALSE);
 	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
 
-	if (priv->update_in_progress) {
+	if (fu_context_has_flag(fu_engine_get_context(priv->engine),
+				FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS)) {
 		g_set_error_literal(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INTERNAL,
@@ -409,10 +402,13 @@ fu_daemon_add_json(FwupdCodec *codec, FwupdJsonObject *json_obj, FwupdCodecFlags
 {
 	FuDaemon *self = FU_DAEMON(codec);
 	FuDaemonPrivate *priv = GET_PRIVATE(self);
+	FuContext *ctx = fu_engine_get_context(priv->engine);
 	fwupd_json_object_add_string(json_obj, "Version", PACKAGE_VERSION);
 	fwupd_json_object_add_string(json_obj, "Status", fwupd_status_to_string(priv->status));
 	fwupd_json_object_add_integer(json_obj, "Percentage", (gint64)priv->percentage);
-	fwupd_json_object_add_boolean(json_obj, "UpdateInProgress", priv->update_in_progress);
+	fwupd_json_object_add_boolean(json_obj,
+				      "UpdateInProgress",
+				      fu_context_has_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS));
 	fwupd_json_object_add_boolean(json_obj, "PendingStop", priv->pending_stop);
 	fwupd_codec_to_json(FWUPD_CODEC(priv->engine), json_obj, flags);
 }

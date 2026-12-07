@@ -230,6 +230,7 @@ fu_binder_daemon_authorize_install_queue(FuBinderDaemonAuthHelper *helper, GErro
 	FuBinderDaemon *self = helper->self;
 	gboolean ret;
 	FuEngine *engine = fu_daemon_get_engine(FU_DAEMON(self));
+	FuContext *ctx = fu_engine_get_context(engine);
 
 	/* authenticate all the things in the action_ids, one per release */
 	for (;;) {
@@ -251,14 +252,14 @@ fu_binder_daemon_authorize_install_queue(FuBinderDaemonAuthHelper *helper, GErro
 			 G_CALLBACK(fu_binder_daemon_progress_status_changed_cb),
 			 helper->self);
 
-	fu_daemon_set_update_in_progress(FU_DAEMON(self), TRUE);
+	fu_context_add_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
 	ret = fu_engine_install_releases(engine,
 					 helper->request,
 					 fu_engine_installer_get_releases(helper->engine_installer),
 					 helper->progress,
 					 helper->flags,
 					 error);
-	fu_daemon_set_update_in_progress(FU_DAEMON(self), FALSE);
+	fu_context_remove_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
 	fu_binder_daemon_reset_idle(self);
 	if (!ret)
 		return FALSE;
@@ -392,6 +393,7 @@ fu_binder_daemon_write_blob_bridge(void *daemon_instance,
 {
 	FuBinderDaemon *self = FU_BINDER_DAEMON(daemon_instance);
 	FuEngine *engine = fu_daemon_get_engine(FU_DAEMON(self));
+	FuContext *ctx = fu_engine_get_context(engine);
 	gboolean ret;
 	g_autoptr(FuDevice) device = NULL;
 	g_autoptr(FuEngineRequest) request = fu_binder_daemon_create_request(self);
@@ -439,7 +441,7 @@ fu_binder_daemon_write_blob_bridge(void *daemon_instance,
 		return FALSE;
 	}
 
-	fu_daemon_set_update_in_progress(FU_DAEMON(self), TRUE);
+	fu_context_add_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
 	ret = fu_engine_write_blob_for_device_id(engine,
 						 device_id,
 						 stream,
@@ -449,7 +451,7 @@ fu_binder_daemon_write_blob_bridge(void *daemon_instance,
 						 FWUPD_INSTALL_FLAG_NONE,
 						 fu_engine_request_get_feature_flags(request),
 						 error);
-	fu_daemon_set_update_in_progress(FU_DAEMON(self), FALSE);
+	fu_context_remove_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
 	fu_binder_daemon_reset_idle(self);
 	if (!ret)
 		return FALSE;

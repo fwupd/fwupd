@@ -719,6 +719,7 @@ fu_dbus_daemon_authorize_install_queue(FuMainAuthHelper *helper_ref)
 	gboolean ret;
 	g_autofree gchar *action_id = fu_engine_installer_pop_action_id(helper->engine_installer);
 	FuEngine *engine = fu_daemon_get_engine(FU_DAEMON(helper->self));
+	FuContext *ctx = fu_engine_get_context(engine);
 
 	/* still more things to authenticate */
 	if (action_id != NULL) {
@@ -747,14 +748,14 @@ fu_dbus_daemon_authorize_install_queue(FuMainAuthHelper *helper_ref)
 			 helper->self);
 
 	/* all authenticated, so install all the things */
-	fu_daemon_set_update_in_progress(FU_DAEMON(self), TRUE);
+	fu_context_add_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
 	ret = fu_engine_install_releases(engine,
 					 helper->request,
 					 fu_engine_installer_get_releases(helper->engine_installer),
 					 helper->progress,
 					 helper->flags,
 					 &error);
-	fu_daemon_set_update_in_progress(FU_DAEMON(self), FALSE);
+	fu_context_remove_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
 	if (fu_daemon_get_pending_stop(FU_DAEMON(self))) {
 		g_set_error_literal(&error, /* nocheck:error-false-return */
 				    FWUPD_ERROR,
@@ -2238,6 +2239,7 @@ fu_dbus_daemon_authorize_write_blob_cb(GObject *source, GAsyncResult *res, gpoin
 	g_autoptr(FuMainAuthHelper) helper = (FuMainAuthHelper *)user_data;
 	FuDbusDaemon *self = helper->self;
 	FuEngine *engine = fu_daemon_get_engine(FU_DAEMON(self));
+	FuContext *ctx = fu_engine_get_context(engine);
 	gboolean ret;
 	g_autoptr(FuInputStream) stream = NULL;
 	g_autoptr(GError) error = NULL;
@@ -2265,7 +2267,7 @@ fu_dbus_daemon_authorize_write_blob_cb(GObject *source, GAsyncResult *res, gpoin
 			 "status-changed",
 			 G_CALLBACK(fu_dbus_daemon_progress_status_changed_cb),
 			 helper->self);
-	fu_daemon_set_update_in_progress(FU_DAEMON(self), TRUE);
+	fu_context_add_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
 	ret =
 	    fu_engine_write_blob_for_device_id(engine,
 					       helper->device_id,
@@ -2276,7 +2278,7 @@ fu_dbus_daemon_authorize_write_blob_cb(GObject *source, GAsyncResult *res, gpoin
 					       FWUPD_INSTALL_FLAG_NONE,
 					       fu_engine_request_get_feature_flags(helper->request),
 					       &error);
-	fu_daemon_set_update_in_progress(FU_DAEMON(self), FALSE);
+	fu_context_remove_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
 	if (fu_daemon_get_pending_stop(FU_DAEMON(self))) {
 		g_set_error_literal(&error, /* nocheck:error-false-return */
 				    FWUPD_ERROR,
