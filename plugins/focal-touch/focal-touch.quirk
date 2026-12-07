@@ -1,19 +1,67 @@
 [HIDRAW\VEN_2808&DEV_3003]
 Plugin = focal_touch
 Flags = enforce-requires
-FocalTouchVerifyId = 0x3c83
 
 [HIDRAW\VEN_2808&DEV_3002]
 Plugin = focal_touch
 Flags = enforce-requires
-FocalTouchVerifyId = 0x5822
 
 [HIDRAW\VEN_2808&DEV_0301]
 Plugin = focal_touch
 Flags = enforce-requires
-FocalTouchVerifyId = 0x5456
 
 [HIDRAW\VEN_2808&DEV_0512]
 Plugin = focal_touch
 Flags = enforce-requires
-FocalTouchVerifyId = 0x5456
+
+[HIDRAW\VEN_2808&DEV_0389]
+Plugin = focal_touch
+Flags = enforce-requires
+
+# settings for each IC, matched using the ID read from the device;
+# the bootloader ID is read when the device is already in upgrade mode
+[FOCAL_HID\VERIFYID_5822]
+FocalTouchChipId = 0x5822
+FocalTouchUpgradeId = 0x582E
+FocalTouchChecksumDelay = 50
+FirmwareSize = 0x1E000
+
+[FOCAL_HID\VERIFYID_582E]
+FocalTouchChipId = 0x5822
+FocalTouchUpgradeId = 0x582E
+FocalTouchChecksumDelay = 50
+FirmwareSize = 0x1E000
+
+[FOCAL_HID\VERIFYID_5456]
+FocalTouchChipId = 0x5456
+FocalTouchUpgradeId = 0x542C
+FocalTouchChecksumDelay = 200
+
+[FOCAL_HID\VERIFYID_542C]
+FocalTouchChipId = 0x5456
+FocalTouchUpgradeId = 0x542C
+FocalTouchChecksumDelay = 200
+
+[FOCAL_HID\VERIFYID_5452]
+FocalTouchChipId = 0x5452
+FocalTouchUpgradeId = 0x545E
+FocalTouchChecksumDelay = 200
+Flags = has-flash-protect
+
+[FOCAL_HID\VERIFYID_545E]
+FocalTouchChipId = 0x5452
+FocalTouchUpgradeId = 0x545E
+FocalTouchChecksumDelay = 200
+Flags = has-flash-protect
+
+[FOCAL_HID\VERIFYID_3C83]
+FocalTouchChipId = 0x3C83
+FocalTouchUpgradeId = 0x3CA3
+FocalTouchChecksumDelay = 100
+Flags = needs-bin-length
+
+[FOCAL_HID\VERIFYID_3CA3]
+FocalTouchChipId = 0x3C83
+FocalTouchUpgradeId = 0x3CA3
+FocalTouchChecksumDelay = 100
+Flags = needs-bin-length

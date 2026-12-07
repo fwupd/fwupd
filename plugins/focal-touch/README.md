@@ -40,9 +40,30 @@ The vendor ID is set from the HID vendor, for example set to `HIDRAW:0x2808`
 
 ## Quirk Use
 
-This plugin uses the following plugin-specific quirk:
+The chip ID is read from the device, or the bootloader ID if the device is already in
+IAP mode, and this is used to match a quirk entry such as `FOCAL_HID\VERIFYID_5452`.
 
-* `FocalTouchVerifyId`: The first and second byte of the hardware verification ID.
+This plugin uses the following plugin-specific quirks:
+
+### `FocalTouchChipId`
+
+The chip ID reported by the application firmware.
+
+### `FocalTouchUpgradeId`
+
+The ID reported by the bootloader.
+
+### `FocalTouchChecksumDelay`
+
+The time to wait, in ms, for the device to calculate the checksum.
+
+### `Flags = has-flash-protect`
+
+The flash protection must be turned off before writing the firmware.
+
+### `Flags = needs-bin-length`
+
+The firmware size must be sent to the device before erasing the flash.
 
 ## External Interface Access
 

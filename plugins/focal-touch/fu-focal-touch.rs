@@ -8,6 +8,13 @@ enum FuFocalTouchRegister {
     FwVersion2 = 0xAD,
     VerifyId1 = 0x9F,
     VerifyId2 = 0xA3,
+    FlashProtect = 0xE7,
+}
+
+#[repr(u8)]
+enum FuFocalTouchFlashProtect {
+    Off = 0x00,
+    On = 0x01,
 }
 
 #[repr(u8)]
@@ -30,9 +37,9 @@ enum FuFocalTouchCmd {
 }
 
 #[repr(u8)]
-enum FuFocalTouchUcMode {
+enum FuFocalTouchMode {
     Upgrade = 1,
-    Runtime = 2,
+    Work = 2,
 }
 
 #[repr(u8)]
@@ -61,6 +68,26 @@ struct FuStructFocalTouchReadRegisterRes {
     cmd: FuFocalTouchCmd == ReadRegister,
     _address: FuFocalTouchRegister,
     value: u8,
+}
+
+#[derive(New, Default)]
+#[repr(C, packed)]
+struct FuStructFocalTouchWriteRegisterReq {
+    report_id: u8 == 0x06,
+    _pad: [u8; 2] == 0xFFFF,
+    len: u8 == $struct_size,
+    cmd: FuFocalTouchCmd == WriteRegister,
+    address: FuFocalTouchRegister,
+    value: u8,
+}
+
+#[derive(Parse, Default)]
+#[repr(C, packed)]
+struct FuStructFocalTouchWriteRegisterRes {
+    report_id: u8 == 0x06,
+    _pad: [u8; 2],
+    len: u8,
+    cmd: FuFocalTouchCmd == WriteRegister,
 }
 
 #[derive(New, Default)]
@@ -128,7 +155,7 @@ struct FuStructFocalTouchCheckCurrentStateRes {
     _pad: [u8; 2],
     len: u8 == $struct_size,
     cmd: FuFocalTouchCmd == CheckCurrentState,
-    mode: FuFocalTouchUcMode,
+    mode: FuFocalTouchMode,
 }
 
 #[derive(New, Default)]
