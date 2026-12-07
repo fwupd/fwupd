@@ -25,6 +25,11 @@ static void
 fu_focal_touch_plugin_constructed(GObject *obj)
 {
 	FuPlugin *plugin = FU_PLUGIN(obj);
+	FuContext *ctx = fu_plugin_get_context(plugin);
+
+	fu_context_add_quirk_key(ctx, "FocalTouchChipId");
+	fu_context_add_quirk_key(ctx, "FocalTouchUpgradeId");
+	fu_context_add_quirk_key(ctx, "FocalTouchChecksumDelay");
 	fu_plugin_add_udev_subsystem(plugin, "hidraw");
 
 	fu_plugin_add_firmware_gtype(plugin, FU_TYPE_FOCAL_TOUCH_FIRMWARE);

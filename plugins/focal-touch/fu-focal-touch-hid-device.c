@@ -13,7 +13,10 @@
 
 struct _FuFocalTouchHidDevice {
 	FuHidrawDevice parent_instance;
-	guint16 verify_id;
+	guint16 verify_id;	/* read from the device */
+	guint16 chip_id;	/* from quirk */
+	guint16 upgrade_id;	/* from quirk */
+	guint16 checksum_delay; /* ms, from quirk */
 };
 
 G_DEFINE_TYPE(FuFocalTouchHidDevice, fu_focal_touch_hid_device, FU_TYPE_HIDRAW_DEVICE)
@@ -21,11 +24,17 @@ G_DEFINE_TYPE(FuFocalTouchHidDevice, fu_focal_touch_hid_device, FU_TYPE_HIDRAW_D
 #define REPORT_SIZE	    64
 #define MAX_USB_PACKET_SIZE 56
 
+#define FU_FOCAL_TOUCH_HID_DEVICE_FLAG_HAS_FLASH_PROTECT "has-flash-protect"
+#define FU_FOCAL_TOUCH_HID_DEVICE_FLAG_NEEDS_BIN_LENGTH	 "needs-bin-length"
+
 static void
 fu_focal_touch_hid_device_to_string(FuDevice *device, guint idt, GString *str)
 {
 	FuFocalTouchHidDevice *self = FU_FOCAL_TOUCH_HID_DEVICE(device);
 	fwupd_codec_string_append_hex(str, idt, "VerifyId", self->verify_id);
+	fwupd_codec_string_append_hex(str, idt, "ChipId", self->chip_id);
+	fwupd_codec_string_append_hex(str, idt, "UpgradeId", self->upgrade_id);
+	fwupd_codec_string_append_int(str, idt, "ChecksumDelay", self->checksum_delay);
 }
 
 static gboolean
@@ -155,6 +164,60 @@ fu_focal_touch_hid_device_read_reg(FuFocalTouchHidDevice *self,
 }
 
 static gboolean
+fu_focal_touch_hid_device_write_reg(FuFocalTouchHidDevice *self,
+				    FuFocalTouchRegister reg_address,
+				    guint8 val,
+				    GError **error)
+{
+	g_autoptr(FuStructFocalTouchWriteRegisterReq) st_req =
+	    fu_struct_focal_touch_write_register_req_new();
+	g_autoptr(FuStructFocalTouchWriteRegisterRes) st_res = NULL;
+	g_autoptr(GByteArray) buf = NULL;
+
+	fu_struct_focal_touch_write_register_req_set_address(st_req, reg_address);
+	fu_struct_focal_touch_write_register_req_set_value(st_req, val);
+	if (!fu_focal_touch_hid_device_send(self, st_req->buf, error)) {
+		g_prefix_error_literal(error, "failed to send WriteRegister: ");
+		return FALSE;
+	}
+	buf = fu_focal_touch_hid_device_recv_raw(self, error);
+	if (buf == NULL) {
+		g_prefix_error_literal(error, "failed to recv WriteRegister: ");
+		return FALSE;
+	}
+	st_res = fu_struct_focal_touch_write_register_res_parse(buf->data, buf->len, 0x0, error);
+	if (st_res == NULL)
+		return FALSE;
+
+	/* success */
+	return TRUE;
+}
+
+static void
+fu_focal_touch_hid_device_set_flash_protect(FuFocalTouchHidDevice *self, gboolean enable)
+{
+	FuFocalTouchFlashProtect protect = enable ? FU_FOCAL_TOUCH_FLASH_PROTECT_ON
+						  : FU_FOCAL_TOUCH_FLASH_PROTECT_OFF;
+	g_autoptr(GError) error_local = NULL;
+
+	if (!fu_device_has_private_flag(FU_DEVICE(self),
+					FU_FOCAL_TOUCH_HID_DEVICE_FLAG_HAS_FLASH_PROTECT))
+		return;
+
+	/* not fatal: if protection is still on then the erase fails with a clear error,
+	 * and failing to turn it back on must not stop the device being reset */
+	if (!fu_focal_touch_hid_device_write_reg(self,
+						 FU_FOCAL_TOUCH_REGISTER_FLASH_PROTECT,
+						 protect,
+						 &error_local)) {
+		if (enable)
+			g_warning("failed to turn flash protection on: %s", error_local->message);
+		else
+			g_debug("failed to turn flash protection off: %s", error_local->message);
+	}
+}
+
+static gboolean
 fu_focal_touch_hid_device_write_bin_length(FuFocalTouchHidDevice *self,
 					   gsize firmware_size,
 					   GError **error)
@@ -210,7 +273,7 @@ fu_focal_touch_hid_device_enter_upgrade_mode(FuFocalTouchHidDevice *self, GError
 
 static gboolean
 fu_focal_touch_hid_device_check_current_state(FuFocalTouchHidDevice *self,
-					      FuFocalTouchUcMode *val,
+					      FuFocalTouchMode *val,
 					      GError **error)
 {
 	g_autoptr(FuStructFocalTouchCheckCurrentStateReq) st_req =
@@ -428,10 +491,54 @@ static gboolean
 fu_focal_touch_hid_device_setup(FuDevice *device, GError **error)
 {
 	FuFocalTouchHidDevice *self = FU_FOCAL_TOUCH_HID_DEVICE(device);
+	FuFocalTouchMode mode = FU_FOCAL_TOUCH_MODE_WORK;
 	guint8 buf[2] = {0x0};
+	g_autoptr(GError) error_local = NULL;
 
-	if (self->verify_id == 0x5822)
-		fu_device_set_firmware_size(device, 0x1E000);
+	/* get the ID from the device, as the same PID can be used by different ICs: the
+	 * bootloader ID when already in upgrade mode, otherwise the chip ID from the registers;
+	 * the application firmware does not answer this command, so any failure means work mode */
+	if (!fu_focal_touch_hid_device_check_current_state(self, &mode, &error_local)) {
+		g_debug("assuming work mode: %s", error_local->message);
+		mode = FU_FOCAL_TOUCH_MODE_WORK;
+	}
+	if (mode == FU_FOCAL_TOUCH_MODE_UPGRADE) {
+		fu_device_add_flag(device, FWUPD_DEVICE_FLAG_IS_BOOTLOADER);
+		if (!fu_focal_touch_hid_device_read_update_id(self, &self->verify_id, error))
+			return FALSE;
+	} else {
+		fu_device_remove_flag(device, FWUPD_DEVICE_FLAG_IS_BOOTLOADER);
+		if (!fu_focal_touch_hid_device_read_reg(self,
+							FU_FOCAL_TOUCH_REGISTER_VERIFY_ID1,
+							&buf[0],
+							error))
+			return FALSE;
+		if (!fu_focal_touch_hid_device_read_reg(self,
+							FU_FOCAL_TOUCH_REGISTER_VERIFY_ID2,
+							&buf[1],
+							error))
+			return FALSE;
+		self->verify_id = fu_memread_uint16(buf, G_LITTLE_ENDIAN);
+	}
+
+	/* load the settings of this IC from the quirk file; only do this once, as reload()
+	 * reads the chip ID even if the bootloader ID was used the first time */
+	if (self->chip_id == 0x0) {
+		fu_device_add_instance_u16(device, "VERIFYID", self->verify_id);
+		if (!fu_device_build_instance_id_full(device,
+						      FU_DEVICE_INSTANCE_FLAG_QUIRKS_USE_CACHE,
+						      error,
+						      "FOCAL_HID",
+						      "VERIFYID",
+						      NULL))
+			return FALSE;
+	}
+
+	/* if running in bootloader force an upgrade to any version */
+	if (mode == FU_FOCAL_TOUCH_MODE_UPGRADE) {
+		fu_device_set_version_raw(device, 0);
+		return TRUE;
+	}
 
 	/* get current firmware version */
 	if (!fu_focal_touch_hid_device_read_reg(self,
@@ -505,27 +612,15 @@ fu_focal_touch_hid_device_write_firmware(FuDevice *device,
 	FuFocalTouchHidDevice *self = FU_FOCAL_TOUCH_HID_DEVICE(device);
 	guint16 upgrade_id_tmp = 0;
 	guint32 checksum = 0;
-	guint32 upgrade_id = 0;
-	guint calculate_checksum_delay = 0;
 	g_autoptr(FuChunkArray) chunks = NULL;
 	g_autoptr(FuInputStream) stream = NULL;
 
-	if (self->verify_id == 0x5822) {
-		/* FT3637 */
-		upgrade_id = 0x582E;
-		calculate_checksum_delay = 50; /* ms */
-	} else if (self->verify_id == 0x5456) {
-		/* FT3437u */
-		upgrade_id = 0x542C;
-		calculate_checksum_delay = 200; /* ms */
-	} else if (self->verify_id == 0x3C83) {
-		/* FT3C83 */
-		upgrade_id = 0x3CA3;
-	} else {
+	/* no quirk entry */
+	if (self->chip_id == 0x0 || self->upgrade_id == 0x0) {
 		g_set_error(error,
 			    FWUPD_ERROR,
-			    FWUPD_ERROR_INVALID_DATA,
-			    "cannot write firmware, unknown VerifyId pair (ID: 0x%04x)",
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "no quirk entry for FOCAL_HID\\VERIFYID_%04X",
 			    self->verify_id);
 		return FALSE;
 	}
@@ -543,21 +638,24 @@ fu_focal_touch_hid_device_write_firmware(FuDevice *device,
 	if (stream == NULL)
 		return FALSE;
 
+	/* the flash must be unprotected before it can be erased and written */
+	fu_focal_touch_hid_device_set_flash_protect(self, FALSE);
+
 	/* check chip id and erase flash */
 	if (!fu_focal_touch_hid_device_wait_for_upgrade_ready(self, 6, error))
 		return FALSE;
 	if (!fu_focal_touch_hid_device_read_update_id(self, &upgrade_id_tmp, error))
 		return FALSE;
-	if (upgrade_id_tmp != upgrade_id) {
+	if (upgrade_id_tmp != self->upgrade_id) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
 			    "got upgrade_id_tmp 0x%04x, expected 0x%04x",
 			    upgrade_id_tmp,
-			    (guint)upgrade_id);
+			    (guint)self->upgrade_id);
 		return FALSE;
 	}
-	if (self->verify_id == 0x3C83) {
+	if (fu_device_has_private_flag(device, FU_FOCAL_TOUCH_HID_DEVICE_FLAG_NEEDS_BIN_LENGTH)) {
 		gsize streamsz = fu_firmware_get_size(firmware);
 		if (!fu_focal_touch_hid_device_write_bin_length(self,
 								(streamsz + 3) / 4 * 4,
@@ -587,7 +685,7 @@ fu_focal_touch_hid_device_write_firmware(FuDevice *device,
 	fu_progress_step_done(progress);
 
 	/* write flash end and check ready (calculate checksum) */
-	fu_device_sleep(FU_DEVICE(self), calculate_checksum_delay);
+	fu_device_sleep(FU_DEVICE(self), self->checksum_delay);
 	if (!fu_focal_touch_hid_device_wait_for_upgrade_ready(self, 5, error))
 		return FALSE;
 	fu_progress_step_done(progress);
@@ -632,13 +730,13 @@ fu_focal_touch_hid_device_reload(FuDevice *device, GError **error)
 						error))
 		return FALSE;
 	verify_id = fu_memread_uint16(buf, G_LITTLE_ENDIAN);
-	if (verify_id != self->verify_id) {
+	if (verify_id != self->chip_id) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
 			    "firmware id invalid, got 0x%04x and expected 0x%04x",
 			    verify_id,
-			    self->verify_id);
+			    self->chip_id);
 		return FALSE;
 	}
 	return fu_focal_touch_hid_device_setup(device, error);
@@ -648,7 +746,7 @@ static gboolean
 fu_focal_touch_hid_device_detach_cb(FuDevice *device, gpointer user_data, GError **error)
 {
 	FuFocalTouchHidDevice *self = FU_FOCAL_TOUCH_HID_DEVICE(device);
-	FuFocalTouchUcMode uc_mode = 0;
+	FuFocalTouchMode mode = 0;
 
 	if (!fu_focal_touch_hid_device_enter_upgrade_mode(self, error)) {
 		g_prefix_error_literal(error, "failed to enter upgrade mode: ");
@@ -656,14 +754,14 @@ fu_focal_touch_hid_device_detach_cb(FuDevice *device, gpointer user_data, GError
 	}
 
 	/* get current state */
-	if (!fu_focal_touch_hid_device_check_current_state(self, &uc_mode, error))
+	if (!fu_focal_touch_hid_device_check_current_state(self, &mode, error))
 		return FALSE;
-	if (uc_mode != FU_FOCAL_TOUCH_UC_MODE_UPGRADE) {
+	if (mode != FU_FOCAL_TOUCH_MODE_UPGRADE) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "got uc_mode 0x%02x, expected 0x%02x",
-			    uc_mode,
+			    "got mode 0x%02x, expected 0x%02x",
+			    mode,
 			    (guint)1);
 		return FALSE;
 	}
@@ -676,6 +774,7 @@ static gboolean
 fu_focal_touch_hid_device_detach(FuDevice *device, FuProgress *progress, GError **error)
 {
 	FuFocalTouchHidDevice *self = FU_FOCAL_TOUCH_HID_DEVICE(device);
+	g_autoptr(GError) error_local = NULL;
 	g_autoptr(FuStructFocalTouchEnterUpgradeModeReq) st_req =
 	    fu_struct_focal_touch_enter_upgrade_mode_req_new();
 	g_autoptr(GByteArray) buf = NULL;
@@ -685,6 +784,11 @@ fu_focal_touch_hid_device_detach(FuDevice *device, FuProgress *progress, GError 
 		g_prefix_error_literal(error, "failed to send EnterUpgradeMode: ");
 		return FALSE;
 	}
+
+	/* the device may not answer while resetting, so ignore any error */
+	buf = fu_focal_touch_hid_device_recv_raw(self, &error_local);
+	if (buf == NULL)
+		g_debug("ignoring EnterUpgradeMode response: %s", error_local->message);
 	fu_device_sleep(device, 200);
 
 	/* second command : bootloader normal mode --> bootloader upgrade mode */
@@ -710,6 +814,9 @@ fu_focal_touch_hid_device_attach(FuDevice *device, FuProgress *progress, GError 
 	g_autoptr(FuStructFocalTouchExitUpgradeModeRes) st_res = NULL;
 	g_autoptr(GByteArray) buf = NULL;
 
+	/* protect the flash again before resetting, also when the update failed */
+	fu_focal_touch_hid_device_set_flash_protect(self, TRUE);
+
 	if (!fu_focal_touch_hid_device_send(self, st_req->buf, error)) {
 		g_prefix_error_literal(error, "failed to send ExitUpgradeMode: ");
 		return FALSE;
@@ -726,6 +833,40 @@ fu_focal_touch_hid_device_attach(FuDevice *device, FuProgress *progress, GError 
 	/* success */
 	fu_device_sleep(device, 500);
 	return TRUE;
+}
+
+static gboolean
+fu_focal_touch_hid_device_set_quirk_kv(FuDevice *device,
+				       const gchar *key,
+				       const gchar *value,
+				       GError **error)
+{
+	FuFocalTouchHidDevice *self = FU_FOCAL_TOUCH_HID_DEVICE(device);
+	guint64 tmp = 0;
+
+	if (g_strcmp0(key, "FocalTouchChipId") == 0) {
+		if (!fu_strtoull(value, &tmp, 0, G_MAXUINT16, FU_INTEGER_BASE_AUTO, error))
+			return FALSE;
+		self->chip_id = (guint16)tmp;
+		return TRUE;
+	}
+	if (g_strcmp0(key, "FocalTouchUpgradeId") == 0) {
+		if (!fu_strtoull(value, &tmp, 0, G_MAXUINT16, FU_INTEGER_BASE_AUTO, error))
+			return FALSE;
+		self->upgrade_id = (guint16)tmp;
+		return TRUE;
+	}
+	if (g_strcmp0(key, "FocalTouchChecksumDelay") == 0) {
+		if (!fu_strtoull(value, &tmp, 0, G_MAXUINT16, FU_INTEGER_BASE_AUTO, error))
+			return FALSE;
+		self->checksum_delay = (guint16)tmp;
+		return TRUE;
+	}
+	g_set_error_literal(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "quirk key not supported");
+	return FALSE;
 }
 
 static void
@@ -746,30 +887,6 @@ fu_focal_touch_hid_device_convert_version(FuDevice *device, guint64 version_raw)
 	return fu_version_from_uint16(version_raw, fu_device_get_version_format(device));
 }
 
-static gboolean
-fu_focal_touch_hid_device_set_quirk_kv(FuDevice *device,
-				       const gchar *key,
-				       const gchar *value,
-				       GError **error)
-{
-	FuFocalTouchHidDevice *self = FU_FOCAL_TOUCH_HID_DEVICE(device);
-
-	/* optional */
-	if (g_strcmp0(key, "FocalTouchVerifyId") == 0) {
-		guint64 value64 = 0;
-		if (!fu_strtoull(value, &value64, 0, G_MAXUINT16, FU_INTEGER_BASE_16, error))
-			return FALSE;
-		self->verify_id = (guint16)value64;
-		return TRUE;
-	}
-
-	/* failed */
-	g_set_error_literal(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "quirk key not supported");
-	return FALSE;
-}
 static void
 fu_focal_touch_hid_device_init(FuFocalTouchHidDevice *self)
 {
@@ -799,4 +916,8 @@ fu_focal_touch_hid_device_class_init(FuFocalTouchHidDeviceClass *klass)
 	device_class->set_progress = fu_focal_touch_hid_device_set_progress;
 	device_class->convert_version = fu_focal_touch_hid_device_convert_version;
 	device_class->set_quirk_kv = fu_focal_touch_hid_device_set_quirk_kv;
+	fu_device_register_private_flag(device_class,
+					FU_FOCAL_TOUCH_HID_DEVICE_FLAG_HAS_FLASH_PROTECT);
+	fu_device_register_private_flag(device_class,
+					FU_FOCAL_TOUCH_HID_DEVICE_FLAG_NEEDS_BIN_LENGTH);
 }
