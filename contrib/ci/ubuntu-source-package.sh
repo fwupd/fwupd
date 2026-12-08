@@ -42,9 +42,16 @@ git archive --format=tar HEAD | tar -C "$SRC" -xf -
 # upstream tarball and point cargo at them
 make -C "$SRC" -f contrib/debian/rules vendor-crates
 
-# upstream tarball
+# upstream tarball; each series shares the same orig filename in the PPA, so
+# it has to be reproducible as Launchpad rejects a different file of that name
 ORIG="$WORKDIR/fwupd_${UPSTREAM}.orig.tar.xz"
-tar -C "$WORKDIR" -cf - "fwupd-${UPSTREAM}" | xz -9 >"$ORIG"
+tar -C "$WORKDIR" -cf - \
+    --sort=name \
+    --mtime="@$(git log -1 --format=%ct HEAD)" \
+    --owner=0 --group=0 --numeric-owner \
+    --mode=go-w \
+    --format=gnu \
+    "fwupd-${UPSTREAM}" | xz -9 -T1 >"$ORIG"
 
 # debian packaging
 pushd "$SRC"

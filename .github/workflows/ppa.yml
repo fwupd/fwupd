@@ -16,13 +16,15 @@ on:
 permissions:
   contents: read
 
-env:
-  CODENAME: resolute
-  RELEASE: "26.04"
-
 jobs:
   source-package:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        series:
+          - { CODENAME: resolute, RELEASE: "26.04" }
+          - { CODENAME: noble, RELEASE: "24.04" }
     container:
       image: ${{ fromJSON(inputs.container_lut)['ubuntu-amd64'] }} # zizmor: ignore[self-repository]
     steps:
@@ -32,24 +34,33 @@ jobs:
           fetch-tags: true
           persist-credentials: false
       - name: Build source package
+        env:
+          CODENAME: ${{ matrix.series.CODENAME }}
+          RELEASE: ${{ matrix.series.RELEASE }}
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           ./contrib/ci/ubuntu-source-package.sh "$CODENAME" "$RELEASE" source-output
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: fwupd-${{ env.CODENAME }}-source-package
+          name: fwupd-${{ matrix.series.CODENAME }}-source-package
           path: source-output/
           retention-days: 30
 
   upload:
     needs: source-package
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        series:
+          - { CODENAME: resolute, RELEASE: "26.04" }
+          - { CODENAME: noble, RELEASE: "24.04" }
     container:
       image: ${{ fromJSON(inputs.container_lut)['ubuntu-amd64'] }} # zizmor: ignore[self-repository]
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: fwupd-${{ env.CODENAME }}-source-package
+          name: fwupd-${{ matrix.series.CODENAME }}-source-package
       - name: Import GPG key
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
