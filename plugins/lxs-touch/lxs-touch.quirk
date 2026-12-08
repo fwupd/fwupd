@@ -5,6 +5,7 @@ Flags = enforce-requires
 # SWIP->DFUP mode switch does NOT cause replug (same hidraw node, I2C HID)
 [HIDRAW\VEN_1FD2&DEV_5010]
 Plugin = lxs_touch
+GType = FuLxsTouchDevice
 Name = Touch (SW42101)
 FirmwareSizeMin = 0x1C000
 FirmwareSizeMax = 0x20000
@@ -12,6 +13,16 @@ FirmwareSizeMax = 0x20000
 # LXS Touch - Boot Mode (App firmware missing or corrupt, already in DFUP)
 [HIDRAW\VEN_1FD2&DEV_B011]
 Plugin = lxs_touch
+GType = FuLxsTouchDevice
 Name = Touch (SW42101 Boot)
 FirmwareSizeMin = 0x1C000
+FirmwareSizeMax = 0x20000
+
+# LXS Touch - SW47702 (SWIP)
+# The PID is the same in the bootloader (DFUP), so there is no section for a boot mode
+[HIDRAW\VEN_29BD&DEV_9082]
+Plugin = lxs_touch
+GType = FuLxsTouchSw47702Device
+Name = Touch (SW47702)
+FirmwareSizeMin = 0x1000
 FirmwareSizeMax = 0x20000
