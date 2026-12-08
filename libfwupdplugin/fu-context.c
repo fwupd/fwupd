@@ -70,6 +70,7 @@ enum {
 	SIGNAL_SECURITY_CHANGED,
 	SIGNAL_HOUSEKEEPING,
 	SIGNAL_ESP_WRITE,
+	SIGNAL_CONFIG_CHANGED,
 	SIGNAL_LAST,
 };
 
@@ -1621,6 +1622,7 @@ static void
 fu_context_config_changed_cb(FuConfig *config, FuContext *self)
 {
 	fu_context_load_host_bkcs(self, NULL);
+	g_signal_emit(self, signals[SIGNAL_CONFIG_CHANGED], 0);
 }
 
 /**
@@ -3136,6 +3138,22 @@ fu_context_class_init(FuContextClass *klass)
 						 2,
 						 FU_TYPE_VOLUME,
 						 G_TYPE_STRING);
+	/**
+	 * FuContext::config-changed:
+	 * @self: the #FuContext instance that emitted the signal
+	 *
+	 * The ::config-changed signal is emitted when the daemon configuration has been changed
+	 * on disk, and plugins should re-read any config values they depend on.
+	 **/
+	signals[SIGNAL_CONFIG_CHANGED] = g_signal_new("config-changed",
+						      G_TYPE_FROM_CLASS(object_class),
+						      G_SIGNAL_RUN_LAST,
+						      0,
+						      NULL,
+						      NULL,
+						      g_cclosure_marshal_VOID__VOID,
+						      G_TYPE_NONE,
+						      0);
 
 	object_class->finalize = fu_context_finalize;
 }
