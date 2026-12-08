@@ -124,6 +124,18 @@ This will download and apply all updates for your system.
 You can find more information about the update workflow in the end
 users section of the [fwupd website](https://fwupd.org).
 
+## Basic usage flow (terminal user interface)
+
+If you prefer an interactive interface, `fwupdtui` provides a keyboard and mouse driven terminal
+UI that talks to the running fwupd daemon. It can be used to manage devices and install updates,
+browse and modify BIOS settings, and inspect the Host Security ID and security events.
+It is optional: it is built when `-Dtui` is enabled and the Python Textual module (>= 0.50) is
+available.
+
+`$ fwupdtui`
+
+See the [fwupdtui man page](https://fwupd.github.io/libfwupdplugin/fwupdtui.html) for more details.
+
 ## Passim
 
 If the [Passim](https://github.com/hughsie/passim/blob/main/README.md) project is also installed
@@ -176,7 +188,7 @@ Additionally, the list of approved firmware can be supplemented using
 
 ## Other frontends
 
-fwupdmgr is a command line client, but various additional graphical frontends are enumerated in the [fwupdmgr man page](https://fwupd.github.io/libfwupdplugin/fwupdmgr.html#description).
+fwupdmgr is a command line client and fwupdtui is a terminal user interface, but various additional graphical frontends are enumerated in the [fwupdmgr man page](https://fwupd.github.io/libfwupdplugin/fwupdmgr.html#description).
 
 For configuration management and reactive automation,
 [mgmt](https://mgmtconfig.com/) provides declarative resources and functions for
