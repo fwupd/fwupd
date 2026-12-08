@@ -1,2 +1,10 @@
+# Realtek USB Billboard controller
 [USB\VID_32AC&PID_0029]
 Plugin = realtek_billboard
+GType = FuRealtekBillboardDevice
+
+# Realtek scaler controller, updated over a vendor HID interface
+[USB\VID_0BDA&PID_2722]
+Plugin = realtek_billboard
+GType = FuRealtekScalerHidDevice
+Summary = Realtek USB scaler controller
