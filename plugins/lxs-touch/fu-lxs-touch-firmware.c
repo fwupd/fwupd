@@ -9,12 +9,12 @@
 #include "fu-lxs-touch-firmware.h"
 #include "fu-lxs-touch-struct.h"
 
-struct _FuLxsTouchFirmware {
-	FuFirmware parent_instance;
+typedef struct {
 	guint32 fw_offset;
-};
+} FuLxsTouchFirmwarePrivate;
 
-G_DEFINE_TYPE(FuLxsTouchFirmware, fu_lxs_touch_firmware, FU_TYPE_FIRMWARE)
+G_DEFINE_TYPE_WITH_PRIVATE(FuLxsTouchFirmware, fu_lxs_touch_firmware, FU_TYPE_FIRMWARE)
+#define GET_PRIVATE(o) (fu_lxs_touch_firmware_get_instance_private(o))
 
 /* firmware sizes */
 #define FU_LXS_TOUCH_FW_SIZE_APP_ONLY	(112 * 1024) /* 0x1C000 */
@@ -28,6 +28,7 @@ fu_lxs_touch_firmware_parse(FuFirmware *firmware,
 			    GError **error)
 {
 	FuLxsTouchFirmware *self = FU_LXS_TOUCH_FIRMWARE(firmware);
+	FuLxsTouchFirmwarePrivate *priv = GET_PRIVATE(self);
 	gsize streamsz = 0;
 
 	/* validate firmware size */
@@ -47,13 +48,13 @@ fu_lxs_touch_firmware_parse(FuFirmware *firmware,
 
 	/* determine firmware type and offset */
 	if (streamsz == FU_LXS_TOUCH_FW_SIZE_APP_ONLY) {
-		self->fw_offset = FU_LXS_TOUCH_FW_OFFSET_APP_ONLY;
+		priv->fw_offset = FU_LXS_TOUCH_FW_OFFSET_APP_ONLY;
 		g_debug("application-only firmware detected (112KB), offset=0x%04x",
-			self->fw_offset);
+			priv->fw_offset);
 	} else if (streamsz == FU_LXS_TOUCH_FW_SIZE_BOOT_APP) {
-		self->fw_offset = 0x0;
+		priv->fw_offset = 0x0;
 		g_debug("boot+application firmware detected (128KB), offset=0x%04x",
-			self->fw_offset);
+			priv->fw_offset);
 	}
 
 	/* success */
@@ -63,8 +64,17 @@ fu_lxs_touch_firmware_parse(FuFirmware *firmware,
 guint32
 fu_lxs_touch_firmware_get_offset(FuLxsTouchFirmware *self)
 {
+	FuLxsTouchFirmwarePrivate *priv = GET_PRIVATE(self);
 	g_return_val_if_fail(FU_IS_LXS_TOUCH_FIRMWARE(self), 0);
-	return self->fw_offset;
+	return priv->fw_offset;
+}
+
+void
+fu_lxs_touch_firmware_set_offset(FuLxsTouchFirmware *self, guint32 fw_offset)
+{
+	FuLxsTouchFirmwarePrivate *priv = GET_PRIVATE(self);
+	g_return_if_fail(FU_IS_LXS_TOUCH_FIRMWARE(self));
+	priv->fw_offset = fw_offset;
 }
 
 static void
