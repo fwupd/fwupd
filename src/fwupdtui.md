@@ -54,4 +54,5 @@ See GitHub Issues: <https://github.com/fwupd/fwupd/issues>
 ## SEE ALSO
 
 <fwupdmgr(1)>
+<fwupdtool(1)>
 <fwupd(8)>

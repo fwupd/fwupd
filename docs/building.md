@@ -66,6 +66,8 @@ The fwupd project is split into three main components:
 
 3. **fwupdtool**: The debugging tool developers use to find problems and to run new code, as root
 
+There is also an optional **fwupdtui**, an interactive terminal user interface that is a client of the running `fwupd` binary (like `fwupdmgr`). It is built when `-Dtui` is enabled and requires the Python `textual` module.
+
 The `fwupdtool` binary does most of the things that `fwupdmgr` does, but without talking to the system fwupd instance. It is a lot easier to run `fwupdtool` with just one plugin (e.g. `--plugins vli`) than running the daemon and all the plugins. You might have to wait 5 seconds and then read thousands of lines of debugging to see the `printf()` you added in a new plugin with the daemon, but with `fwupdtool --plugins vli --verbose get-devices` it’ll be in a few lines, and instant.
 
 Within the development environment wrappers have been setup to allow launching `fwupd`, `fwupdtool` or `fwupdmgr` very similar to a host system.
@@ -173,6 +175,16 @@ fwupdmgr install ~/foo.cab
 ```
 
 This will send the firmware archive from the locally built `fwupdmgr` to the locally built daemon using a file descriptor, which will call the new plugin code with the firmware blob in the archive. The daemon terminal will also show lots of useful debugging during this process.
+
+## Using fwupdtui
+
+With the daemon running in the first terminal as above, the terminal user interface can be launched from the second:
+
+```shell
+fwupdtui
+```
+
+The TUI sources live in `src/fwupdtui/`. The TUI and its tests are only built when the Python `textual` module (version 0.50 or newer) is installed, so configure with `-Dtui=enabled` to make the build fail rather than silently skip them, then run `fwupbuild test`.
 
 ## Committing Code
 

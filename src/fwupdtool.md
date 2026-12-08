@@ -43,4 +43,5 @@ See GitHub Issues: <https://github.com/fwupd/fwupd/issues>
 ## SEE ALSO
 
 <fwupdmgr(1)>
+<fwupdtui(1)>
 <fwupd.conf(5)>

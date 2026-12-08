@@ -18,6 +18,8 @@ title: fwupdmgr client command line utility
 The terminal output between versions of fwupd is not guaranteed to be stable, but if you plan on
 parsing the results then adding **\-\-json** might be just what you need.
 
+For an interactive terminal interface, see **fwupdtui**.
+
 There are also graphical tools to firmware available for various desktop environments.
 These applications may be more useful to many users compared to using the command line.
 
@@ -249,4 +251,5 @@ See GitHub Issues: <https://github.com/fwupd/fwupd/issues>
 ## SEE ALSO
 
 <fwupdtool(1)>
+<fwupdtui(1)>
 <fwupd.conf(5)>
