@@ -1,0 +1,18 @@
+{
+  "name": "LXS Touch SW47702",
+  "interactive": false,
+  "steps": [
+    {
+      "url": "d950442a4b04b7ecc5cc7a5ba1aeb1484a6d0173ce95eb8c037ea9ef49e67a71-SW47702_ROMA134_VBS_APP_v00.05_NOCHID_r4.cab",
+      "emulation-url": "2ae5ff47b64f8d3cfe956b1c7eebf9ecb478630abbdbc56a01777ad1de0aab64-sw47702-emulation.zip",
+      "components": [
+        {
+          "version": "00.05",
+          "guids": [
+            "cd7aa2df-f4bc-5069-bd36-dff831cadf2e"
+          ]
+        }
+      ]
+    }
+  ]
+}

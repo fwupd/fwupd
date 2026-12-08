@@ -36,6 +36,8 @@ Vendor = Hughski
 Vendor = Lightware
 [USB\VID_27C6]
 Vendor = Goodix
+[USB\VID_29BD]
+Vendor = LX Semicon
 [USB\VID_32AC]
 Vendor = Framework
 [USB\VID_347D]

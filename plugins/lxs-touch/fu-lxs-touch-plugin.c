@@ -9,6 +9,8 @@
 #include "fu-lxs-touch-device.h"
 #include "fu-lxs-touch-firmware.h"
 #include "fu-lxs-touch-plugin.h"
+#include "fu-lxs-touch-sw47702-device.h"
+#include "fu-lxs-touch-sw47702-firmware.h"
 
 struct _FuLxsTouchPlugin {
 	FuPlugin parent_instance;
@@ -26,8 +28,10 @@ fu_lxs_touch_plugin_constructed(GObject *obj)
 {
 	FuPlugin *plugin = FU_PLUGIN(obj);
 	fu_plugin_add_udev_subsystem(plugin, "hidraw");
-	fu_plugin_add_firmware_gtype(plugin, FU_TYPE_LXS_TOUCH_FIRMWARE);
 	fu_plugin_add_device_gtype(plugin, FU_TYPE_LXS_TOUCH_DEVICE);
+	fu_plugin_add_device_gtype(plugin, FU_TYPE_LXS_TOUCH_SW47702_DEVICE);
+	fu_plugin_add_firmware_gtype(plugin, FU_TYPE_LXS_TOUCH_FIRMWARE);
+	fu_plugin_add_firmware_gtype(plugin, FU_TYPE_LXS_TOUCH_SW47702_FIRMWARE);
 
 	/* chain up to parent */
 	G_OBJECT_CLASS(fu_lxs_touch_plugin_parent_class)->constructed(obj);
