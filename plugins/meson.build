@@ -131,6 +131,7 @@ plugins = {
   'realtek-rts54hid': false,
   'realtek-rts54hub': false,
   'realtek-scaler': false,
+  'realtek-scaler-hid': false,
   'redfish': false,
   'rp-pico': false,
   'starlabs-coreboot': false,

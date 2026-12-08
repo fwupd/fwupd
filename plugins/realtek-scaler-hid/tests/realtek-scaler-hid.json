@@ -1,0 +1,18 @@
+{
+  "name": "Realtek Scaler HID",
+  "interactive": false,
+  "steps": [
+    {
+      "url": "78716f7c38a9cb88883564f7fc8d386352f383bb7bf3b2994e2403244f7ae351-realtek-billboard-hid-9.3.0.0.cab",
+      "emulation-url": "15000d467562cd3957907f59c10a4e6a05d1ca0813cc2b9e8e150aa64b35919e-realtek-billboard-hid-9.3.0.0-emulation-data.zip",
+      "components": [
+        {
+          "version": "9.3.0.0",
+          "guids": [
+            "72ea4693-2969-508c-917d-dbc137ea1f4d"
+          ]
+        }
+      ]
+    }
+  ]
+}
