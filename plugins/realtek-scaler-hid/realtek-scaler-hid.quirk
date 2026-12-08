@@ -1,0 +1,3 @@
+# Realtek scaler controller, updated over a vendor HID interface
+[USB\VID_0BDA&PID_2722]
+Plugin = realtek_scaler_hid
