@@ -134,7 +134,7 @@ fwupdplugin_src = [
   'fu-efi-load-option.c', # fuzzing
   'fu-efi-signature.c', # fuzzing
   'fu-efi-signature-list.c', # fuzzing
-  'fu-efi-variable-authentication2.c',
+  'fu-efi-variable-authentication2.c', # fuzzing
   'fu-efi-vss2-variable-store.c', # fuzzing
   'fu-efi-vss-auth-variable.c', # fuzzing
   'fu-efi-ftw-store.c', # fuzzing
