@@ -1070,7 +1070,9 @@
       <package only-if="amd64" />
     </distro>
     <distro id="debian">
-      <control />
+      <control>
+        <version>(>= 1.75)</version>
+      </control>
       <build-target mode="native" />
       <package />
     </distro>
@@ -1099,7 +1101,9 @@
       <package only-if="amd64" />
     </distro>
     <distro id="debian">
-      <control />
+      <control>
+        <version>(>= 1.75)</version>
+      </control>
       <build-target mode="native" />
       <package />
     </distro>
