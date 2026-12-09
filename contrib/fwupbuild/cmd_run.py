@@ -134,7 +134,12 @@ def run(args):
                     )
                     return 1
 
-    cmd = debug_prefix + [exe] + binary_args
+    # sudo resets PATH so the '#!/usr/bin/env python3' shebang would pick the
+    # system interpreter; use the venv one that meson checked for Textual
+    interpreter = []
+    if binary == "fwupdtui":
+        interpreter = [sys.executable]
+    cmd = debug_prefix + interpreter + [exe] + binary_args
     result = RunCmd(cmd, capture=False, as_sudo=True, sudo_env=env_vars)
 
     for output_file in chown_files:
