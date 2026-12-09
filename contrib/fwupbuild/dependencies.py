@@ -28,6 +28,7 @@ PIP_PACKAGES = [
     PipPackage("markdown", (3, 2, 0)),
     PipPackage("jinja2"),
     PipPackage("shtab"),
+    PipPackage("textual", (0, 50)),
 ]
 
 
