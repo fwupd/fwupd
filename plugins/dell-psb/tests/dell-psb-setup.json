@@ -32,6 +32,46 @@
           "Id": "ReadAttr:Attr=class"
         },
         {
+          "Id": "GetBackendParent:Subsystem=scsi:scsi_device",
+          "GType": "FuUdevDevice",
+          "BackendId": "/sys/devices/pci0000:00/0000:00:1d.0/0000:3b:00.0/host0/target0:0:0/0:0:0:0"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=subsystem",
+          "Data": "scsi"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=driver"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE",
+          "Data": "scsi_device"
+        },
+        {
+          "Id": "ReadAttr:Attr=uevent",
+          "Data": "DEVTYPE=scsi_device\nMODALIAS=scsi:t-0x0d"
+        },
+        {
+          "Id": "ReadProp:Key=DEVNAME"
+        },
+        {
+          "Id": "ReadAttr:Attr=vendor"
+        },
+        {
+          "Id": "ReadAttr:Attr=device"
+        },
+        {
+          "Id": "ReadAttr:Attr=class"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE",
+          "Data": "scsi_device"
+        },
+        {
+          "Id": "ReadAttr:Attr=type",
+          "Data": "13"
+        },
+        {
           "Id": "GetBackendParent:Subsystem=pci",
           "GType": "FuPciDevice",
           "BackendId": "/sys/devices/pci0000:00/0000:00:1d.0/0000:3b:00.0",
