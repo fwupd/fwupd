@@ -16,28 +16,80 @@ struct _FuDellPsbDevice {
 
 G_DEFINE_TYPE(FuDellPsbDevice, fu_dell_psb_device, FU_TYPE_BLOCK_DEVICE)
 
-#define FU_DELL_PSB_VERSION_LENGTH 0x100     /* enough for the banner at 0x44 */
+#define FU_DELL_PSB_VERSION_LENGTH	0x100 /* enough for the banner at 0x44 */
+#define FU_DELL_PSB_BUFFER_ID		0x00  /* flat window onto the firmware image */
+#define FU_DELL_PSB_SCSI_TYPE_ENCLOSURE 0x0D  /* the DUP ignores anything else */
+
 #define FU_DELL_PSB_CHUNK_SIZE	   0x8000    /* 32 KiB */
-#define FU_DELL_PSB_BUFFER_ID	   0x00	     /* flat window onto the firmware image */
 #define FU_DELL_PSB_MAX_IMAGE_SIZE 0x1000000 /* 16 MiB: the offset field is 24 bits */
+
+/* the vendor images seen so far are 1.0 to 1.2 MB (4.160.3.0 to 4.224.0.0); allow slack
+ * for future releases but refuse anything that is clearly not a switch image */
+#define FU_DELL_PSB_MIN_IMAGE_SIZE 0x80000
+#define FU_DELL_PSB_MAX_SANE_SIZE  0x180000
+
+#define FU_DELL_PSB_BANNER_OFFSET 0x44
+#define FU_DELL_PSB_BANNER_PREFIX "@(#)PCI-"
+
+/* start of every vendor image, as shipped in the DUP */
+static const guint8 FU_DELL_PSB_IMAGE_MAGIC[] = {0x22,
+						 0x00,
+						 0x00,
+						 0xea,
+						 0x03,
+						 0xa5,
+						 0xea,
+						 0x5a,
+						 0xa5,
+						 0xea,
+						 0x5a,
+						 0xa5,
+						 0x32,
+						 0x5a,
+						 0xa5,
+						 0x41};
 
 static gboolean
 fu_dell_psb_device_probe(FuDevice *device, GError **error)
 {
 	g_autofree gchar *instance_id = NULL;
 	g_autofree gchar *guid = NULL;
+	g_autofree gchar *attr_type = NULL;
+	g_autofree gchar *devpath = NULL;
+	guint64 scsi_type = 0;
 	g_autoptr(FuDevice) device_scsi = NULL;
 	g_autoptr(FuDevice) pci = NULL;
 
+	/* only enclosure services devices (type 0x0d) are PSB switches: a PCI
+	 * function with this ID may expose disks too, and WRITE BUFFER must
+	 * never reach those */
+	device_scsi =
+	    fu_device_get_backend_parent_with_subsystem(device, "scsi:scsi_device", error);
+	if (device_scsi == NULL)
+		return FALSE;
+	attr_type = fu_udev_device_read_sysfs(FU_UDEV_DEVICE(device_scsi),
+					      "type",
+					      FU_UDEV_DEVICE_ATTR_READ_TIMEOUT_DEFAULT,
+					      error);
+	if (attr_type == NULL)
+		return FALSE;
+	if (!fu_strtoull(attr_type, &scsi_type, 0, G_MAXUINT8, FU_INTEGER_BASE_10, error))
+		return FALSE;
+	if (scsi_type != FU_DELL_PSB_SCSI_TYPE_ENCLOSURE) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "SCSI device type 0x%02x is not an enclosure",
+			    (guint)scsi_type);
+		return FALSE;
+	}
+
 	/* the udev backend has no scsi physical-ID scheme, so build one from the
 	 * scsi_device parent, as FuScsiDevice does */
-	device_scsi = fu_device_get_backend_parent_with_subsystem(device, "scsi:scsi_device", NULL);
-	if (device_scsi != NULL) {
-		g_autofree gchar *devpath = fu_udev_device_get_devpath(FU_UDEV_DEVICE(device_scsi));
-		if (devpath != NULL) {
-			g_autofree gchar *physical_id = g_strdup_printf("DEVPATH=%s", devpath);
-			fu_device_set_physical_id(device, physical_id);
-		}
+	devpath = fu_udev_device_get_devpath(FU_UDEV_DEVICE(device_scsi));
+	if (devpath != NULL) {
+		g_autofree gchar *physical_id = g_strdup_printf("DEVPATH=%s", devpath);
+		fu_device_set_physical_id(device, physical_id);
 	}
 
 	/* the switch is a PCI function; its IDs are what the metadata matches on */
@@ -210,6 +262,48 @@ fu_dell_psb_device_prepare_firmware(FuDevice *device,
 				    GError **error)
 {
 	g_autoptr(FuFirmware) firmware = fu_firmware_new();
+	g_autoptr(GByteArray) header = NULL;
+	gsize streamsz = 0;
+
+	/* refuse anything that is not a vendor switch image before it can reach
+	 * the device: it is flashed verbatim and there is no way back */
+	if (!fu_input_stream_size(stream, &streamsz, error))
+		return NULL;
+	if (streamsz < FU_DELL_PSB_MIN_IMAGE_SIZE || streamsz > FU_DELL_PSB_MAX_SANE_SIZE) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_FILE,
+			    "firmware image is %" G_GSIZE_FORMAT " bytes, expected 0x%x to 0x%x",
+			    streamsz,
+			    (guint)FU_DELL_PSB_MIN_IMAGE_SIZE,
+			    (guint)FU_DELL_PSB_MAX_SANE_SIZE);
+		return NULL;
+	}
+	header = fu_input_stream_read_byte_array(stream, 0x0, 0x100, NULL, error);
+	if (header == NULL)
+		return NULL;
+	if (!fu_memcmp_safe(header->data,
+			    header->len,
+			    0x0,
+			    FU_DELL_PSB_IMAGE_MAGIC,
+			    sizeof(FU_DELL_PSB_IMAGE_MAGIC),
+			    0x0,
+			    sizeof(FU_DELL_PSB_IMAGE_MAGIC),
+			    error)) {
+		g_prefix_error_literal(error, "not a Dell PSB switch image: ");
+		return NULL;
+	}
+	if (!fu_memcmp_safe(header->data,
+			    header->len,
+			    FU_DELL_PSB_BANNER_OFFSET,
+			    (const guint8 *)FU_DELL_PSB_BANNER_PREFIX,
+			    strlen(FU_DELL_PSB_BANNER_PREFIX),
+			    0x0,
+			    strlen(FU_DELL_PSB_BANNER_PREFIX),
+			    error)) {
+		g_prefix_error_literal(error, "no @(#)PCI- version banner: ");
+		return NULL;
+	}
 
 	/* the payload is written verbatim: no header stripping, no trailer */
 	if (!fu_firmware_parse_stream(firmware, stream, 0x0, flags, error))
@@ -322,10 +416,16 @@ fu_dell_psb_device_init(FuDellPsbDevice *self)
 	fu_device_set_version_format(FU_DEVICE(self), FWUPD_VERSION_FORMAT_QUAD);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_UPDATABLE);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_INTERNAL);
-	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_UNSIGNED_PAYLOAD);
+	/* the images are vendor signed (*.prod.signed) and the switch is treated
+	 * as verifying them */
+	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_SIGNED_PAYLOAD);
 	/* the switch only activates the new image on the next power cycle, so the
 	 * user knows before the update starts */
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_NEEDS_REBOOT);
+
+	/* SG_IO READ BUFFER and WRITE BUFFER both need the node open read-write */
+	fu_udev_device_add_open_flag(FU_UDEV_DEVICE(self), FU_IO_CHANNEL_OPEN_FLAG_READ);
+	fu_udev_device_add_open_flag(FU_UDEV_DEVICE(self), FU_IO_CHANNEL_OPEN_FLAG_WRITE);
 }
 
 static void
