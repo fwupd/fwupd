@@ -2860,6 +2860,106 @@ fu_engine_history_inherit(void)
 }
 
 static void
+fu_engine_history_reboot_device_added_cb(FuPlugin *plugin, FuDevice *device, gpointer user_data)
+{
+	fu_device_add_private_flag(device, FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT);
+}
+
+static void
+fu_engine_history_reboot_func(void)
+{
+	FwupdRelease *rel_history;
+	FuEngineLoadFlags load_flags = FU_ENGINE_LOAD_FLAG_COLDPLUG | FU_ENGINE_LOAD_FLAG_HISTORY |
+				       FU_ENGINE_LOAD_FLAG_NO_CACHE |
+				       FU_ENGINE_LOAD_FLAG_ALLOW_TEST_PLUGIN;
+	gboolean ret;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuDevice) device = fu_device_new(ctx);
+	g_autoptr(FuDevice) device_history = NULL;
+	g_autoptr(FuDevice) device_tmp = NULL;
+	g_autoptr(FuEngine) engine = NULL;
+	g_autoptr(FuHistory) history = fu_history_new(ctx);
+	g_autoptr(FuPlugin) plugin = fu_plugin_new_from_gtype(fu_test_plugin_get_type(), ctx);
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(FuRelease) release = fu_release_new();
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autoptr(XbSilo) silo_empty = xb_silo_new();
+
+	/* set up test harness */
+	tmpdir = fu_temporary_directory_new("engine-history-reboot", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+	fu_context_set_tmpdir(ctx, FU_PATH_KIND_LOCALSTATEDIR_PKG, tmpdir);
+
+	/* the device of the test plugin reboots the system itself, set before the engine adds it */
+	g_signal_connect(FU_PLUGIN(plugin),
+			 "device-added",
+			 G_CALLBACK(fu_engine_history_reboot_device_added_cb),
+			 NULL);
+
+	/* 1.2.3 was installed during an earlier boot, and the device is still on 1.2.2 */
+	fu_device_set_id(device, "FakeDevice");
+	fu_device_set_plugin(device, "test");
+	fu_device_add_instance_id(device, "b585990a-003e-5270-89d5-3705a17f9a43");
+	fu_device_set_version_format(device, FWUPD_VERSION_FORMAT_TRIPLET);
+	fu_device_set_version(device, "1.2.2");
+	fu_device_set_update_state(device, FWUPD_UPDATE_STATE_NEEDS_REBOOT);
+	fu_release_set_version(release, "1.2.3");
+	fu_release_add_metadata_item(release, "BootTime", "0");
+	ret = fu_history_add_device(history, device, release, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* a normal restart leaves the update waiting for the device to reboot the system */
+	engine = fu_engine_new(ctx);
+	fu_engine_set_silo(engine, silo_empty);
+	fu_engine_add_plugin(engine, plugin);
+	ret = fu_engine_load(engine, load_flags, progress, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	device_tmp = fu_engine_get_device(engine, fu_device_get_id(device), &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(device_tmp);
+	g_assert_cmpint(fu_device_get_update_state(device_tmp),
+			==,
+			FWUPD_UPDATE_STATE_NEEDS_REBOOT);
+	g_assert_cmpint(fu_engine_get_pending_reboot_flags(engine),
+			==,
+			FWUPD_DEVICE_FLAG_NEEDS_REBOOT);
+	device_history = fu_history_get_device_by_id(history, fu_device_get_id(device), &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(device_history);
+	g_assert_cmpint(fu_device_get_update_state(device_history),
+			==,
+			FWUPD_UPDATE_STATE_NEEDS_REBOOT);
+
+	/* the device rebooted the system during an earlier boot, but the version did not change */
+	rel_history = fu_device_get_release_default(device_history);
+	fwupd_release_add_metadata_item(rel_history, "RebootBootTime", "0");
+	ret = fu_history_modify_device_release(history,
+					       device_history,
+					       FU_RELEASE(rel_history),
+					       &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_clear_object(&device_tmp);
+	g_clear_object(&device_history);
+	g_clear_object(&engine);
+	engine = fu_engine_new(ctx);
+	fu_engine_set_silo(engine, silo_empty);
+	fu_engine_add_plugin(engine, plugin);
+	fu_progress_reset(progress);
+	ret = fu_engine_load(engine, load_flags, progress, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	device_history = fu_history_get_device_by_id(history, fu_device_get_id(device), &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(device_history);
+	g_assert_cmpint(fu_device_get_update_state(device_history), ==, FWUPD_UPDATE_STATE_FAILED);
+}
+
+static void
 fu_engine_install_needs_reboot(void)
 {
 	gboolean ret;
@@ -4244,6 +4344,7 @@ main(int argc, char **argv)
 	g_test_add_func("/fwupd/engine/require-hwid", fu_engine_require_hwid_func);
 	g_test_add_func("/fwupd/engine/requires-reboot", fu_engine_install_needs_reboot);
 	g_test_add_func("/fwupd/engine/history-inherit", fu_engine_history_inherit);
+	g_test_add_func("/fwupd/engine/history-reboot", fu_engine_history_reboot_func);
 	g_test_add_func("/fwupd/engine/history-convert-version",
 			fu_engine_history_convert_version_func);
 	g_test_add_func("/fwupd/engine/partial-hash", fu_engine_partial_hash_func);
