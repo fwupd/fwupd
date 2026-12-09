@@ -16,6 +16,7 @@ plugin_builtins += static_library(
   sources: [
     'fu-dell-psb-plugin.c',
     'fu-dell-psb-device.c',
+    'fu-dell-psb-maser.c',
   ],
   include_directories: plugin_incdirs,
   c_args: cargs,

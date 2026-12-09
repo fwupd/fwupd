@@ -38,6 +38,14 @@ vendor tool does; other nodes under the same PCI function are ignored.
 The switch only activates the new image on the next power cycle, so the device
 is marked as needing a reboot before the update starts.
 
+A plain reboot is not enough: the BMC has to be told that the next restart should be
+a power cycle. Once all the switches are written, the plugin does this the same way
+the vendor DUP does, using the shared `FuIpmiDevice`: it opens a session with the
+iDRAC (netfn `0x30`, cmd `0xA2`, sub-command `0x12`), sets the "power cycle" state
+flag (`0x11`, value `5`) and ends the session (`0x01`). This is done once per
+transaction, from the plugin's `composite_cleanup`, and only if every update
+succeeded. The vendor tool never uses `ipmitool`; it talks to `/dev/ipmi0` directly.
+
 This plugin supports the following protocol ID:
 
 * `com.dell.psb`

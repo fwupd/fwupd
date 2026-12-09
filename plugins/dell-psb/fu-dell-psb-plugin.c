@@ -7,6 +7,7 @@
 #include "config.h"
 
 #include "fu-dell-psb-device.h"
+#include "fu-dell-psb-maser.h"
 #include "fu-dell-psb-plugin.h"
 
 struct _FuDellPsbPlugin {
@@ -18,6 +19,37 @@ G_DEFINE_TYPE(FuDellPsbPlugin, fu_dell_psb_plugin, FU_TYPE_PLUGIN)
 static void
 fu_dell_psb_plugin_init(FuDellPsbPlugin *self)
 {
+}
+
+static gboolean
+fu_dell_psb_plugin_composite_cleanup(FuPlugin *plugin,
+				     GPtrArray *devices,
+				     FwupdUpdateState update_state,
+				     GError **error)
+{
+	gboolean updated = FALSE;
+
+	/* nothing is staged, or something failed */
+	if (update_state != FWUPD_UPDATE_STATE_SUCCESS)
+		return TRUE;
+
+	/* once per transaction, as the switches share the one BMC */
+	for (guint i = 0; i < devices->len; i++) {
+		FuDevice *device = g_ptr_array_index(devices, i);
+		if (!FU_IS_DELL_PSB_DEVICE(device))
+			continue;
+		if (fu_device_has_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING))
+			updated = TRUE;
+	}
+	if (!updated)
+		return TRUE;
+
+	/* the vendor tool does this too, so that the next reboot activates the image */
+	if (!fu_dell_psb_maser_register_power_cycle(fu_plugin_get_context(plugin), error)) {
+		g_prefix_error_literal(error, "failed to register power cycle with the BMC: ");
+		return FALSE;
+	}
+	return TRUE;
 }
 
 static void
@@ -40,4 +72,5 @@ fu_dell_psb_plugin_class_init(FuDellPsbPluginClass *klass)
 {
 	FuPluginClass *plugin_class = FU_PLUGIN_CLASS(klass);
 	plugin_class->constructed = fu_dell_psb_plugin_constructed;
+	plugin_class->composite_cleanup = fu_dell_psb_plugin_composite_cleanup;
 }
