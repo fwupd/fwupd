@@ -176,6 +176,7 @@ fwupdplugin_src = [
   'fu-intel-thunderbolt-nvm.c', # fuzzing
   'fu-io-channel.c', # fuzzing
   'fu-ioctl.c', # fuzzing
+  'fu-ipmi-device.c',
   'fu-json-firmware.c', # fuzzing
   'fu-json-parser.c', # fuzzing
   'fu-kenv.c', # fuzzing
@@ -343,6 +344,7 @@ fwupdplugin_headers = [
   'fu-intel-thunderbolt-nvm.h',
   'fu-io-channel.h',
   'fu-ioctl.h',
+  'fu-ipmi-device.h',
   'fu-json-firmware.h',
   'fu-json-parser.h',
   'fu-kenv.h',
