@@ -6,6 +6,9 @@
 
 #include "config.h"
 
+#define G_LOG_DOMAIN "FuIpmiDevice"
+
+#ifdef HAVE_LINUX_IPMI_H
 #include <fcntl.h>
 #include <glib/gstdio.h>
 #include <linux/ipmi.h>
@@ -15,8 +18,18 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
+#else
+/* not available without linux/ipmi.h, but needed to build the commands */
+#define IPMI_NETFN_APP_REQUEST 0x06
+#define IPMI_GET_DEVICE_ID_CMD 0x01
+#endif
 
+#include "fu-device-locker.h"
+#include "fu-device-private.h"
+#include "fu-dump.h"
+#include "fu-ioctl.h"
 #include "fu-ipmi-device.h"
+#include "fu-mem.h"
 
 #define FU_IPMI_DEVICE_TIMEOUT 1500 /* ms */
 
@@ -79,6 +92,7 @@ fu_ipmi_device_to_string(FuDevice *device, guint idt, GString *str)
 	fwupd_codec_string_append_hex(str, idt, "VersionIpmi", self->version_ipmi);
 }
 
+#ifdef HAVE_LINUX_IPMI_H
 static gboolean
 fu_ipmi_device_ioctl_buffer_cb(FuIoctl *self,
 			       gpointer ptr,
@@ -451,8 +465,27 @@ fu_ipmi_device_transaction_cb(FuDevice *device, gpointer user_data, GError **err
 	}
 	return TRUE;
 }
+#endif /* HAVE_LINUX_IPMI_H */
 
-static gboolean
+/**
+ * fu_ipmi_device_transaction:
+ * @self: a #FuIpmiDevice
+ * @netfn: IPMI network function
+ * @cmd: IPMI command
+ * @req_buf: (nullable): request data, not including netfn or cmd
+ * @req_bufsz: size of @req_buf
+ * @resp_buf: (nullable): buffer for the response data, excluding the completion code
+ * @resp_bufsz: size of @resp_buf
+ * @resp_len: (nullable): actual response length, excluding the completion code
+ * @timeout_ms: timeout in milliseconds
+ * @error: (nullable): optional return location for an error
+ *
+ * Sends a raw request to the BMC and waits for the response. A non-zero completion code
+ * is converted to an error.
+ *
+ * Returns: %TRUE for success
+ **/
+gboolean
 fu_ipmi_device_transaction(FuIpmiDevice *self,
 			   guint8 netfn,
 			   guint8 cmd,
@@ -464,6 +497,7 @@ fu_ipmi_device_transaction(FuIpmiDevice *self,
 			   gint timeout_ms,
 			   GError **error)
 {
+#ifdef HAVE_LINUX_IPMI_H
 	FuIpmiDeviceTransactionHelper helper = {
 	    .netfn = netfn,
 	    .cmd = cmd,
@@ -481,6 +515,10 @@ fu_ipmi_device_transaction(FuIpmiDevice *self,
 				    FU_IPMI_TRANSACTION_RETRY_DELAY,
 				    &helper,
 				    error);
+#else
+	g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED, "IPMI not supported");
+	return FALSE;
+#endif
 }
 
 static gboolean
