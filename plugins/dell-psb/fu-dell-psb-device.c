@@ -139,6 +139,7 @@ static gchar *
 fu_dell_psb_device_parse_banner(const guint8 *buf, gsize bufsz, GError **error)
 {
 	const gchar *prefix = "@(#)PCI-";
+	gsize banner_offset = 0;
 	const gchar *banner_start = NULL;
 	const gchar *start = NULL;
 	const gchar *end = NULL;
@@ -147,20 +148,17 @@ fu_dell_psb_device_parse_banner(const guint8 *buf, gsize bufsz, GError **error)
 	g_autofree gchar *version = NULL;
 
 	/* the banner is NUL terminated, so bound the search by the buffer */
-	for (gsize i = 0; i + strlen(prefix) < bufsz; i++) {
-		if (memcmp(buf + i, prefix, strlen(prefix)) == 0) {
-			banner_start = (const gchar *)buf + i;
-			start = banner_start + strlen(prefix);
-			break;
-		}
-	}
-	if (start == NULL) {
-		g_set_error_literal(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_INVALID_DATA,
-				    "no @(#)PCI- version banner found in the firmware image");
+	if (!fu_memmem_safe(buf,
+			    bufsz,
+			    (const guint8 *)prefix,
+			    strlen(prefix),
+			    &banner_offset,
+			    error)) {
+		g_prefix_error_literal(error, "no @(#)PCI- version banner found: ");
 		return NULL;
 	}
+	banner_start = (const gchar *)buf + banner_offset;
+	start = banner_start + strlen(prefix);
 
 	/* the version runs up to the first space or NUL */
 	end = start;
@@ -228,7 +226,7 @@ fu_dell_psb_device_setup(FuDevice *device, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "short read: got %" G_GSIZE_FORMAT " bytes, expected %u",
+			    "short read: got 0x%zx bytes, expected 0x%x",
 			    bufsz_out,
 			    (guint)FU_DELL_PSB_VERSION_LENGTH);
 		return FALSE;
@@ -273,7 +271,7 @@ fu_dell_psb_device_prepare_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware image is %" G_GSIZE_FORMAT " bytes, expected 0x%x to 0x%x",
+			    "firmware image is 0x%zx bytes, expected 0x%x to 0x%x",
 			    streamsz,
 			    (guint)FU_DELL_PSB_MIN_IMAGE_SIZE,
 			    (guint)FU_DELL_PSB_MAX_SANE_SIZE);
@@ -309,19 +307,6 @@ fu_dell_psb_device_prepare_firmware(FuDevice *device,
 	if (!fu_firmware_parse_stream(firmware, stream, 0x0, flags, error))
 		return NULL;
 
-	/* the WRITE BUFFER(10) offset field is 24 bits, so images larger than
-	 * 16 MiB silently wrap around the device address space */
-	if (fu_firmware_get_size(firmware) > FU_DELL_PSB_MAX_IMAGE_SIZE) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware image too large: got %" G_GSIZE_FORMAT " bytes, "
-			    "maximum is %u bytes (16 MiB)",
-			    fu_firmware_get_size(firmware),
-			    (guint)FU_DELL_PSB_MAX_IMAGE_SIZE);
-		return NULL;
-	}
-
 	return g_steal_pointer(&firmware);
 }
 
@@ -332,7 +317,6 @@ fu_dell_psb_device_write_firmware(FuDevice *device,
 				  FwupdInstallFlags flags,
 				  GError **error)
 {
-	guint32 offset = 0;
 	g_autoptr(FuInputStream) stream = NULL;
 	g_autoptr(FuChunkArray) chunks = NULL;
 
@@ -364,7 +348,7 @@ fu_dell_psb_device_write_firmware(FuDevice *device,
 
 		st_cdb = fu_struct_dell_psb_write_buffer_new();
 		fu_struct_dell_psb_write_buffer_set_buffer_id(st_cdb, 0x00);
-		fu_struct_dell_psb_write_buffer_set_offset(st_cdb, offset);
+		fu_struct_dell_psb_write_buffer_set_offset(st_cdb, fu_chunk_get_address(chk));
 		fu_struct_dell_psb_write_buffer_set_length(st_cdb, fu_chunk_get_data_sz(chk));
 		fu_struct_dell_psb_write_buffer_set_control(st_cdb, 0x00);
 
@@ -377,12 +361,11 @@ fu_dell_psb_device_write_firmware(FuDevice *device,
 			g_prefix_error(error,
 				       "failed to write PSB chunk 0x%x at offset 0x%x: ",
 				       fu_chunk_get_idx(chk),
-				       offset);
+				       (guint)fu_chunk_get_address(chk));
 			return FALSE;
 		}
 
 		fu_progress_step_done(progress);
-		offset += fu_chunk_get_data_sz(chk);
 	}
 
 	/* the switch activates the new image on the next power cycle */
@@ -415,6 +398,8 @@ fu_dell_psb_device_init(FuDellPsbDevice *self)
 	fu_device_add_protocol(FU_DEVICE(self), "com.dell.psb");
 	fu_device_set_version_format(FU_DEVICE(self), FWUPD_VERSION_FORMAT_QUAD);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_UPDATABLE);
+	/* the WRITE BUFFER(10) offset field is 24 bits, so larger images would wrap around */
+	fu_device_set_firmware_size_max(FU_DEVICE(self), FU_DELL_PSB_MAX_IMAGE_SIZE);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_INTERNAL);
 	/* the images are vendor signed (*.prod.signed) and the switch is treated
 	 * as verifying them */
