@@ -223,7 +223,7 @@ fu_block_device_sg_io_cmd_none(FuBlockDevice *self, const guint8 *cdb, guint8 cd
 }
 
 /**
- * fu_block_device_sg_io_cmd_read_full:
+ * fu_block_device_sg_io_cmd_read:
  * @self: a #FuBlockDevice
  * @cdb: a cdb command
  * @cdbsz: sizeof @cdb
@@ -232,20 +232,20 @@ fu_block_device_sg_io_cmd_none(FuBlockDevice *self, const guint8 *cdb, guint8 cd
  * @bufsz_out: (out) (optional): the number of bytes actually transferred
  * @error: (nullable): optional return location for an error
  *
- * Performs a SCSI IO read command, also returning how much of @buf the device
+ * Performs a SCSI IO read command, optionally returning how much of @buf the device
  * actually filled. A short read leaves the tail of @buf untouched, so callers
- * parsing a fixed layout must check @bufsz_out.
+ * parsing a fixed layout should check @bufsz_out.
  *
  * Returns: %TRUE on success
  **/
 gboolean
-fu_block_device_sg_io_cmd_read_full(FuBlockDevice *self,
-				    const guint8 *cdb,
-				    gsize cdbsz,
-				    guint8 *buf,
-				    gsize bufsz,
-				    gsize *bufsz_out,
-				    GError **error)
+fu_block_device_sg_io_cmd_read(FuBlockDevice *self,
+			       const guint8 *cdb,
+			       gsize cdbsz,
+			       guint8 *buf,
+			       gsize bufsz,
+			       gsize *bufsz_out,
+			       GError **error)
 {
 #ifdef HAVE_SCSI_SG_H
 	guint8 sense_buffer[FU_BLOCK_DEVICE_SG_IO_SENSE_BUFFER_LEN] = {0};
@@ -313,32 +313,6 @@ fu_block_device_sg_io_cmd_read_full(FuBlockDevice *self,
 			    "unsupported as scsi/sg.h not found");
 	return FALSE;
 #endif
-}
-
-/**
- * fu_block_device_sg_io_cmd_read:
- * @self: a #FuBlockDevice
- * @cdb: a cdb command
- * @cdbsz: sizeof @cdb
- * @buf: buffer to read into
- * @bufsz: sizeof @buf
- * @error: (nullable): optional return location for an error
- *
- * Performs a SCSI IO read command, ignoring any short read.
- *
- * Returns: %TRUE on success
- *
- * Since: 2.0.0
- **/
-gboolean
-fu_block_device_sg_io_cmd_read(FuBlockDevice *self,
-			       const guint8 *cdb,
-			       gsize cdbsz,
-			       guint8 *buf,
-			       gsize bufsz,
-			       GError **error)
-{
-	return fu_block_device_sg_io_cmd_read_full(self, cdb, cdbsz, buf, bufsz, NULL, error);
 }
 
 /**
