@@ -859,7 +859,9 @@ class QubesFwupdmgr(FwupdHeads, FwupdUpdate, FwupdReceiveUpdates):
             return EXIT_CODES["NOTHING_TO_DO"]
         if self._parse_heads_updates(device) == EXIT_CODES["NOTHING_TO_DO"]:
             return EXIT_CODES["NOTHING_TO_DO"]
-        self._download_firmware_updates(self.heads_update_url, self.heads_update_sha)
+        self._download_firmware_updates(
+            self.heads_update_url, self.heads_update_sha, whonix=whonix
+        )
         return_code = self._copy_heads_firmware(self.arch_path)
         if return_code == EXIT_CODES["NOTHING_TO_DO"]:
             sys.exit(EXIT_CODES["NOTHING_TO_DO"])
