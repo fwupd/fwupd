@@ -14,20 +14,21 @@
 # Muhammet Kara <muhammet.kara@metu.edu.tr>, 2025.
 # Emir <bitigchi@me.com>, 2025.
 # Oğuz Ersen <oguz@ersen.moe>, 2026.
+# umutcagand <c8dhjp4tyv-bit@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-29 16:01+0100\n"
-"PO-Revision-Date: 2026-06-10 11:01+0000\n"
-"Last-Translator: Oğuz Ersen <oguz@ersen.moe>\n"
+"PO-Revision-Date: 2026-12-10 10:51+0000\n"
+"Last-Translator: umutcagand <c8dhjp4tyv-bit@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/fwupd/fwupd/tr/>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.6\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
 msgstr "Linux Satıcı Donanım Yazılımı Hizmeti (Kararlı Donanım Yazılımı)"
@@ -46,49 +47,49 @@ msgid "This remote contains firmware which is not embargoed, but is still being 
 msgstr "Bu uzak konum, ambargoya tabi olmayan ancak hâlâ donanım satıcısı tarafından sınanmakta olan donanım yazılımı içermektedir. Donanım yazılımı güncellemesi başarısız olursa donanım yazılımını elle düşürmenin bir yolunun olduğundan emin olmalısınız."
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "Güvenli Ön Yükleme"
 
 msgid "Firmware Update Opt-in"
-msgstr ""
+msgstr "Donanım Yazılımı Güncellemesine İzin Verme"
 
 msgid "Wake on LAN"
-msgstr ""
+msgstr "Yerel Ağ Üzerinden Uyandırma"
 
 msgid "Num Lock"
-msgstr ""
+msgstr "Sayı Kilidi"
 
 msgid "Memory Encryption"
-msgstr ""
+msgstr "Bellek Şifreleme"
 
 msgid "Dedicated Video Memory"
-msgstr ""
+msgstr "Ayrılmış Video Belleği"
 
 msgid "Camera"
-msgstr ""
+msgstr "Kamera"
 
 msgid "Microphone"
-msgstr ""
+msgstr "Mikrofon"
 
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 msgid "Wireless LAN"
-msgstr ""
+msgstr "Kablosuz Yerel Ağ"
 
 msgid "Fingerprint Reader"
-msgstr ""
+msgstr "Parmak İzi Okuyucusu"
 
 msgid "Touchscreen"
-msgstr ""
+msgstr "Dokunmatik Ekran"
 
 msgid "Audio"
-msgstr ""
+msgstr "Ses"
 
 msgid "Media Card Reader"
-msgstr ""
+msgstr "Bellek Kartı Okuyucusu"
 
 msgid "Keyboard Backlight"
-msgstr ""
+msgstr "Klavye Arka Aydınlatması"
 
 #. TRANSLATORS: description of a BIOS firmware update setting
 msgid "BIOS updates delivered via LVFS or Windows Update"
@@ -269,33 +270,33 @@ msgstr "Bir makine güvenlik sorunu düzeltmesini geri almak için kimlik doğru
 
 #. TRANSLATORS: command description
 msgid "Load device emulation data"
-msgstr ""
+msgstr "Aygıt öykünme verilerini yükle"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to load hardware emulation data"
-msgstr ""
+msgstr "Donanım öykünme verilerini yüklemek için kimlik doğrulaması gerekiyor"
 
 #. TRANSLATORS: command description
 msgid "Save device emulation data"
-msgstr ""
+msgstr "Aygıt öykünme verilerini kaydet"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to save hardware emulation data"
-msgstr ""
+msgstr "Donanım öykünme verilerini kaydetmek için kimlik doğrulaması gerekiyor"
 
 msgid "Enable emulation data collection"
-msgstr ""
+msgstr "Öykünme verilerinin toplanmasını etkinleştir"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to enable emulation data collection"
-msgstr ""
+msgstr "Öykünme verilerinin toplanmasını etkinleştirmek için kimlik doğrulaması gerekiyor"
 
 msgid "Install firmware on emulated device"
-msgstr ""
+msgstr "Öykünülen aygıta donanım yazılımı yükle"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware on an emulated device"
-msgstr ""
+msgstr "Öykünülen bir aygıta donanım yazılımı yüklemek için kimlik doğrulaması gerekiyor"
 
 #. TRANSLATORS: this is shown when updating the firmware after the reboot
 msgid "Installing firmware update…"
@@ -351,7 +352,7 @@ msgstr "Argümanlar ayrıştırılamadı"
 
 #. TRANSLATORS: could not do the most basic of setup tasks
 msgid "Failed to load context"
-msgstr ""
+msgstr "Bağlam yüklenemedi"
 
 #. TRANSLATORS: could not read existing system data
 #. TRANSLATORS: could not read file
@@ -418,34 +419,34 @@ msgstr "Belirtilen eylem yok!"
 
 #. TRANSLATORS: fallback name shown when a BIOS setting has no name
 msgid "Unnamed setting"
-msgstr ""
+msgstr "Adsız ayar"
 
 #. TRANSLATORS: error shown when an invalid value is entered
 msgid "Choose one of the available values"
-msgstr ""
+msgstr "Kullanılabilir değerlerden birini seçin"
 
 #. TRANSLATORS: error shown when a non-numeric value is entered
 msgid "Enter a valid integer"
-msgstr ""
+msgstr "Geçerli bir tam sayı girin"
 
 #. TRANSLATORS: error shown when a number is out of range
 #, python-brace-format
 msgid "Value must be between {lower} and {upper}"
-msgstr ""
+msgstr "Değer {lower} ile {upper} arasında olmalıdır"
 
 #. TRANSLATORS: error shown when a number is not a valid increment
 #, python-brace-format
 msgid "Value must use an increment of {increment}"
-msgstr ""
+msgstr "Değer {increment} artış adımına uygun olmalıdır"
 
 #. TRANSLATORS: error shown when text is the wrong length
 #, python-brace-format
 msgid "Text length must be between {lower} and {upper}"
-msgstr ""
+msgstr "Metin uzunluğu {lower} ile {upper} arasında olmalıdır"
 
 #. TRANSLATORS: error shown when a setting type cannot be edited
 msgid "This setting type cannot be changed"
-msgstr ""
+msgstr "Bu ayar türü değiştirilemez"
 
 #. TRANSLATORS: button to close the editor without saving
 #. TRANSLATORS: button to cancel the confirmation dialog
@@ -456,46 +457,46 @@ msgstr "İptal"
 
 #. TRANSLATORS: button to save the edited setting value
 msgid "Save"
-msgstr ""
+msgstr "Kaydet"
 
 #. TRANSLATORS: dialog title for installing a local firmware file
 msgid "Install Local Firmware"
-msgstr ""
+msgstr "Yerel Donanım Yazılımı Yükle"
 
 #. TRANSLATORS: input placeholder for the firmware archive path
 msgid "Path to a .cab firmware archive"
-msgstr ""
+msgstr ".cab uzantılı donanım yazılımı arşivinin yolu"
 
 #. TRANSLATORS: button to proceed with the entered path
 msgid "Continue"
-msgstr ""
+msgstr "Devam et"
 
 #. TRANSLATORS: error shown when the entered path does not exist
 msgid "File not found"
-msgstr ""
+msgstr "Dosya bulunamadı"
 
 #. TRANSLATORS: units for displaying a file size (bytes, kilobytes, etc.)
 msgid "bytes"
-msgstr ""
+msgstr "bayt"
 
 msgid "KB"
-msgstr ""
+msgstr "KB"
 
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 msgid "GB"
-msgstr ""
+msgstr "GB"
 
 #. TRANSLATORS: a duration in seconds
 #, python-brace-format
 msgid "{seconds} seconds"
-msgstr ""
+msgstr "{seconds}Saniye"
 
 #. TRANSLATORS: a duration in minutes
 #, python-brace-format
 msgid "{minutes} minutes"
-msgstr ""
+msgstr "{minutes}Dakika"
 
 #. TRANSLATORS: host security attribute result: the check passed
 #. TRANSLATORS: Suffix: the HSI result
@@ -543,12 +544,12 @@ msgstr "Şifrelenmemiş"
 #. TRANSLATORS: host security attribute result: the system is tainted
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Tainted"
-msgstr ""
+msgstr "Kirlenmiş"
 
 #. TRANSLATORS: host security attribute result: the system is not tainted
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Untainted"
-msgstr ""
+msgstr "Kirlenmemiş"
 
 #. TRANSLATORS: host security attribute result: the feature was found
 #. TRANSLATORS: Suffix: the HSI result
@@ -572,171 +573,171 @@ msgstr "Desteklenmiyor"
 
 #. TRANSLATORS: host security level label (HSI-1)
 msgid "HSI-1 Critical"
-msgstr ""
+msgstr "HSI-1 Kritik"
 
 #. TRANSLATORS: host security level label (HSI-2)
 msgid "HSI-2 Important"
-msgstr ""
+msgstr "HSI-2 Önemli"
 
 #. TRANSLATORS: host security level label (HSI-3)
 msgid "HSI-3 Theoretical"
-msgstr ""
+msgstr "HSI-3 Teorik"
 
 #. TRANSLATORS: host security level label (HSI-4)
 msgid "HSI-4 System Protection"
-msgstr ""
+msgstr "HSI-4 Sistem Koruması"
 
 #. TRANSLATORS: host security level label (HSI-5)
 msgid "HSI-5 System Attestation"
-msgstr ""
+msgstr "HSI-5 Sistem Doğrulaması"
 
 #. TRANSLATORS: application title shown in the header
 msgid "fwupd"
-msgstr ""
+msgstr "fwupd"
 
 #. TRANSLATORS: application subtitle shown in the header
 msgid "Firmware management"
-msgstr ""
+msgstr "Donanım yazılımı yönetimi"
 
 #. TRANSLATORS: footer label for the key that quits the application
 #. TRANSLATORS: button to quit the application
 msgid "Quit"
-msgstr ""
+msgstr "Çık"
 
 #. TRANSLATORS: footer label for the key that returns to the home screen
 #. TRANSLATORS: button to return to the home screen
 msgid "Home"
-msgstr ""
+msgstr "Ev"
 
 #. TRANSLATORS: footer label for the key that focuses the search box
 msgid "Search"
-msgstr ""
+msgstr "Ara"
 
 #. TRANSLATORS: footer label for the key that edits the selected setting
 #. TRANSLATORS: button to edit the selected setting
 msgid "Edit"
-msgstr ""
+msgstr "Düzenle"
 
 #. TRANSLATORS: footer label for the key that applies pending changes
 #. TRANSLATORS: button to apply pending BIOS changes
 msgid "Apply"
-msgstr ""
+msgstr "Uygula"
 
 #. TRANSLATORS: footer label for the key that refreshes the current view
 #. TRANSLATORS: button to reload the list of devices
 #. TRANSLATORS: button to reload the security attributes
 msgid "Refresh"
-msgstr ""
+msgstr "Yenile"
 
 #. TRANSLATORS: title of the home menu
 msgid "Firmware Management"
-msgstr ""
+msgstr "Donanım Yazılımı Yönetimi"
 
 #. TRANSLATORS: home screen introductory text
 msgid "Choose what you would like to inspect or change."
-msgstr ""
+msgstr "İncelemek veya değiştirmek istediğiniz öğeyi seçin."
 
 #. TRANSLATORS: home screen hint on how to navigate the menu
 msgid "Use ↑/↓ and Enter, or press 1, 2, or 3."
-msgstr ""
+msgstr "↑/↓ ve Enter tuşlarını kullanın veya 1, 2 ya da 3 tuşuna basın."
 
 #. TRANSLATORS: button to open the BIOS settings view
 msgid "Manage BIOS Settings"
-msgstr ""
+msgstr "BIOS Ayarlarını Yönet"
 
 #. TRANSLATORS: button to open the devices view
 msgid "Manage Devices"
-msgstr ""
+msgstr "Aygıtları Yönet"
 
 #. TRANSLATORS: button to open the host security view
 msgid "View Security Measurement"
-msgstr ""
+msgstr "Güvenlik Ölçümünü Görüntüle"
 
 #. TRANSLATORS: search box placeholder for BIOS settings
 msgid "Search BIOS settings"
-msgstr ""
+msgstr "BIOS ayarlarında ara"
 
 #. TRANSLATORS: tree root label for the BIOS settings list
 msgid "BIOS Settings"
-msgstr ""
+msgstr "BIOS Ayarları"
 
 #. TRANSLATORS: placeholder shown before a setting is selected
 msgid "Select a setting to view its details."
-msgstr ""
+msgstr "Detaylarını görüntülemek için bir ayar seçin."
 
 #. TRANSLATORS: search box placeholder for devices
 msgid "Search devices"
-msgstr ""
+msgstr "Cihaz ara"
 
 #. TRANSLATORS: tree root label for the devices list
 msgid "Devices"
-msgstr ""
+msgstr "Cihazlar"
 
 #. TRANSLATORS: button to refresh firmware metadata
 msgid "Refresh Metadata"
-msgstr ""
+msgstr "Üst Verileri Yenile"
 
 #. TRANSLATORS: button to enable the LVFS remote
 msgid "Enable LVFS"
-msgstr ""
+msgstr "LVFS’yi etkinleştir"
 
 #. TRANSLATORS: button to install firmware from a local file
 msgid "Install Local File"
-msgstr ""
+msgstr "Yerel dosyayı yükle"
 
 #. TRANSLATORS: placeholder shown before a device is selected
 msgid "Select a device to view its details."
-msgstr ""
+msgstr "Detaylarını görüntülemek için bir cihaz seçin."
 
 #. TRANSLATORS: tree root label for the list of releases
 msgid "Available Releases"
-msgstr ""
+msgstr "Mevcut Sürümler"
 
 #. TRANSLATORS: button to unlock the selected device
 msgid "Unlock"
-msgstr ""
+msgstr "Kilidi Aç"
 
 #. TRANSLATORS: button to verify the device firmware
 msgid "Verify"
-msgstr ""
+msgstr "Doğrula"
 
 #. TRANSLATORS: button to store the device verification data
 msgid "Store"
-msgstr ""
+msgstr "Kaydet"
 
 #. TRANSLATORS: button to activate staged device firmware
 msgid "Activate"
-msgstr ""
+msgstr "Etkinleştir"
 
 #. TRANSLATORS: button to install the selected release
 msgid "Install"
-msgstr ""
+msgstr "Yükle"
 
 #. TRANSLATORS: tree root label for host security attributes
 msgid "Security Attributes"
-msgstr ""
+msgstr "Güvenlik Öznitelikleri"
 
 #. TRANSLATORS: placeholder shown before an attribute is selected
 msgid "Select a security attribute to view its details."
-msgstr ""
+msgstr "Ayrıntılarını görüntülemek için bir güvenlik özniteliği seçin."
 
 #. TRANSLATORS: status message when the fwupd daemon is unavailable
 msgid "fwupd is not connected"
-msgstr ""
+msgstr "fwupd bağlı değil"
 
 #. TRANSLATORS: error message when BIOS settings cannot be read
 #, python-brace-format
 msgid "Failed to load BIOS settings: {error}"
-msgstr ""
+msgstr "BIOS ayarları yüklenemedi:{error}"
 
 #. TRANSLATORS: status message showing how many settings are listed
 #, python-brace-format
 msgid "{count} settings"
-msgstr ""
+msgstr "{count}ayar"
 
 #. TRANSLATORS: status message when the system has no BIOS settings
 msgid "This system does not expose BIOS settings"
-msgstr ""
+msgstr "Bu sistem BIOS ayarlarına erişim sağlamıyor"
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
@@ -2585,7 +2586,7 @@ msgstr "Şu anda uzaktan kumanda etkin değil, bu nedenle üst veri yok."
 
 #. TRANSLATORS: explain why no metadata available
 msgid "Metadata can be obtained from the Linux Vendor Firmware Service."
-msgstr "Üst veri Linux Tedarikçi Donanım Yazılımı Hizmetinden edinilebilir"
+msgstr "Üst veri Linux Tedarikçi Donanım Yazılımı Hizmetinden edinilebilir."
 
 #. TRANSLATORS: Turn on the remote
 msgid "Enable this remote?"
@@ -2952,7 +2953,7 @@ msgstr "Art alan hizmeti 3. taraf kodu yükledi ve artık upstream geliştiricil
 #. TRANSLATORS: %s is a link to a website
 #, c-format
 msgid "See %s for more information."
-msgstr "Daha fazlası için tıklayınız. %s"
+msgstr "Daha fazla bilgi için %s adresine bakın."
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments"
@@ -3448,7 +3449,7 @@ msgstr "Hata ayıklama seçeneklerini göster"
 
 #. TRANSLATORS: another fwupdtool instance is already running
 msgid "Failed to lock"
-msgstr "Kilitleme başarısız."
+msgstr "Kilitleme başarısız"
 
 #. TRANSLATORS: comment explaining result of command
 msgid "Successfully disabled test devices"
@@ -3876,8 +3877,8 @@ msgstr "Bu araç, bir yöneticinin ana sisteme kurulmadan fwupd eklentilerini ku
 #, c-format
 msgid "%u device has been updated and needs a reboot."
 msgid_plural "%u devices have been updated and need a reboot."
-msgstr[0] "%u aygıt güncellendi ve yeniden başlatılması gerekiyor."
-msgstr[1] "%u aygıt güncellendi ve yeniden başlatılması gerekiyor."
+msgstr[0] "%u aygıt güncellendi ve yeniden başlatma gerekiyor."
+msgstr[1] "%u aygıt güncellendi ve yeniden başlatma gerekiyor."
 
 #. TRANSLATORS: this is shown in the MOTD
 #, c-format
