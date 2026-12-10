@@ -65,6 +65,7 @@ fu_algoltek_usbcr_device_read_reg(FuAlgoltekUsbcrDevice *self,
 					      st->buf->len,
 					      buf,
 					      bufsz,
+					      NULL,
 					      error);
 }
 
@@ -138,6 +139,7 @@ fu_algoltek_usbcr_device_do_read_spi(FuAlgoltekUsbcrDevice *self,
 					      st->buf->len,
 					      buf,
 					      bufsz,
+					      NULL,
 					      error);
 }
 
@@ -401,6 +403,7 @@ fu_algoltek_usbcr_device_ensure_version(FuAlgoltekUsbcrDevice *self, GError **er
 					    st->buf->len,
 					    buf->data,
 					    buf->len,
+					    NULL,
 					    error)) {
 		g_prefix_error_literal(error, "failed to read version: ");
 		return FALSE;
