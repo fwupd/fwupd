@@ -64,7 +64,8 @@ fu_uefi_boot_self_test_coldplug_context_new(FuEfiSecureBootSiglistKind kind_exte
 	g_autoptr(GBytes) csum = g_bytes_new(buf, sizeof(buf));
 	g_autoptr(GError) error = NULL;
 
-	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS);
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
+				  FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT);
 	fu_context_set_path(ctx, FU_PATH_KIND_DATADIR_QUIRKS, quirks_dir);
 	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
 	g_assert_no_error(error);
@@ -191,7 +192,8 @@ fu_uefi_boot_db_default_ids_func(void)
 	gboolean found_crtd = FALSE;
 	g_autofree gchar *quirk_fn = NULL;
 	g_autoptr(FuContext) ctx =
-	    fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS);
+	    fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
+				FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT);
 	g_autoptr(FuDevice) device = NULL;
 	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
 	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
@@ -280,7 +282,7 @@ fu_uefi_boot_db_no_default_ids_func(void)
 
 	/* flag should NOT be set */
 	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
-				  FU_CONTEXT_FLAG_NO_QUIRKS);
+				  FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT | FU_CONTEXT_FLAG_NO_QUIRKS);
 	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
@@ -336,7 +338,7 @@ fu_uefi_boot_db_revoked_func(void)
 #endif
 
 	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
-				  FU_CONTEXT_FLAG_NO_QUIRKS);
+				  FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT | FU_CONTEXT_FLAG_NO_QUIRKS);
 	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
@@ -415,7 +417,7 @@ fu_uefi_boot_db_revoked_same_key_func(void)
 #endif
 
 	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
-				  FU_CONTEXT_FLAG_NO_QUIRKS);
+				  FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT | FU_CONTEXT_FLAG_NO_QUIRKS);
 	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
@@ -587,7 +589,7 @@ fu_uefi_boot_db_modify_config_func(void)
 	g_autoptr(GError) error = NULL;
 
 	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
-				  FU_CONTEXT_FLAG_NO_QUIRKS);
+				  FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT | FU_CONTEXT_FLAG_NO_QUIRKS);
 	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
@@ -641,7 +643,8 @@ fu_uefi_boot_db_security_attr_production_test_cert_func(void)
 #endif
 
 	/* build a db with the default MakeCert.exe test key name */
-	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS);
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
+				  FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT);
 	fu_context_set_path(ctx, FU_PATH_KIND_DATADIR_QUIRKS, quirks_dir);
 	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
 	g_assert_no_error(error);
@@ -678,7 +681,8 @@ fu_uefi_boot_db_security_attr_production_test_cert_func(void)
 static void
 fu_uefi_boot_db_security_attr_production_func(void)
 {
-	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuContext) ctx =
+	    fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS | FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT);
 	g_autoptr(FuDevice) device = FU_DEVICE(fu_uefi_boot_db_device_new(ctx));
 	g_autoptr(FuDevice) device_child = fu_device_new(ctx);
 
@@ -714,7 +718,8 @@ fu_uefi_boot_dbx_version_func(void)
 	return;
 #endif
 
-	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS);
+	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
+				  FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT);
 	fu_context_set_path(ctx, FU_PATH_KIND_DATADIR_QUIRKS, g_test_get_dir(G_TEST_DIST));
 	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
 	g_assert_no_error(error);
@@ -775,7 +780,7 @@ fu_uefi_boot_dbx_zero_func(void)
 	g_autoptr(GError) error = NULL;
 
 	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
-				  FU_CONTEXT_FLAG_NO_QUIRKS);
+				  FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT | FU_CONTEXT_FLAG_NO_QUIRKS);
 	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
@@ -867,7 +872,7 @@ fu_uefi_boot_dbx_not_present_func(void)
 	g_autoptr(GError) error = NULL;
 
 	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
-				  FU_CONTEXT_FLAG_NO_QUIRKS);
+				  FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT | FU_CONTEXT_FLAG_NO_QUIRKS);
 	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
@@ -907,7 +912,7 @@ fu_uefi_boot_dbx_prepare_firmware_func(void)
 	g_autoptr(GError) error = NULL;
 
 	ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE | FU_CONTEXT_FLAG_DUMMY_EFIVARS |
-				  FU_CONTEXT_FLAG_NO_QUIRKS);
+				  FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT | FU_CONTEXT_FLAG_NO_QUIRKS);
 	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
@@ -956,7 +961,7 @@ fu_uefi_boot_dbx_validate_filename_func(void)
 	g_autofree gchar *checksum = NULL;
 	g_autofree gchar *fn_pe = NULL;
 	g_autofree gchar *fn_json = NULL;
-	g_autoptr(FuContext) ctx = fu_context_new();
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_INHIBIT_VOLUME_MOUNT);
 	g_autoptr(FuEfiSignature) sig = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_SHA256);
 	g_autoptr(FuFirmware) pefile = NULL;
 	g_autoptr(FuFirmware) pefile_tmp = fu_pefile_firmware_new();
