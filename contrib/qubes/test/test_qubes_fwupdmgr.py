@@ -214,6 +214,34 @@ class TestQubesFwupdmgr(unittest.TestCase):
         )
         self.assertTrue(os.path.exists(update_path))
 
+    def test_heads_update_whonix(self):
+        self.q.heads_update_url = "https://fwupd.org/downloads/heads.cab"
+        self.q.heads_update_sha = "0" * 64
+        self.q.arch_path = "/nonexistent/heads.cab"
+        with (
+            patch.object(self.q, "_get_hwids"),
+            patch.object(self.q, "_download_metadata") as download_metadata,
+            patch.object(self.q, "_parse_metadata"),
+            patch.object(self.q, "_gather_firmware_version", return_value=None),
+            patch.object(self.q, "_parse_heads_updates", return_value=None),
+            patch.object(self.q, "_download_firmware_updates") as download_fw,
+            patch.object(
+                self.q,
+                "_copy_heads_firmware",
+                return_value=qfwupd.EXIT_CODES["NOTHING_TO_DO"],
+            ),
+            self.assertRaises(SystemExit),
+        ):
+            self.q.heads_update(device="x230", whonix=True)
+        download_metadata.assert_called_once_with(
+            whonix=True,
+            metadata_url=qfwupd.METADATA_URL,
+            ignore_postquantum=False,
+        )
+        download_fw.assert_called_once_with(
+            self.q.heads_update_url, self.q.heads_update_sha, whonix=True
+        )
+
     def test_user_input_empty_dict(self):
         self.assertEqual(self.q._user_input([]), -2)
 
