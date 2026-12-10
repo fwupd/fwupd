@@ -27,6 +27,7 @@ fu_dell_psb_plugin_composite_cleanup(FuPlugin *plugin,
 				     FwupdUpdateState update_state,
 				     GError **error)
 {
+	FuContext *ctx = fu_plugin_get_context(plugin);
 	gboolean updated = FALSE;
 
 	/* nothing is staged, or something failed */
@@ -38,14 +39,14 @@ fu_dell_psb_plugin_composite_cleanup(FuPlugin *plugin,
 		FuDevice *device = g_ptr_array_index(devices, i);
 		if (!FU_IS_DELL_PSB_DEVICE(device))
 			continue;
-		if (fu_device_has_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING))
+		if (fu_device_get_update_state(device) == FWUPD_UPDATE_STATE_NEEDS_REBOOT)
 			updated = TRUE;
 	}
 	if (!updated)
 		return TRUE;
 
 	/* the vendor tool does this too, so that the next reboot activates the image */
-	if (!fu_dell_psb_maser_register_power_cycle(fu_plugin_get_context(plugin), error)) {
+	if (!fu_dell_psb_maser_register_power_cycle(ctx, error)) {
 		g_prefix_error_literal(error, "failed to register power cycle with the BMC: ");
 		return FALSE;
 	}
