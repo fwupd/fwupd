@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-29 16:01+0100\n"
-"PO-Revision-Date: 2026-07-29 19:02+0000\n"
+"PO-Revision-Date: 2026-12-10 10:51+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/fwupd/fwupd/et/>\n"
 "Language: et\n"
@@ -16,10 +16,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
-msgstr ""
+msgstr "Linuxi tarnijate püsivarateenus [Linux Vendor Firmware Service] (stabiilsed püsivaraversioonid)"
 
 #. TRANSLATORS: do not translate the variables marked using $
 msgid "The LVFS is a free service that operates as an independent legal entity and has no connection with $OS_RELEASE:NAME$. Your distributor may not have verified any of the firmware updates for compatibility with your system or connected devices. All firmware is provided only by the original equipment manufacturer."
@@ -407,7 +407,7 @@ msgstr "Ühtegi tegevust pole määratletud!"
 
 #. TRANSLATORS: fallback name shown when a BIOS setting has no name
 msgid "Unnamed setting"
-msgstr ""
+msgstr "Ilma nimeta seadistus"
 
 #. TRANSLATORS: error shown when an invalid value is entered
 msgid "Choose one of the available values"
@@ -445,11 +445,11 @@ msgstr "Katkesta"
 
 #. TRANSLATORS: button to save the edited setting value
 msgid "Save"
-msgstr ""
+msgstr "Salvesta"
 
 #. TRANSLATORS: dialog title for installing a local firmware file
 msgid "Install Local Firmware"
-msgstr ""
+msgstr "Kohaliku püsivarafaili paigaldus"
 
 #. TRANSLATORS: input placeholder for the firmware archive path
 msgid "Path to a .cab firmware archive"
@@ -457,34 +457,34 @@ msgstr ""
 
 #. TRANSLATORS: button to proceed with the entered path
 msgid "Continue"
-msgstr ""
+msgstr "Jätka"
 
 #. TRANSLATORS: error shown when the entered path does not exist
 msgid "File not found"
-msgstr ""
+msgstr "Faili ei leidu"
 
 #. TRANSLATORS: units for displaying a file size (bytes, kilobytes, etc.)
 msgid "bytes"
-msgstr ""
+msgstr "baiti"
 
 msgid "KB"
-msgstr ""
+msgstr "KB"
 
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 msgid "GB"
-msgstr ""
+msgstr "GB"
 
 #. TRANSLATORS: a duration in seconds
 #, python-brace-format
 msgid "{seconds} seconds"
-msgstr ""
+msgstr "{seconds} sekund(it)"
 
 #. TRANSLATORS: a duration in minutes
 #, python-brace-format
 msgid "{minutes} minutes"
-msgstr ""
+msgstr "{minutes} minut(it)"
 
 #. TRANSLATORS: host security attribute result: the check passed
 #. TRANSLATORS: Suffix: the HSI result
@@ -581,45 +581,45 @@ msgstr ""
 
 #. TRANSLATORS: application title shown in the header
 msgid "fwupd"
-msgstr ""
+msgstr "fwupd"
 
 #. TRANSLATORS: application subtitle shown in the header
 msgid "Firmware management"
-msgstr ""
+msgstr "Püsivara haldus"
 
 #. TRANSLATORS: footer label for the key that quits the application
 #. TRANSLATORS: button to quit the application
 msgid "Quit"
-msgstr ""
+msgstr "Välju"
 
 #. TRANSLATORS: footer label for the key that returns to the home screen
 #. TRANSLATORS: button to return to the home screen
 msgid "Home"
-msgstr ""
+msgstr "Avaleht"
 
 #. TRANSLATORS: footer label for the key that focuses the search box
 msgid "Search"
-msgstr ""
+msgstr "Otsi"
 
 #. TRANSLATORS: footer label for the key that edits the selected setting
 #. TRANSLATORS: button to edit the selected setting
 msgid "Edit"
-msgstr ""
+msgstr "Muuda"
 
 #. TRANSLATORS: footer label for the key that applies pending changes
 #. TRANSLATORS: button to apply pending BIOS changes
 msgid "Apply"
-msgstr ""
+msgstr "Rakenda"
 
 #. TRANSLATORS: footer label for the key that refreshes the current view
 #. TRANSLATORS: button to reload the list of devices
 #. TRANSLATORS: button to reload the security attributes
 msgid "Refresh"
-msgstr ""
+msgstr "Uuenda andmeid"
 
 #. TRANSLATORS: title of the home menu
 msgid "Firmware Management"
-msgstr ""
+msgstr "Püsivara haldus"
 
 #. TRANSLATORS: home screen introductory text
 msgid "Choose what you would like to inspect or change."
@@ -635,7 +635,7 @@ msgstr ""
 
 #. TRANSLATORS: button to open the devices view
 msgid "Manage Devices"
-msgstr ""
+msgstr "Halda seadmeid"
 
 #. TRANSLATORS: button to open the host security view
 msgid "View Security Measurement"
@@ -643,11 +643,11 @@ msgstr ""
 
 #. TRANSLATORS: search box placeholder for BIOS settings
 msgid "Search BIOS settings"
-msgstr ""
+msgstr "Otsi BIOS-i seadistusi"
 
 #. TRANSLATORS: tree root label for the BIOS settings list
 msgid "BIOS Settings"
-msgstr ""
+msgstr "BIOS-i seadistused"
 
 #. TRANSLATORS: placeholder shown before a setting is selected
 msgid "Select a setting to view its details."
@@ -655,23 +655,23 @@ msgstr ""
 
 #. TRANSLATORS: search box placeholder for devices
 msgid "Search devices"
-msgstr ""
+msgstr "Otsi seadmeid"
 
 #. TRANSLATORS: tree root label for the devices list
 msgid "Devices"
-msgstr ""
+msgstr "Seadmed"
 
 #. TRANSLATORS: button to refresh firmware metadata
 msgid "Refresh Metadata"
-msgstr ""
+msgstr "Uuenda metaandmeid"
 
 #. TRANSLATORS: button to enable the LVFS remote
 msgid "Enable LVFS"
-msgstr ""
+msgstr "Võta LFVS kasutusele"
 
 #. TRANSLATORS: button to install firmware from a local file
 msgid "Install Local File"
-msgstr ""
+msgstr "Paigalda kohalik fail"
 
 #. TRANSLATORS: placeholder shown before a device is selected
 msgid "Select a device to view its details."
@@ -679,27 +679,27 @@ msgstr ""
 
 #. TRANSLATORS: tree root label for the list of releases
 msgid "Available Releases"
-msgstr ""
+msgstr "Saadaval versioonid"
 
 #. TRANSLATORS: button to unlock the selected device
 msgid "Unlock"
-msgstr ""
+msgstr "Ava lukustus"
 
 #. TRANSLATORS: button to verify the device firmware
 msgid "Verify"
-msgstr ""
+msgstr "Verifitseeri"
 
 #. TRANSLATORS: button to store the device verification data
 msgid "Store"
-msgstr ""
+msgstr "Talleta"
 
 #. TRANSLATORS: button to activate staged device firmware
 msgid "Activate"
-msgstr ""
+msgstr "Aktiveeri"
 
 #. TRANSLATORS: button to install the selected release
 msgid "Install"
-msgstr ""
+msgstr "Paigalda"
 
 #. TRANSLATORS: tree root label for host security attributes
 msgid "Security Attributes"
@@ -721,7 +721,7 @@ msgstr ""
 #. TRANSLATORS: status message showing how many settings are listed
 #, python-brace-format
 msgid "{count} settings"
-msgstr ""
+msgstr "{count} seadistust"
 
 #. TRANSLATORS: status message when the system has no BIOS settings
 msgid "This system does not expose BIOS settings"
@@ -729,15 +729,15 @@ msgstr ""
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
-msgstr ""
+msgstr "Praegune väärtus"
 
 #. TRANSLATORS: field label for a not-yet-applied setting value
 msgid "Pending value"
-msgstr ""
+msgstr "Ootel väärtus"
 
 #. TRANSLATORS: heading for the list of values a setting accepts
 msgid "Available values"
-msgstr ""
+msgstr "Kasutatavad väärtused"
 
 #. TRANSLATORS: dialog text describing the allowed integer range
 #, python-brace-format
@@ -747,7 +747,7 @@ msgstr ""
 #. TRANSLATORS: dialog text describing the allowed text length
 #, python-brace-format
 msgid "Length: {lower}–{upper} characters"
-msgstr ""
+msgstr "Pikkus: {lower} kuni {upper} tähemärki"
 
 #. TRANSLATORS: dialog text shown when a setting cannot be changed
 msgid "This setting is read-only."
@@ -774,7 +774,7 @@ msgstr ""
 #. TRANSLATORS: status message showing how many devices are listed
 #, python-brace-format
 msgid "{count} devices"
-msgstr ""
+msgstr "{count} seadet"
 
 #. TRANSLATORS: status message when no devices are available
 msgid "No supported devices were found"
@@ -792,7 +792,7 @@ msgstr "Uuendatav"
 
 #. TRANSLATORS: device flag label: needs mains power to update
 msgid "Requires AC power"
-msgstr ""
+msgstr "Eeldab võrgutoite kasutamist"
 
 #. TRANSLATORS: device flag label: available from a remote
 msgid "Supported by a remote"
@@ -805,11 +805,11 @@ msgstr "Eeldab uuesti käivitamist"
 
 #. TRANSLATORS: device flag label: a shutdown is required
 msgid "Needs shutdown"
-msgstr ""
+msgstr "Vajab seiskamist"
 
 #. TRANSLATORS: device flag label: an activation step is required
 msgid "Needs activation"
-msgstr ""
+msgstr "Vajab aktiveerimist"
 
 #. TRANSLATORS: device flag label: updates are staged before use
 msgid "Stages updates"
@@ -834,11 +834,11 @@ msgstr ""
 
 #. TRANSLATORS: device flag label: the device is emulated
 msgid "Emulated device"
-msgstr ""
+msgstr "Emuleeritud seade"
 
 #. TRANSLATORS: fallback name shown when a device has no name
 msgid "Unnamed device"
-msgstr ""
+msgstr "Ilma nimeta seade"
 
 #. TRANSLATORS: device field label: lowest allowed version
 #. TRANSLATORS: smallest version number installable on device
@@ -875,7 +875,7 @@ msgstr "Paigalduse kestus"
 
 #. TRANSLATORS: device field label: remaining firmware writes
 msgid "Flashes Left"
-msgstr ""
+msgstr "Veel kasutatavate kirjutuskordade arv"
 
 #. TRANSLATORS: device field label: last update error
 #. TRANSLATORS: error message from last update attempt
@@ -885,11 +885,11 @@ msgstr "Viga uuendamisel"
 #. TRANSLATORS: heading for the list of device checksums
 #. TRANSLATORS: heading for the list of release checksums
 msgid "Checksums"
-msgstr ""
+msgstr "Kontrollsummad"
 
 #. TRANSLATORS: heading for the list of device GUIDs
 msgid "GUIDs"
-msgstr ""
+msgstr "GUID-d"
 
 #. TRANSLATORS: heading for the list of device instance IDs
 msgid "Instance IDs"
@@ -897,7 +897,7 @@ msgstr ""
 
 #. TRANSLATORS: heading for the list of device security issues
 msgid "Security Issues"
-msgstr ""
+msgstr "Turvavead"
 
 #. TRANSLATORS: heading for the list of device flags
 #. TRANSLATORS: description of plugin state, e.g. disabled
@@ -917,27 +917,27 @@ msgstr "Pole teada"
 #. TRANSLATORS: tree root label showing the number of releases
 #, python-brace-format
 msgid "Available Releases ({count})"
-msgstr ""
+msgstr "Saadaval versioone ({count})"
 
 #. TRANSLATORS: action label for installing a newer release
 msgid "Update"
-msgstr ""
+msgstr "Paigalda viimane versioon"
 
 #. TRANSLATORS: action label for installing an older release
 msgid "Downgrade"
-msgstr ""
+msgstr "Paigalda varasem versioon"
 
 #. TRANSLATORS: action label for reinstalling the current release
 msgid "Reinstall"
-msgstr ""
+msgstr "Paigalda uuesti"
 
 #. TRANSLATORS: fallback title shown when a release has no name
 msgid "Firmware"
-msgstr ""
+msgstr "Püsivara"
 
 #. TRANSLATORS: release field label: the action to perform
 msgid "Action"
-msgstr ""
+msgstr "Tegevus"
 
 #. TRANSLATORS: release field label: short summary
 #. TRANSLATORS: one line summary of device
@@ -972,7 +972,7 @@ msgstr ""
 
 #. TRANSLATORS: warning that the firmware is community-built
 msgid "This firmware was built by the community."
-msgstr ""
+msgstr "See püsivara on loodud kogukonna poolt."
 
 #. TRANSLATORS: confirmation dialog text before installing a release
 #, python-brace-format
@@ -981,66 +981,66 @@ msgstr ""
 
 #. TRANSLATORS: status message while firmware is being installed
 msgid "Installing firmware"
-msgstr ""
+msgstr "Püsivara on paigaldamisel"
 
 #. TRANSLATORS: status message after firmware is installed
 msgid "Firmware installation completed"
-msgstr ""
+msgstr "Püsivara paigaldus on lõppenud"
 
 #. TRANSLATORS: error message format, "<operation>: <error text>"
 #, python-brace-format
 msgid "{prefix}: {error}"
-msgstr ""
+msgstr "{prefix}: {error}"
 
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
-msgstr ""
+msgstr "{operation}…"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
-msgstr ""
+msgstr "Püsivarafaili kontrollimine ei õnnestunud"
 
 #. TRANSLATORS: status message when a firmware file has no releases
 msgid "The firmware archive contains no installable releases"
-msgstr ""
+msgstr "Selles püsivaraarhiivis ei leidu paigaldatavaid versioone"
 
 #. TRANSLATORS: placeholder for an unknown firmware version
 msgid "unknown"
-msgstr ""
+msgstr "pole teada"
 
 #. TRANSLATORS: fallback name for firmware from a local file
 msgid "firmware"
-msgstr ""
+msgstr "püsivara"
 
 #. TRANSLATORS: confirmation dialog text before installing a local file
 #, python-brace-format
 msgid "Install {name} version {version} from {path}?"
-msgstr ""
+msgstr "Kas paigaldad „{name}“ püsivara versiooni {version} asukohast „{path}“?"
 
 #. TRANSLATORS: status message after a local file is installed
 msgid "Local firmware installation completed"
-msgstr ""
+msgstr "Kohaliku püsivara paigaldus on lõppenud"
 
 #. TRANSLATORS: dialog title and button for installing firmware
 msgid "Install Firmware"
-msgstr ""
+msgstr "Paigalda püsivara"
 
 #. TRANSLATORS: status message while firmware metadata is refreshed
 msgid "Refreshing metadata"
-msgstr ""
+msgstr "Püsivara metaandmed on uuendamisel"
 
 #. TRANSLATORS: status message after firmware metadata is refreshed
 msgid "Firmware metadata refreshed"
-msgstr ""
+msgstr "Püsivara metaandmed on uuendatud"
 
 #. TRANSLATORS: status message while enabling the LVFS remote
 msgid "Enabling LVFS"
-msgstr ""
+msgstr "LVFS on kasutuselevõtmisel"
 
 #. TRANSLATORS: status message after the LVFS remote is enabled
 msgid "LVFS was enabled and its metadata refreshed"
-msgstr ""
+msgstr "LVFS on võetud kasutusele ja tema metaandmed on uuendatud"
 
 #. TRANSLATORS: fallback security results: passed ("OK") or unknown
 #. TRANSLATORS: Suffix: the HSI result
@@ -1050,7 +1050,7 @@ msgstr "Korras"
 #. TRANSLATORS: error message when security attributes cannot be read
 #, python-brace-format
 msgid "Failed to load security attributes: {error}"
-msgstr ""
+msgstr "Turvaatribuudi laadimine ei õnnestunud: {error}"
 
 #. TRANSLATORS: tree group label for runtime security attributes
 #. TRANSLATORS:  this is the HSI suffix
@@ -1059,11 +1059,11 @@ msgstr ""
 
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Unknown attribute"
-msgstr ""
+msgstr "Tundmatu atribuut"
 
 #. TRANSLATORS: shown when the host security ID cannot be determined
 msgid "Unavailable"
-msgstr ""
+msgstr "Pole saadaval"
 
 #. TRANSLATORS: field label for the host security ID (HSI)
 msgid "Host Security ID"
@@ -1072,131 +1072,131 @@ msgstr ""
 #. TRANSLATORS: status message showing the number of attributes
 #, python-brace-format
 msgid "{count} security attributes"
-msgstr ""
+msgstr "{count} turvaatribuuti"
 
 #. TRANSLATORS: heading for the list of recent security events
 msgid "Recent Security Events"
-msgstr ""
+msgstr "Hiljutised turvasündmused"
 
 #. TRANSLATORS: fallback name for a security event with no name
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
-msgstr ""
+msgstr "Turvaatribuut"
 
 #. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
 #, python-brace-format
 msgid "{time} {name}: {old} → {new}"
-msgstr ""
+msgstr "{time} {name}: {old} → {new}"
 
 #. TRANSLATORS: security issue line "<device>: <issue>"
 #, python-brace-format
 msgid "{device}: {issue}"
-msgstr ""
+msgstr "{device}: {issue}"
 
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
-msgstr ""
+msgstr "Tundmatu seade"
 
 #. TRANSLATORS: heading for the list of per-device security issues
 msgid "Device Security Issues"
-msgstr ""
+msgstr "Seadme turvaprobleemid"
 
 #. TRANSLATORS: shown when there are no recent security events
 msgid "No recent security events"
-msgstr ""
+msgstr "Hiljutisi turvasündmusi pole"
 
 #. TRANSLATORS: field label for a security attribute's result
 msgid "Result"
-msgstr ""
+msgstr "Tulemus"
 
 #. TRANSLATORS: security attribute field label: HSI level
 msgid "Level"
-msgstr ""
+msgstr "Tase"
 
 #. TRANSLATORS: security attribute field label: providing plugin
 msgid "Plugin"
-msgstr ""
+msgstr "Lisamoodul"
 
 #. TRANSLATORS: security attribute field label: related BIOS setting
 msgid "Firmware Setting"
-msgstr ""
+msgstr "Püsivara seadistus"
 
 #. TRANSLATORS: security attribute field label: current firmware value
 msgid "Current Firmware Value"
-msgstr ""
+msgstr "Püsivara versiooni praegune väärtus"
 
 #. TRANSLATORS: security attribute field label: desired firmware value
 msgid "Target Firmware Value"
-msgstr ""
+msgstr "Püsivara versiooni sihtväärtus"
 
 #. TRANSLATORS: security attribute field label: current kernel value
 msgid "Current Kernel Value"
-msgstr ""
+msgstr "Kerneli versiooni praegune väärtus"
 
 #. TRANSLATORS: security attribute field label: desired kernel value
 msgid "Target Kernel Value"
-msgstr ""
+msgstr "Kerneli versiooni sihtväärtus"
 
 #. TRANSLATORS: security attribute field label: link to more info
 msgid "More Information"
-msgstr ""
+msgstr "Lisateave"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Change the firmware configuration"
-msgstr ""
+msgstr "Muuda püsivara seadistust"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Change the operating system configuration"
-msgstr ""
+msgstr "Muuda operatsioonisüsteemi seadistust"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Contact the hardware vendor"
-msgstr ""
+msgstr "Võta ühendust raudvara tarnijaga/valmistajaga"
 
 #. TRANSLATORS: heading for the list of suggested actions
 msgid "Suggested Actions"
-msgstr ""
+msgstr "Soovitatud tegevused"
 
 #. TRANSLATORS: status message while the device is being unlocked
 msgid "Unlocking device"
-msgstr ""
+msgstr "Seadme lukustus on avamisel"
 
 #. TRANSLATORS: status message after the device is unlocked
 msgid "Device unlocked"
-msgstr ""
+msgstr "Seadme lukustus on avatud"
 
 #. TRANSLATORS: status message while firmware is being verified
 msgid "Verifying firmware"
-msgstr ""
+msgstr "Püsivara on verifitseerimisel"
 
 #. TRANSLATORS: status message after firmware verification succeeds
 msgid "Firmware verification succeeded"
-msgstr ""
+msgstr "Püsivara verifitseerimine õnnestus"
 
 #. TRANSLATORS: status message while verification data is updated
 msgid "Updating verification data"
-msgstr ""
+msgstr "Verifitseerimisandmed on uuendamisel"
 
 #. TRANSLATORS: status message after verification data is updated
 msgid "Verification data updated"
-msgstr ""
+msgstr "Verifitseerimisandmed on uuendatud"
 
 #. TRANSLATORS: status message while firmware is being activated
 msgid "Activating firmware"
-msgstr ""
+msgstr "Aktiveerin püsivara"
 
 #. TRANSLATORS: status message after firmware is activated
 msgid "Device firmware activated"
-msgstr ""
+msgstr "Seadme püsivara on aktiveeritud"
 
 #. TRANSLATORS: command-line help description for the application
 msgid "Manage firmware and platform security in a terminal interface"
-msgstr ""
+msgstr "Püsivara ja platvormi turvalisuse haldus käsurealiidesest"
 
 #. TRANSLATORS: error printed when the fwupd daemon cannot be reached
 #, python-brace-format
 msgid "Failed to initialize fwupd: {error}"
-msgstr ""
+msgstr "fwupd taustateenuse valmendamine ei õnnestunud: {error}"
 
 #. TRANSLATORS: the vendor did not upload this
 msgid "This firmware is provided by LVFS community members and is not provided (or supported) by the original hardware vendor."
@@ -1414,7 +1414,7 @@ msgstr ""
 
 #. TRANSLATORS: The BIOS setting only accepts integers in a fixed range
 msgid "Integer"
-msgstr ""
+msgstr "Täisarv"
 
 #. TRANSLATORS: The BIOS setting accepts strings
 msgid "String"
@@ -1422,7 +1422,7 @@ msgstr ""
 
 #. TRANSLATORS: type of BIOS setting
 msgid "Setting type"
-msgstr ""
+msgstr "Seadistuse tüüp"
 
 #. TRANSLATORS: tell a user how to get information
 #, c-format
@@ -1431,7 +1431,7 @@ msgstr ""
 
 #. TRANSLATORS: current value of a BIOS setting
 msgid "Current Value"
-msgstr ""
+msgstr "Praegune väärtus"
 
 #. TRANSLATORS: description of BIOS setting
 #. TRANSLATORS: multiline description of device
@@ -1444,7 +1444,7 @@ msgstr ""
 
 #. TRANSLATORS: icon name for a BIOS setting
 msgid "Icon"
-msgstr ""
+msgstr "Ikoon"
 
 #. TRANSLATORS: item is TRUE
 msgid "True"
@@ -2082,7 +2082,7 @@ msgstr ""
 
 #. TRANSLATORS: Boolean value to automatically send reports
 msgid "Automatic Reporting"
-msgstr ""
+msgstr "Automaatne aruandlus"
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
@@ -2175,11 +2175,11 @@ msgstr ""
 
 #. TRANSLATORS: HSI event title
 msgid "Secure Boot disabled"
-msgstr ""
+msgstr "Secure Boot pole kasutusel"
 
 #. TRANSLATORS: HSI event title
 msgid "Secure Boot enabled"
-msgstr ""
+msgstr "Secure Boot on kasutusel"
 
 #. TRANSLATORS: HSI event title
 msgid "All TPM PCRs are valid"
@@ -2429,11 +2429,11 @@ msgstr "See pakett pole kontrollitud ja seega ei pruugi korralikult toimida."
 
 #. TRANSLATORS: a list of failed updates
 msgid "Devices that were previously not updated correctly:"
-msgstr ""
+msgstr "Varasemalt ebaõnnestunud püsivarauuendused seadmete kaupa:"
 
 #. TRANSLATORS: a list of successful updates
 msgid "Devices that have previously been updated successfully:"
-msgstr ""
+msgstr "Varasemalt õnnestunud püsivarauuendused seadmete kaupa:"
 
 #. TRANSLATORS: explain why we want to upload
 msgid "Uploading firmware reports helps hardware vendors to quickly identify failing and successful updates on real devices."
@@ -2562,7 +2562,7 @@ msgstr ""
 
 #. TRANSLATORS: where the user has uploaded success and/or failure report to the server
 msgid "Successfully uploaded report"
-msgstr ""
+msgstr "Aruanne on kenasti üles laaditud"
 
 #. TRANSLATORS: success message when user refreshes device checksums
 msgid "Successfully updated device checksums"
@@ -2581,7 +2581,7 @@ msgid "Enable this remote?"
 msgstr "Kas võtad antud andmeallika kasutusele?"
 
 msgid "Updating"
-msgstr "Uuendamisel on"
+msgstr "Hetkel on uuendamisel:"
 
 #. TRANSLATORS: error message for a user who ran fwupdmgr
 #. * refresh recently -- %1 is '--force'
@@ -2628,7 +2628,7 @@ msgstr ""
 
 #. TRANSLATORS: get interactive prompt
 msgid "Choose release"
-msgstr ""
+msgstr "Vali versioon"
 
 #. TRANSLATORS: success message when user verified device checksums
 msgid "Successfully verified device checksums"
@@ -2852,19 +2852,19 @@ msgstr ""
 
 #. TRANSLATORS: command line option
 msgid "Do not check for unreported history"
-msgstr ""
+msgstr "Ära kontrolli varasemate sündmuste aruannete edastamata jätmist"
 
 #. TRANSLATORS: command line option
 msgid "Do not check for old metadata"
-msgstr ""
+msgstr "Ära kontrolli vanade metaandmete olemasolu"
 
 #. TRANSLATORS: command line option
 msgid "Do not check if download remotes should be enabled"
-msgstr ""
+msgstr "Ära kontrolli, kas allalaadimiseks kasutatavad kaugteenused peaks võtma kasutusele"
 
 #. TRANSLATORS: command line option
 msgid "Do not check or prompt for reboot after update"
-msgstr ""
+msgstr "Ära kontrolli, kas peale uuendust peaks süsteemi uuesti käivitama ega küsi seda võimalust"
 
 #. TRANSLATORS: command line option
 msgid "Do not perform device safety checks"
@@ -2919,11 +2919,11 @@ msgstr ""
 
 #. TRANSLATORS: for the --verbose arg
 msgid "CLI Options"
-msgstr ""
+msgstr "Käsureavalikud"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "Show CLI options"
-msgstr ""
+msgstr "Näita käsureavalikuid"
 
 #. TRANSLATORS: this is a command alias, e.g. 'get-devices'
 #, c-format
@@ -3057,7 +3057,7 @@ msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[DEVICE-ID|GUID] [VERSION]"
-msgstr ""
+msgstr "[SEADME-ID|GUID] [VERSIOON]"
 
 #. TRANSLATORS: command description
 msgid "Install a specific firmware file on all devices that match"
@@ -3113,7 +3113,7 @@ msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "WORD"
-msgstr ""
+msgstr "SÕNA"
 
 #. TRANSLATORS: command description
 msgid "Finds firmware releases from the metadata"
@@ -3193,7 +3193,7 @@ msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "SECTION"
-msgstr ""
+msgstr "ALAJAOTUS"
 
 #. TRANSLATORS: sets something in the daemon configuration file
 msgid "Resets a daemon configuration section"
@@ -3241,7 +3241,7 @@ msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[REASON] [TIMEOUT]"
-msgstr ""
+msgstr "[PÕHJUS] [AEGUMINE]"
 
 #. TRANSLATORS: command description
 msgid "Inhibit the system to prevent upgrades"
@@ -3269,7 +3269,7 @@ msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[SETTING1] [SETTING2] [--no-authenticate]"
-msgstr ""
+msgstr "[SEADISTUS1] [SEADISTUS2] [--no-authenticate]"
 
 #. TRANSLATORS: command description
 msgid "Retrieve BIOS settings.  If no arguments are passed all settings are returned"
@@ -3331,7 +3331,7 @@ msgstr ""
 
 #. TRANSLATORS: the user just typed in fwupdmgr with no command
 msgid "No command specified"
-msgstr ""
+msgstr "Ühtegi käsku pole määratletud"
 
 #. TRANSLATORS: a feature is something like "can show an image"
 msgid "Failed to set front-end features"
@@ -3589,7 +3589,7 @@ msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "HWIDS-FILE"
-msgstr ""
+msgstr "HWIDS-FAIL"
 
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
@@ -3795,7 +3795,7 @@ msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[PCR]"
-msgstr ""
+msgstr "[PCR]"
 
 #. TRANSLATORS: command description
 msgid "Parse the system PCR eventlog"
@@ -3819,7 +3819,7 @@ msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME [KIND]"
-msgstr ""
+msgstr "FAILINIMI [TÜÜP]"
 
 #. TRANSLATORS: command description
 msgid "Exports all embedded signatures to files"
@@ -3945,7 +3945,7 @@ msgstr ""
 
 #. TRANSLATORS: Title: TCG is the acronym for 'Trusted Computing Group'
 msgid "Hardware disk encryption"
-msgstr ""
+msgstr "Raudvaraline andmekandja/ketta krüptimine"
 
 #. TRANSLATORS: Title: DMA as in https://en.wikipedia.org/wiki/DMA_attack
 msgid "Pre-boot DMA protection"
@@ -4054,14 +4054,14 @@ msgstr ""
 #. TRANSLATORS: Title: %s is ME kind, e.g. CSME/TXT
 #, c-format
 msgid "%s override"
-msgstr ""
+msgstr "%s-sürjutamine"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine, and the
 #. * "override" is the physical PIN that can be driven to
 #. * logic high -- luckily it is probably not accessible to
 #. * end users on consumer boards
 msgid "MEI override"
-msgstr ""
+msgstr "MEI sürjutamine"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine, and key refer
 #. * to the private/public key used to secure loading of firmware
@@ -4072,12 +4072,12 @@ msgstr ""
 #.
 #, c-format
 msgid "%s v%s"
-msgstr ""
+msgstr "%s ver%s"
 
 #. TRANSLATORS: Title: %s is ME kind, e.g. CSME/TXT
 #, c-format
 msgid "%s version"
-msgstr ""
+msgstr "%s-versioon"
 
 msgid "MEI version"
 msgstr "MEI versioon"
@@ -4128,7 +4128,7 @@ msgstr ""
 
 #. TRANSLATORS: Title: if we are emulating a different host
 msgid "Emulated host"
-msgstr ""
+msgstr "Emuleeritud host/server"
 
 #. TRANSLATORS: Title: if firmware enforces rollback protection
 msgid "BIOS rollback protection"
@@ -4156,12 +4156,12 @@ msgstr ""
 
 #. TRANSLATORS: Title: is UEFI db up-to-date
 msgid "UEFI db (Microsoft UEFI)"
-msgstr ""
+msgstr "UEFI db (Microsoft UEFI)"
 
 #. TRANSLATORS: Title: is UEFI db does not have a test key
 #. TRANSLATORS: Title: is UEFI db up-to-date
 msgid "UEFI db"
-msgstr ""
+msgstr "UEFI db"
 
 #. TRANSLATORS: Title: HP SureStart is a firmware security feature
 msgid "HP SureStart"
@@ -4189,7 +4189,7 @@ msgstr ""
 
 #. TRANSLATORS: Title: TCG is the acronym for 'Trusted Computing Group'
 msgid "Hardware Disk Encryption"
-msgstr ""
+msgstr "Raudvaraline andmekandja/ketta krüptimine"
 
 #. TRANSLATORS: Title: DMA as in https://en.wikipedia.org/wiki/DMA_attack
 msgid "Pre-boot DMA Protection"
@@ -4253,7 +4253,7 @@ msgstr "UEFI platvormi võti"
 
 #. TRANSLATORS: Title: SB is a way of locking down UEFI
 msgid "UEFI Secure Boot"
-msgstr ""
+msgstr "UEFI Secure Boot"
 
 #. TRANSLATORS: Title: Bootservice is when only readable from early-boot
 msgid "UEFI Bootservice Variables"
