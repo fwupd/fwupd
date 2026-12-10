@@ -210,13 +210,13 @@ fu_dell_psb_device_setup(FuDevice *device, GError **error)
 	fu_struct_dell_psb_read_buffer_set_length(st_cdb, FU_DELL_PSB_VERSION_LENGTH);
 	fu_struct_dell_psb_read_buffer_set_control(st_cdb, 0x00);
 
-	if (!fu_block_device_sg_io_cmd_read_full(FU_BLOCK_DEVICE(device),
-						 st_cdb->buf->data,
-						 st_cdb->buf->len,
-						 buf,
-						 sizeof(buf),
-						 &bufsz_out,
-						 error)) {
+	if (!fu_block_device_sg_io_cmd_read(FU_BLOCK_DEVICE(device),
+					    st_cdb->buf->data,
+					    st_cdb->buf->len,
+					    buf,
+					    sizeof(buf),
+					    &bufsz_out,
+					    error)) {
 		g_prefix_error_literal(error, "failed to read PSB firmware version: ");
 		return FALSE;
 	}
