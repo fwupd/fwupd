@@ -28,27 +28,6 @@ G_DEFINE_TYPE(FuDellPsbDevice, fu_dell_psb_device, FU_TYPE_BLOCK_DEVICE)
 #define FU_DELL_PSB_MIN_IMAGE_SIZE 0x80000
 #define FU_DELL_PSB_MAX_SANE_SIZE  0x180000
 
-#define FU_DELL_PSB_BANNER_OFFSET 0x44
-#define FU_DELL_PSB_BANNER_PREFIX "@(#)PCI-"
-
-/* start of every vendor image, as shipped in the DUP */
-static const guint8 FU_DELL_PSB_IMAGE_MAGIC[] = {0x22,
-						 0x00,
-						 0x00,
-						 0xea,
-						 0x03,
-						 0xa5,
-						 0xea,
-						 0x5a,
-						 0xa5,
-						 0xea,
-						 0x5a,
-						 0xa5,
-						 0x32,
-						 0x5a,
-						 0xa5,
-						 0x41};
-
 static gboolean
 fu_dell_psb_device_probe(FuDevice *device, GError **error)
 {
@@ -260,7 +239,7 @@ fu_dell_psb_device_prepare_firmware(FuDevice *device,
 				    GError **error)
 {
 	g_autoptr(FuFirmware) firmware = fu_firmware_new();
-	g_autoptr(GByteArray) header = NULL;
+	g_autoptr(FuStructDellPsbImage) st_image = NULL;
 	gsize streamsz = 0;
 
 	/* refuse anything that is not a vendor switch image before it can reach
@@ -277,29 +256,9 @@ fu_dell_psb_device_prepare_firmware(FuDevice *device,
 			    (guint)FU_DELL_PSB_MAX_SANE_SIZE);
 		return NULL;
 	}
-	header = fu_input_stream_read_byte_array(stream, 0x0, 0x100, NULL, error);
-	if (header == NULL)
-		return NULL;
-	if (!fu_memcmp_safe(header->data,
-			    header->len,
-			    0x0,
-			    FU_DELL_PSB_IMAGE_MAGIC,
-			    sizeof(FU_DELL_PSB_IMAGE_MAGIC),
-			    0x0,
-			    sizeof(FU_DELL_PSB_IMAGE_MAGIC),
-			    error)) {
+	st_image = fu_struct_dell_psb_image_parse_stream(stream, 0x0, error);
+	if (st_image == NULL) {
 		g_prefix_error_literal(error, "not a Dell PSB switch image: ");
-		return NULL;
-	}
-	if (!fu_memcmp_safe(header->data,
-			    header->len,
-			    FU_DELL_PSB_BANNER_OFFSET,
-			    (const guint8 *)FU_DELL_PSB_BANNER_PREFIX,
-			    strlen(FU_DELL_PSB_BANNER_PREFIX),
-			    0x0,
-			    strlen(FU_DELL_PSB_BANNER_PREFIX),
-			    error)) {
-		g_prefix_error_literal(error, "no @(#)PCI- version banner: ");
 		return NULL;
 	}
 
@@ -369,7 +328,7 @@ fu_dell_psb_device_write_firmware(FuDevice *device,
 	}
 
 	/* the switch activates the new image on the next power cycle */
-	fu_device_add_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_PENDING);
+	fu_device_set_update_state(device, FWUPD_UPDATE_STATE_NEEDS_REBOOT);
 
 	/* success */
 	return TRUE;
@@ -396,6 +355,7 @@ static void
 fu_dell_psb_device_init(FuDellPsbDevice *self)
 {
 	fu_device_add_protocol(FU_DEVICE(self), "com.dell.psb");
+	fu_device_add_icon(FU_DEVICE(self), FU_DEVICE_ICON_COMPUTER);
 	fu_device_set_version_format(FU_DEVICE(self), FWUPD_VERSION_FORMAT_QUAD);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_UPDATABLE);
 	/* the WRITE BUFFER(10) offset field is 24 bits, so larger images would wrap around */
