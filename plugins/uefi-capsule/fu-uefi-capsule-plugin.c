@@ -1127,8 +1127,20 @@ fu_uefi_capsule_plugin_coldplug(FuPlugin *plugin, FuProgress *progress, GError *
 			g_propagate_error(error, g_steal_pointer(&error_device));
 			return FALSE;
 		}
-		fu_device_add_flag(FU_DEVICE(dev), FWUPD_DEVICE_FLAG_UPDATABLE);
-		fu_device_add_flag(FU_DEVICE(dev), FWUPD_DEVICE_FLAG_USABLE_DURING_UPDATE);
+		/* some hardware shares an ESRT GUID with a different Dell model, and
+		 * the LVFS component for that GUID has no <hardware> constraint, so the
+		 * wrong-model capsule is offered as an update; quirk-inhibited per
+		 * hardware in uefi-capsule.quirk, see fwupd#11583 */
+		if (fu_uefi_capsule_device_get_kind(dev) ==
+			    FU_UEFI_CAPSULE_DEVICE_KIND_SYSTEM_FIRMWARE &&
+		    fu_context_has_hwid_flag(ctx, "no-system-firmware-updates")) {
+			fu_device_inhibit(FU_DEVICE(dev),
+					  "no-system-firmware-updates",
+					  "System firmware updates are blocked on this hardware");
+		} else {
+			fu_device_add_flag(FU_DEVICE(dev), FWUPD_DEVICE_FLAG_UPDATABLE);
+			fu_device_add_flag(FU_DEVICE(dev), FWUPD_DEVICE_FLAG_USABLE_DURING_UPDATE);
+		}
 
 		/* if the bootloader doesn't know how to install capsules provided by fwupd,
 		 * enable fwupd-efi */

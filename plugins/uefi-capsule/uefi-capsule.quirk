@@ -80,6 +80,13 @@ Flags = ~md-set-vendor
 [85d38fda-fc0e-5c6f-808f-076984ae7978]
 Flags = modify-bootorder
 
+# Dell Inspiron 5490 AIO: the ESRT GUID df35f706-c014-49e1-81e7-029945a45b12 is
+# shared with the OptiPlex 7060, and the LVFS OptiPlex 7060 component has no
+# <hardware> constraint, so the wrong-model BIOS is offered as an update and
+# then rejected, see #11583
+[91d32423-8a36-5649-8e54-e059882fbf8c]
+Flags = no-system-firmware-updates
+
 # ASUSTeK COMPUTER INC.
 [65605ed1-09e2-57aa-bd0f-a26c1d35433f]
 Flags = modify-bootorder
