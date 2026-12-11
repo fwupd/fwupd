@@ -7,11 +7,6 @@ plugins += {
 
 plugin_quirks += files('redfish.quirk')
 
-ipmi_src = []
-if cc.has_header('linux/ipmi.h')
-  ipmi_src += 'fu-ipmi-device.c'
-endif
-
 plugin_builtin_redfish = static_library(
   'fu_plugin_redfish',
   rustgen.process(
@@ -33,7 +28,6 @@ plugin_builtin_redfish = static_library(
     'fu-redfish-network-device.c',
     'fu-redfish-request.c',
     'fu-redfish-smbios.c', # fuzzing
-    ipmi_src,
   ],
   include_directories: plugin_incdirs,
   link_with: plugin_libs,

@@ -6,10 +6,6 @@
 
 #include "config.h"
 
-#ifdef HAVE_LINUX_IPMI_H
-#include "fu-ipmi-device.h"
-#endif
-
 #include "fu-redfish-backend.h"
 #include "fu-redfish-common.h"
 #include "fu-redfish-device.h"

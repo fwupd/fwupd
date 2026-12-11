@@ -9,9 +9,6 @@
 #include "fu-config-private.h"
 #include "fu-context-private.h"
 #include "fu-device-private.h"
-#ifdef HAVE_LINUX_IPMI_H
-#include "fu-ipmi-device.h"
-#endif
 #include "fu-plugin-private.h"
 #include "fu-redfish-backend.h"
 #include "fu-redfish-common.h"

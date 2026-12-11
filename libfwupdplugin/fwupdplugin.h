@@ -93,6 +93,7 @@
 #include <libfwupdplugin/fu-intel-thunderbolt-nvm.h>
 #include <libfwupdplugin/fu-io-channel.h>
 #include <libfwupdplugin/fu-ioctl.h>
+#include <libfwupdplugin/fu-ipmi-device.h>
 #include <libfwupdplugin/fu-json-firmware.h>
 #include <libfwupdplugin/fu-json-parser.h>
 #include <libfwupdplugin/fu-kenv.h>
