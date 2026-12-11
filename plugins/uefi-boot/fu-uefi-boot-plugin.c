@@ -7,6 +7,7 @@
 #include "config.h"
 
 #include "fu-uefi-boot-db-device.h"
+#include "fu-uefi-boot-dbx-crt.h"
 #include "fu-uefi-boot-dbx-device.h"
 #include "fu-uefi-boot-kek-device.h"
 #include "fu-uefi-boot-pk-device.h"
@@ -21,6 +22,38 @@ struct _FuUefiBootPlugin {
 };
 
 G_DEFINE_TYPE(FuUefiBootPlugin, fu_uefi_boot_plugin, FU_TYPE_PLUGIN)
+
+#define FU_UEFI_BOOT_PLUGIN_INHIBIT_ID_REVOKE "revoke-certificates"
+
+/* allow the user to opt-out of revoking db certificates */
+static void
+fu_uefi_boot_plugin_ensure_revoke_inhibit(FuUefiBootPlugin *self)
+{
+	FuPlugin *plugin = FU_PLUGIN(self);
+	GPtrArray *children = fu_device_get_children(FU_DEVICE(self->device_dbx));
+	gboolean enabled = fu_plugin_get_config_value_boolean(plugin, "RevokeCertificates");
+
+	for (guint i = 0; i < children->len; i++) {
+		FuDevice *child = g_ptr_array_index(children, i);
+		if (!FU_IS_UEFI_BOOT_DBX_CRT(child))
+			continue;
+		if (enabled) {
+			fu_device_uninhibit(child, FU_UEFI_BOOT_PLUGIN_INHIBIT_ID_REVOKE);
+		} else {
+			fu_device_inhibit(
+			    child,
+			    FU_UEFI_BOOT_PLUGIN_INHIBIT_ID_REVOKE,
+			    "Certificate revocation is disabled by RevokeCertificates");
+		}
+	}
+}
+
+/* the daemon config file was edited, so the user may have changed RevokeCertificates */
+static void
+fu_uefi_boot_plugin_config_changed_cb(FuContext *ctx, FuUefiBootPlugin *self)
+{
+	fu_uefi_boot_plugin_ensure_revoke_inhibit(self);
+}
 
 static gboolean
 fu_uefi_boot_plugin_coldplug(FuPlugin *plugin, FuProgress *progress, GError **error)
@@ -86,6 +119,7 @@ fu_uefi_boot_plugin_coldplug(FuPlugin *plugin, FuProgress *progress, GError **er
 				  "no-dbx",
 				  "System firmware cannot accept DBX updates");
 	}
+	fu_uefi_boot_plugin_ensure_revoke_inhibit(self);
 	fu_plugin_add_device(plugin, FU_DEVICE(self->device_dbx));
 
 	/* success */
@@ -98,7 +132,8 @@ fu_uefi_boot_plugin_modify_config(FuPlugin *plugin,
 				  const gchar *value,
 				  GError **error)
 {
-	const gchar *keys[] = {"UpdateWindowsCA", NULL};
+	FuUefiBootPlugin *self = FU_UEFI_BOOT_PLUGIN(plugin);
+	const gchar *keys[] = {"UpdateWindowsCA", "RevokeCertificates", NULL};
 	if (!g_strv_contains(keys, key)) {
 		g_set_error(error,
 			    FWUPD_ERROR,
@@ -107,7 +142,11 @@ fu_uefi_boot_plugin_modify_config(FuPlugin *plugin,
 			    key);
 		return FALSE;
 	}
-	return fu_plugin_set_config_value(plugin, key, value, error);
+	if (!fu_plugin_set_config_value(plugin, key, value, error))
+		return FALSE;
+	if (g_strcmp0(key, "RevokeCertificates") == 0)
+		fu_uefi_boot_plugin_ensure_revoke_inhibit(self);
+	return TRUE;
 }
 
 static void
@@ -136,7 +175,13 @@ fu_uefi_boot_plugin_constructed(GObject *obj)
 
 	/* defaults changed here will also be reflected in the fwupd.conf man page */
 	fu_plugin_set_config_default(plugin, "UpdateWindowsCA", "false");
+	fu_plugin_set_config_default(plugin, "RevokeCertificates", "true");
 	fu_plugin_add_firmware_gtype(plugin, FU_TYPE_EFI_SIGNATURE_LIST);
+	g_signal_connect_object(ctx,
+				"config-changed",
+				G_CALLBACK(fu_uefi_boot_plugin_config_changed_cb),
+				self,
+				G_CONNECT_DEFAULT);
 
 	/* ensure that an ESP was found */
 	esp = fu_context_get_default_esp(ctx, &error_udisks2);

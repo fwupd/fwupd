@@ -7,6 +7,7 @@
 #include "config.h"
 
 #include "fu-uefi-boot-common.h"
+#include "fu-uefi-boot-dbx-crt.h"
 #include "fu-uefi-boot-dbx-device.h"
 #include "fu-uefi-boot-dbx-svn.h"
 
@@ -72,6 +73,42 @@ fu_uefi_boot_dbx_device_ensure_svn_child(FuUefiBootDbxDevice *self, GError **err
 }
 
 static gboolean
+fu_uefi_boot_dbx_device_ensure_crt_children(FuUefiBootDbxDevice *self, GError **error)
+{
+	FuContext *ctx = fu_device_get_context(FU_DEVICE(self));
+	g_autoptr(FuFirmware) db = NULL;
+	g_autoptr(GPtrArray) sigs = NULL;
+
+	db = fu_efivars_get_secure_boot_siglist(fu_context_get_efivars(ctx),
+						FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB,
+						error);
+	if (db == NULL)
+		return FALSE;
+	sigs = fu_firmware_get_images(db);
+	for (guint i = 0; i < sigs->len; i++) {
+		FuEfiSignature *sig = g_ptr_array_index(sigs, i);
+		g_autoptr(FuDevice) crt_device = NULL;
+		g_autoptr(GError) error_local = NULL;
+
+		if (!FU_IS_EFI_X509_SIGNATURE(sig))
+			continue;
+		crt_device = fu_uefi_boot_dbx_crt_new(ctx, FU_EFI_X509_SIGNATURE(sig));
+		if (!fu_device_probe(crt_device, &error_local)) {
+			if (!g_error_matches(error_local, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED)) {
+				g_propagate_error(error, g_steal_pointer(&error_local));
+				return FALSE;
+			}
+			g_debug("ignoring certificate revocation device: %s", error_local->message);
+			continue;
+		}
+		fu_device_add_child(FU_DEVICE(self), crt_device);
+	}
+
+	/* success */
+	return TRUE;
+}
+
+static gboolean
 fu_uefi_boot_dbx_device_ensure_children(FuUefiBootDbxDevice *self, GError **error)
 {
 	g_autoptr(GError) error_local = NULL;
@@ -85,8 +122,8 @@ fu_uefi_boot_dbx_device_ensure_children(FuUefiBootDbxDevice *self, GError **erro
 		g_debug("ignoring SVN device: %s", error_local->message);
 	}
 
-	/* success */
-	return TRUE;
+	/* add any db certificates that can be revoked */
+	return fu_uefi_boot_dbx_device_ensure_crt_children(self, error);
 }
 
 static gboolean

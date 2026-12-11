@@ -298,6 +298,15 @@ The `[uefi_boot]` section can contain the following parameters:
   This setting forces the Windows UEFI certificate to be updatable even if Microsoft Windows is not
   detected.
 
+**RevokeCertificates={{uefi_boot_RevokeCertificates}}**
+
+  Allow revoking old `db` certificates such as the *Microsoft Windows Production PCA 2011* by adding
+  them to the `dbx`. This is only offered when the replacement certificate is already in the `db`
+  and no bootloader in the ESP is signed by the certificate being revoked.
+
+  Old install media and recovery media signed by the revoked certificate will no longer boot, so
+  set this to `false` to opt-out.
+
 {% endif %}
 
 {% if plugin_msr %}

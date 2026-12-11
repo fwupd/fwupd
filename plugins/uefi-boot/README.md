@@ -112,6 +112,44 @@ matches an SVN entry already in the `dbx`, e.g.
 `<checksum type="sha256" target="device">01612b139dd5598843ab1c185c3cb2eb92000009000000000000000000000000</checksum>`
 for SVN 9.0. Releases without a matching device checksum do not change the installed version.
 
+## dbx Certificate Revocation GUID Generation
+
+Old `db` certificates can be revoked by adding the exact same X.509 certificate to the `dbx`, for
+instance revoking the *Microsoft Windows Production PCA 2011* certificate to block old Windows boot
+managers. These child devices are only created for `db` certificates that are marked as revocable
+in the quirk file, using the certificate key ID and the type:
+
+* `UEFI\CRT_{keyid}&TYPE_REVOKE` (quirk-only)
+
+The update payload is signed by the KEK, and so the child devices use the GUID constructed of the
+uppercase SHA256 of each X.509 certificate found in the system KEK, the key ID of the certificate
+being revoked, and the type. e.g.
+
+* `UEFI\KEK_{sha256}&CRT_{keyid}&TYPE_REVOKE`
+
+If the certificate is already present in the `dbx`, a quirk-only GUID is added so that the version
+can be set from the quirk file, typically using the date the revocation was published:
+
+* `UEFI\CRT_{keyid}&TYPE_REVOKE&STATE_REVOKED` (quirk-only)
+
+e.g.
+
+    [UEFI\CRT_1A8B6903D64CC9AD09D12FCB355663A458A09EF0&TYPE_REVOKE]
+    Flags = revocable
+    [UEFI\CRT_1A8B6903D64CC9AD09D12FCB355663A458A09EF0&TYPE_REVOKE&STATE_REVOKED]
+    VersionRaw = 20240409
+
+The device is inhibited if the `db` does not contain a newer certificate with the same subject
+vendor and name, e.g. *Windows UEFI CA 2023* to replace *Microsoft Windows Production PCA 2011*.
+Before the update is deployed, the bootloaders in `BootOrder` and the Windows Boot Manager on each
+ESP are checked to ensure they are not signed by, or issued by, the certificate being revoked.
+These checks are best-effort: `BootOrder` entries that do not use a hard drive device path (e.g.
+network or removable media), no ESP being found, and files that cannot be parsed as PE binaries are
+skipped rather than blocking the update.
+
+Revoking certificates is enabled by default, but can be disabled using `RevokeCertificates=false`
+in the `[uefi_boot]` section of `fwupd.conf`.
+
 ## Comparing dbx Versions
 
 Earlier versions of fwupd used the `org.uefi.dbx` protocol which counted the number of Microsoft
@@ -177,6 +215,12 @@ the system is restarted.
 ## Quirk Use
 
 This plugin uses the following plugin-specific quirks:
+
+### `Flags=revocable`
+
+The `db` certificate can be revoked by adding it to the `dbx`.
+
+Since: 2027.0
 
 ### `Flags=use-db-default-ids`
 
