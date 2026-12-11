@@ -31,6 +31,37 @@ fu_kernel_cmdline_func(void)
 }
 
 static void
+fu_kernel_cmdline_whitespace_func(void)
+{
+	const gchar *buf1 = "a=1  b=2 \n";
+	const gchar *buf2 = " BOOT_IMAGE=/vmlinuz  root=UUID=1234-ABCD ro  iommu=pt \n";
+	g_autoptr(GHashTable) hash1 = NULL;
+	g_autoptr(GHashTable) hash2 = NULL;
+
+	/* a doubled space and a space before the final newline */
+	hash1 = fu_kernel_parse_cmdline(buf1, strlen(buf1));
+	g_assert_nonnull(hash1);
+	g_assert_true(g_hash_table_contains(hash1, "a"));
+	g_assert_cmpstr(g_hash_table_lookup(hash1, "a"), ==, "1");
+	g_assert_true(g_hash_table_contains(hash1, "b"));
+	g_assert_cmpstr(g_hash_table_lookup(hash1, "b"), ==, "2");
+	g_assert_cmpuint(g_hash_table_size(hash1), ==, 2);
+
+	/* also a leading space, as found on a real command line */
+	hash2 = fu_kernel_parse_cmdline(buf2, strlen(buf2));
+	g_assert_nonnull(hash2);
+	g_assert_true(g_hash_table_contains(hash2, "BOOT_IMAGE"));
+	g_assert_cmpstr(g_hash_table_lookup(hash2, "BOOT_IMAGE"), ==, "/vmlinuz");
+	g_assert_true(g_hash_table_contains(hash2, "root"));
+	g_assert_cmpstr(g_hash_table_lookup(hash2, "root"), ==, "UUID=1234-ABCD");
+	g_assert_true(g_hash_table_contains(hash2, "ro"));
+	g_assert_cmpstr(g_hash_table_lookup(hash2, "ro"), ==, NULL);
+	g_assert_true(g_hash_table_contains(hash2, "iommu"));
+	g_assert_cmpstr(g_hash_table_lookup(hash2, "iommu"), ==, "pt");
+	g_assert_cmpuint(g_hash_table_size(hash2), ==, 4);
+}
+
+static void
 fu_kernel_config_func(void)
 {
 	const gchar *buf = "CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE=y\n\n"
@@ -174,6 +205,7 @@ main(int argc, char **argv)
 	(void)g_setenv("G_TEST_SRCDIR", SRCDIR, FALSE);
 	g_test_init(&argc, &argv, NULL);
 	g_test_add_func("/fwupd/kernel/cmdline", fu_kernel_cmdline_func);
+	g_test_add_func("/fwupd/kernel/cmdline/whitespace", fu_kernel_cmdline_whitespace_func);
 	g_test_add_func("/fwupd/kernel/config", fu_kernel_config_func);
 	g_test_add_func("/fwupd/kernel/get-config", fu_kernel_get_config_func);
 	g_test_add_func("/fwupd/kernel/get-config/notfound", fu_kernel_get_config_notfound_func);
