@@ -3,13 +3,14 @@
 # This file is distributed under the same license as the fwupd package.
 # "ℂ𝕠𝕠𝕠𝕝 (𝕘𝕚𝕥𝕙𝕦𝕓.𝕔𝕠𝕞/ℂ𝕠𝕠𝕠𝕝)" <coool@mail.lv>, 2026.
 # Rihards Prieditis <rprieditis@users.noreply.hosted.weblate.org>, 2026.
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-29 16:01+0100\n"
-"PO-Revision-Date: 2026-12-05 11:29+0000\n"
-"Last-Translator: Rihards Prieditis <rprieditis@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-11 17:18+0000\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://hosted.weblate.org/projects/fwupd/fwupd/lv/>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -1055,7 +1056,7 @@ msgstr "Neizdevās ielādēt drošības atribūtus: {error}"
 #. TRANSLATORS: tree group label for runtime security attributes
 #. TRANSLATORS:  this is the HSI suffix
 msgid "Runtime Suffix"
-msgstr "Izpildlaika piedēklis"
+msgstr "Izpildlaika sufikss"
 
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Unknown attribute"
@@ -2005,7 +2006,7 @@ msgstr "Ilgums"
 
 #. TRANSLATORS: helpful image for the update
 msgid "Update Image"
-msgstr "Atjauninājuma attēls"
+msgstr "Atjauninājuma tēls"
 
 #. TRANSLATORS: release attributes
 msgid "Release Flags"
@@ -2913,11 +2914,11 @@ msgstr "Nerakstīt vēstures datubāzē"
 
 #. TRANSLATORS: command line option
 msgid "Filter with a set of device flags using a ~ prefix to exclude, e.g. 'internal,~needs-reboot'"
-msgstr "Filtrēt pēc ierīču karogu kopas; lai izslēgtu, izmantojiet priedēkli ~, piemēram, „internal,~needs-reboot”"
+msgstr "Filtrēt pēc ierīču karogu kopas; lai izslēgtu, izmantojiet prefiksu ~, piemēram, „internal,~needs-reboot”"
 
 #. TRANSLATORS: command line option
 msgid "Filter with a set of release flags using a ~ prefix to exclude, e.g. 'trusted-release,~trusted-metadata'"
-msgstr "Filtrēt pēc laidiena karogu kopas; lai izslēgtu, izmantojiet priedēkli ~, piemēram, „trusted-release,~trusted-metadata”"
+msgstr "Filtrēt pēc laidiena karogu kopas; lai izslēgtu, izmantojiet prefiksu ~, piemēram, „trusted-release,~trusted-metadata”"
 
 #. TRANSLATORS: command line option
 msgid "Filter to specific protocols, e.g. '~org.uefi.capsule' or 'org.nvmexpress'"
@@ -3431,11 +3432,11 @@ msgstr "Rādīt atkļūdošanas informāciju visiem domēniem"
 
 #. TRANSLATORS: turn on all debugging
 msgid "Do not include timestamp prefix"
-msgstr "Neiekļaut laika zīmoga priedēkli"
+msgstr "Neiekļaut laika zīmoga prefiksu"
 
 #. TRANSLATORS: turn on all debugging
 msgid "Do not include log domain prefix"
-msgstr "Neiekļaut žurnāla domēna priedēkli"
+msgstr "Neiekļaut žurnāla domēna prefiksu"
 
 #. TRANSLATORS: this is for daemon development
 msgid "Show daemon verbose information for a particular domain"
@@ -3559,7 +3560,7 @@ msgid "Run the plugin composite cleanup routine when using install-blob"
 msgstr "Palaist spraudņa kompozīta tīrīšanas rutīnu, izmantojot install-blob"
 
 msgid "Prefix for import and output files"
-msgstr "Priedēklis importa un izvades datnēm"
+msgstr "Prefikss importa un izvades datnēm"
 
 #. TRANSLATORS: command description
 msgid "Dump SMBIOS data from a file"
@@ -3676,7 +3677,7 @@ msgstr "Eksportēt aparātprogrammatūras datnes struktūru XML formātā"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
-msgstr "Izvilkt aparātprogrammatūras bloba attēlus"
+msgstr "Izvilkt aparātprogrammatūras bloba tēlus"
 
 #. TRANSLATORS: command description
 msgid "List the available firmware types"
