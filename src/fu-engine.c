@@ -3737,6 +3737,37 @@ fu_engine_get_pending_reboot_device(FuEngine *self)
 	return NULL;
 }
 
+static gboolean
+fu_engine_ensure_history_reboot_boot_time(FuEngine *self, GError **error)
+{
+	g_autofree gchar *btime = fu_engine_get_boot_time();
+	g_autoptr(GPtrArray) devices = NULL;
+
+	/* the reboot cannot be detected */
+	if (btime == NULL)
+		return TRUE;
+
+	devices = fu_history_get_devices(self->history, error);
+	if (devices == NULL)
+		return FALSE;
+	for (guint i = 0; i < devices->len; i++) {
+		FuDevice *dev_history = g_ptr_array_index(devices, i);
+		FuRelease *rel_history = FU_RELEASE(fu_device_get_release_default(dev_history));
+		if (rel_history == NULL ||
+		    fu_device_get_update_state(dev_history) != FWUPD_UPDATE_STATE_NEEDS_REBOOT)
+			continue;
+		fu_release_add_metadata_item(rel_history, "RebootBootTime", btime);
+		if (!fu_history_modify_device_release(self->history,
+						      dev_history,
+						      rel_history,
+						      error))
+			return FALSE;
+	}
+
+	/* success */
+	return TRUE;
+}
+
 /**
  * fu_engine_reboot:
  * @self: a #FuEngine
@@ -3796,6 +3827,10 @@ fu_engine_reboot(FuEngine *self, guint caller_uid, guint caller_pid, GError **er
 		g_info("rebooting using %s", fu_device_get_id(device));
 		locker = fu_device_locker_new(proxy, error);
 		if (locker == NULL)
+			return FALSE;
+
+		/* so that the next boot knows the device rebooted the system */
+		if (!fu_engine_ensure_history_reboot_boot_time(self, error))
 			return FALSE;
 		return fu_device_reboot(device, error);
 	}
@@ -9011,6 +9046,19 @@ fu_engine_update_history_device(FuEngine *self, FuDevice *dev_history, GError **
 							dev_history,
 							rel_history,
 							error);
+	}
+
+	/* a normal restart does not complete the update of a device that reboots the system */
+	if (fu_device_has_private_flag(dev, FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT)) {
+		const gchar *btime_reboot =
+		    fu_release_get_metadata_item(rel_history, "RebootBootTime");
+		if (btime_reboot == NULL || g_strcmp0(btime_reboot, btime) == 0) {
+			g_autofree gchar *id_display = fu_device_get_id_display(dev);
+			g_info("%s has not rebooted the system, inheriting needs-reboot",
+			       id_display);
+			fu_device_set_update_state(dev, FWUPD_UPDATE_STATE_NEEDS_REBOOT);
+			return TRUE;
+		}
 	}
 
 	/* does the plugin know the update failure */
