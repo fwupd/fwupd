@@ -1,11 +1,26 @@
 // Copyright 2026 Arno Dubois <a.dubois@criteo.com>
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
+// SCSI opcodes (SPC-4)
+#[repr(u8)]
+enum FuDellPsbScsiOpcode {
+    WriteBuffer = 0x3B,
+    ReadBuffer,
+}
+
+// iDRAC OEM "MASER" sub-commands
+#[repr(u8)]
+enum FuDellPsbMaserSub {
+    EndSession = 0x01,
+    SetStateFlag = 0x11,
+    BeginSession,
+}
+
 // READ BUFFER(10) command descriptor block (SPC-4)
 #[derive(New, Default)]
 #[repr(C, packed)]
 struct FuStructDellPsbReadBuffer {
-    opcode: u8 == 0x3C,
+    opcode: FuDellPsbScsiOpcode == ReadBuffer,
     mode: u8 == 0x01,
     buffer_id: u8,
     offset: u24be,
@@ -17,7 +32,7 @@ struct FuStructDellPsbReadBuffer {
 #[derive(New, Default)]
 #[repr(C, packed)]
 struct FuStructDellPsbWriteBuffer {
-    opcode: u8 == 0x3B,
+    opcode: FuDellPsbScsiOpcode == WriteBuffer,
     mode: u8 == 0x02,
     buffer_id: u8,
     offset: u24be,
@@ -40,7 +55,7 @@ struct FuStructDellPsbImage {
 #[derive(New, Default)]
 #[repr(C, packed)]
 struct FuStructDellPsbMaserBeginSession {
-    sub: u8 == 0x12,
+    sub: FuDellPsbMaserSub == BeginSession,
     mode: u8 == 0x02,
     timeout: u16le,
     reserved: u16le,
@@ -58,7 +73,7 @@ struct FuStructDellPsbMaserBeginSessionRes {
 #[derive(New, Default)]
 #[repr(C, packed)]
 struct FuStructDellPsbMaserSetStateFlag {
-    sub: u8 == 0x11,
+    sub: FuDellPsbMaserSub == SetStateFlag,
     session: u16le,
     reserved: u8,
     flag: u8,
@@ -68,7 +83,7 @@ struct FuStructDellPsbMaserSetStateFlag {
 #[derive(New, Default)]
 #[repr(C, packed)]
 struct FuStructDellPsbMaserEndSession {
-    sub: u8 == 0x01,
+    sub: FuDellPsbMaserSub == EndSession,
     session: u16le,
     reserved: u16le,
 }

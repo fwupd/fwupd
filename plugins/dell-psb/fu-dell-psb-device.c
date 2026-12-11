@@ -20,13 +20,15 @@ G_DEFINE_TYPE(FuDellPsbDevice, fu_dell_psb_device, FU_TYPE_BLOCK_DEVICE)
 #define FU_DELL_PSB_BUFFER_ID		0x00  /* flat window onto the firmware image */
 #define FU_DELL_PSB_SCSI_TYPE_ENCLOSURE 0x0D  /* the DUP ignores anything else */
 
-#define FU_DELL_PSB_CHUNK_SIZE	   0x8000    /* 32 KiB */
-#define FU_DELL_PSB_MAX_IMAGE_SIZE 0x1000000 /* 16 MiB: the offset field is 24 bits */
+#define FU_DELL_PSB_BANNER_PREFIX "@(#)PCI-"
+
+#define FU_DELL_PSB_CHUNK_SIZE 0x8000 /* 32 KiB */
 
 /* the vendor images seen so far are 1.0 to 1.2 MB (4.160.3.0 to 4.224.0.0); allow slack
- * for future releases but refuse anything that is clearly not a switch image */
+ * for future releases but refuse anything that is clearly not a switch image, which also
+ * keeps the offsets within the 24 bits of WRITE BUFFER(10) */
 #define FU_DELL_PSB_MIN_IMAGE_SIZE 0x80000
-#define FU_DELL_PSB_MAX_SANE_SIZE  0x180000
+#define FU_DELL_PSB_MAX_IMAGE_SIZE 0x180000
 
 static gboolean
 fu_dell_psb_device_probe(FuDevice *device, GError **error)
@@ -104,10 +106,6 @@ fu_dell_psb_device_probe(FuDevice *device, GError **error)
 		return FALSE;
 	}
 
-	/* set after incorporate, which may have copied a donor name */
-	fu_device_set_name(device, "PCIe Switch Firmware");
-	fu_device_set_summary(device, "Dell PowerEdge PSB PCIe switch");
-
 	/* success */
 	return TRUE;
 }
@@ -117,56 +115,23 @@ fu_dell_psb_device_probe(FuDevice *device, GError **error)
 static gchar *
 fu_dell_psb_device_parse_banner(const guint8 *buf, gsize bufsz, GError **error)
 {
-	const gchar *prefix = "@(#)PCI-";
 	gsize banner_offset = 0;
-	const gchar *banner_start = NULL;
-	const gchar *start = NULL;
-	const gchar *end = NULL;
-	const gchar *banner_end = NULL;
 	g_autofree gchar *banner = NULL;
-	g_autofree gchar *version = NULL;
+	g_autoptr(GString) str = NULL;
 
-	/* the banner is NUL terminated, so bound the search by the buffer */
 	if (!fu_memmem_safe(buf,
 			    bufsz,
-			    (const guint8 *)prefix,
-			    strlen(prefix),
+			    (const guint8 *)FU_DELL_PSB_BANNER_PREFIX,
+			    strlen(FU_DELL_PSB_BANNER_PREFIX),
 			    &banner_offset,
 			    error)) {
 		g_prefix_error_literal(error, "no @(#)PCI- version banner found: ");
 		return NULL;
 	}
-	banner_start = (const gchar *)buf + banner_offset;
-	start = banner_start + strlen(prefix);
-
-	/* the version runs up to the first space or NUL */
-	end = start;
-	while ((const guint8 *)end < buf + bufsz && *end != '\0' && *end != ' ')
-		end++;
-	if (end == start) {
-		g_set_error_literal(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_INVALID_DATA,
-				    "empty version in the @(#)PCI- banner");
+	str = fu_memread_string_safe(buf, bufsz, banner_offset, error);
+	if (str == NULL)
 		return NULL;
-	}
-
-	/* keep the whole banner: the trailing date is useful when debugging */
-	banner_end = end;
-	while ((const guint8 *)banner_end < buf + bufsz && *banner_end != '\0')
-		banner_end++;
-	banner = g_strndup(banner_start, (gsize)(banner_end - banner_start));
-
-	version = g_strndup(start, (gsize)(end - start));
-	if (fu_version_guess_format(version) == FWUPD_VERSION_FORMAT_UNKNOWN) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid version %s in the @(#)PCI- banner",
-			    version);
-		return NULL;
-	}
-	return g_steal_pointer(&banner);
+	return g_string_free(g_steal_pointer(&str), FALSE);
 }
 
 static gboolean
@@ -177,7 +142,7 @@ fu_dell_psb_device_setup(FuDevice *device, GError **error)
 	guint8 buf[FU_DELL_PSB_VERSION_LENGTH] = {0};
 	g_autoptr(FuStructDellPsbReadBuffer) st_cdb = NULL;
 	g_autofree gchar *banner = NULL;
-	g_autofree gchar *version = NULL;
+	g_auto(GStrv) split = NULL;
 
 	/* buffer ID 0x00 is a flat window onto the firmware image starting at
 	 * address 0; the version is the "@(#)PCI-<version> <date>" banner near
@@ -214,18 +179,11 @@ fu_dell_psb_device_setup(FuDevice *device, GError **error)
 	banner = fu_dell_psb_device_parse_banner(buf, bufsz_out, error);
 	if (banner == NULL)
 		return FALSE;
-	g_free(self->banner);
-	self->banner = g_steal_pointer(&banner);
+	g_set_str(&self->banner, banner);
 
 	/* the version is the banner up to the first space */
-	version = g_strdup(self->banner + strlen("@(#)PCI-"));
-	for (gchar *p = version; *p != '\0'; p++) {
-		if (*p == ' ') {
-			*p = '\0';
-			break;
-		}
-	}
-	fu_device_set_version(device, version);
+	split = g_strsplit(banner + strlen(FU_DELL_PSB_BANNER_PREFIX), " ", 2);
+	fu_device_set_version(device, split[0]);
 
 	/* success */
 	return TRUE;
@@ -240,22 +198,9 @@ fu_dell_psb_device_prepare_firmware(FuDevice *device,
 {
 	g_autoptr(FuFirmware) firmware = fu_firmware_new();
 	g_autoptr(FuStructDellPsbImage) st_image = NULL;
-	gsize streamsz = 0;
 
 	/* refuse anything that is not a vendor switch image before it can reach
 	 * the device: it is flashed verbatim and there is no way back */
-	if (!fu_input_stream_size(stream, &streamsz, error))
-		return NULL;
-	if (streamsz < FU_DELL_PSB_MIN_IMAGE_SIZE || streamsz > FU_DELL_PSB_MAX_SANE_SIZE) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware image is 0x%zx bytes, expected 0x%x to 0x%x",
-			    streamsz,
-			    (guint)FU_DELL_PSB_MIN_IMAGE_SIZE,
-			    (guint)FU_DELL_PSB_MAX_SANE_SIZE);
-		return NULL;
-	}
 	st_image = fu_struct_dell_psb_image_parse_stream(stream, 0x0, error);
 	if (st_image == NULL) {
 		g_prefix_error_literal(error, "not a Dell PSB switch image: ");
@@ -318,9 +263,9 @@ fu_dell_psb_device_write_firmware(FuDevice *device,
 						     fu_chunk_get_data_sz(chk),
 						     error)) {
 			g_prefix_error(error,
-				       "failed to write PSB chunk 0x%x at offset 0x%x: ",
+				       "failed to write PSB chunk 0x%x at offset 0x%zx: ",
 				       fu_chunk_get_idx(chk),
-				       (guint)fu_chunk_get_address(chk));
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 
@@ -339,8 +284,6 @@ fu_dell_psb_device_to_string(FuDevice *device, guint idt, GString *str)
 {
 	FuDellPsbDevice *self = FU_DELL_PSB_DEVICE(device);
 	fwupd_codec_string_append(str, idt, "Banner", self->banner);
-	fwupd_codec_string_append_hex(str, idt, "ChunkSize", FU_DELL_PSB_CHUNK_SIZE);
-	fwupd_codec_string_append_hex(str, idt, "MaxImageSize", FU_DELL_PSB_MAX_IMAGE_SIZE);
 }
 
 static void
@@ -355,10 +298,12 @@ static void
 fu_dell_psb_device_init(FuDellPsbDevice *self)
 {
 	fu_device_add_protocol(FU_DEVICE(self), "com.dell.psb");
+	fu_device_set_name(FU_DEVICE(self), "PCIe Switch Firmware");
+	fu_device_set_summary(FU_DEVICE(self), "Dell PowerEdge PSB PCIe switch");
 	fu_device_add_icon(FU_DEVICE(self), FU_DEVICE_ICON_COMPUTER);
 	fu_device_set_version_format(FU_DEVICE(self), FWUPD_VERSION_FORMAT_QUAD);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_UPDATABLE);
-	/* the WRITE BUFFER(10) offset field is 24 bits, so larger images would wrap around */
+	fu_device_set_firmware_size_min(FU_DEVICE(self), FU_DELL_PSB_MIN_IMAGE_SIZE);
 	fu_device_set_firmware_size_max(FU_DEVICE(self), FU_DELL_PSB_MAX_IMAGE_SIZE);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_INTERNAL);
 	/* the images are vendor signed (*.prod.signed) and the switch is treated

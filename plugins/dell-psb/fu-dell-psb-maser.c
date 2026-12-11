@@ -54,6 +54,45 @@ fu_dell_psb_maser_end_session(FuIpmiDevice *ipmi, guint16 session, GError **erro
 	return fu_dell_psb_maser_request(ipmi, st->buf, resp, sizeof(resp), &resp_len, error);
 }
 
+static gboolean
+fu_dell_psb_maser_begin_session(FuIpmiDevice *ipmi, guint16 *session, GError **error)
+{
+	guint8 resp[6] = {0};
+	gsize resp_len = 0;
+	g_autoptr(FuStructDellPsbMaserBeginSession) st =
+	    fu_struct_dell_psb_maser_begin_session_new();
+	g_autoptr(FuStructDellPsbMaserBeginSessionRes) st_res = NULL;
+
+	fu_struct_dell_psb_maser_begin_session_set_timeout(st, FU_DELL_PSB_MASER_SESSION_TIMEOUT);
+	if (!fu_dell_psb_maser_request(ipmi, st->buf, resp, sizeof(resp), &resp_len, error))
+		return FALSE;
+	st_res = fu_struct_dell_psb_maser_begin_session_res_parse(resp, resp_len, 0x0, error);
+	if (st_res == NULL)
+		return FALSE;
+	*session = fu_struct_dell_psb_maser_begin_session_res_get_session(st_res);
+	if (*session == 0) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_DATA,
+				    "iDRAC returned no session ID");
+		return FALSE;
+	}
+	return TRUE;
+}
+
+static gboolean
+fu_dell_psb_maser_set_state_flag(FuIpmiDevice *ipmi, guint16 session, guint8 flag, GError **error)
+{
+	guint8 resp[6] = {0};
+	gsize resp_len = 0;
+	g_autoptr(FuStructDellPsbMaserSetStateFlag) st =
+	    fu_struct_dell_psb_maser_set_state_flag_new();
+
+	fu_struct_dell_psb_maser_set_state_flag_set_session(st, session);
+	fu_struct_dell_psb_maser_set_state_flag_set_flag(st, flag);
+	return fu_dell_psb_maser_request(ipmi, st->buf, resp, sizeof(resp), &resp_len, error);
+}
+
 /**
  * fu_dell_psb_maser_register_power_cycle:
  * @ctx: a #FuContext
@@ -67,63 +106,26 @@ fu_dell_psb_maser_end_session(FuIpmiDevice *ipmi, guint16 session, GError **erro
 gboolean
 fu_dell_psb_maser_register_power_cycle(FuContext *ctx, GError **error)
 {
-	guint8 resp[6] = {0};
-	gsize resp_len = 0;
-	gboolean ret;
+	guint16 session = 0;
 	g_autoptr(FuIpmiDevice) ipmi = fu_ipmi_device_new(ctx);
 	g_autoptr(FuDeviceLocker) locker = NULL;
-	g_autoptr(FuStructDellPsbMaserBeginSession) st_begin = NULL;
-	g_autoptr(FuStructDellPsbMaserBeginSessionRes) st_begin_res = NULL;
-	g_autoptr(FuStructDellPsbMaserSetStateFlag) st_flag = NULL;
 	g_autoptr(GError) error_local = NULL;
 
 	locker = fu_device_locker_new(FU_DEVICE(ipmi), error);
 	if (locker == NULL)
 		return FALSE;
+	if (!fu_dell_psb_maser_begin_session(ipmi, &session, error))
+		return FALSE;
 
-	/* begin session */
-	st_begin = fu_struct_dell_psb_maser_begin_session_new();
-	fu_struct_dell_psb_maser_begin_session_set_timeout(st_begin,
-							   FU_DELL_PSB_MASER_SESSION_TIMEOUT);
-	if (!fu_dell_psb_maser_request(ipmi, st_begin->buf, resp, sizeof(resp), &resp_len, error))
-		return FALSE;
-	st_begin_res = fu_struct_dell_psb_maser_begin_session_res_parse(resp, resp_len, 0x0, error);
-	if (st_begin_res == NULL)
-		return FALSE;
-	if (fu_struct_dell_psb_maser_begin_session_res_get_session(st_begin_res) == 0) {
-		g_set_error_literal(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_INVALID_DATA,
-				    "iDRAC returned no session ID");
-		return FALSE;
-	}
-
-	/* set the flag, and always end the session */
-	st_flag = fu_struct_dell_psb_maser_set_state_flag_new();
-	fu_struct_dell_psb_maser_set_state_flag_set_session(
-	    st_flag,
-	    fu_struct_dell_psb_maser_begin_session_res_get_session(st_begin_res));
-	fu_struct_dell_psb_maser_set_state_flag_set_flag(st_flag,
-							 FU_DELL_PSB_MASER_STATE_FLAG_POWER_CYCLE);
-	memset(resp, 0x0, sizeof(resp));
-	ret = fu_dell_psb_maser_request(ipmi,
-					st_flag->buf,
-					resp,
-					sizeof(resp),
-					&resp_len,
-					&error_local);
-	if (!ret) {
-		/* report the original failure, not the cleanup one */
-		if (!fu_dell_psb_maser_end_session(
-			ipmi,
-			fu_struct_dell_psb_maser_begin_session_res_get_session(st_begin_res),
-			NULL))
+	/* always end the session, but report the original failure */
+	if (!fu_dell_psb_maser_set_state_flag(ipmi,
+					      session,
+					      FU_DELL_PSB_MASER_STATE_FLAG_POWER_CYCLE,
+					      &error_local)) {
+		if (!fu_dell_psb_maser_end_session(ipmi, session, NULL))
 			g_debug("failed to end MASER session");
 		g_propagate_error(error, g_steal_pointer(&error_local));
 		return FALSE;
 	}
-	return fu_dell_psb_maser_end_session(
-	    ipmi,
-	    fu_struct_dell_psb_maser_begin_session_res_get_session(st_begin_res),
-	    error);
+	return fu_dell_psb_maser_end_session(ipmi, session, error);
 }
