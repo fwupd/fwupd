@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-29 16:01+0100\n"
-"PO-Revision-Date: 2026-12-10 10:51+0000\n"
+"PO-Revision-Date: 2026-12-11 16:51+0000\n"
 "Last-Translator: Pierfrancesco Passerini <passero@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/fwupd/fwupd/it/>\n"
 "Language: it\n"
@@ -37,7 +37,7 @@ msgid "Linux Vendor Firmware Service (testing firmware)"
 msgstr "Linux Vendor Firmware Service (firmware in prova)"
 
 msgid "This remote contains firmware which is not embargoed, but is still being tested by the hardware vendor. You should ensure you have a way to manually downgrade the firmware if the firmware update fails."
-msgstr "Questo remoto contiene firmware che non è bloccato, ma è ancora in fase di verifica dal produttore hardware. Assicurarsi di poter ripristinare, manualmente o con altre procedure, il vecchio firmware nel caso in cui l'aggiornamento non riuscisse."
+msgstr "Questo repository remoto contiene firmware non soggetto a embargo, ma è ancora in fase di verifica da parte del produttore. Assicurarsi di poter ripristinare manualmente una versione precedente del firmware nel caso in cui l'aggiornamento non riuscisse."
 
 msgid "Secure Boot"
 msgstr "Secure Boot"
@@ -72,9 +72,8 @@ msgstr "Wireless LAN"
 msgid "Fingerprint Reader"
 msgstr "Lettore di impronte digitali"
 
-#, fuzzy
 msgid "Touchscreen"
-msgstr "Schermo tattile"
+msgstr "Touch screen"
 
 msgid "Audio"
 msgstr "Audio"
@@ -132,7 +131,7 @@ msgstr "Installa firmware non firmato del dispositivo"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to downgrade the firmware on a removable device"
-msgstr "È richiesta l'autenticazione per tornare al precedente firmware su un dispositivo rimovibile"
+msgstr "È richiesta l'autenticazione per installare una versione precedente del firmware su un dispositivo rimovibile"
 
 msgid "Unlock the device to allow access"
 msgstr "Sblocco del dispositivo per consentire l'accesso"
@@ -191,7 +190,7 @@ msgid "Authentication is required to update the stored checksums for the device"
 msgstr "È richiesta l'autenticazione per aggiornare i checksum memorizzati per il dispositivo"
 
 msgid "Get configured remotes"
-msgstr "Ottenere i repository remoti configurati"
+msgstr "Ottieni i repository remoti configurati"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to get the list of configured remotes used for firmware updates"
@@ -205,7 +204,7 @@ msgid "Authentication is required to update the metadata for a configured remote
 msgstr "È richiesta l'autenticazione per aggiornare i metadati di un repository remoto configurato per gli aggiornamenti del firmware"
 
 msgid "Modify a configured remote"
-msgstr "Modifica un remoto configurato"
+msgstr "Modifica un repository remoto configurato"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to enable or disable a configured remote used for firmware updates"
@@ -213,9 +212,8 @@ msgstr "È richiesta l'autenticazione per abilitare o disabilitare un repository
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify a configured remote used for firmware updates"
-msgstr "È richiesta l'autenticazione per modificare un server remoto configurato per gli aggiornamenti del firmware"
+msgstr "È richiesta l'autenticazione per modificare un repository remoto configurato per gli aggiornamenti del firmware"
 
-#, fuzzy
 msgid "Clean a configured remote"
 msgstr "Svuota la cache di un repository remoto configurato"
 
@@ -984,9 +982,8 @@ msgid "This release switches to an alternate firmware branch."
 msgstr "Questo rilascio passa a un ramo alternativo del firmware."
 
 #. TRANSLATORS: warning that the firmware is community-built
-#, fuzzy
 msgid "This firmware was built by the community."
-msgstr "Questo firmware è stato compilato dalla comunità."
+msgstr "Questo firmware è stato realizzato dalla comunità."
 
 #. TRANSLATORS: confirmation dialog text before installing a release
 #, python-brace-format
@@ -1443,7 +1440,7 @@ msgstr "Tipo di impostazione"
 #. TRANSLATORS: tell a user how to get information
 #, c-format
 msgid "Run without '%s' to see"
-msgstr "Eseguire senza «%s» per vedere"
+msgstr "Eseguire senza '%s' per vedere"
 
 #. TRANSLATORS: current value of a BIOS setting
 msgid "Current Value"
@@ -1853,7 +1850,7 @@ msgstr "Aggiornamenti capsula UEFI non disponibili o non abilitati nella configu
 #. TRANSLATORS: user needs to run a command, %1 is 'fwupdmgr unlock'
 #, c-format
 msgid "Firmware updates disabled; run '%s' to enable"
-msgstr "Aggiornamenti firmware disabilitati; eseguire «%s» per abilitarli"
+msgstr "Aggiornamenti firmware disabilitati; eseguire '%s' per abilitarli"
 
 #. TRANSLATORS: user needs to run a command
 msgid "Authentication details are required"
@@ -1933,6 +1930,7 @@ msgid "Is upgrade"
 msgstr "È aggiornamento"
 
 #. TRANSLATORS: version is older
+#, fuzzy
 msgid "Is downgrade"
 msgstr "È retrocessione"
 
@@ -1984,7 +1982,7 @@ msgstr "Nuova versione"
 #. TRANSLATORS: the server the file is coming from
 #. TRANSLATORS: remote identifier, e.g. lvfs-testing
 msgid "Remote ID"
-msgstr "ID remoto"
+msgstr "ID repository remoto"
 
 #. TRANSLATORS: the exact component on the server
 msgid "Release ID"
@@ -2447,11 +2445,11 @@ msgstr "Le conseguenze del cambio di ramo del firmware sono state comprese?"
 
 #. TRANSLATORS: a remote here is like a 'repo' or software source
 msgid "Enable new remote?"
-msgstr "Abilitare il nuovo remoto?"
+msgstr "Abilitare il nuovo repository remoto?"
 
 #. TRANSLATORS: should the remote still be enabled
 msgid "Agree and enable the remote?"
-msgstr "Accettare e abilitare il remoto?"
+msgstr "Accettare e abilitare il repository remoto?"
 
 #. TRANSLATORS: unsupported build of the package
 msgid "This package has not been validated, it may not work properly."
@@ -2608,7 +2606,7 @@ msgstr "Codici di controllo del dispositivo aggiornati con successo"
 
 #. TRANSLATORS: explain why no metadata available
 msgid "No remotes are currently enabled so no metadata is available."
-msgstr "Non è abilitato alcun remoto e non sono disponibili metadati."
+msgstr "Nessun repository remoto abilitato, non sono disponibili metadati."
 
 #. TRANSLATORS: explain why no metadata available
 msgid "Metadata can be obtained from the Linux Vendor Firmware Service."
@@ -2616,7 +2614,7 @@ msgstr "Metadati possono essere scaricati da Linux Vendor Firmware Service."
 
 #. TRANSLATORS: Turn on the remote
 msgid "Enable this remote?"
-msgstr "Abilitare questo remoto?"
+msgstr "Abilitare questo repository remoto?"
 
 msgid "Updating"
 msgstr "Aggiornamento in corso"
@@ -2647,12 +2645,12 @@ msgstr[2] "%u dispositivi sono aggiornabili"
 
 #. TRANSLATORS: how many devices have published updates on
 #. something like the LVFS
-#, c-format, fuzzy
+#, c-format
 msgid "%u device is supported in the enabled remotes (an update has been published)"
 msgid_plural "%u devices are supported in the enabled remotes (an update has been published)"
-msgstr[0] "%u dispositivo è supportato nei remoti abilitati (è stato pubblicato un aggiornamento)"
-msgstr[1] "%u dispositivi sono supportati nei remoti abilitati (è stato pubblicato un aggiornamento)"
-msgstr[2] "%u dispositivi sono supportati nei remoti abilitati (è stato pubblicato un aggiornamento)"
+msgstr[0] "%u dispositivo è supportato nei repository remoti abilitati (è stato pubblicato un aggiornamento)"
+msgstr[1] "%u dispositivi sono supportati nei repository remoti abilitati (è stato pubblicato un aggiornamento)"
+msgstr[2] "%u dispositivi sono supportati nei repository remoti abilitati (è stato pubblicato un aggiornamento)"
 
 #. TRANSLATORS: success message -- the user can do this by-hand too
 msgid "Successfully refreshed metadata manually"
@@ -2710,7 +2708,7 @@ msgstr "Nessun aggiornamento disponibile"
 
 #. TRANSLATORS: no repositories to download from
 msgid "No remotes available"
-msgstr "Nessun server disponibile"
+msgstr "Nessun repository remoto disponibile"
 
 #. TRANSLATORS: there are reasons the device can't update
 #, c-format
@@ -2728,28 +2726,27 @@ msgstr "Dispositivi con aggiornamenti firmware che richiedono l'attenzione dell'
 
 #. TRANSLATORS: success message for a per-remote setting change
 msgid "Successfully modified remote"
-msgstr "Remoto modificato con successo"
+msgstr "Repository remoto modificato con successo"
 
 #. TRANSLATORS: success message
 msgid "Successfully enabled remote"
-msgstr "Remoto abilitato con successo"
+msgstr "Repository remoto abilitato con successo"
 
 #. TRANSLATORS: ask if we can update the metadata
 msgid "Do you want to refresh this remote now?"
-msgstr "Aggiornare questo remoto ora?"
+msgstr "Aggiornare questo repository remoto ora?"
 
 #. TRANSLATORS: success message
 msgid "Successfully enabled and refreshed remote"
-msgstr "Remoto abilitato e aggiornato con successo"
+msgstr "Repository remoto abilitato e aggiornato con successo"
 
 #. TRANSLATORS: success message
-#, fuzzy
 msgid "Successfully cleaned remote"
-msgstr "Remoto pulito con successo"
+msgstr "Cache del repository remoto svuotata con successo"
 
 #. TRANSLATORS: success message
 msgid "Successfully disabled remote"
-msgstr "Remoto disabilitato con successo"
+msgstr "Repository remoto disabilitato con successo"
 
 #. TRANSLATORS: this is now useless
 #, fuzzy
@@ -2760,7 +2757,7 @@ msgstr "Eliminare i file di cache del remoto ora inutilizzati?"
 #. * %1 is the device name
 #, c-format
 msgid "No downgrades for %s"
-msgstr "Nessuna versione precedente per %s"
+msgstr "Nessuna versione precedente del firmware per %s"
 
 #. TRANSLATORS: get interactive prompt, where branch is the
 #. * supplier of the firmware, e.g. "non-free" or "free"
@@ -2825,7 +2822,7 @@ msgstr "Modifica della configurazione suggerita"
 #. * %2 and %3 are the values, e.g. "True" or "Windows10"
 #, c-format
 msgid "This tool can change the BIOS setting '%s' from '%s' to '%s' automatically, but it will only be active after restarting the computer."
-msgstr "Questo strumento può modificare automaticamente l'impostazione del BIOS «%s» da «%s» a «%s», ma sarà attiva solo dopo il riavvio."
+msgstr "Questo strumento può modificare automaticamente l'impostazione del BIOS '%s' da '%s' a '%s', ma sarà attiva solo dopo il riavvio."
 
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from the system firmware setup, as this change may cause the system to not boot into Linux or cause other system instability."
@@ -2834,12 +2831,12 @@ msgstr "Assicurarsi di essere in grado di ripristinare l'impostazione del firmwa
 #. TRANSLATORS: the %1 is a kernel command line key=value
 #, c-format
 msgid "This tool can change the kernel argument from '%s' to '%s', but it will only be active after restarting the computer."
-msgstr "Questo strumento può modificare l'argomento del kernel da «%s» a «%s», ma sarà attivo solo dopo il riavvio."
+msgstr "Questo strumento può modificare l'argomento del kernel da '%s' a '%s', ma sarà attivo solo dopo il riavvio."
 
 #. TRANSLATORS: the %1 is a kernel command line key=value
 #, c-format
 msgid "This tool can add a kernel argument of '%s', but it will only be active after restarting the computer."
-msgstr "Questo strumento può aggiungere l'argomento del kernel «%s», ma sarà attivo solo dopo il riavvio."
+msgstr "Questo strumento può aggiungere l'argomento del kernel '%s', ma sarà attivo solo dopo il riavvio."
 
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
@@ -2908,6 +2905,7 @@ msgid "Do not check for old metadata"
 msgstr "Non controlla i metadati vecchi"
 
 #. TRANSLATORS: command line option
+#, fuzzy
 msgid "Do not check if download remotes should be enabled"
 msgstr "Non controlla se lo scaricamento dai remoti deve essere abilitato"
 
@@ -2949,12 +2947,11 @@ msgstr "Non scrive la cronologia"
 
 #. TRANSLATORS: command line option
 msgid "Filter with a set of device flags using a ~ prefix to exclude, e.g. 'internal,~needs-reboot'"
-msgstr "Filtra tramite un insieme di flag utilizzando ~ per escludere, per esempio «internal, ~needs-reboot»"
+msgstr "Filtra tramite un insieme di flag utilizzando ~ per escludere, per esempio 'internal,~needs-reboot'"
 
 #. TRANSLATORS: command line option
-#, fuzzy
 msgid "Filter with a set of release flags using a ~ prefix to exclude, e.g. 'trusted-release,~trusted-metadata'"
-msgstr "Filtra con un insieme di flag di rilascio usando un prefisso ~ per escludere, es. «trusted-release,~trusted-metadata»"
+msgstr "Filtra con un insieme di flag di rilascio usando un prefisso ~ per escludere, es. 'trusted-release,~trusted-metadata'"
 
 #. TRANSLATORS: command line option
 msgid "Filter to specific protocols, e.g. '~org.uefi.capsule' or 'org.nvmexpress'"
@@ -3000,7 +2997,7 @@ msgstr "Parametri non validi"
 #. TRANSLATORS: Configured a BIOS setting to a value
 #, c-format
 msgid "Set BIOS setting '%s' using '%s'."
-msgstr "Configura l'impostazione BIOS «%s» utilizzando «%s»."
+msgstr "Configura l'impostazione BIOS '%s' utilizzando '%s'."
 
 #. TRANSLATORS: error message
 msgid "This system doesn't support firmware settings"
@@ -3039,23 +3036,22 @@ msgstr "Correzione annullata con successo"
 
 #. TRANSLATORS: remote refers to a website
 #. distributing fw, %1 is a name e.g. 'lvfs'
-#, c-format, fuzzy
+#, c-format
 msgid "Enter your email address for remote '%s'"
-msgstr "Inserire il proprio indirizzo email per il remoto «%s»"
+msgstr "Inserire il proprio indirizzo email per il repository remoto '%s'"
 
 #. TRANSLATORS: token refers to a password thing; %1 is a URL
-#, c-format, fuzzy
+#, c-format
 msgid "To get a new token please go to %s and click 'Generate Token'"
-msgstr "Per ottenere un nuovo token visitare %s e fare clic su «Generate Token»"
+msgstr "Per ottenere un nuovo token visitare %s e fare clic su 'Generate Token'"
 
 #. TRANSLATORS: remote refers to a website
 #. distributing fw, %1 is a name e.g. 'lvfs'
-#, c-format, fuzzy
+#, c-format
 msgid "Enter your token for remote '%s'"
-msgstr "Inserire il proprio token per il remoto «%s»"
+msgstr "Inserire il proprio token per il repository remoto '%s'"
 
 #. TRANSLATORS: we've gained access to a new firmware remote
-#, fuzzy
 msgid "Remote enabled and refreshed successfully"
 msgstr "Repository remoto abilitato e aggiornato con successo"
 
@@ -3176,13 +3172,13 @@ msgid "Finds firmware releases from the metadata"
 msgstr "Trova rilasci di firmware dai metadati"
 
 #. TRANSLATORS: command description
+#, fuzzy
 msgid "Gets the configured remotes"
-msgstr "Ottiene i remoti configurati"
+msgstr "Ottiene i repository remoti configurati"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Downgrades the firmware on a device"
-msgstr "Torna a una versione precedente del firmware su un dispositivo"
+msgstr "Installa una versione precedente del firmware su un dispositivo"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[FILE FILE_SIG REMOTE-ID]"
@@ -3190,7 +3186,7 @@ msgstr "[FILE SIG_FILE ID-REMOTO]"
 
 #. TRANSLATORS: command description
 msgid "Refresh metadata from remote server"
-msgstr "Ricarica i metadati dal server remoto"
+msgstr "Aggiorna i metadati dal server remoto"
 
 #. TRANSLATORS: command description
 msgid "Update the stored cryptographic hash with current ROM contents"
@@ -3202,7 +3198,7 @@ msgstr "ID-REMOTO CHIAVE VALORE"
 
 #. TRANSLATORS: command description
 msgid "Modifies a given remote"
-msgstr "Modifica un remoto"
+msgstr "Modifica un determinato repository remoto"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "REMOTE-ID"
@@ -3210,25 +3206,23 @@ msgstr "ID-REMOTO"
 
 #. TRANSLATORS: command description
 msgid "Enables a given remote"
-msgstr "Abilita un remoto dato"
+msgstr "Abilita un determinato repository remoto"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Cleans a given remote"
-msgstr "Pulisce un determinato remoto"
+msgstr "Svuota la cache di un determinato repository remoto"
 
 #. TRANSLATORS: command description
 msgid "Disables a given remote"
-msgstr "Disabilita un remoto dato"
+msgstr "Disabilita un determinato repository remoto"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[REMOTE-ID] [USERNAME] [TOKEN]"
 msgstr "[ID-REMOTO] [NOME-UTENTE] [TOKEN]"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Enable an authenticated remote"
-msgstr "Abilita un remoto autenticato"
+msgstr "Abilita un repository remoto autenticato"
 
 #. TRANSLATORS: command description
 msgid "Activate devices"
@@ -3373,9 +3367,8 @@ msgid "Undo the host security attribute fix"
 msgstr "Annulla la risoluzione dell'attributo di sicurezza dell'host"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Upload the list of updatable devices to a remote server"
-msgstr "Carica l'elenco dei dispositivi aggiornabili su un remoto"
+msgstr "Carica l'elenco dei dispositivi aggiornabili su un server remoto"
 
 #. TRANSLATORS: command description
 msgid "Return all the hardware IDs for the machine"
@@ -4015,7 +4008,7 @@ msgstr[2] "%u dispositivi non dispongono della configurazione migliore."
 #. * command name, e.g. `fwupdmgr sync`
 #, c-format
 msgid "Run `%s` to complete this action."
-msgstr ""
+msgstr "Esegui `%s` per completare l'operazione."
 
 #. TRANSLATORS: this is shown in the MOTD
 #, c-format
@@ -4029,7 +4022,7 @@ msgstr[2] "%u dispositivi hanno un aggiornamento firmware disponibile."
 #. * command name, e.g. `fwupdmgr get-upgrades`
 #, c-format
 msgid "Run `%s` for more information."
-msgstr ""
+msgstr "Esegui `%s` per maggiori informazioni."
 
 #. TRANSLATORS: exit after we've started up, used for user profiling
 msgid "Exit after a small delay"
@@ -4053,7 +4046,7 @@ msgstr "La propria distribuzione potrebbe non aver verificato la compatibilità 
 
 #. TRANSLATORS: show the user a warning
 msgid "Enabling this remote is done at your own risk."
-msgstr "Abilitare questo remoto a proprio rischio."
+msgstr "Abilitare questo repository remoto a proprio rischio."
 
 #. TRANSLATORS: Title: SPI refers to the flash chip in the computer
 msgid "SPI write"
@@ -4512,19 +4505,16 @@ msgid "AMD Microcode Signature"
 msgstr "Firma microcode AMD"
 
 #. TRANSLATORS: longer description
-#, fuzzy
 msgid "Firmware Write Protection protects device firmware memory from being tampered with."
-msgstr "La protezione scrittura firmware impedisce la manomissione della memoria del firmware del dispositivo."
+msgstr "Firmware Write Protection protegge la memoria del firmware del dispositivo da eventuali manomissioni."
 
 #. TRANSLATORS: longer description
-#, fuzzy
 msgid "Firmware BIOS Region protects device firmware memory from being tampered with."
-msgstr "La regione BIOS firmware impedisce la manomissione della memoria del firmware del dispositivo."
+msgstr "Firmware BIOS Region protegge la memoria del firmware del dispositivo da eventuali manomissioni."
 
 #. TRANSLATORS: longer description
-#, fuzzy
 msgid "Firmware BIOS Descriptor protects device firmware memory from being tampered with."
-msgstr "Il descrittore BIOS firmware impedisce la manomissione della memoria del firmware del dispositivo."
+msgstr "Firmware BIOS Descriptor protegge la memoria del firmware del dispositivo da eventuali manomissioni."
 
 #. TRANSLATORS: longer description
 #, fuzzy
@@ -4546,9 +4536,8 @@ msgstr "La protezione DMA pre-boot impedisce ai dispositivi di accedere alla mem
 msgid "Intel BootGuard prevents unauthorized device software from operating when the device is started."
 msgstr "Intel BootGuard impedisce l'esecuzione di software non autorizzato sul dispositivo all'avvio."
 
-#, fuzzy
 msgid "Intel BootGuard Error Policy ensures the device does not continue to start if its device software has been tampered with."
-msgstr "Le regole di errore Intel BootGuard assicurano che il dispositivo non continui l'avvio se il relativo software è stato manomesso."
+msgstr "Intel BootGuard Error Policy garantisce che il dispositivo non continui l'avvio se il relativo software è stato manomesso."
 
 #. TRANSLATORS: longer description
 #, fuzzy
@@ -4574,9 +4563,8 @@ msgstr "La protezione IOMMU impedisce ai dispositivi collegati di accedere a par
 msgid "Linux Kernel Lockdown mode prevents administrator (root) accounts from accessing and changing critical parts of system software."
 msgstr "La modalità Lockdown del kernel Linux impedisce agli account amministratore (root) di accedere e modificare parti critiche del software di sistema."
 
-#, fuzzy
 msgid "Linux Kernel Verification makes sure that critical system software has not been tampered with. Using device drivers which are not provided with the system can prevent this security feature from working correctly."
-msgstr "La verifica del kernel Linux assicura che il software critico di sistema non sia stato manomesso. L'uso di driver di dispositivo non forniti con il sistema può impedire il corretto funzionamento di questa funzionalità di sicurezza."
+msgstr "Linux Kernel Verification garantisce che il software critico di sistema non sia stato manomesso. L'uso di driver non forniti con il sistema può impedire il corretto funzionamento di questa funzionalità di sicurezza."
 
 #, fuzzy
 msgid "Linux Kernel Swap temporarily saves information to disk as you work. If the information is not protected, it could be accessed by someone if they obtained the disk."
@@ -4618,9 +4606,8 @@ msgid "The TPM (Trusted Platform Module) Reconstruction is used to check whether
 msgstr "La ricostruzione del TPM (Trusted Platform Module) viene utilizzata per verificare se il processo di avvio del dispositivo è stato modificato."
 
 #. TRANSLATORS: longer description
-#, fuzzy
 msgid "TPM (Trusted Platform Module) is a computer chip that detects when hardware components have been tampered with."
-msgstr "Il TPM (Trusted Platform Module) è un chip del computer che rileva l'eventuale manomissione dei componenti hardware."
+msgstr "Il TPM (Trusted Platform Module) è un chip del computer che rileva quando i componenti hardware vengono manomessi."
 
 #. TRANSLATORS: longer description
 #, fuzzy
@@ -4628,9 +4615,8 @@ msgid "Manufacturing Mode is used when the device is manufactured and security f
 msgstr "La modalità costruttore viene utilizzata durante la produzione del dispositivo, quando le funzionalità di sicurezza non sono ancora abilitate."
 
 #. TRANSLATORS: longer description
-#, fuzzy
 msgid "Intel Management Engine Override disables checks for device software tampering."
-msgstr "La disabilitazione Intel Management Engine disattiva i controlli contro la manomissione del software del dispositivo."
+msgstr "Intel Management Engine Override disabilita i controlli sulle manomissioni del software del dispositivo."
 
 #. TRANSLATORS: longer description
 #, fuzzy
@@ -4652,9 +4638,8 @@ msgstr "Per questo dispositivo sono forniti aggiornamenti del software del dispo
 msgid "Firmware Attestation checks device software using a reference copy, to make sure that it has not been changed."
 msgstr "La convalida firmware verifica il software del dispositivo confrontandolo con una copia di riferimento per assicurarsi che non sia stato modificato."
 
-#, fuzzy
 msgid "Firmware Updater Verification checks that software used for updating has not been tampered with."
-msgstr "La verifica aggiornamento firmware controlla che il software utilizzato per l'aggiornamento non sia stato manomesso."
+msgstr "Firmware Updater Verification controlla che il software utilizzato per l'aggiornamento non sia stato manomesso."
 
 #. TRANSLATORS: longer description
 #, fuzzy
@@ -4668,7 +4653,7 @@ msgstr "Ogni sistema dovrebbe disporre di test per garantire la sicurezza del fi
 
 #. TRANSLATORS: longer description
 msgid "Rollback Protection prevents device software from being downgraded to an older version that has security problems."
-msgstr "La protezione rollback impedisce che il software del dispositivo venga riportato a una versione precedente che presenta problemi di sicurezza."
+msgstr "La protezione rollback impedisce di riportare il software del dispositivo a una versione precedente che presenta problemi di sicurezza."
 
 #. TRANSLATORS: longer description
 #, fuzzy
@@ -4711,13 +4696,12 @@ msgid "The UEFI db contains the list of valid certificates that can be used to a
 msgstr "Il database UEFI db contiene l'elenco dei certificati validi che possono essere utilizzati per autorizzare l'esecuzione dei binari EFI."
 
 #. TRANSLATORS: longer description
-#, fuzzy
 msgid "HP SureStart is a firmware security feature that protects the BIOS from tampering."
-msgstr "HP SureStart è una funzionalità di sicurezza del firmware che protegge il BIOS dalle manomissioni."
+msgstr "HP SureStart è una funzionalità di sicurezza del firmware che protegge il BIOS da eventuali manomissioni."
 
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
-msgstr ""
+msgstr "La verifica AMD Microcode Signature garantisce che il microcodice della CPU sia autentico e non sia stato manomesso."
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "Dispositivi non aggiornati correttamente:"
