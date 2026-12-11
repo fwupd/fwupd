@@ -43,6 +43,7 @@ fu_genesys_gl32xx_device_cmd_get_version(FuGenesysGl32xxDevice *self, GError **e
 					    sizeof(cmd),
 					    buf->data,
 					    buf->len,
+					    NULL,
 					    error))
 		return NULL;
 	return g_steal_pointer(&buf);
@@ -166,6 +167,7 @@ fu_genesys_gl32xx_device_cmd_read_flash(FuGenesysGl32xxDevice *self,
 					      sizeof(cmd),
 					      data,
 					      datasz,
+					      NULL,
 					      error);
 }
 
@@ -224,6 +226,7 @@ fu_genesys_gl32xx_device_check_rom_mode(FuGenesysGl32xxDevice *self,
 					    cmdsz,
 					    data,
 					    sizeof(data),
+					    NULL,
 					    error))
 		return FALSE;
 	if (fu_memcmp_safe(int_rom_mode,
@@ -310,6 +313,7 @@ fu_genesys_gl32xx_device_verify_chip_id(FuGenesysGl32xxDevice *self, GError **er
 					    sizeof(cmd_get),
 					    buf,
 					    sizeof(buf),
+					    NULL,
 					    error))
 		return FALSE;
 	flash_id = g_strdup_printf("%02X%02X%02X", buf[0], buf[1], buf[2]);
@@ -385,6 +389,7 @@ fu_genesys_gl32xx_device_ensure_cid(FuGenesysGl32xxDevice *self, GError **error)
 					    sizeof(cmd_gl323x_cid),
 					    data,
 					    sizeof(data),
+					    NULL,
 					    error))
 		return FALSE;
 	self->customer_id = fu_memread_uint32(data, G_BIG_ENDIAN);
@@ -412,6 +417,7 @@ fu_genesys_gl32xx_device_get_usb_mode(FuGenesysGl32xxDevice *self, GError **erro
 					    sizeof(cmd),
 					    &mode,
 					    sizeof(mode),
+					    NULL,
 					    error)) {
 		g_prefix_error_literal(error, "failed to read USB mode: ");
 		return FALSE;
