@@ -301,7 +301,7 @@ fu_ihex_firmware_parse(FuFirmware *firmware,
 				img_addr = addr;
 
 			/* does not make sense */
-			if (addr < addr_last) {
+			if (got_data && addr <= addr_last) {
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_INVALID_FILE,

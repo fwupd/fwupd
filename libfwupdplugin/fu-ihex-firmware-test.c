@@ -151,6 +151,68 @@ fu_ihex_firmware_hole_func(void)
 	g_assert_cmpint(data[4], ==, 0xBB);
 }
 
+static void
+fu_ihex_firmware_overlap_func(void)
+{
+	const guint8 *data;
+	gboolean ret;
+	gsize len;
+	/* the second record starts on the only byte of the first */
+	const gchar *hex_same = ":01000000AA55\n"
+				":01000000BB44\n"
+				":00000001FF\n";
+	/* the second record starts on the last byte of the first */
+	const gchar *hex_last = ":02000000AABB99\n"
+				":01000100CC32\n"
+				":00000001FF\n";
+	/* the second record starts on the next free byte */
+	const gchar *hex_next = ":01000000AA55\n"
+				":01000100BB43\n"
+				":00000001FF\n";
+	g_autoptr(FuFirmware) firmware_same = fu_ihex_firmware_new();
+	g_autoptr(FuFirmware) firmware_last = fu_ihex_firmware_new();
+	g_autoptr(FuFirmware) firmware_next = fu_ihex_firmware_new();
+	g_autoptr(GBytes) blob_same = g_bytes_new_static(hex_same, strlen(hex_same));
+	g_autoptr(GBytes) blob_last = g_bytes_new_static(hex_last, strlen(hex_last));
+	g_autoptr(GBytes) blob_next = g_bytes_new_static(hex_next, strlen(hex_next));
+	g_autoptr(GBytes) data_fw = NULL;
+	g_autoptr(GError) error_last = NULL;
+	g_autoptr(GError) error_next = NULL;
+	g_autoptr(GError) error_same = NULL;
+
+	/* data that overlaps the previous record by one byte is refused */
+	ret = fu_firmware_parse_bytes(firmware_same,
+				      blob_same,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_NONE,
+				      &error_same);
+	g_assert_error(error_same, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE);
+	g_assert_false(ret);
+	ret = fu_firmware_parse_bytes(firmware_last,
+				      blob_last,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_NONE,
+				      &error_last);
+	g_assert_error(error_last, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE);
+	g_assert_false(ret);
+
+	/* data that starts right after the previous record is still accepted */
+	ret = fu_firmware_parse_bytes(firmware_next,
+				      blob_next,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_NONE,
+				      &error_next);
+	g_assert_no_error(error_next);
+	g_assert_true(ret);
+	data_fw = fu_firmware_get_bytes(firmware_next, &error_next);
+	g_assert_no_error(error_next);
+	g_assert_nonnull(data_fw);
+	data = g_bytes_get_data(data_fw, &len);
+	g_assert_cmpint(len, ==, 2);
+	g_assert_cmpint(data[0], ==, 0xAA);
+	g_assert_cmpint(data[1], ==, 0xBB);
+}
+
 int
 main(int argc, char **argv)
 {
@@ -161,5 +223,6 @@ main(int argc, char **argv)
 	g_test_add_func("/fwupd/ihex-firmware/offset", fu_ihex_firmware_offset_func);
 	g_test_add_func("/fwupd/ihex-firmware/signed", fu_ihex_firmware_signed_func);
 	g_test_add_func("/fwupd/ihex-firmware/hole", fu_ihex_firmware_hole_func);
+	g_test_add_func("/fwupd/ihex-firmware/overlap", fu_ihex_firmware_overlap_func);
 	return g_test_run();
 }
