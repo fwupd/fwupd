@@ -432,7 +432,6 @@ fwupd_remote_build_uri(FwupdRemote *self,
 		       GError **error)
 {
 	FwupdRemotePrivate *priv = GET_PRIVATE(self);
-	const gchar *path_suffix = NULL;
 	g_autoptr(curlptr) tmp_uri = NULL;
 	g_autoptr(CURLU) uri = curl_url();
 
@@ -440,12 +439,6 @@ fwupd_remote_build_uri(FwupdRemote *self,
 	if (url_noauth == NULL) {
 		g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_NOTHING_TO_DO, "no URI set");
 		return NULL;
-	}
-
-	/* the LVFS can't accept basic auth on an endpoint not expecting authentication */
-	if (!g_str_has_suffix(url_noauth, "/auth") &&
-	    (priv->username != NULL || priv->password != NULL)) {
-		path_suffix = "auth";
 	}
 
 	/* create URI, substituting if required */
@@ -472,7 +465,7 @@ fwupd_remote_build_uri(FwupdRemote *self,
 			return NULL;
 		}
 		basename = g_path_get_basename(path);
-		path_new = g_build_path("/", priv->firmware_base_uri, basename, path_suffix, NULL);
+		path_new = g_build_path("/", priv->firmware_base_uri, basename, NULL);
 		(void)curl_url_set(uri, CURLUPART_URL, path_new, 0);
 
 	} else if (g_strstr_len(url_noauth, -1, "/") == NULL) {
@@ -502,7 +495,7 @@ fwupd_remote_build_uri(FwupdRemote *self,
 		(void)curl_url_set(uri, CURLUPART_URL, path_new, 0);
 
 	} else {
-		g_autofree gchar *url = g_build_path("/", url_noauth, path_suffix, NULL);
+		g_autofree gchar *url = g_build_path("/", url_noauth, NULL);
 
 		/* a normal URI */
 		if (curl_url_set(uri, CURLUPART_URL, url, 0) != CURLUE_OK) {
