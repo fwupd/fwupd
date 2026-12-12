@@ -66,6 +66,8 @@ fu_cli_bios_setting_to_string(FwupdBiosSetting *setting, guint idt) G_GNUC_NON_N
 
 gboolean
 fu_cli_is_url(const gchar *perhaps_url) G_GNUC_NON_NULL(1);
+FwupdJsonObject *
+fu_cli_security_report_to_json(GVariant *report, GError **error) G_GNUC_NON_NULL(1);
 gchar *
 fu_cli_convert_description(const gchar *xml, GError **error) G_GNUC_NON_NULL(1);
 
