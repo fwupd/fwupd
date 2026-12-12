@@ -1,3 +1,10 @@
+# This file decides which devices are offered to the plugin and sets their properties. Which device
+# classes are tried is decided by the VID/PID table in fu-lxs-touch-plugin.c: the VID selects them
+# and an exact PID rule overrides it, so ICs with another protocol can share a VID.
+#
+# To try a new PID without a rebuild, add a section for it to a local quirk file with
+# "Plugin = lxs_touch" and "GType = <device class>": a GType from a quirk wins over that table.
+
 [HIDRAW\VEN_1FD2]
 Flags = enforce-requires
 
@@ -15,3 +22,22 @@ Plugin = lxs_touch
 Name = Touch (SW42101 Boot)
 FirmwareSizeMin = 0x1C000
 FirmwareSizeMax = 0x20000
+
+[HIDRAW\VEN_29BD]
+Flags = enforce-requires
+
+# LXS Touch - SW47702 (SWIP)
+# The PID is the same in the bootloader (DFUP), so there is no section for a boot mode
+[HIDRAW\VEN_29BD&DEV_9082]
+Plugin = lxs_touch
+Name = Touch (SW47702)
+FirmwareSizeMin = 0x1000
+FirmwareSizeMax = 0x20000
+
+# LXS Touch - SW47706 (LXSIP), the SW47707 is the same IC in another package
+# The PID is the same in the bootloader (DFUPA1, DFUPA2 and DFUPB), so there is no section for a boot mode
+[HIDRAW\VEN_29BD&DEV_9086]
+Plugin = lxs_touch
+Name = Touch (SW47706)
+FirmwareSizeMin = 0x1000
+FirmwareSizeMax = 0x1F000
