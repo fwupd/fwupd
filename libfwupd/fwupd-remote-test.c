@@ -36,7 +36,7 @@ fwupd_remote_func(void)
 					       "https://example.org/downloads/foo.cab",
 					       &error);
 	g_assert_no_error(error);
-	g_assert_cmpstr(uri3, ==, "https://admin@example.org/mirror/foo.cab/auth");
+	g_assert_cmpstr(uri3, ==, "https://admin@example.org/mirror/foo.cab");
 }
 
 int
