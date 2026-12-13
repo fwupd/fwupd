@@ -1401,6 +1401,100 @@ fu_redfish_device_set_property(GObject *object,
 	}
 }
 
+static FwupdJsonObject *
+fu_redfish_device_get_json_object(FuRedfishDevice *self, const gchar *uri, GError **error)
+{
+	FuRedfishBackend *backend;
+	g_autoptr(FuRedfishRequest) request = NULL;
+
+	backend = fu_redfish_device_get_backend(self, error);
+	if (backend == NULL)
+		return NULL;
+	request = fu_redfish_backend_request_new(backend, error);
+	if (request == NULL)
+		return NULL;
+	if (!fu_redfish_request_perform(request,
+					uri,
+					FU_REDFISH_REQUEST_PERFORM_FLAG_LOAD_JSON,
+					error))
+		return NULL;
+	return fu_redfish_request_get_json_object(request, error);
+}
+
+static gboolean
+fu_redfish_device_get_boot_time(FuDevice *device, guint64 *value, GError **error)
+{
+	FuRedfishDevice *self = FU_REDFISH_DEVICE(device);
+	g_autoptr(FwupdJsonArray) json_arr = NULL;
+	g_autoptr(FwupdJsonObject) json_obj = NULL;
+
+	/* opt-in only */
+	if (!fu_context_has_hwid_flag(fu_device_get_context(device), "bmc-boot-time")) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOT_SUPPORTED,
+				    "no bmc-boot-time quirk");
+		return FALSE;
+	}
+
+	/* find the BMC */
+	json_obj = fu_redfish_device_get_json_object(self, "/redfish/v1/Managers", error);
+	if (json_obj == NULL)
+		return FALSE;
+	json_arr = fwupd_json_object_get_array(json_obj, "Members", error);
+	if (json_arr == NULL)
+		return FALSE;
+	for (guint i = 0; i < fwupd_json_array_get_size(json_arr); i++) {
+		const gchar *last_reset_time;
+		const gchar *manager_uri;
+		g_autoptr(FwupdJsonObject) json_manager = NULL;
+		g_autoptr(FwupdJsonObject) json_member = NULL;
+		gint64 unix_time;
+		g_autoptr(GDateTime) dt = NULL;
+
+		json_member = fwupd_json_array_get_object(json_arr, i, error);
+		if (json_member == NULL)
+			return FALSE;
+		manager_uri = fwupd_json_object_get_string(json_member, "@odata.id", error);
+		if (manager_uri == NULL)
+			return FALSE;
+		json_manager = fu_redfish_device_get_json_object(self, manager_uri, error);
+		if (json_manager == NULL)
+			return FALSE;
+		if (g_strcmp0(fwupd_json_object_get_string(json_manager, "ManagerType", NULL),
+			      "BMC") != 0)
+			continue;
+
+		/* this is optional */
+		last_reset_time = fwupd_json_object_get_string(json_manager, "LastResetTime", NULL);
+		if (last_reset_time == NULL) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOT_SUPPORTED,
+				    "no LastResetTime for %s",
+				    manager_uri);
+			return FALSE;
+		}
+		dt = g_date_time_new_from_iso8601(last_reset_time, NULL);
+		unix_time = dt != NULL ? g_date_time_to_unix(dt) : 0;
+		if (unix_time <= 0) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_DATA,
+				    "invalid LastResetTime for %s: %s",
+				    manager_uri,
+				    last_reset_time);
+			return FALSE;
+		}
+		*value = (guint64)unix_time;
+		return TRUE;
+	}
+
+	/* failed */
+	g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED, "no BMC manager found");
+	return FALSE;
+}
+
 static void
 fu_redfish_device_init(FuRedfishDevice *self)
 {
@@ -1443,6 +1537,7 @@ fu_redfish_device_class_init(FuRedfishDeviceClass *klass)
 	device_class->to_string = fu_redfish_device_to_string;
 	device_class->probe = fu_redfish_device_probe;
 	device_class->set_quirk_kv = fu_redfish_device_set_quirk_kv;
+	device_class->get_boot_time = fu_redfish_device_get_boot_time;
 	fu_device_register_private_flag(device_class, FU_REDFISH_DEVICE_FLAG_IS_BACKUP);
 	fu_device_register_private_flag(device_class, FU_REDFISH_DEVICE_FLAG_UNSIGNED_BUILD);
 	fu_device_register_private_flag(device_class, FU_REDFISH_DEVICE_FLAG_WILDCARD_TARGETS);

@@ -434,6 +434,7 @@ def redfish_managers_bmc_0():
         "@odata.type": "#Manager.v1_14_0.Manager",
         "Id": "BMC_0",
         "ManagerType": "BMC",
+        "LastResetTime": "2026-12-01T10:00:00+00:00",
         "Links": {
             "ActiveSoftwareImage": {
                 "@odata.id": "/redfish/v1/UpdateService/FirmwareInventory/FW_BMC_0"

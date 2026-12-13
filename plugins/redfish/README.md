@@ -117,6 +117,18 @@ Use unsigned development builds.
 
 Reset the manager (typically the BMC) after updating this device.
 
+### `Flags=bmc-boot-time`
+
+Use the `LastResetTime` of the BMC manager as the boot time of the Redfish devices, rather than the
+boot time of the running kernel. This means a reset of the BMC is treated as a reboot when deciding
+if a scheduled update of a Redfish device has completed. Devices from other plugins still use the
+kernel boot time.
+
+If the BMC cannot be read when the daemon starts, a pending Redfish update is left unchanged and is
+checked again the next time the daemon is started.
+
+Since: 2027.0
+
 ### `Flags=related-chassis-pcie`
 
 Read the PCI IDs from the PCIe devices of a related chassis, and add the vendor and `Id` Instance ID
