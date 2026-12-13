@@ -1964,19 +1964,57 @@ fu_engine_idle_uninhibit(FuEngine *self, guint32 token)
 	fu_idle_uninhibit(self->idle, token);
 }
 
-static gchar *
-fu_engine_get_boot_time(void)
+static guint64
+fu_engine_get_boot_time_procfs(void)
 {
 	g_autofree gchar *buf = NULL;
 	g_auto(GStrv) lines = NULL;
 	if (!g_file_get_contents("/proc/stat", &buf, NULL, NULL))
-		return NULL;
+		return 0;
 	lines = g_strsplit(buf, "\n", -1);
 	for (guint i = 0; lines[i] != NULL; i++) {
-		if (g_str_has_prefix(lines[i], "btime "))
-			return g_strdup(lines[i] + 6);
+		guint64 value = 0;
+		g_autoptr(GError) error_local = NULL;
+		if (!g_str_has_prefix(lines[i], "btime "))
+			continue;
+		if (!fu_strtoull(lines[i] + 6,
+				 &value,
+				 1,
+				 G_MAXUINT64,
+				 FU_INTEGER_BASE_10,
+				 &error_local)) {
+			g_debug("failed to parse btime: %s", error_local->message);
+			return 0;
+		}
+		return value;
 	}
-	return NULL;
+	return 0;
+}
+
+/* the device can provide the time of the last reset, falling back to the kernel boot time if not
+ * supported -- *btime is set to 0 if neither is available */
+static gboolean
+fu_engine_get_boot_time_for_device(FuEngine *self, FuDevice *device, guint64 *btime, GError **error)
+{
+	guint64 value = 0;
+	g_autoptr(GError) error_local = NULL;
+
+	if (!fu_device_get_boot_time(device, &value, &error_local)) {
+		if (!g_error_matches(error_local, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED)) {
+			g_propagate_prefixed_error(error,
+						   g_steal_pointer(&error_local),
+						   "failed to get boot time from %s: ",
+						   fu_device_get_id(device));
+			return FALSE;
+		}
+		value = fu_engine_get_boot_time_procfs();
+	} else {
+		g_debug("using boot time %" G_GUINT64_FORMAT " from %s",
+			value,
+			fu_device_get_id(device));
+	}
+	*btime = value;
+	return TRUE;
 }
 
 static FuDevice *
@@ -2236,7 +2274,7 @@ fu_engine_get_report_metadata(FuEngine *self, GError **error)
 	GHashTable *compile_versions = fu_context_get_compile_versions(self->ctx);
 	GHashTable *runtime_versions = fu_context_get_runtime_versions(self->ctx);
 	const gchar *tmp;
-	gchar *btime;
+	guint64 btime;
 	guint64 nvram_total;
 #ifdef HAVE_UTSNAME_H
 	struct utsname name_tmp = {0};
@@ -2377,9 +2415,12 @@ fu_engine_get_report_metadata(FuEngine *self, GError **error)
 #endif
 
 	/* add the kernel boot time so we can detect a reboot */
-	btime = fu_engine_get_boot_time();
-	if (btime != NULL)
-		g_hash_table_insert(hash, g_strdup("BootTime"), btime);
+	btime = fu_engine_get_boot_time_procfs();
+	if (btime != 0) {
+		g_hash_table_insert(hash,
+				    g_strdup("BootTime"),
+				    g_strdup_printf("%" G_GUINT64_FORMAT, btime));
+	}
 
 	/* add context information */
 	if (fu_context_get_power_state(self->ctx) != FU_POWER_STATE_UNKNOWN) {
@@ -2842,6 +2883,8 @@ fu_engine_update_release_integrity(FuEngine *self, FuRelease *release, const gch
 static gboolean
 fu_engine_add_release_metadata(FuEngine *self, FuRelease *release, GError **error)
 {
+	FuDevice *device = fu_release_get_device(release);
+	guint64 btime = 0;
 	g_autoptr(GHashTable) metadata_device = NULL;
 	g_autoptr(GHashTable) metadata_hash = NULL;
 
@@ -2850,9 +2893,17 @@ fu_engine_add_release_metadata(FuEngine *self, FuRelease *release, GError **erro
 	if (metadata_hash == NULL)
 		return FALSE;
 	fu_release_add_metadata(release, metadata_hash);
-	metadata_device = fu_device_report_metadata_pre(fu_release_get_device(release));
+	metadata_device = fu_device_report_metadata_pre(device);
 	if (metadata_device != NULL)
 		fu_release_add_metadata(release, metadata_device);
+
+	/* the device may use a different boot time to the kernel */
+	if (!fu_engine_get_boot_time_for_device(self, device, &btime, error))
+		return FALSE;
+	if (btime != 0) {
+		g_autofree gchar *btime_str = g_strdup_printf("%" G_GUINT64_FORMAT, btime);
+		fu_release_add_metadata_item(release, "BootTime", btime_str);
+	}
 	return TRUE;
 }
 
@@ -8923,7 +8974,8 @@ fu_engine_update_history_device(FuEngine *self, FuDevice *dev_history, GError **
 {
 	FuPlugin *plugin;
 	FuRelease *rel_history;
-	g_autofree gchar *btime = NULL;
+	guint64 btime = 0;
+	g_autofree gchar *btime_str = NULL;
 	g_autoptr(FuDevice) dev = NULL;
 	g_autoptr(GHashTable) metadata_device = NULL;
 
@@ -8944,9 +8996,13 @@ fu_engine_update_history_device(FuEngine *self, FuDevice *dev_history, GError **
 	}
 
 	/* is this the same boot time as when we scheduled the update,
-	 * i.e. has fwupd been restarted before we rebooted */
-	btime = fu_engine_get_boot_time();
-	if (g_strcmp0(fu_release_get_metadata_item(rel_history, "BootTime"), btime) == 0) {
+	 * i.e. has fwupd been restarted before we rebooted -- if the device cannot read the
+	 * boot time then leave the history entry alone until the next time we are started */
+	if (!fu_engine_get_boot_time_for_device(self, dev, &btime, error))
+		return FALSE;
+	if (btime != 0)
+		btime_str = g_strdup_printf("%" G_GUINT64_FORMAT, btime);
+	if (g_strcmp0(fu_release_get_metadata_item(rel_history, "BootTime"), btime_str) == 0) {
 		g_info("service restarted, but no reboot has taken place");
 
 		/* if it needed reboot then, it also needs it now... */

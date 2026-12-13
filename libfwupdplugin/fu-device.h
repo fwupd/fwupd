@@ -106,6 +106,9 @@ struct _FuDeviceClass {
 	void (*incorporate_from_proxy)(FuDevice *self, FuDevice *donor);
 	void (*set_version_raw)(FuDevice *self, guint64 *version_raw);
 	gboolean (*reboot)(FuDevice *self, GError **error) G_GNUC_WARN_UNUSED_RESULT;
+	gboolean (*get_boot_time)(FuDevice *self,
+				  guint64 *value,
+				  GError **error) G_GNUC_WARN_UNUSED_RESULT;
 #endif
 };
 
@@ -1144,6 +1147,9 @@ fu_device_activate(FuDevice *self, FuProgress *progress, GError **error) G_GNUC_
     G_GNUC_NON_NULL(1);
 gboolean
 fu_device_reboot(FuDevice *self, GError **error) G_GNUC_WARN_UNUSED_RESULT G_GNUC_NON_NULL(1);
+gboolean
+fu_device_get_boot_time(FuDevice *self, guint64 *value, GError **error) G_GNUC_WARN_UNUSED_RESULT
+    G_GNUC_NON_NULL(1, 2);
 void
 fu_device_probe_invalidate(FuDevice *self) G_GNUC_NON_NULL(1);
 void

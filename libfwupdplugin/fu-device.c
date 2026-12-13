@@ -6596,6 +6596,60 @@ fu_device_reboot(FuDevice *self, GError **error)
 }
 
 /**
+ * fu_device_get_boot_time:
+ * @self: a #FuDevice
+ * @value: (out): the boot time in seconds since the Unix epoch
+ * @error: (nullable): optional return location for an error
+ *
+ * Gets the time the device was last reset, in seconds since the Unix epoch.
+ *
+ * This is used instead of the kernel boot time to detect if a reboot has taken place since an
+ * update was scheduled for the device.
+ *
+ * Devices should return %FWUPD_ERROR_NOT_SUPPORTED to use the kernel boot time, and any other
+ * error if the value should be available but cannot be read, in which case the pending update is
+ * checked again the next time the daemon is started.
+ *
+ * Returns: %TRUE for success
+ **/
+gboolean
+fu_device_get_boot_time(FuDevice *self, guint64 *value, GError **error)
+{
+	FuDeviceClass *device_class = FU_DEVICE_GET_CLASS(self);
+	guint64 value_tmp = 0;
+
+	g_return_val_if_fail(FU_IS_DEVICE(self), FALSE);
+	g_return_val_if_fail(value != NULL, FALSE);
+	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	/* not supported */
+	if (device_class->get_boot_time == NULL) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "boot time is not supported by %s",
+			    G_OBJECT_TYPE_NAME(self));
+		return FALSE;
+	}
+
+	/* subclassed */
+	if (!device_class->get_boot_time(self, &value_tmp, error))
+		return FALSE;
+	if (value_tmp == 0) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "invalid boot time from %s",
+			    G_OBJECT_TYPE_NAME(self));
+		return FALSE;
+	}
+
+	/* success */
+	*value = value_tmp;
+	return TRUE;
+}
+
+/**
  * fu_device_probe_invalidate:
  * @self: a #FuDevice
  *
