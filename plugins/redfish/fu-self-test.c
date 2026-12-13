@@ -637,7 +637,8 @@ fu_redfish_nvidia_plugin_new(FuTemporaryDirectory *tmpdir, GError **error)
 	quirk_fn = fu_temporary_directory_build(tmpdir, "redfish.quirk", NULL);
 	ret = g_file_set_contents(quirk_fn,
 				  "[93f84748-c854-5d6b-b78a-13c2361e0758]\n"
-				  "RedfishDeviceGType = FuRedfishNvidiaDevice\n",
+				  "RedfishDeviceGType = FuRedfishNvidiaDevice\n"
+				  "Flags = bmc-boot-time\n",
 				  -1,
 				  &error_local);
 	g_assert_no_error(error_local);
@@ -759,6 +760,37 @@ fu_redfish_nvidia_devices_func(void)
 	g_assert_true(fu_device_has_parent_backend_id(dev, "FW_BMC_0"));
 	g_assert_true(fu_device_has_vendor_id(dev, "DMI:ACME"));
 	g_assert_false(fu_device_has_vendor_id(dev, "PCI:0x10DE"));
+}
+
+static void
+fu_redfish_nvidia_boot_time_func(void)
+{
+	GPtrArray *devices;
+	gboolean ret;
+	guint64 boot_time = 0;
+	g_autoptr(FuPlugin) plugin = NULL;
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(GError) error = NULL;
+
+	tmpdir = fu_temporary_directory_new("redfish-nvidia", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+	plugin = fu_redfish_nvidia_plugin_new(tmpdir, &error);
+	if (g_error_matches(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE)) {
+		g_debug("ignoring: %s", error->message);
+		g_test_skip("no redfish.py running");
+		return;
+	}
+	g_assert_no_error(error);
+	g_assert_nonnull(plugin);
+
+	/* LastResetTime of the BMC manager, as seconds since the epoch */
+	devices = fu_plugin_get_devices(plugin);
+	g_assert_cmpint(devices->len, >, 0);
+	ret = fu_device_get_boot_time(g_ptr_array_index(devices, 0), &boot_time, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpint(boot_time, ==, 1796119200);
 }
 
 static void
@@ -1123,6 +1155,28 @@ fu_redfish_network_vid_pid_func(void)
 	ip_addr = fu_redfish_network_device_get_address(device, &error);
 	g_assert_no_error(error);
 	g_assert_nonnull(ip_addr);
+}
+
+static void
+fu_redfish_boot_time_unsupported_func(gconstpointer user_data)
+{
+	FuTest *self = (FuTest *)user_data;
+	gboolean ret;
+	guint64 boot_time = 0;
+	g_autoptr(GError) error = NULL;
+
+	if (fu_plugin_get_devices(self->plugin)->len == 0) {
+		g_test_skip("no redfish support");
+		return;
+	}
+
+	/* no bmc-boot-time quirk */
+	ret = fu_device_get_boot_time(g_ptr_array_index(fu_plugin_get_devices(self->plugin), 0),
+				      &boot_time,
+				      &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+	g_assert_false(ret);
+	g_assert_cmpint(boot_time, ==, 0);
 }
 
 static void
@@ -1731,6 +1785,7 @@ main(int argc, char **argv)
 	g_test_add_func("/redfish/bearer-token", fu_redfish_bearer_token_func);
 	g_test_add_func("/redfish/session-key", fu_redfish_session_key_func);
 	g_test_add_func("/redfish/nvidia/devices", fu_redfish_nvidia_devices_func);
+	g_test_add_func("/redfish/nvidia/boot-time", fu_redfish_nvidia_boot_time_func);
 	g_test_add_func("/redfish/nvidia/update", fu_redfish_nvidia_update_func);
 	g_test_add_func("/redfish/nvidia/update-reaped", fu_redfish_nvidia_update_reaped_func);
 	g_test_add_func("/redfish/nvidia/update-failed", fu_redfish_nvidia_update_failed_func);
@@ -1754,6 +1809,9 @@ main(int argc, char **argv)
 	g_test_add_data_func("/redfish/hpe-plugin/devices", self, fu_redfish_hpe_devices_func);
 	g_test_add_data_func("/redfish/hpe-plugin/update", self, fu_redfish_hpe_update_func);
 	g_test_add_data_func("/redfish/plugin/devices", self, fu_redfish_devices_func);
+	g_test_add_data_func("/redfish/plugin/boot-time-unsupported",
+			     self,
+			     fu_redfish_boot_time_unsupported_func);
 	g_test_add_data_func("/redfish/dell/devices", self, fu_redfish_dell_devices_func);
 	g_test_add_func("/redfish/dell/no-oem", fu_redfish_dell_no_oem_func);
 	g_test_add_data_func("/redfish/plugin/update", self, fu_redfish_update_func);
