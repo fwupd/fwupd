@@ -1257,6 +1257,46 @@ fu_redfish_dell_devices_func(gconstpointer user_data)
 }
 
 static void
+fu_redfish_dell_no_oem_func(void)
+{
+	gboolean ret;
+	GPtrArray *devices;
+	g_autofree gchar *testdatadir = NULL;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE);
+	g_autoptr(FuPlugin) plugin = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+
+	testdatadir = g_test_build_filename(G_TEST_DIST, "tests", NULL);
+	fu_context_set_path(ctx, FU_PATH_KIND_SYSFSDIR_FW, testdatadir);
+	fu_context_set_path(ctx, FU_PATH_KIND_SYSCONFDIR_PKG, testdatadir);
+	fu_config_set_basename(fu_context_get_config(ctx), "redfish-fwupd.conf");
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	plugin = fu_plugin_new_from_gtype(fu_redfish_plugin_get_type(), ctx);
+	ret = fu_plugin_runner_startup(plugin, progress, &error);
+	if (g_error_matches(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE)) {
+		g_debug("ignoring: %s", error->message);
+		g_test_skip("no redfish.py running");
+		return;
+	}
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* a BMC that reports the Dell vendor without the Dell system ID */
+	fu_redfish_plugin_set_credentials(plugin, "dell_no_oem_username", "password2");
+	ret = fu_redfish_plugin_reload(plugin, progress, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_plugin_runner_coldplug(plugin, progress, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	devices = fu_plugin_get_devices(plugin);
+	g_assert_cmpint(devices->len, ==, 2);
+}
+
+static void
 fu_redfish_hpe_devices_func(gconstpointer user_data)
 {
 	FuDevice *dev;
@@ -1709,6 +1749,7 @@ main(int argc, char **argv)
 	g_test_add_data_func("/redfish/hpe-plugin/update", self, fu_redfish_hpe_update_func);
 	g_test_add_data_func("/redfish/plugin/devices", self, fu_redfish_devices_func);
 	g_test_add_data_func("/redfish/dell/devices", self, fu_redfish_dell_devices_func);
+	g_test_add_func("/redfish/dell/no-oem", fu_redfish_dell_no_oem_func);
 	g_test_add_data_func("/redfish/plugin/update", self, fu_redfish_update_func);
 	g_test_add_data_func("/redfish/plugin/target-identity",
 			     self,
