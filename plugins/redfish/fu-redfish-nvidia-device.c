@@ -802,6 +802,9 @@ fu_redfish_nvidia_device_init(FuRedfishNvidiaDevice *self)
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN);
 
+	/* three times the longest install of a bundle, as other systems can be slower */
+	fu_device_set_install_duration(FU_DEVICE(self), 3708);
+
 	/* the task poll turns every error it must not retry into one of these */
 	fu_device_retry_add_recovery(FU_DEVICE(self), FWUPD_ERROR, FWUPD_ERROR_WRITE, NULL);
 	fu_device_retry_add_recovery(FU_DEVICE(self), FWUPD_ERROR, FWUPD_ERROR_AUTH_FAILED, NULL);
