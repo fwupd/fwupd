@@ -3,7 +3,7 @@ plugins += {
   meson.current_source_dir().split('/')[-1]: true,
 }
 
-plugin_quirks += files('dediprog.quirk')
+plugin_quirks += files('dediprog.quirk', 'dediprog-chips.quirk')
 plugin_builtin_dediprog = static_library(
   'fu_plugin_dediprog',
   rustgen.process('fu-dediprog.rs'),
@@ -20,6 +20,10 @@ plugin_builtin_dediprog = static_library(
 plugin_builtins += plugin_builtin_dediprog
 
 if get_option('tests')
+  install_data(
+    'dediprog-chips.quirk',
+    install_dir: join_paths(installed_test_datadir, 'tests', 'dediprog'),
+  )
   e = executable(
     'dediprog-self-test',
     rustgen.process('fu-dediprog.rs'),

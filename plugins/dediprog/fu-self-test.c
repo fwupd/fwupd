@@ -26,6 +26,40 @@ fu_dediprog_self_test_cfi_device_new(FuContext *ctx, const gchar *flash_id)
 	return g_steal_pointer(&device);
 }
 
+/* installed tests have the fixture in a subdirectory of the installed test data, but when run
+ * from Meson the quirk is next to the test in the source tree */
+static gchar *
+fu_dediprog_self_test_quirks_dir(void)
+{
+	g_autofree gchar *installed = g_test_build_filename(G_TEST_DIST, "tests", "dediprog", NULL);
+
+	if (g_file_test(installed, G_FILE_TEST_IS_DIR))
+		return g_steal_pointer(&installed);
+	return g_strdup(g_test_get_dir(G_TEST_DIST));
+}
+
+static void
+fu_dediprog_chips_quirk_func(void)
+{
+	gboolean ret;
+	g_autofree gchar *quirks_dir = fu_dediprog_self_test_quirks_dir();
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE);
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+
+	/* the generated quirks, which have the size and the flag */
+	fu_context_set_path(ctx, FU_PATH_KIND_DATADIR_QUIRKS, quirks_dir);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* GD25LB512MF */
+	device = fu_dediprog_self_test_cfi_device_new(ctx, "C8601A");
+	g_assert_true(fu_device_has_private_flag(device, "dediprog-supported"));
+	g_assert_cmpint(fu_device_get_firmware_size_max(device), ==, 0x4000000);
+}
+
 static void
 fu_dediprog_size_without_flag_func(void)
 {
@@ -69,6 +103,7 @@ int
 main(int argc, char **argv)
 {
 	g_test_init(&argc, &argv, NULL);
+	g_test_add_func("/dediprog/chips-quirk", fu_dediprog_chips_quirk_func);
 	g_test_add_func("/dediprog/size-without-flag", fu_dediprog_size_without_flag_func);
 	return g_test_run();
 }

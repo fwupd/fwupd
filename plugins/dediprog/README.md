@@ -14,7 +14,10 @@ attached to the programmer as a device that can be read, written and verified.
 Flash chips larger than 16MiB are accessed using 4-byte addressing, and the programmer firmware
 must be at least version `6.9.0`.
 
-The flash chip must be known to fwupd with a size set, otherwise it is refused.
+The flash chip must be described in `dediprog-chips.quirk`, which is generated from the vendor
+chip database using `contrib/dediprog-chipdb-to-quirk.py`. Only chips that use the generic read and
+page program sequence are included; chips needing a different one (AAI programming, multi-die,
+octal, SST26, AT45, NAND, ...) are deliberately left out and will be refused.
 
 ## Firmware Format
 
