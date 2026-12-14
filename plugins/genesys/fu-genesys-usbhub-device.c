@@ -1554,13 +1554,28 @@ fu_genesys_usbhub_device_ensure_hid_proxy(FuGenesysUsbhubDevice *self, GError **
 	g_autoptr(FuDevice) device_child = NULL;
 	g_autoptr(FuDevice) device_usbhub = NULL;
 	g_autoptr(FuDeviceLocker) locker = NULL;
+	g_autoptr(GError) error_child = NULL;
 
 	device_child = fu_device_get_backend_child(FU_DEVICE(self),
 						   "usb:usb_device",
 						   self->hid_proxy_id,
-						   error);
-	if (device_child == NULL)
+						   &error_child);
+	if (device_child == NULL) {
+		/* FuUsbDevice marks FWUPD_ERROR_NOT_FOUND as unrecoverable in
+		 * fu_device_retry_full(); translate a not-yet-enumerated child proxy to
+		 * FWUPD_ERROR_BUSY for retry. */
+		if (fu_device_has_private_flag(FU_DEVICE(self),
+					       FU_GENESYS_USBHUB_FLAG_PROXY_REQUIRED) &&
+		    g_error_matches(error_child, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND)) {
+			g_set_error_literal(error,
+					    FWUPD_ERROR,
+					    FWUPD_ERROR_BUSY,
+					    error_child->message);
+			return FALSE;
+		}
+		g_propagate_error(error, g_steal_pointer(&error_child));
 		return FALSE;
+	}
 	device_usbhub =
 	    fu_device_incorporate_from_donor(FU_TYPE_GENESYS_HUBHID_DEVICE, device_child, error);
 	if (device_usbhub == NULL)
