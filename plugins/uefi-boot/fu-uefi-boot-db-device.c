@@ -120,8 +120,9 @@ fu_uefi_boot_db_device_probe(FuDevice *device, GError **error)
 			if (g_strcmp0(fu_firmware_get_id(default_sig),
 				      fu_firmware_get_id(FU_FIRMWARE(sig))) == 0)
 				continue;
+			/* the empty namespace allows the key to be set in a loop */
 			fu_device_add_instance_strup(FU_DEVICE(x509_device),
-						     "CRTD",
+						     "\\CRTD",
 						     fu_firmware_get_id(default_sig));
 			if (!fu_device_build_instance_id(FU_DEVICE(x509_device),
 							 error,
