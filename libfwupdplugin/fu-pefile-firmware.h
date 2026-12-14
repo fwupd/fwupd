@@ -7,6 +7,7 @@
 #pragma once
 
 #include "fu-firmware.h"
+#include "fu-pefile-struct.h"
 #include "fu-x509-certificate.h"
 
 G_BEGIN_DECLS
@@ -22,6 +23,11 @@ FuFirmware *
 fu_pefile_firmware_new(void);
 GPtrArray *
 fu_pefile_firmware_get_certificates(FuPefileFirmware *self) G_GNUC_NON_NULL(1);
+gboolean
+fu_pefile_firmware_get_certificates_complete(FuPefileFirmware *self) G_GNUC_NON_NULL(1);
+void
+fu_pefile_firmware_set_certificate_type(FuPefileFirmware *self,
+					FuPeWinCertificateType certificate_type) G_GNUC_NON_NULL(1);
 void
 fu_pefile_firmware_add_certificate(FuPefileFirmware *self, FuX509Certificate *crt)
     G_GNUC_NON_NULL(1, 2);

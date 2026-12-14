@@ -117,11 +117,14 @@ fu_pkcs7_pefile_func(void)
 	g_autoptr(FuFirmware) img = fu_firmware_new();
 	g_autoptr(FuFirmware) pefile = fu_pefile_firmware_new();
 	g_autoptr(FuFirmware) pefile2 = fu_pefile_firmware_new();
+	g_autoptr(FuFirmware) pefile3 = fu_pefile_firmware_new();
 	g_autoptr(FuX509Certificate) crt_tmp = fu_x509_certificate_new();
 	g_autoptr(GBytes) blob_img = g_bytes_new_static("hello world", 11);
 	g_autoptr(GBytes) blob_pe = NULL;
+	g_autoptr(GBytes) blob_pe2 = NULL;
 	g_autoptr(GError) error = NULL;
 	g_autoptr(GPtrArray) crts = NULL;
+	g_autoptr(GPtrArray) crts2 = NULL;
 
 #ifndef HAVE_GNUTLS
 	g_test_skip("no GnuTLS support");
@@ -144,10 +147,24 @@ fu_pkcs7_pefile_func(void)
 	ret = fu_firmware_parse_bytes(pefile2, blob_pe, 0x0, FU_FIRMWARE_PARSE_FLAG_NONE, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
+	g_assert_true(fu_pefile_firmware_get_certificates_complete(FU_PEFILE_FIRMWARE(pefile2)));
 	crts = fu_pefile_firmware_get_certificates(FU_PEFILE_FIRMWARE(pefile2));
 	g_assert_cmpint(crts->len, ==, 1);
 	crt = g_ptr_array_index(crts, 0);
 	g_assert_nonnull(g_strstr_len(fu_x509_certificate_get_subject(crt), -1, "Test Bootloader"));
+
+	/* using a WIN_CERTIFICATE_UEFI_GUID wrapper */
+	fu_pefile_firmware_set_certificate_type(FU_PEFILE_FIRMWARE(pefile),
+						FU_PE_WIN_CERTIFICATE_TYPE_EFI_GUID);
+	blob_pe2 = fu_firmware_write(pefile, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob_pe2);
+	ret = fu_firmware_parse_bytes(pefile3, blob_pe2, 0x0, FU_FIRMWARE_PARSE_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_true(fu_pefile_firmware_get_certificates_complete(FU_PEFILE_FIRMWARE(pefile3)));
+	crts2 = fu_pefile_firmware_get_certificates(FU_PEFILE_FIRMWARE(pefile3));
+	g_assert_cmpint(crts2->len, ==, 1);
 }
 
 static void
