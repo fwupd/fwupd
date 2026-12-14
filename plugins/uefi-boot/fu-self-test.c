@@ -201,6 +201,9 @@ fu_uefi_boot_db_default_ids_func(void)
 	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
 	g_autoptr(FuFirmware) siglist_db = NULL;
 	g_autoptr(FuFirmware) siglist_default = NULL;
+	g_autoptr(FuEfiX509Signature) sig_default2 = fu_efi_x509_signature_new();
+	g_autoptr(GHashTable) crtd_ids =
+	    g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
 	g_autoptr(GError) error = NULL;
 
 #ifndef HAVE_GNUTLS
@@ -236,6 +239,12 @@ fu_uefi_boot_db_default_ids_func(void)
 	g_assert_no_error(error);
 	g_assert_true(ret);
 	siglist_default = fu_uefi_boot_self_test_siglist_x509_new("O=Test,CN=Test UEFI CA 2023");
+
+	/* more than one default certificate, so the CRTD key is set more than once */
+	fu_efi_x509_signature_set_subject(sig_default2, "O=Test,CN=Test UEFI CA 2024");
+	ret = fu_firmware_add_image(siglist_default, FU_FIRMWARE(sig_default2), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
 	ret = fu_efivars_set_secure_boot_siglist(fu_context_get_efivars(ctx),
 						 FU_EFI_SECURE_BOOT_SIGLIST_KIND_DB_DEFAULT,
 						 siglist_default,
@@ -259,11 +268,14 @@ fu_uefi_boot_db_default_ids_func(void)
 			const gchar *instance_id = g_ptr_array_index(instance_ids, j);
 			if (g_strstr_len(instance_id, -1, "CRTD_") != NULL) {
 				found_crtd = TRUE;
-				break;
+				g_hash_table_add(crtd_ids, g_strdup(instance_id));
 			}
 		}
 	}
 	g_assert_true(found_crtd);
+
+	/* one instance ID per default certificate */
+	g_assert_cmpint(g_hash_table_size(crtd_ids), >=, 2);
 }
 
 static void
