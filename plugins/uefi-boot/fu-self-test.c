@@ -14,6 +14,7 @@
 #include "fu-device-private.h"
 #include "fu-efi-signature-private.h"
 #include "fu-efi-x509-signature-private.h"
+#include "fu-pefile-struct.h"
 #include "fu-plugin-private.h"
 #include "fu-security-attrs-private.h"
 #include "fu-uefi-boot-common.h"
@@ -1406,6 +1407,334 @@ fu_uefi_boot_dbx_svn_child_func(void)
 	}
 }
 
+/* the 2011 CA is replaced by the 2023 CA */
+#define FU_UEFI_BOOT_SELF_TEST_CA2011 "O=Test,CN=Test Revocable CA 2011"
+
+/* a PE file signed using the certificate, or unsigned if NULL */
+static GBytes *
+fu_uefi_boot_self_test_pefile_signed_new(FuX509Certificate *crt,
+					 FuPeWinCertificateType certificate_type,
+					 GError **error)
+{
+	g_autoptr(FuFirmware) img = fu_firmware_new();
+	g_autoptr(FuFirmware) pefile = fu_pefile_firmware_new();
+	g_autoptr(GBytes) blob_img = g_bytes_new_static("hello world", 11);
+
+	fu_firmware_set_id(img, ".text");
+	fu_firmware_set_bytes(img, blob_img);
+	if (!fu_firmware_add_image(pefile, img, error))
+		return NULL;
+	if (crt != NULL)
+		fu_pefile_firmware_add_certificate(FU_PEFILE_FIRMWARE(pefile), crt);
+	fu_pefile_firmware_set_certificate_type(FU_PEFILE_FIRMWARE(pefile), certificate_type);
+	return fu_firmware_write(pefile, error);
+}
+
+static void
+fu_uefi_boot_dbx_validate_signer_func(void)
+{
+	gboolean ret;
+	g_autofree gchar *fn_pe = NULL;
+	g_autoptr(FuContext) ctx = fu_context_new();
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(FuX509Certificate) ca = fu_x509_certificate_new();
+	g_autoptr(FuX509Certificate) ca_imposter = fu_x509_certificate_new();
+	g_autoptr(FuX509Certificate) bootloader = fu_x509_certificate_new();
+	g_autoptr(FuX509Certificate) bootloader_imposter = fu_x509_certificate_new();
+	g_autoptr(GError) error = NULL;
+	struct {
+		FuX509Certificate *signer; /* nullable */
+		FuPeWinCertificateType certificate_type;
+		FuX509Certificate *revoked;
+		gint error_code; /* or FWUPD_ERROR_LAST for success */
+	} map[] = {
+	    /* signer is revoked */
+	    {ca, FU_PE_WIN_CERTIFICATE_TYPE_PKCS_SIGNED_DATA, ca, FWUPD_ERROR_NEEDS_USER_ACTION},
+	    /* a different certificate with the same subject is revoked */
+	    {ca, FU_PE_WIN_CERTIFICATE_TYPE_PKCS_SIGNED_DATA, ca_imposter, FWUPD_ERROR_LAST},
+	    /* signer is issued by the revoked certificate */
+	    {bootloader,
+	     FU_PE_WIN_CERTIFICATE_TYPE_PKCS_SIGNED_DATA,
+	     ca,
+	     FWUPD_ERROR_NEEDS_USER_ACTION},
+	    /* signer has the issuer subject of the revoked certificate, but not the key */
+	    {bootloader_imposter,
+	     FU_PE_WIN_CERTIFICATE_TYPE_PKCS_SIGNED_DATA,
+	     ca,
+	     FWUPD_ERROR_LAST},
+	    /* signer is revoked, using WIN_CERTIFICATE_UEFI_GUID */
+	    {ca, FU_PE_WIN_CERTIFICATE_TYPE_EFI_GUID, ca, FWUPD_ERROR_NEEDS_USER_ACTION},
+	    /* signer is unknown, so cannot be checked */
+	    {ca, FU_PE_WIN_CERTIFICATE_TYPE_EFI_PKCS115, ca_imposter, FWUPD_ERROR_NOT_SUPPORTED},
+	    /* unsigned */
+	    {NULL, FU_PE_WIN_CERTIFICATE_TYPE_PKCS_SIGNED_DATA, ca, FWUPD_ERROR_LAST},
+	};
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* a CA that is going to be revoked, a CA using the same subject but a different key, and a
+	 * bootloader certificate issued by each */
+	fu_x509_certificate_set_subject(ca, FU_UEFI_BOOT_SELF_TEST_CA2011);
+	fu_x509_certificate_set_subject(ca_imposter, FU_UEFI_BOOT_SELF_TEST_CA2011);
+	fu_x509_certificate_set_subject(bootloader, "O=Test,CN=Test Bootloader");
+	fu_x509_certificate_set_issuer_certificate(bootloader, ca);
+	fu_x509_certificate_set_subject(bootloader_imposter, "O=Test,CN=Test Bootloader");
+	fu_x509_certificate_set_issuer_certificate(bootloader_imposter, ca_imposter);
+
+	tmpdir = fu_temporary_directory_new("uefi-boot-dbx-signer", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+	fn_pe = fu_temporary_directory_build(tmpdir, "bootx64.efi", NULL);
+	for (guint i = 0; i < G_N_ELEMENTS(map); i++) {
+		g_autoptr(FuEfiSignature) sig = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_X509);
+		g_autoptr(FuFirmware) siglist = fu_efi_signature_list_new();
+		g_autoptr(FuFirmware) siglist_new = fu_efi_signature_list_new();
+		g_autoptr(GBytes) blob_crt = NULL;
+		g_autoptr(GBytes) blob_pe = NULL;
+		g_autoptr(GBytes) blob_siglist = NULL;
+		g_autoptr(GError) error_local = NULL;
+
+		/* the PE file on the ESP */
+		blob_pe = fu_uefi_boot_self_test_pefile_signed_new(map[i].signer,
+								   map[i].certificate_type,
+								   &error_local);
+		g_assert_no_error(error_local);
+		g_assert_nonnull(blob_pe);
+		ret = fu_bytes_set_contents(fn_pe, blob_pe, &error_local);
+		g_assert_no_error(error_local);
+		g_assert_true(ret);
+
+		/* a raw signature, so the DER data is used verbatim, not regenerated */
+		blob_crt = fu_firmware_write(FU_FIRMWARE(map[i].revoked), &error_local);
+		g_assert_no_error(error_local);
+		g_assert_nonnull(blob_crt);
+		fu_efi_signature_set_owner(sig, FU_EFI_SIGNATURE_GUID_MICROSOFT);
+		fu_firmware_set_bytes(FU_FIRMWARE(sig), blob_crt);
+		ret = fu_firmware_add_image(siglist_new, FU_FIRMWARE(sig), &error_local);
+		g_assert_no_error(error_local);
+		g_assert_true(ret);
+
+		/* the siglist has to be parsed to get the X.509 subject */
+		blob_siglist = fu_firmware_write(siglist_new, &error_local);
+		g_assert_no_error(error_local);
+		g_assert_nonnull(blob_siglist);
+		ret = fu_firmware_parse_bytes(siglist,
+					      blob_siglist,
+					      0x0,
+					      FU_FIRMWARE_PARSE_FLAG_NONE,
+					      &error_local);
+		g_assert_no_error(error_local);
+		g_assert_true(ret);
+		ret = fu_uefi_boot_signature_list_validate_filename(ctx,
+								    FU_EFI_SIGNATURE_LIST(siglist),
+								    fn_pe,
+								    FU_FIRMWARE_PARSE_FLAG_NONE,
+								    &error_local);
+		if (map[i].error_code == FWUPD_ERROR_LAST) {
+			g_assert_no_error(error_local);
+			g_assert_true(ret);
+		} else {
+			g_assert_error(error_local, FWUPD_ERROR, map[i].error_code);
+			g_assert_false(ret);
+		}
+	}
+}
+
+static FuFirmware *
+fu_uefi_boot_self_test_svn_prepare(FuDevice *device, /* nocheck:name */
+				   GBytes *blob_crt,
+				   GError **error)
+{
+	fwupd_guid_t guid = {0x0};
+	g_autoptr(FuEfiSignature) sig_svn = fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_SHA256);
+	g_autoptr(FuFirmware) auth2 = g_object_new(FU_TYPE_EFI_VARIABLE_AUTHENTICATION2, NULL);
+	g_autoptr(FuInputStream) stream = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(FuStructEfiSignatureSvn) st_svn = fu_struct_efi_signature_svn_new();
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GBytes) blob_svn = NULL;
+
+	/* an SVN is a fake SHA256 hash, which is parsed back into a FU_EFI_SIGNATURE_KIND_SVN */
+	if (!fwupd_guid_from_string(FU_UEFI_BOOT_SELF_TEST_SVN_GUID,
+				    &guid,
+				    FWUPD_GUID_FLAG_MIXED_ENDIAN,
+				    error))
+		return NULL;
+	fu_struct_efi_signature_svn_set_guid(st_svn, &guid);
+	fu_struct_efi_signature_svn_set_major(st_svn, 9);
+	fu_struct_efi_signature_svn_set_minor(st_svn, 0);
+	blob_svn = fu_struct_efi_signature_svn_to_bytes(st_svn);
+	fu_efi_signature_set_owner(sig_svn, FU_UEFI_BOOT_SELF_TEST_SVN_OWNER);
+	fu_firmware_set_bytes(FU_FIRMWARE(sig_svn), blob_svn);
+	if (!fu_firmware_add_image(auth2, FU_FIRMWARE(sig_svn), error))
+		return NULL;
+	if (blob_crt != NULL) {
+		g_autoptr(FuEfiSignature) sig_crt =
+		    fu_efi_signature_new(FU_EFI_SIGNATURE_KIND_X509);
+
+		/* a raw signature, so the DER data is used verbatim, not regenerated */
+		fu_efi_signature_set_owner(sig_crt, FU_EFI_SIGNATURE_GUID_MICROSOFT);
+		fu_firmware_set_bytes(FU_FIRMWARE(sig_crt), blob_crt);
+		if (!fu_firmware_add_image(auth2, FU_FIRMWARE(sig_crt), error))
+			return NULL;
+	}
+	blob = fu_firmware_write(auth2, error);
+	if (blob == NULL)
+		return NULL;
+	stream = FWUPD_INPUT_STREAM(fwupd_memory_input_stream_new_from_bytes(blob));
+	return fu_device_prepare_firmware(device,
+					  stream,
+					  progress,
+					  FU_FIRMWARE_PARSE_FLAG_CACHE_STREAM,
+					  error);
+}
+
+static void
+fu_uefi_boot_dbx_svn_prepare_firmware_func(void)
+{
+	gboolean ret;
+	g_autofree gchar *fn_pe = NULL;
+	g_autoptr(FuContext) ctx = NULL;
+	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(FuFirmware) firmware_ok = NULL;
+	g_autoptr(FuFirmware) firmware_blocked = NULL;
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(GBytes) blob_pe = NULL;
+	g_autoptr(FuX509Certificate) ca = NULL;
+	g_autoptr(GBytes) ca2011 = NULL;
+	g_autoptr(GError) error = NULL;
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* the Windows Boot Manager on the ESP is signed using the 2011 CA */
+	ca = fu_x509_certificate_new();
+	fu_x509_certificate_set_subject(ca, FU_UEFI_BOOT_SELF_TEST_CA2011);
+	ctx = fu_uefi_boot_self_test_svn_context_new(
+	    "O=Microsoft Corporation,CN=Microsoft UEFI CA 2023",
+	    8,
+	    1);
+	tmpdir = fu_temporary_directory_new("uefi-boot-dbx-svn", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+	fu_context_set_path(ctx, FU_PATH_KIND_UEFI_ESP, fu_temporary_directory_get_path(tmpdir));
+	fn_pe =
+	    fu_temporary_directory_build(tmpdir, "EFI", "Microsoft", "Boot", "bootmgfw.efi", NULL);
+	blob_pe =
+	    fu_uefi_boot_self_test_pefile_signed_new(ca,
+						     FU_PE_WIN_CERTIFICATE_TYPE_PKCS_SIGNED_DATA,
+						     &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob_pe);
+	ret = fu_path_mkdir_parent(fn_pe, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_bytes_set_contents(fn_pe, blob_pe, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	device = fu_uefi_boot_dbx_svn_new(ctx);
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* just the SVN */
+	firmware_ok = fu_uefi_boot_self_test_svn_prepare(device, NULL, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(firmware_ok);
+	g_assert_true(FU_IS_EFI_VARIABLE_AUTHENTICATION2(firmware_ok));
+
+	/* the payload also revokes the signer of the Windows Boot Manager */
+	ca2011 = fu_firmware_write(FU_FIRMWARE(ca), &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(ca2011);
+	firmware_blocked = fu_uefi_boot_self_test_svn_prepare(device, ca2011, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NEEDS_USER_ACTION);
+	g_assert_null(firmware_blocked);
+}
+
+static void
+fu_uefi_boot_dbx_x509_matches_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuEfiX509Signature) sig = fu_efi_x509_signature_new();
+	g_autoptr(FuX509Certificate) ca = fu_x509_certificate_new();
+	g_autoptr(FuX509Certificate) ca_parsed = fu_x509_certificate_new();
+	g_autoptr(FuX509Certificate) ca_imposter = fu_x509_certificate_new();
+	g_autoptr(FuX509Certificate) bootloader = fu_x509_certificate_new();
+	g_autoptr(FuX509Certificate) bootloader_imposter = fu_x509_certificate_new();
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GError) error = NULL;
+	struct {
+		FuX509Certificate *crt;
+		gboolean matches;
+	} map[] = {
+	    /* the revoked certificate, signed again using the same key */
+	    {ca, TRUE},
+	    /* the same subject, but a different key */
+	    {ca_imposter, FALSE},
+	    /* issued by the revoked certificate */
+	    {bootloader, TRUE},
+	    /* the issuer subject of the revoked certificate, but a different key */
+	    {bootloader_imposter, FALSE},
+	};
+
+#ifndef HAVE_GNUTLS
+	g_test_skip("requires GnuTLS");
+	return;
+#endif
+
+	/* a CA that is going to be revoked, a CA using the same subject but a different key, and a
+	 * bootloader certificate issued by each */
+	fu_x509_certificate_set_subject(ca, FU_UEFI_BOOT_SELF_TEST_CA2011);
+	fu_x509_certificate_set_subject(ca_imposter, FU_UEFI_BOOT_SELF_TEST_CA2011);
+	fu_x509_certificate_set_subject(bootloader, "O=Test,CN=Test Bootloader");
+	fu_x509_certificate_set_issuer_certificate(bootloader, ca);
+	fu_x509_certificate_set_subject(bootloader_imposter, "O=Test,CN=Test Bootloader");
+	fu_x509_certificate_set_issuer_certificate(bootloader_imposter, ca_imposter);
+
+	/* the revoked certificate */
+	blob = fu_firmware_write(FU_FIRMWARE(ca), &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob);
+	fu_firmware_set_bytes(FU_FIRMWARE(sig), blob);
+
+	/* exactly the same DER data */
+	ret = fu_firmware_parse_bytes(FU_FIRMWARE(ca_parsed),
+				      blob,
+				      0x0,
+				      FU_FIRMWARE_PARSE_FLAG_NONE,
+				      &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_true(fu_uefi_boot_x509_signature_matches_certificate(sig, ca_parsed));
+	for (guint i = 0; i < G_N_ELEMENTS(map); i++) {
+		g_autoptr(FuX509Certificate) crt = fu_x509_certificate_new();
+		g_autoptr(GBytes) blob_crt = NULL;
+		g_autoptr(GError) error_local = NULL;
+
+		/* matching needs the DER data, as when parsed from a PE file */
+		blob_crt = fu_firmware_write(FU_FIRMWARE(map[i].crt), &error_local);
+		g_assert_no_error(error_local);
+		g_assert_nonnull(blob_crt);
+		ret = fu_firmware_parse_bytes(FU_FIRMWARE(crt),
+					      blob_crt,
+					      0x0,
+					      FU_FIRMWARE_PARSE_FLAG_NONE,
+					      &error_local);
+		g_assert_no_error(error_local);
+		g_assert_true(ret);
+		g_assert_cmpint(fu_uefi_boot_x509_signature_matches_certificate(sig, crt),
+				==,
+				map[i].matches);
+	}
+}
+
 int
 main(int argc, char **argv)
 {
@@ -1440,6 +1769,10 @@ main(int argc, char **argv)
 	g_test_add_func("/uefi-boot/dbx/validate-filename",
 			fu_uefi_boot_dbx_validate_filename_func);
 	g_test_add_func("/uefi-boot/dbx/svn-child", fu_uefi_boot_dbx_svn_child_func);
+	g_test_add_func("/uefi-boot/dbx/validate-signer", fu_uefi_boot_dbx_validate_signer_func);
+	g_test_add_func("/uefi-boot/dbx/x509-matches", fu_uefi_boot_dbx_x509_matches_func);
+	g_test_add_func("/uefi-boot/dbx-svn/prepare-firmware",
+			fu_uefi_boot_dbx_svn_prepare_firmware_func);
 	g_test_add_func("/uefi-boot/dbx-svn/version", fu_uefi_boot_dbx_svn_version_func);
 	g_test_add_func("/uefi-boot/dbx-svn/instance-ids", fu_uefi_boot_dbx_svn_instance_ids_func);
 	g_test_add_func("/uefi-boot/dbx-svn/unknown", fu_uefi_boot_dbx_svn_unknown_func);
