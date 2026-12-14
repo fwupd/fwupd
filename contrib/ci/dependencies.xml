@@ -1633,6 +1633,7 @@
     </distro>
     <distro id="debian">
       <control>
+        <version>(>= 2021.1)</version>
         <profile>!nodoc</profile>
       </control>
       <build-target mode="build-indep" />
