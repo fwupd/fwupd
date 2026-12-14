@@ -253,10 +253,12 @@ fwupd_jcat_pkcs7_engine_self_signed_func(gconstpointer test_data)
 	g_autofree gchar *str = NULL;
 	g_autoptr(FwupdJcatBlob) signature = NULL;
 	g_autoptr(FwupdJcatBlob) signature_fresh = NULL;
+	g_autoptr(FwupdJcatBlob) signature_notime = NULL;
 	g_autoptr(FuJcatContext) context = fu_jcat_context_new();
 	g_autoptr(FuJcatEngine) engine = NULL;
 	g_autoptr(FuJcatResult) result = NULL;
 	g_autoptr(FuJcatResult) result_fail = NULL;
+	g_autoptr(FuJcatResult) result_notime = NULL;
 	g_autoptr(GBytes) payload = NULL;
 	g_autoptr(GBytes) payload_other = NULL;
 	g_autoptr(GError) error = NULL;
@@ -291,6 +293,20 @@ fwupd_jcat_pkcs7_engine_self_signed_func(gconstpointer test_data)
 					    &error);
 	g_assert_no_error(error);
 	g_assert_nonnull(result);
+
+	/* a signature without a signing time has an unset timestamp */
+	signature_notime =
+	    fu_jcat_engine_self_sign(engine, payload, FU_JCAT_SIGN_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(signature_notime);
+	result_notime = fu_jcat_engine_self_verify(engine,
+						   payload,
+						   fwupd_jcat_blob_get_data(signature_notime),
+						   FU_JCAT_VERIFY_FLAG_NONE,
+						   &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(result_notime);
+	g_assert_cmpint(fu_jcat_result_get_timestamp(result_notime), ==, 0);
 
 	/* to string */
 	g_object_set(result, "timestamp", (gint64)12345, NULL);
