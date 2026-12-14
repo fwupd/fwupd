@@ -796,8 +796,9 @@ fu_redfish_backend_setup(FuBackend *backend,
 	if (fwupd_json_object_has_node(json_obj, "Vendor"))
 		g_set_str(&self->vendor, fwupd_json_object_get_string(json_obj, "Vendor", NULL));
 	if (g_strcmp0(self->vendor, "Dell") == 0) {
-		if (!fu_redfish_backend_setup_dell(self, error))
-			return FALSE;
+		g_autoptr(GError) error_local = NULL;
+		if (!fu_redfish_backend_setup_dell(self, &error_local))
+			g_debug("no Dell system ID: %s", error_local->message);
 	}
 	json_update_service = fwupd_json_object_get_object(json_obj, "UpdateService", error);
 	if (json_update_service == NULL)
