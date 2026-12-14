@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-29 16:01+0100\n"
-"PO-Revision-Date: 2026-12-13 18:00+0000\n"
+"PO-Revision-Date: 2026-12-14 17:04+0000\n"
 "Last-Translator: Pierfrancesco Passerini <passero@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/fwupd/fwupd/it/>\n"
 "Language: it\n"
@@ -1525,7 +1525,7 @@ msgstr[2] "%u giorni"
 
 #. TRANSLATORS: Must be plugged into an outlet
 msgid "System requires external power source"
-msgstr "Il sistema richiede una sorgente elettrica esterna"
+msgstr "Il sistema richiede l'alimentazione esterna"
 
 #. TRANSLATORS: Is locked and can be unlocked
 msgid "Device is locked"
@@ -1541,11 +1541,11 @@ msgstr "Richiede un bootloader"
 
 #. TRANSLATORS: Requires a reboot to apply firmware or to reload hardware
 msgid "Needs a reboot after installation"
-msgstr "Necessita un riavvio dopo l'installazione"
+msgstr "Deve essere riavviato dopo l'installazione"
 
 #. TRANSLATORS: Requires system shutdown to apply firmware
 msgid "Needs shutdown after installation"
-msgstr "Necessita l'arresto dopo l'installazione"
+msgstr "Deve essere spento dopo l'installazione"
 
 #. TRANSLATORS: Has been reported to a metadata server
 msgid "Reported to remote server"
@@ -1636,7 +1636,7 @@ msgstr "Emulato"
 
 #. TRANSLATORS: we're saving all USB events for emulation
 msgid "Tagged for emulation"
-msgstr "Marcato per l'emulazione"
+msgstr "Contrassegnato per l'emulazione"
 
 #. TRANSLATORS: stay on one firmware version unless the new version is explicitly
 #. * specified
@@ -1644,9 +1644,8 @@ msgid "Installing a specific release is explicitly required"
 msgstr "È richiesta l'installazione di una versione specifica"
 
 #. TRANSLATORS: we can save all device enumeration events for emulation
-#, fuzzy
 msgid "Can tag for emulation"
-msgstr "Può essere marcato per l'emulazione"
+msgstr "Compatibile con il tag di emulazione"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1708,7 +1707,7 @@ msgstr "Il dispositivo è in attesa del completamento dell'aggiornamento"
 
 #. TRANSLATORS: as in, wired mains power for a laptop
 msgid "Device requires AC power to be connected"
-msgstr "Il dispositivo richiede di essere collegato all'alimentazione elettrica"
+msgstr "Il dispositivo richiede di essere collegato all'alimentazione esterna"
 
 #. TRANSLATORS: lid means "laptop top cover"
 msgid "Device cannot be updated while the lid is closed"
@@ -1720,7 +1719,7 @@ msgstr "Il dispositivo è emulato"
 
 #. TRANSLATORS: The device cannot be updated due to missing vendor's license.
 msgid "Device requires a software license to update"
-msgstr "Il dispositivo necessita di una licenza software per aggiornare"
+msgstr "Il dispositivo richiede una licenza software per l'aggiornamento"
 
 #. TRANSLATORS: an application is preventing system updates
 msgid "All devices are prevented from update by system inhibit"
@@ -2397,7 +2396,7 @@ msgstr "%s deve rimanere collegato durante l'aggiornamento per evitare possibili
 #.
 #, c-format
 msgid "%s must remain plugged into a power source for the duration of the update to avoid damage."
-msgstr "%s deve rimanere collegato alla rete elettrica durante l'aggiornamento per evitare possibili danni."
+msgstr "%s deve rimanere collegato all'alimentazione esterna durante l'aggiornamento per evitare possibili danni."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
