@@ -144,7 +144,8 @@ fu_redfish_device_probe_related_pcie_item(FuRedfishDevice *self,
 	}
 
 	/* add vendor ID */
-	fu_device_build_vendor_id_u16(FU_DEVICE(self), "PCI", vendor_id);
+	if (!fu_device_has_private_flag(FU_DEVICE(self), FU_REDFISH_DEVICE_FLAG_DMI_VENDOR_ID))
+		fu_device_build_vendor_id_u16(FU_DEVICE(self), "PCI", vendor_id);
 
 	/* add more instance IDs if possible */
 	namespace_id = g_strdup_printf("VEN_%04X&DEV_%04X&SUBSYS_%04X%04X",
@@ -488,17 +489,33 @@ fu_redfish_device_set_name(FuRedfishDevice *self, const gchar *name)
 static void
 fu_redfish_device_set_vendor(FuRedfishDevice *self, const gchar *vendor)
 {
-	g_autofree gchar *vendor_upper = NULL;
-
 	/* fixup a common mistake */
 	if (g_strcmp0(vendor, "LEN") == 0 || g_strcmp0(vendor, "LNVO") == 0)
 		vendor = "Lenovo";
 	fu_device_set_vendor(FU_DEVICE(self), vendor);
+}
+
+static void
+fu_redfish_device_ensure_vendor_id(FuRedfishDevice *self)
+{
+	FuContext *ctx = fu_device_get_context(FU_DEVICE(self));
+
+	/* the brand of the system rather than what the BMC reports */
+	if (fu_device_has_private_flag(FU_DEVICE(self), FU_REDFISH_DEVICE_FLAG_DMI_VENDOR_ID)) {
+		fu_device_build_vendor_id(
+		    FU_DEVICE(self),
+		    "DMI",
+		    fu_context_get_hwid_value(ctx, FU_HWIDS_KEY_MANUFACTURER));
+		return;
+	}
 
 	/* add vendor-id */
-	vendor_upper = g_ascii_strup(vendor, -1);
-	g_strdelimit(vendor_upper, " ", '_');
-	fu_device_build_vendor_id(FU_DEVICE(self), "REDFISH", vendor_upper);
+	if (fu_device_get_vendor(FU_DEVICE(self)) != NULL) {
+		g_autofree gchar *vendor_upper =
+		    g_ascii_strup(fu_device_get_vendor(FU_DEVICE(self)), -1);
+		g_strdelimit(vendor_upper, " ", '_');
+		fu_device_build_vendor_id(FU_DEVICE(self), "REDFISH", vendor_upper);
+	}
 }
 
 static gboolean
@@ -850,6 +867,9 @@ fu_redfish_device_probe(FuDevice *dev, GError **error)
 	tmp = fwupd_json_object_get_string(priv->json_obj_member, "Description", NULL);
 	if (tmp != NULL && tmp[0] != '\0')
 		fu_device_set_summary(dev, tmp);
+
+	/* all the instance IDs have been added */
+	fu_redfish_device_ensure_vendor_id(self);
 
 	/* reasons why the device might not be updatable */
 	if (!fwupd_json_object_get_boolean_with_default(priv->json_obj_member,
@@ -1448,6 +1468,7 @@ fu_redfish_device_class_init(FuRedfishDeviceClass *klass)
 	fu_device_register_private_flag(device_class, FU_REDFISH_DEVICE_FLAG_WILDCARD_TARGETS);
 	fu_device_register_private_flag(device_class, FU_REDFISH_DEVICE_FLAG_MANAGER_RESET);
 	fu_device_register_private_flag(device_class, FU_REDFISH_DEVICE_FLAG_RELATED_CHASSIS_PCIE);
+	fu_device_register_private_flag(device_class, FU_REDFISH_DEVICE_FLAG_DMI_VENDOR_ID);
 	fu_device_register_private_flag(device_class,
 					FU_REDFISH_DEVICE_FLAG_NO_MANAGER_RESET_REQUEST);
 

@@ -798,6 +798,11 @@ fu_redfish_nvidia_device_init(FuRedfishNvidiaDevice *self)
 	fu_device_add_private_flag(FU_DEVICE(self), FU_REDFISH_DEVICE_FLAG_RELATED_CHASSIS_PCIE);
 	fu_device_add_private_flag(FU_DEVICE(self), FU_DEVICE_PRIVATE_FLAG_INSTALL_PARENT_FIRST);
 
+	/* every brand publishes the firmware for its own stations, which share the same
+	 * inventory, so the SMBIOS manufacturer and the CHID decide which releases apply */
+	fu_device_add_private_flag(FU_DEVICE(self), FU_REDFISH_DEVICE_FLAG_DMI_VENDOR_ID);
+	fu_device_add_private_flag(FU_DEVICE(self), FU_DEVICE_PRIVATE_FLAG_ENFORCE_REQUIRES);
+
 	/* one upload of the bundle installs every component */
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_NEEDS_SHUTDOWN);
