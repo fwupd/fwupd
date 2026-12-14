@@ -353,6 +353,42 @@ fwupd_jcat_pkcs7_engine_self_signed_func(gconstpointer test_data)
 	g_clear_error(&error);
 }
 
+#ifdef HAVE_LIBCRYPTO
+static void
+fwupd_jcat_pkcs7_engine_only_pq_libcrypto_func(void)
+{
+	g_autofree gchar *fn_bin = NULL;
+	g_autofree gchar *fn_sig = NULL;
+	g_autofree gchar *pki_dir = NULL;
+	g_autoptr(GBytes) data_bin = NULL;
+	g_autoptr(GBytes) data_sig = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autoptr(FuJcatContext) context = fu_jcat_context_new();
+	g_autoptr(FuJcatEngine) engine = NULL;
+	g_autoptr(FuJcatResult) result = NULL;
+
+	pki_dir = g_test_build_filename(G_TEST_DIST, "tests", "pki", NULL);
+	fu_jcat_context_add_public_keys(context, pki_dir);
+	engine = fu_jcat_libcrypto_pkcs7_engine_new(context);
+	fn_bin = g_test_build_filename(G_TEST_DIST, "tests", "colorhug", "firmware.bin", NULL);
+	data_bin = fu_bytes_get_contents(fn_bin, &error);
+	g_assert_no_error(error);
+	fn_sig = g_test_build_filename(G_TEST_DIST, "tests", "colorhug", "firmware.bin.p7b", NULL);
+	data_sig = fu_bytes_get_contents(fn_sig, &error);
+	g_assert_no_error(error);
+
+	/* the RSA signature is valid, but we cannot check it is PQ-safe */
+	result = fu_jcat_engine_pubkey_verify(engine,
+					      data_bin,
+					      data_sig,
+					      FU_JCAT_VERIFY_FLAG_DISABLE_TIME_CHECKS |
+						  FU_JCAT_VERIFY_FLAG_ONLY_PQ,
+					      &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+	g_assert_null(result);
+}
+#endif
+
 static FuJcatResult *
 fu_jcat_test_verify_lvfs_p7b(FuJcatEngine *engine, GError **error)
 {
@@ -1007,6 +1043,8 @@ main(int argc, char **argv)
 	g_test_add_data_func("/jcat/engine/pkcs7/invalidate/openssl",
 			     &fu_jcat_libcrypto_pkcs7_engine_new,
 			     fwupd_jcat_pkcs7_engine_invalidate_func);
+	g_test_add_func("/jcat/engine/pkcs7/only-pq/openssl",
+			fwupd_jcat_pkcs7_engine_only_pq_libcrypto_func);
 #endif
 #ifdef HAVE_GNUTLS
 	g_test_add_data_func("/jcat/engine/pkcs7/gnutls",

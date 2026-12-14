@@ -225,6 +225,15 @@ fu_jcat_libcrypto_pkcs7_engine_verify(FuJcatEngine *engine,
 	X509_STORE *trust_store = NULL;
 	STACK_OF(CMS_SignerInfo) *infos = NULL;
 
+	/* we cannot check the signature algorithm is PQ-safe, so do not trust anything */
+	if (flags & FU_JCAT_VERIFY_FLAG_ONLY_PQ) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOT_SUPPORTED,
+				    "no PQC support in libcrypto engine");
+		return NULL;
+	}
+
 	/* import the signature */
 	sig_size = g_bytes_get_size(blob_signature);
 	if (sig_size > G_MAXINT) {
