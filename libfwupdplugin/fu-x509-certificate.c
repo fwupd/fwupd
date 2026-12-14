@@ -53,6 +53,10 @@ struct _FuX509Certificate {
 	gchar *issuer;
 	gchar *subject;
 	GDateTime *activation_time;
+	FuX509Certificate *issuer_certificate; /* nullable */
+#ifdef HAVE_GNUTLS
+	gnutls_x509_privkey_t privkey; /* nullable */
+#endif
 };
 
 G_DEFINE_TYPE(FuX509Certificate, fu_x509_certificate, FU_TYPE_FIRMWARE)
@@ -267,6 +271,9 @@ fu_x509_certificate_parse(FuFirmware *firmware,
 		g_string_append_printf(key_idstr, "%02x", key_id[i]);
 	fu_firmware_set_id(firmware, key_idstr->str);
 
+	/* used to verify the signature */
+	fu_firmware_set_bytes(firmware, blob);
+
 	/* success */
 	return TRUE;
 #else
@@ -275,19 +282,57 @@ fu_x509_certificate_parse(FuFirmware *firmware,
 #endif
 }
 
-static GByteArray *
-fu_x509_certificate_write(FuFirmware *firmware, GError **error)
-{
 #ifdef HAVE_GNUTLS
-	FuX509Certificate *self = FU_X509_CERTIFICATE(firmware);
+static gnutls_x509_crt_t
+fu_x509_certificate_import(FuX509Certificate *self, GError **error)
+{
+	gnutls_datum_t d = {0};
 	int rc;
-	g_auto(gnutls_datum_t) d = {0};
 	g_auto(gnutls_x509_crt_t) crt = NULL;
-	g_auto(gnutls_x509_privkey_t) key = NULL;
-	g_autoptr(GByteArray) buf = NULL;
+	g_autoptr(GBytes) blob = NULL;
+
+	blob = fu_firmware_get_bytes(FU_FIRMWARE(self), error);
+	if (blob == NULL)
+		return NULL;
+	rc = gnutls_x509_crt_init(&crt);
+	if (rc < 0) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INTERNAL,
+			    "crt_init: %s [%i]",
+			    gnutls_strerror(rc),
+			    rc);
+		return NULL;
+	}
+	d.size = g_bytes_get_size(blob);
+	d.data = (unsigned char *)g_bytes_get_data(blob, NULL);
+	rc = gnutls_x509_crt_import(crt, &d, GNUTLS_X509_FMT_DER);
+	if (rc < 0) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "crt_import: %s [%i]",
+			    gnutls_strerror(rc),
+			    rc);
+		return NULL;
+	}
+	return g_steal_pointer(&crt);
+}
+#endif
+
+#ifdef HAVE_GNUTLS
+/* create a private key if not already set */
+static gboolean
+fu_x509_certificate_ensure_privkey(FuX509Certificate *self, GError **error)
+{
+	int rc;
+	g_auto(gnutls_x509_privkey_t) privkey = NULL;
+
+	if (self->privkey != NULL)
+		return TRUE;
 
 	/* generate a small private key */
-	rc = gnutls_x509_privkey_init(&key);
+	rc = gnutls_x509_privkey_init(&privkey);
 	if (rc < 0) {
 		g_set_error(error,
 			    FWUPD_ERROR,
@@ -295,9 +340,9 @@ fu_x509_certificate_write(FuFirmware *firmware, GError **error)
 			    "privkey_init: %s [%i]",
 			    gnutls_strerror(rc),
 			    rc);
-		return NULL;
+		return FALSE;
 	}
-	rc = gnutls_x509_privkey_generate(key,
+	rc = gnutls_x509_privkey_generate(privkey,
 					  GNUTLS_PK_ECDSA,
 					  GNUTLS_CURVE_TO_BITS(GNUTLS_ECC_CURVE_SECP256R1),
 					  0);
@@ -308,10 +353,23 @@ fu_x509_certificate_write(FuFirmware *firmware, GError **error)
 			    "privkey_generate: %s [%i]",
 			    gnutls_strerror(rc),
 			    rc);
-		return NULL;
+		return FALSE;
 	}
 
-	/* create a self-signed certificate */
+	/* success */
+	self->privkey = g_steal_pointer(&privkey);
+	return TRUE;
+}
+
+/* an unsigned certificate using the private key */
+static gnutls_x509_crt_t
+fu_x509_certificate_build(FuX509Certificate *self, GError **error)
+{
+	int rc;
+	g_auto(gnutls_x509_crt_t) crt = NULL;
+
+	if (!fu_x509_certificate_ensure_privkey(self, error))
+		return NULL;
 	rc = gnutls_x509_crt_init(&crt);
 	if (rc < 0) {
 		g_set_error(error,
@@ -376,7 +434,7 @@ fu_x509_certificate_write(FuFirmware *firmware, GError **error)
 			    rc);
 		return NULL;
 	}
-	rc = gnutls_x509_crt_set_key(crt, key);
+	rc = gnutls_x509_crt_set_key(crt, self->privkey);
 	if (rc < 0) {
 		g_set_error(error,
 			    FWUPD_ERROR,
@@ -386,7 +444,39 @@ fu_x509_certificate_write(FuFirmware *firmware, GError **error)
 			    rc);
 		return NULL;
 	}
-	rc = gnutls_x509_crt_sign2(crt, crt, key, GNUTLS_DIG_SHA256, 0);
+	return g_steal_pointer(&crt);
+}
+#endif
+
+static GByteArray *
+fu_x509_certificate_write(FuFirmware *firmware, GError **error)
+{
+#ifdef HAVE_GNUTLS
+	FuX509Certificate *self = FU_X509_CERTIFICATE(firmware);
+	int rc;
+	g_auto(gnutls_datum_t) d = {0};
+	g_auto(gnutls_x509_crt_t) crt = NULL;
+	g_auto(gnutls_x509_crt_t) crt_issuer = NULL;
+	g_autoptr(GByteArray) buf = NULL;
+
+	/* signed using the issuer, or self-signed */
+	crt = fu_x509_certificate_build(self, error);
+	if (crt == NULL)
+		return NULL;
+	if (self->issuer_certificate != NULL) {
+		crt_issuer = fu_x509_certificate_build(self->issuer_certificate, error);
+		if (crt_issuer == NULL) {
+			g_prefix_error_literal(error, "issuer: ");
+			return NULL;
+		}
+		rc = gnutls_x509_crt_sign2(crt,
+					   crt_issuer,
+					   self->issuer_certificate->privkey,
+					   GNUTLS_DIG_SHA256,
+					   0);
+	} else {
+		rc = gnutls_x509_crt_sign2(crt, crt, self->privkey, GNUTLS_DIG_SHA256, 0);
+	}
 	if (rc < 0) {
 		g_set_error(error,
 			    FWUPD_ERROR,
@@ -417,6 +507,95 @@ fu_x509_certificate_write(FuFirmware *firmware, GError **error)
 #endif
 }
 
+/**
+ * fu_x509_certificate_set_issuer_certificate:
+ * @self: a #FuX509Certificate
+ * @issuer_certificate: (nullable): a #FuX509Certificate
+ *
+ * Sets the certificate used to sign @self when writing, rather than creating a self-signed
+ * certificate.
+ **/
+void
+fu_x509_certificate_set_issuer_certificate(FuX509Certificate *self,
+					   FuX509Certificate *issuer_certificate)
+{
+	g_return_if_fail(FU_IS_X509_CERTIFICATE(self));
+	g_return_if_fail(issuer_certificate == NULL || FU_IS_X509_CERTIFICATE(issuer_certificate));
+	g_set_object(&self->issuer_certificate, issuer_certificate);
+}
+
+/**
+ * fu_x509_certificate_verify_issuer:
+ * @self: a #FuX509Certificate
+ * @issuer: a #FuX509Certificate
+ * @error: (nullable): optional return location for an error
+ *
+ * Verifies that @self was issued by @issuer, i.e. that the signature of @self verifies using the
+ * public key of @issuer. Both certificates must have been parsed.
+ *
+ * NOTE: the validity period, the CA basic constraint of @issuer and any unknown critical
+ * extensions are not checked.
+ *
+ * Returns: %TRUE if @self was issued by @issuer
+ **/
+gboolean
+fu_x509_certificate_verify_issuer(FuX509Certificate *self,
+				  FuX509Certificate *issuer,
+				  GError **error)
+{
+#ifdef HAVE_GNUTLS
+	guint verify = 0;
+	int rc;
+	g_auto(gnutls_datum_t) d = {0};
+	g_auto(gnutls_x509_crt_t) crt = NULL;
+	g_auto(gnutls_x509_crt_t) crt_issuer = NULL;
+
+	g_return_val_if_fail(FU_IS_X509_CERTIFICATE(self), FALSE);
+	g_return_val_if_fail(FU_IS_X509_CERTIFICATE(issuer), FALSE);
+	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	crt = fu_x509_certificate_import(self, error);
+	if (crt == NULL)
+		return FALSE;
+	crt_issuer = fu_x509_certificate_import(issuer, error);
+	if (crt_issuer == NULL)
+		return FALSE;
+	rc = gnutls_x509_crt_verify(
+	    crt,
+	    &crt_issuer,
+	    1,
+	    GNUTLS_VERIFY_DISABLE_CA_SIGN | GNUTLS_VERIFY_DISABLE_TIME_CHECKS |
+		GNUTLS_VERIFY_DISABLE_TRUSTED_TIME_CHECKS | GNUTLS_VERIFY_ALLOW_BROKEN |
+		GNUTLS_VERIFY_IGNORE_UNKNOWN_CRIT_EXTENSIONS,
+	    &verify);
+	if (rc < 0) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INTERNAL,
+			    "crt_verify: %s [%i]",
+			    gnutls_strerror(rc),
+			    rc);
+		return FALSE;
+	}
+	if (verify != 0) {
+		rc = gnutls_certificate_verification_status_print(verify, GNUTLS_CRT_X509, &d, 0);
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "not issued by %s: %s",
+			    fu_x509_certificate_get_subject(issuer),
+			    rc == 0 ? (const gchar *)d.data : "unknown");
+		return FALSE;
+	}
+
+	/* success */
+	return TRUE;
+#else
+	g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED, "no GnuTLS support");
+	return FALSE;
+#endif
+}
+
 static void
 fu_x509_certificate_init(FuX509Certificate *self)
 {
@@ -430,6 +609,12 @@ fu_x509_certificate_finalize(GObject *obj)
 	g_free(self->subject);
 	if (self->activation_time != NULL)
 		g_date_time_unref(self->activation_time);
+	if (self->issuer_certificate != NULL)
+		g_object_unref(self->issuer_certificate);
+#ifdef HAVE_GNUTLS
+	if (self->privkey != NULL)
+		gnutls_x509_privkey_deinit(self->privkey);
+#endif
 	G_OBJECT_CLASS(fu_x509_certificate_parent_class)->finalize(obj);
 }
 
