@@ -729,6 +729,7 @@ fu_redfish_nvidia_devices_func(void)
 	g_assert_true(fu_device_has_flag(dev, FWUPD_DEVICE_FLAG_COMPOSITE_SINGLE_PAYLOAD));
 	g_assert_true(fu_device_has_private_flag(dev, FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT));
 	g_assert_true(fu_device_has_private_flag(dev, FU_DEVICE_PRIVATE_FLAG_AUTO_PARENT_CHILDREN));
+	g_assert_cmpint(fu_device_get_install_duration(dev), ==, 3708);
 
 	/* a component behind the BMC */
 	dev = g_ptr_array_index(devices, 1);
