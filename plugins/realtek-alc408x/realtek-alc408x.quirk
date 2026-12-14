@@ -3,3 +3,9 @@
 Plugin = realtek_alc408x
 Name = ALC4080 USB Audio
 Flags = enforce-requires
+
+# ASUS ROG MAXIMUS XIII APEX
+[USB\VID_0B05&PID_1996]
+Plugin = realtek_alc408x
+Name = ALC4080 USB Audio
+Flags = enforce-requires
