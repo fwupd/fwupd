@@ -206,6 +206,7 @@ fu_jcat_gnutls_pkcs7_engine_verify(FuJcatEngine *engine,
 		gnutls_pkcs7_signature_info_st info_tmp = {0x0};
 		g_autoptr(gnutls_pkcs7_signature_info_st) info = &info_tmp;
 		gnutls_certificate_verify_flags verify_flags = 0;
+		gint64 signing_time;
 		g_autofree gchar *dn = NULL;
 
 		/* use with care */
@@ -267,9 +268,10 @@ fu_jcat_gnutls_pkcs7_engine_verify(FuJcatEngine *engine,
 			return NULL;
 		}
 
-		/* save details about the key for the result */
-		if (info->signing_time > timestamp_newest || timestamp_newest == 0) {
-			timestamp_newest = info->signing_time;
+		/* save details about the key for the result; GnuTLS uses -1 for no signing time */
+		signing_time = MAX(info->signing_time, 0);
+		if (signing_time > timestamp_newest || timestamp_newest == 0) {
+			timestamp_newest = signing_time;
 			dn = fu_jcat_gnutls_pkcs7_datum_to_dn_str(&info->issuer_dn);
 			if (dn != NULL)
 				g_string_assign(authority_newest, dn);

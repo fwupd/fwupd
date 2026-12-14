@@ -331,6 +331,47 @@ fwupd_jcat_pkcs7_engine_self_signed_func(gconstpointer test_data)
 	g_clear_error(&error);
 }
 
+static void
+fwupd_jcat_pkcs7_engine_self_signed_notime_func(gconstpointer test_data)
+{
+	static const char payload_str[] = "hello world";
+	g_autoptr(FwupdJcatBlob) signature = NULL;
+	g_autoptr(FuJcatContext) context = fu_jcat_context_new();
+	g_autoptr(FuJcatEngine) engine = NULL;
+	g_autoptr(FuJcatResult) result = NULL;
+	g_autoptr(GBytes) payload = g_bytes_new_static(payload_str, sizeof(payload_str));
+	g_autoptr(GError) error = NULL;
+
+	/* get engine */
+	fu_jcat_context_allow_blob_kind(context, FWUPD_JCAT_BLOB_KIND_PKCS7);
+	if (test_data == NULL) {
+		engine = fu_jcat_context_get_engine(context, FWUPD_JCAT_BLOB_KIND_PKCS7, &error);
+	} else {
+		engine = ((FuJcatEngineNewFunc)test_data)(context);
+	}
+	g_assert_no_error(error);
+	g_assert_nonnull(engine);
+
+	/* sign without a signing time, which older backends cannot do */
+	signature = fu_jcat_engine_self_sign(engine, payload, FU_JCAT_SIGN_FLAG_NONE, &error);
+	if (g_error_matches(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED)) {
+		g_test_skip(error->message);
+		return;
+	}
+	g_assert_no_error(error);
+	g_assert_nonnull(signature);
+
+	/* the timestamp is unset */
+	result = fu_jcat_engine_self_verify(engine,
+					    payload,
+					    fwupd_jcat_blob_get_data(signature),
+					    FU_JCAT_VERIFY_FLAG_NONE,
+					    &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(result);
+	g_assert_cmpint(fu_jcat_result_get_timestamp(result), ==, 0);
+}
+
 #ifdef HAVE_LIBCRYPTO
 static void
 fwupd_jcat_pkcs7_engine_only_pq_libcrypto_func(void)
@@ -1011,6 +1052,9 @@ main(int argc, char **argv)
 	g_test_add_data_func("/jcat/engine/pkcs7/self-signed",
 			     NULL,
 			     fwupd_jcat_pkcs7_engine_self_signed_func);
+	g_test_add_data_func("/jcat/engine/pkcs7/self-signed/notime",
+			     NULL,
+			     fwupd_jcat_pkcs7_engine_self_signed_notime_func);
 #ifdef HAVE_LIBCRYPTO
 	g_test_add_data_func("/jcat/engine/pkcs7/openssl",
 			     &fu_jcat_libcrypto_pkcs7_engine_new,
@@ -1018,6 +1062,9 @@ main(int argc, char **argv)
 	g_test_add_data_func("/jcat/engine/pkcs7/self-signed/openssl",
 			     &fu_jcat_libcrypto_pkcs7_engine_new,
 			     fwupd_jcat_pkcs7_engine_self_signed_func);
+	g_test_add_data_func("/jcat/engine/pkcs7/self-signed/notime/openssl",
+			     &fu_jcat_libcrypto_pkcs7_engine_new,
+			     fwupd_jcat_pkcs7_engine_self_signed_notime_func);
 	g_test_add_data_func("/jcat/engine/pkcs7/invalidate/openssl",
 			     &fu_jcat_libcrypto_pkcs7_engine_new,
 			     fwupd_jcat_pkcs7_engine_invalidate_func);
@@ -1031,6 +1078,9 @@ main(int argc, char **argv)
 	g_test_add_data_func("/jcat/engine/pkcs7/self-signed/gnutls",
 			     &fu_jcat_gnutls_pkcs7_engine_new,
 			     fwupd_jcat_pkcs7_engine_self_signed_func);
+	g_test_add_data_func("/jcat/engine/pkcs7/self-signed/notime/gnutls",
+			     &fu_jcat_gnutls_pkcs7_engine_new,
+			     fwupd_jcat_pkcs7_engine_self_signed_notime_func);
 	g_test_add_data_func("/jcat/engine/pkcs7/invalidate/gnutls",
 			     &fu_jcat_gnutls_pkcs7_engine_new,
 			     fwupd_jcat_pkcs7_engine_invalidate_func);
