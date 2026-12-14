@@ -200,9 +200,8 @@ fu_qc_s5gen2_ble_device_msg_in(FuQcS5gen2Impl *impl,
 }
 
 static gboolean
-fu_qc_s5gen2_ble_device_req_connect(FuQcS5gen2Impl *impl, GError **error)
+fu_qc_s5gen2_ble_device_req_connect_cmd(FuQcS5gen2BleDevice *self, GError **error)
 {
-	FuQcS5gen2BleDevice *self = FU_QC_S5GEN2_BLE_DEVICE(impl);
 	guint8 buf[FU_QC_S5GEN2_BLE_DEVICE_BUFFER_SZ] = {0};
 	gsize read_len;
 	g_autoptr(FuStructQcGaiaV3UpgradeConnectCmd) st_req =
@@ -210,27 +209,33 @@ fu_qc_s5gen2_ble_device_req_connect(FuQcS5gen2Impl *impl, GError **error)
 	g_autoptr(FuStructQcGaiaV3UpgradeConnectAck) st_res = NULL;
 
 	fu_struct_qc_gaia_v3_upgrade_connect_cmd_set_vendor_id(st_req, self->vid_v3);
-
-	if (!fu_qc_s5gen2_ble_device_notify_acquire(self, error))
-		return FALSE;
-
 	if (!fu_qc_s5gen2_ble_device_send(self, st_req->buf->data, st_req->buf->len, error))
 		return FALSE;
-
 	if (!fu_qc_s5gen2_ble_device_recv(self, buf, sizeof(buf), &read_len, error))
 		return FALSE;
-
 	st_res = fu_struct_qc_gaia_v3_upgrade_connect_ack_parse(buf, read_len, 0, error);
-	if (st_res == NULL)
-		return FALSE;
+	return st_res != NULL;
+}
 
+static gboolean
+fu_qc_s5gen2_ble_device_req_connect(FuQcS5gen2Impl *impl, GError **error)
+{
+	FuQcS5gen2BleDevice *self = FU_QC_S5GEN2_BLE_DEVICE(impl);
+
+	if (!fu_qc_s5gen2_ble_device_notify_release(self, error))
+		return FALSE;
+	if (!fu_qc_s5gen2_ble_device_notify_acquire(self, error))
+		return FALSE;
+	if (!fu_qc_s5gen2_ble_device_req_connect_cmd(self, error)) {
+		fu_qc_s5gen2_ble_device_notify_release(self, NULL);
+		return FALSE;
+	}
 	return TRUE;
 }
 
 static gboolean
-fu_qc_s5gen2_ble_device_req_disconnect(FuQcS5gen2Impl *impl, GError **error)
+fu_qc_s5gen2_ble_device_req_disconnect_cmd(FuQcS5gen2BleDevice *self, GError **error)
 {
-	FuQcS5gen2BleDevice *self = FU_QC_S5GEN2_BLE_DEVICE(impl);
 	guint8 buf[FU_QC_S5GEN2_BLE_DEVICE_BUFFER_SZ] = {0};
 	gsize read_len;
 	g_autoptr(FuStructQcGaiaV3UpgradeDisconnectCmd) st_req =
@@ -238,18 +243,24 @@ fu_qc_s5gen2_ble_device_req_disconnect(FuQcS5gen2Impl *impl, GError **error)
 	g_autoptr(FuStructQcGaiaV3UpgradeDisconnectAck) st_res = NULL;
 
 	fu_struct_qc_gaia_v3_upgrade_disconnect_cmd_set_vendor_id(st_req, self->vid_v3);
-
 	if (!fu_qc_s5gen2_ble_device_send(self, st_req->buf->data, st_req->buf->len, error))
 		return FALSE;
-
 	if (!fu_qc_s5gen2_ble_device_recv(self, buf, sizeof(buf), &read_len, error))
 		return FALSE;
-
 	st_res = fu_struct_qc_gaia_v3_upgrade_disconnect_ack_parse(buf, read_len, 0, error);
-	if (st_res == NULL)
-		return FALSE;
+	return st_res != NULL;
+}
 
-	return fu_qc_s5gen2_ble_device_notify_release(self, error);
+static gboolean
+fu_qc_s5gen2_ble_device_req_disconnect(FuQcS5gen2Impl *impl, GError **error)
+{
+	FuQcS5gen2BleDevice *self = FU_QC_S5GEN2_BLE_DEVICE(impl);
+	gboolean ret;
+
+	ret = fu_qc_s5gen2_ble_device_req_disconnect_cmd(self, error);
+	if (!fu_qc_s5gen2_ble_device_notify_release(self, ret ? error : NULL))
+		return FALSE;
+	return ret;
 }
 
 static gboolean
