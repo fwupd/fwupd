@@ -28,5 +28,13 @@ fu_x509_certificate_set_activation_time(FuX509Certificate *self, gint64 activati
     G_GNUC_NON_NULL(1);
 GDateTime *
 fu_x509_certificate_get_activation_time(FuX509Certificate *self) G_GNUC_NON_NULL(1);
+void
+fu_x509_certificate_set_issuer_certificate(FuX509Certificate *self,
+					   FuX509Certificate *issuer_certificate)
+    G_GNUC_NON_NULL(1);
+gboolean
+fu_x509_certificate_verify_issuer(FuX509Certificate *self,
+				  FuX509Certificate *issuer,
+				  GError **error) G_GNUC_NON_NULL(1, 2);
 
 G_END_DECLS
