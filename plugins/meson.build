@@ -43,6 +43,7 @@ plugins = {
   'corsair': false,
   'cpu': false,
   'cros-ec': false,
+  'dediprog': false,
   'dell': false,
   'dell-dock': false,
   'dell-kestrel': false,
