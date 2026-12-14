@@ -172,12 +172,15 @@ struct FuStructPeCoffSection {
     characteristics: u32le,
 }
 
+#[derive(ToString)]
 #[repr(u16le)]
 enum FuPeWinCertificateType {
     X509 = 0x0001,
     PkcsSignedData = 0x0002,
     Reserved1 = 0x0003,
     TsStackSigned = 0x0004,
+    EfiPkcs115 = 0x0EF0,
+    EfiGuid = 0x0EF1,
 }
 
 #[derive(ParseStream, New, Default)]
@@ -186,4 +189,12 @@ struct FuStructPeWinCertificate {
     length: u32le,
     revision: u16le = 0x0200,
     certificate_type: FuPeWinCertificateType = PkcsSignedData,
+}
+
+// WIN_CERTIFICATE_UEFI_GUID, where the certificate data follows the GUID
+#[derive(ParseStream)]
+#[repr(C, packed)]
+struct FuStructPeWinCertificateUefiGuid {
+    hdr: FuStructPeWinCertificate,
+    cert_type: Guid,
 }

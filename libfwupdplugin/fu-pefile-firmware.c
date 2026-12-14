@@ -39,6 +39,8 @@ typedef struct {
 	gchar *authenticode_hash;
 	guint16 subsystem_id;
 	GPtrArray *certificates; /* element-type FuX509Certificate */
+	gboolean certificates_incomplete;
+	FuPeWinCertificateType certificate_type;
 } FuPefileFirmwarePrivate;
 
 G_DEFINE_TYPE_WITH_PRIVATE(FuPefileFirmware, fu_pefile_firmware, FU_TYPE_FIRMWARE)
@@ -49,6 +51,9 @@ G_DEFINE_TYPE_WITH_PRIVATE(FuPefileFirmware, fu_pefile_firmware, FU_TYPE_FIRMWAR
 #define FU_PEFILE_FIRMWARE_SYMBOLS_MAX 1000000
 
 #define FU_PEFILE_FIRMWARE_CERTIFICATES_MAX 32
+
+/* EFI_CERT_TYPE_PKCS7_GUID */
+#define FU_PEFILE_FIRMWARE_CERT_TYPE_PKCS7_GUID "4aafd29d-68df-49ee-8aa9-347d375665a7"
 
 static void
 fu_pefile_firmware_export(FuFirmware *firmware,
@@ -283,6 +288,88 @@ fu_pefile_firmware_parse_certificate(FuPefileFirmware *self,
 	return TRUE;
 }
 
+/* a WIN_CERTIFICATE_UEFI_GUID wrapper, where only PKCS#7 signed data is supported */
+static gboolean
+fu_pefile_firmware_parse_win_certificate_efi_guid(FuPefileFirmware *self,
+						  FuInputStream *stream,
+						  gsize offset,
+						  gsize length,
+						  FuFirmwareParseFlags flags,
+						  GError **error)
+{
+	g_autofree gchar *cert_type = NULL;
+	g_autoptr(FuStructPeWinCertificateUefiGuid) st_guid = NULL;
+
+	if (length < FU_STRUCT_PE_WIN_CERTIFICATE_UEFI_GUID_SIZE) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "invalid WIN_CERTIFICATE_UEFI_GUID length 0x%x",
+			    (guint)length);
+		return FALSE;
+	}
+	st_guid = fu_struct_pe_win_certificate_uefi_guid_parse_stream(stream, offset, error);
+	if (st_guid == NULL)
+		return FALSE;
+	cert_type =
+	    fwupd_guid_to_string(fu_struct_pe_win_certificate_uefi_guid_get_cert_type(st_guid),
+				 FWUPD_GUID_FLAG_MIXED_ENDIAN);
+	if (g_strcmp0(cert_type, FU_PEFILE_FIRMWARE_CERT_TYPE_PKCS7_GUID) != 0) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "WIN_CERTIFICATE_UEFI_GUID type %s not supported",
+			    cert_type);
+		return FALSE;
+	}
+	return fu_pefile_firmware_parse_certificate(
+	    self,
+	    stream,
+	    offset + FU_STRUCT_PE_WIN_CERTIFICATE_UEFI_GUID_SIZE,
+	    length - FU_STRUCT_PE_WIN_CERTIFICATE_UEFI_GUID_SIZE,
+	    flags,
+	    error);
+}
+
+/* the WIN_CERTIFICATE data is either PKCS#7 signed data, or a WIN_CERTIFICATE_UEFI_GUID wrapper */
+static gboolean
+fu_pefile_firmware_parse_win_certificate(FuPefileFirmware *self,
+					 FuInputStream *stream,
+					 FuStructPeWinCertificate *st,
+					 gsize offset,
+					 gsize length,
+					 FuFirmwareParseFlags flags,
+					 GError **error)
+{
+	FuPeWinCertificateType certificate_type =
+	    fu_struct_pe_win_certificate_get_certificate_type(st);
+
+	if (certificate_type == FU_PE_WIN_CERTIFICATE_TYPE_PKCS_SIGNED_DATA) {
+		return fu_pefile_firmware_parse_certificate(
+		    self,
+		    stream,
+		    offset + FU_STRUCT_PE_WIN_CERTIFICATE_SIZE,
+		    length - FU_STRUCT_PE_WIN_CERTIFICATE_SIZE,
+		    flags,
+		    error);
+	}
+	if (certificate_type == FU_PE_WIN_CERTIFICATE_TYPE_EFI_GUID) {
+		return fu_pefile_firmware_parse_win_certificate_efi_guid(self,
+									 stream,
+									 offset,
+									 length,
+									 flags,
+									 error);
+	}
+	g_set_error(error,
+		    FWUPD_ERROR,
+		    FWUPD_ERROR_NOT_SUPPORTED,
+		    "WIN_CERTIFICATE type %s [0x%x] not supported",
+		    fu_pe_win_certificate_type_to_string(certificate_type),
+		    certificate_type);
+	return FALSE;
+}
+
 /* the attribute certificate table is a list of 8-byte aligned WIN_CERTIFICATE entries */
 static gboolean
 fu_pefile_firmware_parse_certificates(FuPefileFirmware *self,
@@ -312,17 +399,14 @@ fu_pefile_firmware_parse_certificates(FuPefileFirmware *self,
 				    (guint)length);
 			return FALSE;
 		}
-		if (fu_struct_pe_win_certificate_get_certificate_type(st) ==
-		    FU_PE_WIN_CERTIFICATE_TYPE_PKCS_SIGNED_DATA) {
-			if (!fu_pefile_firmware_parse_certificate(
-				self,
-				stream,
-				offset + FU_STRUCT_PE_WIN_CERTIFICATE_SIZE,
-				length - FU_STRUCT_PE_WIN_CERTIFICATE_SIZE,
-				flags,
-				error))
-				return FALSE;
-		}
+		if (!fu_pefile_firmware_parse_win_certificate(self,
+							      stream,
+							      st,
+							      offset,
+							      length,
+							      flags,
+							      error))
+			return FALSE;
 		if (!fu_size_checked_inc(&offset, fu_common_align_up(length, 3), error))
 			return FALSE;
 	}
@@ -577,7 +661,10 @@ fu_pefile_firmware_parse(FuFirmware *firmware,
 		return FALSE;
 
 	/* the X.509 certificates used to sign the image, which are optional as the image may not
-	 * be signed, or we may not have support for parsing PKCS#7 */
+	 * be signed, or we may not have support for parsing PKCS#7 -- this is recorded so that an
+	 * unsigned image can be distinguished from one where the signature was not understood */
+	g_ptr_array_set_size(priv->certificates, 0);
+	priv->certificates_incomplete = FALSE;
 	if (cert_table_offset != 0 && cert_table_sz != 0) {
 		g_autoptr(GError) error_local = NULL;
 		if (!fu_pefile_firmware_parse_certificates(self,
@@ -588,6 +675,7 @@ fu_pefile_firmware_parse(FuFirmware *firmware,
 							   &error_local)) {
 			g_debug("ignoring certificate table: %s", error_local->message);
 			g_ptr_array_set_size(priv->certificates, 0);
+			priv->certificates_incomplete = TRUE;
 		}
 	}
 
@@ -638,6 +726,18 @@ fu_pefile_firmware_write_certificates(FuPefileFirmware *self, GError **error)
 	buf = fu_firmware_write_array(FU_FIRMWARE(pkcs7), error);
 	if (buf == NULL)
 		return NULL;
+	fu_struct_pe_win_certificate_set_certificate_type(st, priv->certificate_type);
+
+	/* WIN_CERTIFICATE_UEFI_GUID has EFI_CERT_TYPE_PKCS7_GUID before the signed data */
+	if (priv->certificate_type == FU_PE_WIN_CERTIFICATE_TYPE_EFI_GUID) {
+		fwupd_guid_t guid = {0x0};
+		if (!fwupd_guid_from_string(FU_PEFILE_FIRMWARE_CERT_TYPE_PKCS7_GUID,
+					    &guid,
+					    FWUPD_GUID_FLAG_MIXED_ENDIAN,
+					    error))
+			return NULL;
+		g_byte_array_append(st->buf, (const guint8 *)&guid, sizeof(guid));
+	}
 	fu_struct_pe_win_certificate_set_length(st, st->buf->len + buf->len);
 	fu_byte_array_append_array(st->buf, buf);
 
@@ -841,6 +941,42 @@ fu_pefile_firmware_get_certificates(FuPefileFirmware *self)
 }
 
 /**
+ * fu_pefile_firmware_get_certificates_complete:
+ * @self: a #FuPefileFirmware
+ *
+ * Gets if the attribute certificate table was fully parsed, which is used to distinguish an
+ * unsigned image from a signed image using an unsupported WIN_CERTIFICATE type.
+ *
+ * Returns: %TRUE if fu_pefile_firmware_get_certificates() includes all the certificates
+ **/
+gboolean
+fu_pefile_firmware_get_certificates_complete(FuPefileFirmware *self)
+{
+	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
+	g_return_val_if_fail(FU_IS_PEFILE_FIRMWARE(self), FALSE);
+	return !priv->certificates_incomplete;
+}
+
+/**
+ * fu_pefile_firmware_set_certificate_type:
+ * @self: a #FuPefileFirmware
+ * @certificate_type: a #FuPeWinCertificateType, e.g. %FU_PE_WIN_CERTIFICATE_TYPE_EFI_GUID
+ *
+ * Sets the WIN_CERTIFICATE type used when writing the Authenticode certificates. For
+ * %FU_PE_WIN_CERTIFICATE_TYPE_EFI_GUID the PKCS#7 data is wrapped in a WIN_CERTIFICATE_UEFI_GUID.
+ *
+ * The default is %FU_PE_WIN_CERTIFICATE_TYPE_PKCS_SIGNED_DATA.
+ **/
+void
+fu_pefile_firmware_set_certificate_type(FuPefileFirmware *self,
+					FuPeWinCertificateType certificate_type)
+{
+	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
+	g_return_if_fail(FU_IS_PEFILE_FIRMWARE(self));
+	priv->certificate_type = certificate_type;
+}
+
+/**
  * fu_pefile_firmware_add_certificate:
  * @self: a #FuPefileFirmware
  * @crt: a #FuX509Certificate
@@ -864,6 +1000,7 @@ fu_pefile_firmware_init(FuPefileFirmware *self)
 {
 	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
 	priv->certificates = g_ptr_array_new_with_free_func((GDestroyNotify)g_object_unref);
+	priv->certificate_type = FU_PE_WIN_CERTIFICATE_TYPE_PKCS_SIGNED_DATA;
 }
 
 static void
