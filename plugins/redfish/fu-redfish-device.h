@@ -23,6 +23,7 @@ struct _FuRedfishDeviceClass {
 #define FU_REDFISH_DEVICE_FLAG_WILDCARD_TARGETS		"wildcard-targets"
 #define FU_REDFISH_DEVICE_FLAG_NO_MANAGER_RESET_REQUEST "no-manager-reset-request"
 #define FU_REDFISH_DEVICE_FLAG_RELATED_CHASSIS_PCIE	"related-chassis-pcie"
+#define FU_REDFISH_DEVICE_FLAG_DMI_VENDOR_ID		"dmi-vendor-id"
 
 FuRedfishBackend *
 fu_redfish_device_get_backend(FuRedfishDevice *self, GError **error);

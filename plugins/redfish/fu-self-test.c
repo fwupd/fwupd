@@ -651,6 +651,7 @@ fu_redfish_nvidia_plugin_new(FuTemporaryDirectory *tmpdir, GError **error)
 	fu_context_set_tmpdir(ctx, FU_PATH_KIND_DATADIR_QUIRKS, tmpdir);
 	fu_context_add_quirk_key(ctx, "RedfishDeviceGType");
 	fu_hwids_add_guid(fu_context_get_hwids(ctx), "93f84748-c854-5d6b-b78a-13c2361e0758");
+	fu_hwids_add_value(fu_context_get_hwids(ctx), FU_HWIDS_KEY_MANUFACTURER, "ACME");
 	fu_config_set_basename(fu_context_get_config(ctx), "redfish-fwupd.conf");
 	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_HWID_CONFIG, &error_local);
 	g_assert_no_error(error_local);
@@ -733,6 +734,11 @@ fu_redfish_nvidia_devices_func(void)
 	g_assert_true(fu_device_has_private_flag(dev, FU_DEVICE_PRIVATE_FLAG_CAN_REBOOT));
 	g_assert_true(fu_device_has_private_flag(dev, FU_DEVICE_PRIVATE_FLAG_AUTO_PARENT_CHILDREN));
 
+	/* the brand of the system, not the manufacturer the BMC reports */
+	g_assert_true(fu_device_has_vendor_id(dev, "DMI:ACME"));
+	g_assert_false(fu_device_has_vendor_id(dev, "REDFISH:NVIDIA"));
+	g_assert_true(fu_device_has_private_flag(dev, FU_DEVICE_PRIVATE_FLAG_ENFORCE_REQUIRES));
+
 	/* a component behind the BMC */
 	dev = g_ptr_array_index(devices, 1);
 	g_assert_true(FU_IS_REDFISH_NVIDIA_DEVICE(dev));
@@ -753,6 +759,8 @@ fu_redfish_nvidia_devices_func(void)
 	    dev,
 	    "REDFISH\\VENDOR_NVIDIA&ID_FW_GPU_0&VEN_10DE&DEV_2345&SUBSYS_10DE5678"));
 	g_assert_true(fu_device_has_parent_backend_id(dev, "FW_BMC_0"));
+	g_assert_true(fu_device_has_vendor_id(dev, "DMI:ACME"));
+	g_assert_false(fu_device_has_vendor_id(dev, "PCI:0x10DE"));
 }
 
 static void

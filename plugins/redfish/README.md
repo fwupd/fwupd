@@ -64,7 +64,9 @@ a release is named explicitly, so that `fwupdmgr update` does not upload the bun
 
 ## Vendor ID Security
 
-No vendor ID is set as there is no vendor field in the schema.
+The vendor ID is the manufacturer of each inventory member, e.g. `REDFISH:HPE`, and the PCI vendor
+of a related PCIe device. With `Flags=dmi-vendor-id` it is the SMBIOS manufacturer instead, e.g.
+`DMI:NVIDIA`.
 
 ## Quirk Use
 
@@ -122,6 +124,13 @@ Reset the manager (typically the BMC) after updating this device.
 Read the PCI IDs from the PCIe devices of a related chassis, and add the vendor and `Id` Instance ID
 with the PCI IDs of each function. This is only correct when the chassis holds a single component
 rather than the whole system.
+
+Since: 2027.0
+
+### `Flags=dmi-vendor-id`
+
+Use the SMBIOS manufacturer as the vendor ID rather than the manufacturer the BMC reports or the PCI
+vendor, so that only an LVFS vendor whose namespace has the brand of the system can update it.
 
 Since: 2027.0
 
