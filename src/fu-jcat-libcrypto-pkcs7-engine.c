@@ -147,6 +147,60 @@ cms_verify_cb(int ok, X509_STORE_CTX *ctx)
 	return ok;
 }
 
+/* refuse a messageDigest that is empty or shorter than the digest algorithm requires */
+static gboolean
+fu_jcat_libcrypto_pkcs7_engine_ensure_message_digest(CMS_SignerInfo *info, GError **error)
+{
+	X509_ALGOR *digalg = NULL;
+	const ASN1_OBJECT *digobj = NULL;
+	const EVP_MD *md = NULL;
+	const ASN1_OCTET_STRING *os = NULL;
+	int digest_size = 0;
+
+	/* no signed attributes means the signature is over the content directly */
+	if (CMS_signed_get_attr_count(info) <= 0)
+		return TRUE;
+
+	CMS_SignerInfo_get0_algs(info, NULL, NULL, &digalg, NULL);
+	if (digalg != NULL) {
+		X509_ALGOR_get0(&digobj, NULL, NULL, digalg);
+		md = EVP_get_digestbyobj(digobj);
+	}
+	if (md != NULL)
+		digest_size = EVP_MD_get_size(md);
+
+	/* signed attributes are present, so messageDigest is mandatory */
+	os = CMS_signed_get0_data_by_OBJ(info,
+					 OBJ_nid2obj(NID_pkcs9_messageDigest),
+					 -3,
+					 V_ASN1_OCTET_STRING);
+	if (os == NULL) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_DATA,
+				    "PKCS7 signed attributes have no valid messageDigest");
+		return FALSE;
+	}
+	if (ASN1_STRING_length(os) <= 0) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_DATA,
+				    "PKCS7 messageDigest is empty");
+		return FALSE;
+	}
+	if (ASN1_STRING_length(os) < digest_size) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "PKCS7 messageDigest too short for %s: got 0x%x, expected 0x%x",
+			    EVP_MD_get0_name(md),
+			    (guint)ASN1_STRING_length(os),
+			    (guint)digest_size);
+		return FALSE;
+	}
+	return TRUE;
+}
+
 /* verifies a detached signature just like:
  *  `certtool --p7-verify --load-certificate client.pem --infile=test.p7b` */
 static FuJcatResult *
@@ -250,6 +304,12 @@ fu_jcat_libcrypto_pkcs7_engine_verify(FuJcatEngine *engine,
 				    FWUPD_ERROR_INVALID_DATA,
 				    "no PKCS7 signatures found");
 		return NULL;
+	}
+	for (int i = 0; i < sk_CMS_SignerInfo_num(infos); i++) {
+		if (!fu_jcat_libcrypto_pkcs7_engine_ensure_message_digest(
+			sk_CMS_SignerInfo_value(infos, i),
+			error))
+			return NULL;
 	}
 	if (CMS_verify(cms, signer_certs, trust_store, bio, NULL, verify_flags) <= 0) {
 		g_autofree gchar *error_str = fu_jcat_libcrypto_get_errors();

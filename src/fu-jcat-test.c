@@ -164,12 +164,14 @@ fwupd_jcat_pkcs7_engine_func(gconstpointer test_data)
 {
 	g_autofree gchar *fn_fail = NULL;
 	g_autofree gchar *fn_pass = NULL;
+	g_autofree gchar *fn_short = NULL;
 	g_autofree gchar *fn_sig = NULL;
 	g_autofree gchar *pki_dir = NULL;
 	g_autofree gchar *sig_fn2 = NULL;
 	g_autoptr(GBytes) blob_sig2 = NULL;
 	g_autoptr(GBytes) data_fail = NULL;
 	g_autoptr(GBytes) data_fwbin = NULL;
+	g_autoptr(GBytes) data_short = NULL;
 	g_autoptr(GBytes) data_sig = NULL;
 	g_autoptr(GError) error = NULL;
 	g_autoptr(FuJcatContext) context = fu_jcat_context_new();
@@ -177,6 +179,7 @@ fwupd_jcat_pkcs7_engine_func(gconstpointer test_data)
 	g_autoptr(FuJcatResult) result_fail = NULL;
 	g_autoptr(FuJcatResult) result_pass = NULL;
 	g_autoptr(FuJcatResult) result_pass2 = NULL;
+	g_autoptr(FuJcatResult) result_short = NULL;
 
 	/* set up context */
 	pki_dir = g_test_build_filename(G_TEST_DIST, "tests", "pki", NULL);
@@ -242,6 +245,25 @@ fwupd_jcat_pkcs7_engine_func(gconstpointer test_data)
 	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA);
 	g_assert_null(result_fail);
 	g_clear_error(&error);
+
+	/* verify will fail with a truncated messageDigest; the fixture was created using
+	 * `openssl asn1parse -genconf` and has no certificates and a dummy signature */
+	fn_short = g_test_build_filename(G_TEST_DIST,
+					 "tests",
+					 "colorhug",
+					 "firmware.bin.p7c-short-digest",
+					 NULL);
+	data_short = fu_bytes_get_contents(fn_short, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(data_short);
+	result_short = fu_jcat_engine_pubkey_verify(engine,
+						    data_fwbin,
+						    data_short,
+						    FU_JCAT_VERIFY_FLAG_NONE,
+						    &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA);
+	g_assert_nonnull(strstr(error->message, "too short"));
+	g_assert_null(result_short);
 }
 
 static void
