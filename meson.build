@@ -523,6 +523,14 @@ libcrypto = dependency(
 )
 if libcrypto.found()
   conf.set('HAVE_LIBCRYPTO', '1')
+  # cannot probe a subproject, but the bundled version only has ASN1_STRING_length()
+  if libcrypto.type_name() != 'internal' and cc.has_function(
+    'ASN1_STRING_get_length',
+    prefix: '#include <openssl/asn1.h>',
+    dependencies: libcrypto,
+  )
+    conf.set('HAVE_ASN1_STRING_GET_LENGTH', '1')
+  endif
 endif
 
 # prefer GnuTLS for jcat, but fall back to OpenSSL

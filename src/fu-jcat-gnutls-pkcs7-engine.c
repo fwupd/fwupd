@@ -156,6 +156,73 @@ fu_jcat_gnutls_pkcs7_engine_build_trust_list_only_pq(FuJcatGnutlsPkcs7Engine *se
 }
 #endif
 
+#define FU_JCAT_PKCS7_OID_MESSAGE_DIGEST "1.2.840.113549.1.9.4"
+
+/* refuse a messageDigest that is empty or shorter than the digest algorithm requires */
+static gboolean
+fu_jcat_gnutls_pkcs7_engine_ensure_message_digest(gnutls_pkcs7_signature_info_st *info,
+						  GError **error)
+{
+	gnutls_digest_algorithm_t dig = gnutls_sign_get_hash_algorithm(info->algo);
+	gsize digest_size = dig != GNUTLS_DIG_UNKNOWN ? gnutls_hash_get_len(dig) : 0;
+
+	/* no signed attributes means the signature is over the content directly */
+	if (info->signed_attrs == NULL)
+		return TRUE;
+
+	for (guint idx = 0;; idx++) {
+		g_auto(gnutls_datum_t) raw = {0};
+		g_auto(gnutls_datum_t) data = {0};
+		char *oid = NULL; /* const, owned by GnuTLS */
+		int rc;
+
+		/* only the messageDigest value is an OCTET STRING */
+		rc = gnutls_pkcs7_get_attr(info->signed_attrs, idx, &oid, &raw, 0);
+		if (rc == GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE)
+			break;
+		if (!fu_jcat_gnutls_rc_to_error(rc, error)) {
+			g_prefix_error_literal(error, "failed to get signed attribute: ");
+			return FALSE;
+		}
+		if (g_strcmp0(oid, FU_JCAT_PKCS7_OID_MESSAGE_DIGEST) != 0)
+			continue;
+		rc = gnutls_pkcs7_get_attr(info->signed_attrs,
+					   idx,
+					   &oid,
+					   &data,
+					   GNUTLS_PKCS7_ATTR_ENCODE_OCTET_STRING);
+		if (!fu_jcat_gnutls_rc_to_error(rc, error)) {
+			g_prefix_error_literal(error, "failed to get messageDigest: ");
+			return FALSE;
+		}
+		if (data.size == 0) {
+			g_set_error_literal(error,
+					    FWUPD_ERROR,
+					    FWUPD_ERROR_INVALID_DATA,
+					    "PKCS7 messageDigest is empty");
+			return FALSE;
+		}
+		if (data.size < digest_size) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_DATA,
+				    "PKCS7 messageDigest too short for %s: got 0x%x, expected 0x%x",
+				    gnutls_digest_get_name(dig),
+				    data.size,
+				    (guint)digest_size);
+			return FALSE;
+		}
+		return TRUE;
+	}
+
+	/* signed attributes are present, so messageDigest is mandatory */
+	g_set_error_literal(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "PKCS7 signed attributes have no messageDigest");
+	return FALSE;
+}
+
 /* verifies a detached signature just like:
  *  `certtool --p7-verify --load-certificate client.pem --infile=test.p7b` */
 static FuJcatResult *
@@ -222,6 +289,8 @@ fu_jcat_gnutls_pkcs7_engine_verify(FuJcatEngine *engine,
 			g_prefix_error_literal(error, "failed to get signature info: ");
 			return NULL;
 		}
+		if (!fu_jcat_gnutls_pkcs7_engine_ensure_message_digest(info, error))
+			return NULL;
 
 		/* verify the data against the detached signature */
 		if (crt != NULL) {
