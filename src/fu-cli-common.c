@@ -425,12 +425,18 @@ fu_cli_bios_setting_to_string(FwupdBiosSetting *setting, guint idt)
 				  _("Setting type"),
 				  fu_cli_bios_setting_kind_to_string(type));
 
-	tmp = fwupd_bios_setting_get_current_value(setting);
-	if (tmp != NULL) {
-		current_value = g_strdup(tmp);
+	if (!fwupd_bios_setting_has_flag(setting, FWUPD_BIOS_SETTING_FLAG_READABLE)) {
+		/* TRANSLATORS: value of a BIOS setting cannot be read back */
+		current_value = g_strdup(_("Write-only (not readable)"));
 	} else {
-		/* TRANSLATORS: tell a user how to get information */
-		current_value = g_strdup_printf(_("Run without '%s' to see"), "--no-authenticate");
+		tmp = fwupd_bios_setting_get_current_value(setting);
+		if (tmp != NULL) {
+			current_value = g_strdup(tmp);
+		} else {
+			/* TRANSLATORS: tell a user how to get information */
+			current_value =
+			    g_strdup_printf(_("Run without '%s' to see"), "--no-authenticate");
+		}
 	}
 	/* TRANSLATORS: current value of a BIOS setting */
 	fwupd_codec_string_append(str, idt + 1, _("Current Value"), current_value);
