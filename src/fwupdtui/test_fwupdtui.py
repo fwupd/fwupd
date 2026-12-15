@@ -94,6 +94,11 @@ class TestBiosSetting:
                 return super().__getattr__(name)
 
         raw = LegacySetting(
+            flags=(
+                (Fwupd.BiosSettingFlags.READABLE, Fwupd.BiosSettingFlags.WRITABLE)
+                if hasattr(Fwupd, "BiosSettingFlags")
+                else ()
+            ),
             name="NetworkBoot",
             kind=Fwupd.BiosSettingKind.ENUMERATION,
             current_value="HTTP",
@@ -106,6 +111,51 @@ class TestBiosSetting:
 
         setting = BiosSetting.from_fwupd(raw)
         assert setting.parent == ""
+        assert not setting.write_only
+
+    def test_from_fwupd_write_only(self) -> None:
+        if not hasattr(Fwupd, "BiosSettingFlags"):
+            pytest.skip("Fwupd.BiosSettingFlags not available in typelib")
+        raw = FakeFwupdObject(
+            flags=(Fwupd.BiosSettingFlags.WRITABLE,),
+            name="ppt_limit",
+            id="com.amd-wmi-aod.ppt_limit",
+            description="PPT limit (uW)",
+            kind=Fwupd.BiosSettingKind.INTEGER,
+            current_value=None,
+            read_only=False,
+            lower_bound=15000000,
+            upper_bound=230000000,
+            scalar_increment=1000,
+        )
+
+        setting = BiosSetting.from_fwupd(raw)
+        assert setting.write_only
+        assert setting.current_value == ""
+
+    def test_from_fwupd_without_flags_accessor(self) -> None:
+        class LegacySetting:
+            def __init__(self, **values):
+                self.values = values
+
+            def __getattr__(self, name):
+                if name.startswith("get_"):
+                    return lambda: self.values.get(name.removeprefix("get_"))
+                raise AttributeError(name)
+
+        raw = LegacySetting(
+            name="NetworkBoot",
+            kind=Fwupd.BiosSettingKind.ENUMERATION,
+            current_value="HTTP",
+            possible_values=[],
+            read_only=False,
+            lower_bound=0,
+            upper_bound=0,
+            scalar_increment=1,
+        )
+
+        setting = BiosSetting.from_fwupd(raw)
+        assert not setting.write_only
 
     def test_enumeration(self) -> None:
         setting = make_setting()
@@ -212,6 +262,36 @@ class TestFwupdTui:
                 apply = app.query_one("#apply", Button)
                 assert not apply.disabled
                 assert apply.display
+
+        asyncio.run(run_test())
+
+    def test_write_only_setting(self) -> None:
+        setting = make_setting(
+            key="com.amd-wmi-aod.ppt_limit",
+            name="ppt_limit",
+            description="PPT limit (uW)",
+            current_value="",
+            kind=Fwupd.BiosSettingKind.STRING,
+            possible_values=[],
+            lower_bound=0,
+            upper_bound=16,
+            write_only=True,
+        )
+        app = FwupdTui([setting])
+
+        async def run_test() -> None:
+            async with app.run_test(size=(100, 30)) as pilot:
+                await pilot.pause()
+                app.show_view("bios-view")
+                app.show_details(setting.key)
+                details = app.query_one("#details", Static).render().plain
+                assert "write-only" in details
+                assert "Current value" not in details
+                assert not app.query_one("#edit", Button).disabled
+                app.edit_complete("")
+                assert app.pending == {setting.key: ""}
+                app.edit_complete("65000000")
+                assert app.pending == {setting.key: "65000000"}
 
         asyncio.run(run_test())
 

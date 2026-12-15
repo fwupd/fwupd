@@ -69,6 +69,7 @@ class BiosSetting:
     lower_bound: int
     upper_bound: int
     scalar_increment: int
+    write_only: bool = False
 
     @classmethod
     def from_fwupd(cls, setting) -> "BiosSetting":
@@ -80,6 +81,11 @@ class BiosSetting:
         possible_values = []
         if kind == Fwupd.BiosSettingKind.ENUMERATION:
             possible_values = list(setting.get_possible_values() or [])
+        write_only = (
+            not setting.has_flag(Fwupd.BiosSettingFlags.READABLE)
+            if hasattr(setting, "has_flag") and hasattr(Fwupd, "BiosSettingFlags")
+            else False
+        )
         return cls(
             key=setting.get_id() or name,
             name=name,
@@ -97,6 +103,7 @@ class BiosSetting:
             lower_bound=setting.get_lower_bound(),
             upper_bound=setting.get_upper_bound(),
             scalar_increment=max(setting.get_scalar_increment(), 1),
+            write_only=write_only,
         )
 
     def validate(self, value: str) -> str:
@@ -869,13 +876,22 @@ class FwupdTui(App):
             lines.append(escape(setting.parent.replace("/", " / ")))
         if setting.description:
             lines.extend(("", escape(setting.description)))
-        lines.extend(
-            (
-                "",
-                # TRANSLATORS: field label for the setting's current value
-                f"[b]{escape(_('Current value'))}:[/b] {escape(setting.current_value)}",
+        if setting.write_only:
+            lines.extend(
+                (
+                    "",
+                    # TRANSLATORS: dialog text shown when a setting's current value cannot be read
+                    f"[dim]{escape(_('This setting is write-only.'))}[/dim]",
+                )
             )
-        )
+        else:
+            lines.extend(
+                (
+                    "",
+                    # TRANSLATORS: field label for the setting's current value
+                    f"[b]{escape(_('Current value'))}:[/b] {escape(setting.current_value)}",
+                )
+            )
         if pending is not None:
             lines.append(
                 # TRANSLATORS: field label for a not-yet-applied setting value
@@ -911,7 +927,7 @@ class FwupdTui(App):
         if value is None or self.current_key is None:
             return
         setting = self.settings_by_key[self.current_key]
-        if value == setting.current_value:
+        if not setting.write_only and value == setting.current_value:
             self.pending.pop(setting.key, None)
         else:
             self.pending[setting.key] = value
