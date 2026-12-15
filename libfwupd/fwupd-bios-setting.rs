@@ -13,3 +13,17 @@ enum FwupdBiosSettingKind {
     // BIOS setting that accepts a string.
     String,
 }
+
+// Flags used to represent BIOS setting attributes.
+// Since: 2027.0
+#[derive(ToString(enum), FromString(enum))]
+enum FwupdBiosSettingFlags {
+    // No flags are set.
+    None = 0,
+    // The setting can be read.
+    Readable = 1 << 0,
+    // The setting can be written.
+    Writable = 1 << 1,
+    // The flag is unknown, typically caused by using mismatched client and daemon.
+    Unknown = u64::MAX,
+}
