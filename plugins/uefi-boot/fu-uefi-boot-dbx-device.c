@@ -66,6 +66,7 @@ fu_uefi_boot_dbx_device_ensure_svn_child(FuUefiBootDbxDevice *self, GError **err
 	FuContext *ctx = fu_device_get_context(FU_DEVICE(self));
 	g_autoptr(FuDevice) svn_device = fu_uefi_boot_dbx_svn_new(ctx);
 
+	fu_device_set_proxy(svn_device, FU_DEVICE(self));
 	if (!fu_device_probe(svn_device, error))
 		return FALSE;
 	fu_device_add_child(FU_DEVICE(self), svn_device);
@@ -93,6 +94,7 @@ fu_uefi_boot_dbx_device_ensure_crt_children(FuUefiBootDbxDevice *self, GError **
 		if (!FU_IS_EFI_X509_SIGNATURE(sig))
 			continue;
 		crt_device = fu_uefi_boot_dbx_crt_new(ctx, FU_EFI_X509_SIGNATURE(sig));
+		fu_device_set_proxy(crt_device, FU_DEVICE(self));
 		if (!fu_device_probe(crt_device, &error_local)) {
 			if (!g_error_matches(error_local, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED)) {
 				g_propagate_error(error, g_steal_pointer(&error_local));

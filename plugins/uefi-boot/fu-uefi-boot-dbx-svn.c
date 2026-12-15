@@ -210,6 +210,7 @@ fu_uefi_boot_dbx_svn_init(FuUefiBootDbxSvn *self)
 	fu_device_set_version_format(FU_DEVICE(self), FWUPD_VERSION_FORMAT_NUMBER);
 	fu_device_set_install_duration(FU_DEVICE(self), 1);
 	fu_device_set_firmware_gtype(FU_DEVICE(self), FU_TYPE_EFI_VARIABLE_AUTHENTICATION2);
+	fu_device_set_proxy_gtype(FU_DEVICE(self), FU_TYPE_UEFI_DEVICE);
 	fu_device_add_icon(FU_DEVICE(self), FU_DEVICE_ICON_APPLICATION_CERTIFICATE);
 	fu_device_set_required_free(FU_DEVICE(self), FU_UEFI_BOOT_DBX_DEFAULT_REQUIRED_FREE);
 	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_NEEDS_REBOOT);

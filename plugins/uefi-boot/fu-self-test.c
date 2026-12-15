@@ -1404,6 +1404,12 @@ fu_uefi_boot_dbx_svn_child_func(void)
 			FuDevice *child = g_ptr_array_index(children, 0);
 			g_assert_true(FU_IS_UEFI_BOOT_DBX_SVN(child));
 			g_assert_cmpstr(fu_device_get_version(child), ==, "20260630");
+
+			/* used by the snapd-uefi plugin to find the key database */
+			g_assert_true(
+			    g_type_is_a(fu_device_get_proxy_gtype(child), FU_TYPE_UEFI_DEVICE));
+			g_assert_true(fu_device_get_proxy(child, &error) == device);
+			g_assert_no_error(error);
 		}
 	}
 }
@@ -1577,6 +1583,11 @@ fu_uefi_boot_dbx_crt_probe_func(void)
 		child = g_ptr_array_index(fu_device_get_children(device), 0);
 		g_assert_true(FU_IS_UEFI_BOOT_DBX_CRT(child));
 		g_assert_cmpstr(fu_device_get_name(child), ==, "UEFI dbx (Revocable CA 2011)");
+
+		/* used by the snapd-uefi plugin to find the key database */
+		g_assert_true(g_type_is_a(fu_device_get_proxy_gtype(child), FU_TYPE_UEFI_DEVICE));
+		g_assert_true(fu_device_get_proxy(child, &error) == device);
+		g_assert_no_error(error);
 		g_assert_cmpstr(fu_device_get_version(child), ==, map[i].version);
 
 		/* the 2011 CA is also used as the KEK */
