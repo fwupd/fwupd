@@ -57,6 +57,7 @@ plugins/modem-manager/ @aleksander0m
 plugins/nordic-hid/ @MarekPieta
 plugins/novatek-ts/ @novatekmsp
 plugins/parade-lspcon/ @Pingyao5115
+plugins/parade-tp/ @ruvim-piholyuk
 plugins/parade-usbhub/ @hublin2024 @jimmytu5167 @andychu5168
 plugins/pci-psp/ @superm1
 plugins/pixart-rf/ @sam412081go

@@ -1,0 +1,34 @@
+{
+  "gtype": "FuParadeTpFirmware",
+  "firmware": [
+    {
+      "gtype": "FuParadeTpImage",
+      "idx": "0x1",
+      "ttpid": "0x3002",
+      "image_type": "touch-fw",
+      "image_options": "0x1",
+      "data": "dG91Y2ggZmlybXdhcmUgZm9yIHBhbmVsIEE="
+    },
+    {
+      "gtype": "FuParadeTpImage",
+      "idx": "0x2",
+      "ttpid": "0x3002",
+      "image_type": "display-config",
+      "data": "ZGlzcGxheSBjb25maWcgZm9yIHBhbmVsIEE="
+    },
+    {
+      "gtype": "FuParadeTpImage",
+      "idx": "0x3",
+      "ttpid": "0x3002",
+      "image_type": "display-lut",
+      "data": "ZGlzcGxheSBMVVQgZm9yIHBhbmVsIEE="
+    },
+    {
+      "gtype": "FuParadeTpImage",
+      "idx": "0x1",
+      "ttpid": "0x3003",
+      "image_type": "touch-fw",
+      "data": "dG91Y2ggZmlybXdhcmUgZm9yIHBhbmVsIEI="
+    }
+  ]
+}

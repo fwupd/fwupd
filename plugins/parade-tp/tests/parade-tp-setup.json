@@ -1,0 +1,201 @@
+{
+  "FwupdVersion": "2027.0",
+  "UsbDevices": [
+    {
+      "Created": "2026-12-18T00:04:30.505150Z",
+      "GType": "FuUdevDevice",
+      "BackendId": "/sys/devices/platform/vhci_hcd.0/usb1/1-1/1-1:1.3/0003:1DA0:0005.000E/hidraw/hidraw0",
+      "DeviceFile": "/dev/hidraw0",
+      "Subsystem": "hidraw",
+      "Vendor": 7584,
+      "Model": 5,
+      "Events": [
+        {
+          "Id": "GetBackendParent:Subsystem=hid",
+          "GType": "FuUdevDevice",
+          "BackendId": "/sys/devices/platform/vhci_hcd.0/usb1/1-1/1-1:1.3/0003:1DA0:0005.000E"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=subsystem",
+          "Data": "../../../../../../../bus/hid"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=driver",
+          "Data": "../../../../../../../bus/hid/drivers/hid-generic"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE"
+        },
+        {
+          "Id": "ReadAttr:Attr=uevent",
+          "Data": "DRIVER=hid-generic\nHID_ID=0003:00001DA0:00000005\nHID_NAME=Parade Technologies PtBridge v2 (adb, acm)\nHID_PHYS=usb-vhci_hcd.0-1/input3\nHID_UNIQ=0E000000052F\nMODALIAS=hid:b0003g0002v00001DA0p00000005"
+        },
+        {
+          "Id": "ReadProp:Key=DEVNAME"
+        },
+        {
+          "Id": "ReadAttr:Attr=vendor"
+        },
+        {
+          "Id": "ReadAttr:Attr=device"
+        },
+        {
+          "Id": "ReadAttr:Attr=class"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE"
+        },
+        {
+          "Id": "ReadProp:Key=HID_ID",
+          "Data": "0003:00001DA0:00000005"
+        },
+        {
+          "Id": "ReadProp:Key=HID_NAME",
+          "Data": "Parade Technologies PtBridge v2 (adb, acm)"
+        },
+        {
+          "Id": "ReadProp:Key=HID_UNIQ",
+          "Data": "0E000000052F"
+        },
+        {
+          "Id": "ReadProp:Key=HID_PHYS",
+          "Data": "usb-vhci_hcd.0-1/input3"
+        },
+        {
+          "Id": "GetBackendParent:Subsystem=usb:usb_device",
+          "GType": "FuUsbDevice",
+          "BackendId": "/sys/devices/platform/vhci_hcd.0/usb1/1-1",
+          "PhysicalId": "1-1",
+          "Vid": 7584,
+          "Pid": 5
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=subsystem",
+          "Data": "../../../../../bus/usb"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=driver",
+          "Data": "../../../../../bus/usb/drivers/usb"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE",
+          "Data": "usb_device"
+        },
+        {
+          "Id": "ReadAttr:Attr=uevent",
+          "Data": "MAJOR=189\nMINOR=38\nDEVNAME=bus/usb/001/039\nDEVTYPE=usb_device\nDRIVER=usb\nPRODUCT=1da0/5/415\nTYPE=0/0/0\nBUSNUM=001\nDEVNUM=039"
+        },
+        {
+          "Id": "ReadProp:Key=DEVNAME",
+          "Data": "bus/usb/001/039"
+        },
+        {
+          "Id": "ReadAttr:Attr=vendor"
+        },
+        {
+          "Id": "ReadAttr:Attr=device"
+        },
+        {
+          "Id": "ReadAttr:Attr=class"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE",
+          "Data": "usb_device"
+        },
+        {
+          "Id": "ReadProp:Key=BUSNUM",
+          "Data": "001"
+        },
+        {
+          "Id": "ReadAttr:Attr=uevent",
+          "Data": "MAJOR=189\nMINOR=38\nDEVNAME=bus/usb/001/039\nDEVTYPE=usb_device\nDRIVER=usb\nPRODUCT=1da0/5/415\nTYPE=0/0/0\nBUSNUM=001\nDEVNUM=039"
+        },
+        {
+          "Id": "ReadProp:Key=DEVNUM",
+          "Data": "039"
+        },
+        {
+          "Id": "LoadDescriptor:basename=descriptors",
+          "Data": "EgEAAgAAAECgHQUAFQQBAgMBCQKCAAQBBIBkCQQAAAL/QgEFBwUBAgACAAcFgQIAAgAICwECAgIBCAkEAQABAgIBBgUkABABBSQBAAIEJAICBSQGAQIHBYMDCgAJCQQCAAIKAAAHBwWCAgACAAcFAgIAAgAJBAMAAgMAAAoJIQEBAAEiOwMHBYQDIwAEBwUDAyMABA=="
+        },
+        {
+          "Id": "LoadDescriptor:basename=bos_descriptors"
+        },
+        {
+          "Id": "ReadProp:Key=HID_FIRMWARE_VERSION"
+        },
+        {
+          "Id": "GetBackendParent:Subsystem=hid",
+          "GType": "FuUdevDevice",
+          "BackendId": "/sys/devices/platform/vhci_hcd.0/usb1/1-1/1-1:1.3/0003:1DA0:0005.000E"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=subsystem",
+          "Data": "../../../../../../../bus/hid"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=driver",
+          "Data": "../../../../../../../bus/hid/drivers/hid-generic"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE"
+        },
+        {
+          "Id": "ReadAttr:Attr=uevent",
+          "Data": "DRIVER=hid-generic\nHID_ID=0003:00001DA0:00000005\nHID_NAME=Parade Technologies PtBridge v2 (adb, acm)\nHID_PHYS=usb-vhci_hcd.0-1/input3\nHID_UNIQ=0E000000052F\nMODALIAS=hid:b0003g0002v00001DA0p00000005"
+        },
+        {
+          "Id": "ReadProp:Key=DEVNAME"
+        },
+        {
+          "Id": "ReadAttr:Attr=vendor"
+        },
+        {
+          "Id": "ReadAttr:Attr=device"
+        },
+        {
+          "Id": "ReadAttr:Attr=class"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE"
+        },
+        {
+          "Id": "ReadProp:Key=HID_ID",
+          "Data": "0003:00001DA0:00000005"
+        },
+        {
+          "Id": "ReadProp:Key=HID_FIRMWARE_VERSION"
+        },
+        {
+          "Id": "Ioctl:Request=0x80084803,Data=AAAAAAAAAAA=,Length=0x8",
+          "DataOut": "AwAAAKAdBQA="
+        },
+        {
+          "Id": "Write:Data=BAYACQEJ4A==,Length=0x7"
+        },
+        {
+          "Id": "Read:Length=0x200,Offset=0x0",
+          "Data": "RAILAAmBAAEBAgCBYwAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+        },
+        {
+          "Id": "Write:Data=BAYACgc8dQ==,Length=0x7"
+        },
+        {
+          "Id": "Read:Length=0x200,Offset=0x0",
+          "Data": "RAIhAAqHAAMDAQOn3RAAAAACCgg0AAAAAAAAAAAAAAAAMRU="
+        },
+        {
+          "Id": "Write:Data=BAYACzJpsg==,Length=0x7"
+        },
+        {
+          "Id": "Read:Length=0x200,Offset=0x0",
+          "Data": "RAM4AAuyAAMDAjADAafdEAAMAAMC/woINAAAAAAAAAAACAA="
+        },
+        {
+          "Id": "Read:Length=0x200,Offset=0x0",
+          "Data": "RAA8ILhv2EW4b9hF/wAAAf8AAgoAAACWzgAAAAAAAAAAAAA="
+        }
+      ]
+    }
+  ]
+}
