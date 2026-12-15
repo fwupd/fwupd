@@ -6313,6 +6313,8 @@ fu_cli_bios_settings_parse_json(const gchar *json, GError **error)
 	if (json_arr == NULL)
 		return NULL;
 	for (guint i = 0; i < fwupd_json_array_get_size(json_arr); i++) {
+		const gchar *id;
+		const gchar *val;
 		g_autoptr(FwupdBiosSetting) bios_setting = fwupd_bios_setting_new(NULL, NULL);
 		g_autoptr(FwupdJsonObject) json_obj_tmp = NULL;
 
@@ -6321,9 +6323,21 @@ fu_cli_bios_settings_parse_json(const gchar *json, GError **error)
 			return NULL;
 		if (!fwupd_codec_from_json(FWUPD_CODEC(bios_setting), json_obj_tmp, error))
 			return NULL;
-		g_hash_table_insert(map,
-				    g_strdup(fwupd_bios_setting_get_id(bios_setting)),
-				    g_strdup(fwupd_bios_setting_get_current_value(bios_setting)));
+		id = fwupd_bios_setting_get_id(bios_setting);
+		val = fwupd_bios_setting_get_current_value(bios_setting);
+		if (id == NULL || val == NULL) {
+			g_debug("skipping BIOS setting %s without current value",
+				id != NULL ? id : "(unknown)");
+			continue;
+		}
+		g_hash_table_insert(map, g_strdup(id), g_strdup(val));
+	}
+	if (g_hash_table_size(map) == 0) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOTHING_TO_DO,
+				    "no BIOS settings to change");
+		return NULL;
 	}
 
 	/* success */
