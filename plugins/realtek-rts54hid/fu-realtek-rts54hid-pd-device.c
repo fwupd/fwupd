@@ -127,9 +127,8 @@ fu_realtek_rts54hid_pd_device_probe(FuDevice *device, GError **error)
 		return FALSE;
 
 	usb_parent = fu_device_get_backend_parent_with_subsystem(device, "usb:usb_device", NULL);
-	if (usb_parent != NULL && fu_device_get_physical_id(usb_parent) != NULL) {
+	if (usb_parent != NULL && fu_device_get_physical_id(usb_parent) != NULL)
 		fu_device_add_parent_physical_id(device, fu_device_get_physical_id(usb_parent));
-	}
 
 	/* success */
 	return TRUE;
