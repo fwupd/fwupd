@@ -27,6 +27,7 @@
 
 typedef struct {
 	FuHidBusType bus_type;
+	GSource *watch_source;
 } FuHidrawDevicePrivate;
 
 G_DEFINE_TYPE_WITH_PRIVATE(FuHidrawDevice, fu_hidraw_device, FU_TYPE_UDEV_DEVICE)
@@ -34,6 +35,15 @@ G_DEFINE_TYPE_WITH_PRIVATE(FuHidrawDevice, fu_hidraw_device, FU_TYPE_UDEV_DEVICE
 #define GET_PRIVATE(o) (fu_hidraw_device_get_instance_private(o))
 
 #define FU_HIDRAW_DEVICE_IOCTL_TIMEOUT 2500 /* ms */
+
+#ifdef HAVE_HIDRAW_H
+typedef struct {
+	GSource source;
+	gpointer fd_tag;
+	FuHidrawDevice *self; /* not owned, source is destroyed in ->close */
+	gsize bufsz;
+} FuHidrawDeviceSource;
+#endif
 
 static void
 fu_hidraw_device_to_string(FuDevice *device, guint idt, GString *str)
@@ -579,6 +589,187 @@ fu_hidraw_device_get_report(FuHidrawDevice *self,
 	return TRUE;
 }
 
+#ifdef HAVE_HIDRAW_H
+static gboolean
+fu_hidraw_device_source_check(GSource *source)
+{
+	FuHidrawDeviceSource *hidraw_source = (FuHidrawDeviceSource *)source;
+	GIOCondition condition = g_source_query_unix_fd(source, hidraw_source->fd_tag);
+	return (condition & (G_IO_IN | G_IO_ERR | G_IO_HUP | G_IO_NVAL)) != 0;
+}
+
+static gboolean
+fu_hidraw_device_source_dispatch(GSource *source, GSourceFunc callback, gpointer user_data)
+{
+	FuHidrawDeviceSource *hidraw_source = (FuHidrawDeviceSource *)source;
+	FuHidrawDevice *self = hidraw_source->self;
+	FuHidrawDevicePrivate *priv = GET_PRIVATE(self);
+	FuHidrawDeviceWatchFunc func = (FuHidrawDeviceWatchFunc)callback;
+	FuIOChannel *io_channel = fu_udev_device_get_io_channel(FU_UDEV_DEVICE(self));
+	GIOCondition condition = g_source_query_unix_fd(source, hidraw_source->fd_tag);
+	gsize bytes_read = 0;
+	g_autofree guint8 *buf = NULL;
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GError) error_local = NULL;
+
+	/* device was removed or closed */
+	if (condition & (G_IO_ERR | G_IO_HUP | G_IO_NVAL) || io_channel == NULL) {
+		g_debug("hidraw device %s, removing watch",
+			(condition & G_IO_HUP) ? "hung up" : "reported error");
+		g_clear_pointer(&priv->watch_source, g_source_unref);
+		return G_SOURCE_REMOVE;
+	}
+
+	/* read one report -- the GSource has already polled the fd as readable, so use a zero
+	 * timeout to never block the main loop if the report has since been consumed */
+	buf = g_malloc0(hidraw_source->bufsz);
+	if (!fu_io_channel_read_raw(io_channel,
+				    buf,
+				    hidraw_source->bufsz,
+				    &bytes_read,
+				    0, /* ms */
+				    FU_IO_CHANNEL_FLAG_SINGLE_SHOT,
+				    &error_local)) {
+		/* spurious wakeup */
+		if (g_error_matches(error_local, FWUPD_ERROR, FWUPD_ERROR_TIMED_OUT))
+			return G_SOURCE_CONTINUE;
+		g_warning("failed to read hidraw report: %s", error_local->message);
+		return G_SOURCE_CONTINUE;
+	}
+	blob = g_bytes_new_take(g_steal_pointer(&buf), bytes_read);
+
+	/* not fatal */
+	if (func != NULL && !func(self, blob, user_data, &error_local))
+		g_warning("failed to process hidraw report: %s", error_local->message);
+	return G_SOURCE_CONTINUE;
+}
+#endif
+
+/**
+ * fu_hidraw_device_watch:
+ * @self: a #FuHidrawDevice
+ * @bufsz: maximum size of each report to read, which must be <= 1024
+ * @func: (scope forever): a #FuHidrawDeviceWatchFunc
+ * @user_data: user data for @func
+ * @error: (nullable): optional return location for an error
+ *
+ * Watches the opened hidraw device for incoming reports, calling @func for each report read.
+ *
+ * The watch is attached to the #GMainContext of the #FuContext and is automatically removed
+ * when the device is closed or removed. Only one watch is allowed per device.
+ *
+ * Emulated devices are not watched and this function returns %TRUE without doing anything.
+ *
+ * Returns: %TRUE for success
+ **/
+gboolean
+fu_hidraw_device_watch(FuHidrawDevice *self,
+		       gsize bufsz,
+		       FuHidrawDeviceWatchFunc func,
+		       gpointer user_data,
+		       GError **error)
+{
+#ifdef HAVE_HIDRAW_H
+	FuHidrawDevicePrivate *priv = GET_PRIVATE(self);
+	FuHidrawDeviceSource *hidraw_source;
+	FuIOChannel *io_channel;
+	FuContext *ctx;
+	static GSourceFuncs source_funcs = {
+	    NULL,
+	    fu_hidraw_device_source_check,
+	    fu_hidraw_device_source_dispatch,
+	    NULL,
+	};
+	g_autoptr(GSource) source = NULL;
+#endif
+
+	g_return_val_if_fail(FU_IS_HIDRAW_DEVICE(self), FALSE);
+	g_return_val_if_fail(bufsz < 1024, FALSE);
+	g_return_val_if_fail(func != NULL, FALSE);
+	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	/* no fd to watch */
+	if (fu_device_has_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_EMULATED) ||
+	    fu_device_has_private_flag(FU_DEVICE(self), FU_DEVICE_PRIVATE_FLAG_IS_FAKE))
+		return TRUE;
+
+#ifdef HAVE_HIDRAW_H
+	if (bufsz == 0) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_DATA,
+				    "buffer size cannot be zero");
+		return FALSE;
+	}
+	if (priv->watch_source != NULL) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_ALREADY_PENDING,
+				    "already watching device");
+		return FALSE;
+	}
+	io_channel = fu_udev_device_get_io_channel(FU_UDEV_DEVICE(self));
+	if (io_channel == NULL) {
+		g_autofree gchar *id_display = fu_device_get_id_display(FU_DEVICE(self));
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INTERNAL,
+			    "%s has not been opened",
+			    id_display);
+		return FALSE;
+	}
+
+	/* create source */
+	source = g_source_new(&source_funcs, sizeof(FuHidrawDeviceSource));
+	hidraw_source = (FuHidrawDeviceSource *)source;
+	hidraw_source->self = self;
+	hidraw_source->bufsz = bufsz;
+	hidraw_source->fd_tag = g_source_add_unix_fd(source,
+						     fu_io_channel_unix_get_fd(io_channel),
+						     G_IO_IN | G_IO_ERR | G_IO_HUP);
+	g_source_set_callback(source, (GSourceFunc)func, user_data, NULL);
+	g_source_set_name(source, "FuHidrawDevice");
+
+	/* attach to the correct main context */
+	ctx = fu_device_get_context(FU_DEVICE(self));
+	g_source_attach(source, ctx != NULL ? fu_context_get_main_context(ctx) : NULL);
+	priv->watch_source = g_steal_pointer(&source);
+	return TRUE;
+#else
+	g_set_error_literal(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "<linux/hidraw.h> not available");
+	return FALSE;
+#endif
+}
+
+static void
+fu_hidraw_device_remove_watch(FuHidrawDevice *self)
+{
+	FuHidrawDevicePrivate *priv = GET_PRIVATE(self);
+	if (priv->watch_source == NULL)
+		return;
+	g_source_destroy(priv->watch_source);
+	g_clear_pointer(&priv->watch_source, g_source_unref);
+}
+
+static gboolean
+fu_hidraw_device_close(FuDevice *device, GError **error)
+{
+	FuHidrawDevice *self = FU_HIDRAW_DEVICE(device);
+	fu_hidraw_device_remove_watch(self);
+	return FU_DEVICE_CLASS(fu_hidraw_device_parent_class)->close(device, error);
+}
+
+static void
+fu_hidraw_device_finalize(GObject *object)
+{
+	FuHidrawDevice *self = FU_HIDRAW_DEVICE(object);
+	fu_hidraw_device_remove_watch(self);
+	G_OBJECT_CLASS(fu_hidraw_device_parent_class)->finalize(object);
+}
+
 static void
 fu_hidraw_device_init(FuHidrawDevice *self)
 {
@@ -589,6 +780,9 @@ static void
 fu_hidraw_device_class_init(FuHidrawDeviceClass *klass)
 {
 	FuDeviceClass *device_class = FU_DEVICE_CLASS(klass);
+	GObjectClass *object_class = G_OBJECT_CLASS(klass);
+	object_class->finalize = fu_hidraw_device_finalize;
+	device_class->close = fu_hidraw_device_close;
 	device_class->probe = fu_hidraw_device_probe;
 	device_class->setup = fu_hidraw_device_setup;
 	device_class->to_string = fu_hidraw_device_to_string;
