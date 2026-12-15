@@ -168,6 +168,7 @@ fwupd_bios_settings_func(void)
 				    "  BiosSettingCurrentValue: Disabled\n"
 				    "  BiosSettingFilename:  current_value\n"
 				    "  BiosSettingReadOnly:  False\n"
+				    "  Flags:                readable|writable\n"
 				    "  BiosSettingPossibleValues: Disabled\n"
 				    "  BiosSettingPossibleValues: Enabled\n",
 				    &error);
@@ -192,6 +193,7 @@ fwupd_bios_settings_func(void)
 				    "  BiosSettingCurrentValue: Disabled\n"
 				    "  BiosSettingFilename:  current_value\n"
 				    "  BiosSettingReadOnly:  False\n"
+				    "  Flags:                readable|writable\n"
 				    "  BiosSettingPossibleValues: Disabled\n"
 				    "  BiosSettingPossibleValues: Enabled\n",
 				    &error);
@@ -213,6 +215,10 @@ fwupd_bios_settings_func(void)
 				    "  \"BiosSettingCurrentValue\": \"Disabled\",\n"
 				    "  \"BiosSettingFilename\": \"current_value\",\n"
 				    "  \"BiosSettingReadOnly\": false,\n"
+				    "  \"Flags\": [\n"
+				    "    \"readable\",\n"
+				    "    \"writable\"\n"
+				    "  ],\n"
 				    "  \"BiosSettingType\": 1,\n"
 				    "  \"BiosSettingPossibleValues\": [\n"
 				    "    \"Disabled\",\n"
@@ -254,6 +260,7 @@ fwupd_bios_settings_func(void)
 				    "  BiosSettingType:      1\n"
 				    "  BiosSettingFilename:  current_value\n"
 				    "  BiosSettingReadOnly:  False\n"
+				    "  Flags:                readable|writable\n"
 				    "  BiosSettingPossibleValues: Disabled\n"
 				    "  BiosSettingPossibleValues: Enabled\n",
 				    &error);
@@ -275,6 +282,10 @@ fwupd_bios_settings_func(void)
 				    "  \"BiosSettingCurrentValue\": \"Disabled\",\n"
 				    "  \"BiosSettingFilename\": \"current_value\",\n"
 				    "  \"BiosSettingReadOnly\": false,\n"
+				    "  \"Flags\": [\n"
+				    "    \"readable\",\n"
+				    "    \"writable\"\n"
+				    "  ],\n"
 				    "  \"BiosSettingType\": 1,\n"
 				    "  \"BiosSettingPossibleValues\": [\n"
 				    "    \"Disabled\",\n"
@@ -286,6 +297,115 @@ fwupd_bios_settings_func(void)
 	g_assert_true(ret);
 }
 
+static void
+fwupd_bios_settings_write_only_func(void)
+{
+	gboolean ret;
+	g_autofree gchar *json = NULL;
+	g_autofree gchar *str1 = NULL;
+	g_autofree gchar *str2 = NULL;
+	g_autoptr(FwupdTestBiosSetting) setting = fwupd_test_bios_setting_new();
+	g_autoptr(FwupdBiosSetting) setting_variant = fwupd_bios_setting_new(NULL, NULL);
+	g_autoptr(FwupdBiosSetting) setting_json = fwupd_bios_setting_new(NULL, NULL);
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GVariant) data = NULL;
+
+	/* defaults to readable and writable */
+	g_assert_true(fwupd_bios_setting_has_flag(FWUPD_BIOS_SETTING(setting),
+						  FWUPD_BIOS_SETTING_FLAG_READABLE));
+	g_assert_true(fwupd_bios_setting_has_flag(FWUPD_BIOS_SETTING(setting),
+						  FWUPD_BIOS_SETTING_FLAG_WRITABLE));
+	g_assert_false(fwupd_bios_setting_get_read_only(FWUPD_BIOS_SETTING(setting)));
+
+	fwupd_bios_setting_set_id(FWUPD_BIOS_SETTING(setting), "com.amd-wmi-aod.ppt_limit");
+	fwupd_bios_setting_set_name(FWUPD_BIOS_SETTING(setting), "ppt_limit");
+	fwupd_bios_setting_set_description(FWUPD_BIOS_SETTING(setting), "PPT limit (uW)");
+	fwupd_bios_setting_set_kind(FWUPD_BIOS_SETTING(setting), FWUPD_BIOS_SETTING_KIND_INTEGER);
+	fwupd_bios_setting_set_lower_bound(FWUPD_BIOS_SETTING(setting), 15000000);
+	fwupd_bios_setting_set_upper_bound(FWUPD_BIOS_SETTING(setting), 230000000);
+	fwupd_bios_setting_set_scalar_increment(FWUPD_BIOS_SETTING(setting), 1000);
+	fwupd_bios_setting_remove_flag(FWUPD_BIOS_SETTING(setting),
+				       FWUPD_BIOS_SETTING_FLAG_READABLE);
+	g_assert_false(fwupd_bios_setting_has_flag(FWUPD_BIOS_SETTING(setting),
+						   FWUPD_BIOS_SETTING_FLAG_READABLE));
+	g_assert_true(fwupd_bios_setting_has_flag(FWUPD_BIOS_SETTING(setting),
+						  FWUPD_BIOS_SETTING_FLAG_WRITABLE));
+	g_assert_false(fwupd_bios_setting_get_read_only(FWUPD_BIOS_SETTING(setting)));
+
+	/* setup succeeds without reading current_value */
+	ret = fwupd_bios_setting_setup(FWUPD_BIOS_SETTING(setting), &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_null(fwupd_bios_setting_get_current_value(FWUPD_BIOS_SETTING(setting)));
+
+	/* invalid scalar increment is rejected */
+	ret = fwupd_bios_setting_write_value(FWUPD_BIOS_SETTING(setting), "15000500", &error);
+	g_assert_false(ret);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+	g_clear_error(&error);
+
+	/* writing succeeds, does not cache current_value, and can repeat the same value */
+	ret = fwupd_bios_setting_write_value(FWUPD_BIOS_SETTING(setting), "65000000", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpstr(fwupd_test_bios_setting_get_value_raw(setting), ==, "65000000");
+	g_assert_null(fwupd_bios_setting_get_current_value(FWUPD_BIOS_SETTING(setting)));
+
+	ret = fwupd_bios_setting_write_value(FWUPD_BIOS_SETTING(setting), "65000000", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_null(fwupd_bios_setting_get_current_value(FWUPD_BIOS_SETTING(setting)));
+
+	/* roundtrip GVariant */
+	data = fwupd_codec_to_variant(FWUPD_CODEC(setting), FWUPD_CODEC_FLAG_TRUSTED);
+	ret = fwupd_codec_from_variant(FWUPD_CODEC(setting_variant), data, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_false(
+	    fwupd_bios_setting_has_flag(setting_variant, FWUPD_BIOS_SETTING_FLAG_READABLE));
+	g_assert_true(
+	    fwupd_bios_setting_has_flag(setting_variant, FWUPD_BIOS_SETTING_FLAG_WRITABLE));
+	g_assert_null(fwupd_bios_setting_get_current_value(setting_variant));
+	str1 = fwupd_codec_to_string(FWUPD_CODEC(setting_variant));
+	ret = fu_test_compare_lines(str1,
+				    "FwupdBiosSetting:\n"
+				    "  Name:                 ppt_limit\n"
+				    "  BiosSettingId:        com.amd-wmi-aod.ppt_limit\n"
+				    "  Description:          PPT limit (uW)\n"
+				    "  BiosSettingType:      2\n"
+				    "  BiosSettingReadOnly:  False\n"
+				    "  Flags:                writable\n"
+				    "  BiosSettingLowerBound: 15000000\n"
+				    "  BiosSettingUpperBound: 230000000\n"
+				    "  BiosSettingScalarIncrement: 1000\n",
+				    &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* roundtrip JSON */
+	json = fwupd_codec_to_json_string(FWUPD_CODEC(setting), FWUPD_CODEC_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(json);
+	ret = fwupd_codec_from_json_string(FWUPD_CODEC(setting_json), json, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_false(fwupd_bios_setting_has_flag(setting_json, FWUPD_BIOS_SETTING_FLAG_READABLE));
+	g_assert_true(fwupd_bios_setting_has_flag(setting_json, FWUPD_BIOS_SETTING_FLAG_WRITABLE));
+	g_assert_null(fwupd_bios_setting_get_current_value(setting_json));
+	str2 = fwupd_codec_to_string(FWUPD_CODEC(setting_json));
+	ret = fu_test_compare_lines(str2, str1, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* set_read_only maps onto FWUPD_BIOS_SETTING_FLAG_WRITABLE */
+	fwupd_bios_setting_set_read_only(setting_json, TRUE);
+	g_assert_true(fwupd_bios_setting_get_read_only(setting_json));
+	g_assert_false(fwupd_bios_setting_has_flag(setting_json, FWUPD_BIOS_SETTING_FLAG_WRITABLE));
+	fwupd_bios_setting_set_read_only(setting_json, FALSE);
+	g_assert_false(fwupd_bios_setting_get_read_only(setting_json));
+	g_assert_true(fwupd_bios_setting_has_flag(setting_json, FWUPD_BIOS_SETTING_FLAG_WRITABLE));
+}
+
 int
 main(int argc, char **argv)
 {
@@ -294,5 +414,6 @@ main(int argc, char **argv)
 	g_test_add_func("/fwupd/bios-settings/raw", fwupd_bios_settings_raw_func);
 	g_test_add_func("/fwupd/bios-settings/raw/mapped", fwupd_bios_settings_raw_mapped_func);
 	g_test_add_func("/fwupd/bios-settings/raw/invalid", fwupd_bios_settings_raw_invalid_func);
+	g_test_add_func("/fwupd/bios-settings/write-only", fwupd_bios_settings_write_only_func);
 	return g_test_run();
 }

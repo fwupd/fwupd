@@ -6,6 +6,7 @@
 
 #include "config.h"
 
+#include "fwupd-bios-setting.h"
 #include "fwupd-device.h"
 #include "fwupd-enums.h"
 #include "fwupd-error.h"
@@ -98,6 +99,11 @@ fwupd_enums_func(void)
 		if (tmp == NULL)
 			continue;
 		g_assert_cmpint(fwupd_install_flags_from_string(tmp), ==, i);
+	}
+	for (guint64 i = 1; i <= FWUPD_BIOS_SETTING_FLAG_WRITABLE; i *= 2) {
+		const gchar *tmp = fwupd_bios_setting_flag_to_string(i);
+		g_assert_cmpstr(tmp, !=, NULL);
+		g_assert_cmpint(fwupd_bios_setting_flag_from_string(tmp), ==, i);
 	}
 }
 

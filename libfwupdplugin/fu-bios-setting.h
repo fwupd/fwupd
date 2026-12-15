@@ -28,9 +28,13 @@ fu_bios_setting_set_appstream_id(FuBiosSetting *self, const gchar *appstream_id)
 void
 fu_bios_setting_set_name(FuBiosSetting *self, const gchar *name);
 
+#define fu_bios_setting_add_flag(r, v) fwupd_bios_setting_add_flag(FWUPD_BIOS_SETTING(r), v)
 #define fu_bios_setting_add_possible_value(r, v)                                                   \
 	fwupd_bios_setting_add_possible_value(FWUPD_BIOS_SETTING(r), v)
-#define fu_bios_setting_get_read_only(r) fwupd_bios_setting_get_read_only(FWUPD_BIOS_SETTING(r))
+#define fu_bios_setting_get_flags(r)	  fwupd_bios_setting_get_flags(FWUPD_BIOS_SETTING(r))
+#define fu_bios_setting_get_read_only(r)  fwupd_bios_setting_get_read_only(FWUPD_BIOS_SETTING(r))
+#define fu_bios_setting_has_flag(r, v)	  fwupd_bios_setting_has_flag(FWUPD_BIOS_SETTING(r), v)
+#define fu_bios_setting_remove_flag(r, v) fwupd_bios_setting_remove_flag(FWUPD_BIOS_SETTING(r), v)
 #define fu_bios_setting_get_possible_values(r)                                                     \
 	fwupd_bios_setting_get_possible_values(FWUPD_BIOS_SETTING(r))
 #define fu_bios_setting_get_description(r) fwupd_bios_setting_get_description(FWUPD_BIOS_SETTING(r))
@@ -55,6 +59,7 @@ fu_bios_setting_set_name(FuBiosSetting *self, const gchar *name);
 #define fu_bios_setting_set_description(r, v)                                                      \
 	fwupd_bios_setting_set_description(FWUPD_BIOS_SETTING(r), v)
 #define fu_bios_setting_set_filename(r, v) fwupd_bios_setting_set_filename(FWUPD_BIOS_SETTING(r), v)
+#define fu_bios_setting_set_flags(r, v)	   fwupd_bios_setting_set_flags(FWUPD_BIOS_SETTING(r), v)
 #define fu_bios_setting_set_icon(r, v)	   fwupd_bios_setting_set_icon(FWUPD_BIOS_SETTING(r), v)
 #define fu_bios_setting_set_kind(r, v)	   fwupd_bios_setting_set_kind(FWUPD_BIOS_SETTING(r), v)
 #define fu_bios_setting_set_lower_bound(r, v)                                                      \

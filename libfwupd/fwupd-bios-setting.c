@@ -37,7 +37,7 @@ typedef struct {
 	guint64 lower_bound;
 	guint64 upper_bound;
 	guint64 scalar_increment;
-	gboolean read_only;
+	FwupdBiosSettingFlags flags;
 	GPtrArray *possible_values;
 	GHashTable *possible_values_to_raw;   /* (nullable) (element-type utf-8 utf-8) */
 	GHashTable *possible_values_from_raw; /* (nullable) (element-type utf-8 utf-8) */
@@ -178,27 +178,115 @@ fwupd_bios_setting_set_icon(FwupdBiosSetting *self, const gchar *icon)
 gboolean
 fwupd_bios_setting_get_read_only(FwupdBiosSetting *self)
 {
-	FwupdBiosSettingPrivate *priv = GET_PRIVATE(self);
 	g_return_val_if_fail(FWUPD_IS_BIOS_SETTING(self), FALSE);
-	return priv->read_only;
+	return !fwupd_bios_setting_has_flag(self, FWUPD_BIOS_SETTING_FLAG_WRITABLE);
 }
 
 /**
  * fwupd_bios_setting_set_read_only:
  * @self: a #FwupdBiosSetting
+ * @val: whether the attribute is read only
  *
- * Configures whether an attribute is read only
- * maximum length for string attributes.
- *
+ * Configures whether an attribute is read only.
  *
  * Since: 1.8.4
  **/
 void
 fwupd_bios_setting_set_read_only(FwupdBiosSetting *self, gboolean val)
 {
+	g_return_if_fail(FWUPD_IS_BIOS_SETTING(self));
+	if (val)
+		fwupd_bios_setting_remove_flag(self, FWUPD_BIOS_SETTING_FLAG_WRITABLE);
+	else
+		fwupd_bios_setting_add_flag(self, FWUPD_BIOS_SETTING_FLAG_WRITABLE);
+}
+
+/**
+ * fwupd_bios_setting_get_flags:
+ * @self: a #FwupdBiosSetting
+ *
+ * Gets the BIOS setting flags.
+ *
+ * Returns: BIOS setting flags, or %FWUPD_BIOS_SETTING_FLAG_NONE if unset
+ *
+ * Since: 2027.0
+ **/
+FwupdBiosSettingFlags
+fwupd_bios_setting_get_flags(FwupdBiosSetting *self)
+{
+	FwupdBiosSettingPrivate *priv = GET_PRIVATE(self);
+	g_return_val_if_fail(FWUPD_IS_BIOS_SETTING(self), FWUPD_BIOS_SETTING_FLAG_NONE);
+	return priv->flags;
+}
+
+/**
+ * fwupd_bios_setting_set_flags:
+ * @self: a #FwupdBiosSetting
+ * @flags: BIOS setting flags, e.g. %FWUPD_BIOS_SETTING_FLAG_READABLE
+ *
+ * Sets the BIOS setting flags.
+ *
+ * Since: 2027.0
+ **/
+void
+fwupd_bios_setting_set_flags(FwupdBiosSetting *self, FwupdBiosSettingFlags flags)
+{
 	FwupdBiosSettingPrivate *priv = GET_PRIVATE(self);
 	g_return_if_fail(FWUPD_IS_BIOS_SETTING(self));
-	priv->read_only = val;
+	priv->flags = flags;
+}
+
+/**
+ * fwupd_bios_setting_add_flag:
+ * @self: a #FwupdBiosSetting
+ * @flag: the #FwupdBiosSettingFlags
+ *
+ * Adds a specific flag to the BIOS setting.
+ *
+ * Since: 2027.0
+ **/
+void
+fwupd_bios_setting_add_flag(FwupdBiosSetting *self, FwupdBiosSettingFlags flag)
+{
+	FwupdBiosSettingPrivate *priv = GET_PRIVATE(self);
+	g_return_if_fail(FWUPD_IS_BIOS_SETTING(self));
+	priv->flags |= flag;
+}
+
+/**
+ * fwupd_bios_setting_remove_flag:
+ * @self: a #FwupdBiosSetting
+ * @flag: the #FwupdBiosSettingFlags
+ *
+ * Removes a specific flag from the BIOS setting.
+ *
+ * Since: 2027.0
+ **/
+void
+fwupd_bios_setting_remove_flag(FwupdBiosSetting *self, FwupdBiosSettingFlags flag)
+{
+	FwupdBiosSettingPrivate *priv = GET_PRIVATE(self);
+	g_return_if_fail(FWUPD_IS_BIOS_SETTING(self));
+	priv->flags &= ~flag;
+}
+
+/**
+ * fwupd_bios_setting_has_flag:
+ * @self: a #FwupdBiosSetting
+ * @flag: the #FwupdBiosSettingFlags
+ *
+ * Finds if the BIOS setting has a specific flag.
+ *
+ * Returns: %TRUE if the flag is set
+ *
+ * Since: 2027.0
+ **/
+gboolean
+fwupd_bios_setting_has_flag(FwupdBiosSetting *self, FwupdBiosSettingFlags flag)
+{
+	FwupdBiosSettingPrivate *priv = GET_PRIVATE(self);
+	g_return_val_if_fail(FWUPD_IS_BIOS_SETTING(self), FALSE);
+	return (priv->flags & flag) > 0;
 }
 
 /**
@@ -833,6 +921,18 @@ fwupd_bios_setting_validate_value(FwupdBiosSetting *self, const gchar *value, GE
 				    priv->upper_bound);
 			return FALSE;
 		}
+		if (priv->scalar_increment > 0 &&
+		    (tmp - priv->lower_bound) % priv->scalar_increment != 0) {
+			g_set_error(error, /* nocheck:error */
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOT_SUPPORTED,
+				    "%s is not a multiple of %" G_GUINT64_FORMAT
+				    " from %" G_GUINT64_FORMAT,
+				    value,
+				    priv->scalar_increment,
+				    priv->lower_bound);
+			return FALSE;
+		}
 		return TRUE;
 	}
 	if (priv->kind == FWUPD_BIOS_SETTING_KIND_STRING) {
@@ -900,7 +1000,8 @@ fwupd_bios_setting_write_value(FwupdBiosSetting *self, const gchar *value, GErro
 	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
 
 	/* not changed */
-	if (g_strcmp0(priv->current_value, value) == 0) {
+	if (fwupd_bios_setting_has_flag(self, FWUPD_BIOS_SETTING_FLAG_READABLE) &&
+	    g_strcmp0(priv->current_value, value) == 0) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOTHING_TO_DO,
@@ -911,7 +1012,7 @@ fwupd_bios_setting_write_value(FwupdBiosSetting *self, const gchar *value, GErro
 	}
 
 	/* sanity check */
-	if (fwupd_bios_setting_get_read_only(self)) {
+	if (!fwupd_bios_setting_has_flag(self, FWUPD_BIOS_SETTING_FLAG_WRITABLE)) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
@@ -942,6 +1043,10 @@ fwupd_bios_setting_write_value(FwupdBiosSetting *self, const gchar *value, GErro
 	/* proxy */
 	if (!klass->write_value(self, value_raw, error))
 		return FALSE;
+
+	/* do not cache a current value for non-readable settings as it cannot be read back */
+	if (!fwupd_bios_setting_has_flag(self, FWUPD_BIOS_SETTING_FLAG_READABLE))
+		return TRUE;
 
 	/* the user may have provided the raw value, so store the canonical display value */
 	if (priv->kind == FWUPD_BIOS_SETTING_KIND_ENUMERATION &&
@@ -983,6 +1088,10 @@ fwupd_bios_setting_setup(FwupdBiosSetting *self, GError **error)
 
 	g_return_val_if_fail(FWUPD_IS_BIOS_SETTING(self), FALSE);
 	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	/* non-readable attributes have no current value to load */
+	if (!fwupd_bios_setting_has_flag(self, FWUPD_BIOS_SETTING_FLAG_READABLE))
+		return TRUE;
 
 	/* not implemented */
 	if (klass->read_value == NULL) {
@@ -1087,10 +1196,16 @@ fwupd_bios_setting_add_variant(FwupdCodec *codec, GVariantBuilder *builder, Fwup
 				      FWUPD_RESULT_KEY_BIOS_SETTING_FILENAME,
 				      g_variant_new_string(priv->value_filename));
 	}
+	g_variant_builder_add(
+	    builder,
+	    "{sv}",
+	    FWUPD_RESULT_KEY_BIOS_SETTING_READ_ONLY,
+	    g_variant_new_boolean(
+		!fwupd_bios_setting_has_flag(self, FWUPD_BIOS_SETTING_FLAG_WRITABLE)));
 	g_variant_builder_add(builder,
 			      "{sv}",
-			      FWUPD_RESULT_KEY_BIOS_SETTING_READ_ONLY,
-			      g_variant_new_boolean(priv->read_only));
+			      FWUPD_RESULT_KEY_FLAGS,
+			      g_variant_new_uint64(priv->flags));
 	if (priv->current_value != NULL &&
 	    fwupd_bios_setting_trusted(self, flags & FWUPD_CODEC_FLAG_TRUSTED)) {
 		g_variant_builder_add(builder,
@@ -1192,6 +1307,10 @@ fwupd_bios_setting_from_key_value(FwupdBiosSetting *self, const gchar *key, GVar
 	}
 	if (g_strcmp0(key, FWUPD_RESULT_KEY_BIOS_SETTING_READ_ONLY) == 0) {
 		fwupd_bios_setting_set_read_only(self, fwupd_variant_get_boolean(value));
+		return;
+	}
+	if (g_strcmp0(key, FWUPD_RESULT_KEY_FLAGS) == 0) {
+		fwupd_bios_setting_set_flags(self, fwupd_variant_get_uint64(value));
 		return;
 	}
 }
@@ -1313,6 +1432,22 @@ fwupd_bios_setting_from_json(FwupdCodec *codec, FwupdJsonObject *json_obj, GErro
 							error))
 		return FALSE;
 	fwupd_bios_setting_set_read_only(self, tmpb);
+	if (fwupd_json_object_has_node(json_obj, FWUPD_RESULT_KEY_FLAGS)) {
+		g_autoptr(FwupdJsonArray) json_flags =
+		    fwupd_json_object_get_array(json_obj, FWUPD_RESULT_KEY_FLAGS, error);
+		if (json_flags == NULL)
+			return FALSE;
+		fwupd_bios_setting_set_flags(self, FWUPD_BIOS_SETTING_FLAG_NONE);
+		for (guint i = 0; i < fwupd_json_array_get_size(json_flags); i++) {
+			FwupdBiosSettingFlags flag;
+			const gchar *tmp = fwupd_json_array_get_string(json_flags, i, error);
+			if (tmp == NULL)
+				return FALSE;
+			flag = fwupd_bios_setting_flag_from_string(tmp);
+			if (flag != FWUPD_BIOS_SETTING_FLAG_UNKNOWN)
+				fwupd_bios_setting_add_flag(self, flag);
+		}
+	}
 	/* success */
 	return TRUE;
 }
@@ -1356,9 +1491,22 @@ fwupd_bios_setting_add_json(FwupdCodec *codec, FwupdJsonObject *json_obj, FwupdC
 					     FWUPD_RESULT_KEY_BIOS_SETTING_FILENAME,
 					     priv->value_filename);
 	}
-	fwupd_json_object_add_boolean(json_obj,
-				      FWUPD_RESULT_KEY_BIOS_SETTING_READ_ONLY,
-				      priv->read_only);
+	fwupd_json_object_add_boolean(
+	    json_obj,
+	    FWUPD_RESULT_KEY_BIOS_SETTING_READ_ONLY,
+	    !fwupd_bios_setting_has_flag(self, FWUPD_BIOS_SETTING_FLAG_WRITABLE));
+	{
+		g_autoptr(FwupdJsonArray) json_arr = fwupd_json_array_new();
+		for (guint i = 0; i < 64; i++) {
+			const gchar *tmp;
+			if ((priv->flags & ((guint64)1 << i)) == 0)
+				continue;
+			tmp = fwupd_bios_setting_flag_to_string((guint64)1 << i);
+			if (tmp != NULL)
+				fwupd_json_array_add_string(json_arr, tmp);
+		}
+		fwupd_json_object_add_array(json_obj, FWUPD_RESULT_KEY_FLAGS, json_arr);
+	}
 	fwupd_json_object_add_integer(json_obj, FWUPD_RESULT_KEY_BIOS_SETTING_TYPE, priv->kind);
 	if (priv->kind == FWUPD_BIOS_SETTING_KIND_ENUMERATION) {
 		if (priv->possible_values->len > 0) {
@@ -1390,6 +1538,30 @@ fwupd_bios_setting_add_json(FwupdCodec *codec, FwupdJsonObject *json_obj, FwupdC
 }
 
 static void
+fwupd_bios_setting_string_append_flags(GString *str,
+				       guint idt,
+				       const gchar *key,
+				       FwupdBiosSettingFlags flags)
+{
+	g_autoptr(GString) tmp = g_string_new("");
+	for (guint i = 0; i < 64; i++) {
+		const gchar *flag_str;
+		if ((flags & ((guint64)1 << i)) == 0)
+			continue;
+		flag_str = fwupd_bios_setting_flag_to_string((guint64)1 << i);
+		if (flag_str == NULL)
+			continue;
+		g_string_append_printf(tmp, "%s|", flag_str);
+	}
+	if (tmp->len == 0) {
+		g_string_append(tmp, fwupd_bios_setting_flag_to_string(0));
+	} else {
+		g_string_truncate(tmp, tmp->len - 1);
+	}
+	fwupd_codec_string_append(str, idt, key, tmp->str);
+}
+
+static void
 fwupd_bios_setting_add_string(FwupdCodec *codec, guint idt, GString *str)
 {
 	FwupdBiosSetting *self = FWUPD_BIOS_SETTING(codec);
@@ -1411,10 +1583,13 @@ fwupd_bios_setting_add_string(FwupdCodec *codec, guint idt, GString *str)
 				  idt,
 				  FWUPD_RESULT_KEY_BIOS_SETTING_FILENAME,
 				  priv->value_filename);
-	fwupd_codec_string_append(str,
-				  idt,
-				  FWUPD_RESULT_KEY_BIOS_SETTING_READ_ONLY,
-				  priv->read_only ? "True" : "False");
+	fwupd_codec_string_append(
+	    str,
+	    idt,
+	    FWUPD_RESULT_KEY_BIOS_SETTING_READ_ONLY,
+	    !fwupd_bios_setting_has_flag(self, FWUPD_BIOS_SETTING_FLAG_WRITABLE) ? "True"
+										 : "False");
+	fwupd_bios_setting_string_append_flags(str, idt, FWUPD_RESULT_KEY_FLAGS, priv->flags);
 	if (priv->kind == FWUPD_BIOS_SETTING_KIND_ENUMERATION) {
 		if (priv->possible_values_to_raw != NULL) {
 			for (guint i = 0; i < priv->possible_values->len; i++) {
@@ -1470,6 +1645,7 @@ static void
 fwupd_bios_setting_init(FwupdBiosSetting *self)
 {
 	FwupdBiosSettingPrivate *priv = GET_PRIVATE(self);
+	priv->flags = FWUPD_BIOS_SETTING_FLAG_READABLE | FWUPD_BIOS_SETTING_FLAG_WRITABLE;
 	priv->possible_values = g_ptr_array_new_with_free_func(g_free);
 }
 

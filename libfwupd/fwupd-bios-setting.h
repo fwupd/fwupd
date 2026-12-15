@@ -41,6 +41,21 @@ fwupd_bios_setting_get_read_only(FwupdBiosSetting *self) G_GNUC_NON_NULL(1) G_GN
 void
 fwupd_bios_setting_set_read_only(FwupdBiosSetting *self, gboolean val) G_GNUC_NON_NULL(1);
 
+FwupdBiosSettingFlags
+fwupd_bios_setting_get_flags(FwupdBiosSetting *self) G_GNUC_NON_NULL(1) G_GNUC_PURE;
+void
+fwupd_bios_setting_set_flags(FwupdBiosSetting *self, FwupdBiosSettingFlags flags)
+    G_GNUC_NON_NULL(1);
+void
+fwupd_bios_setting_add_flag(FwupdBiosSetting *self, FwupdBiosSettingFlags flag) G_GNUC_NON_NULL(1);
+void
+fwupd_bios_setting_remove_flag(FwupdBiosSetting *self, FwupdBiosSettingFlags flag)
+    G_GNUC_NON_NULL(1);
+gboolean
+fwupd_bios_setting_has_flag(FwupdBiosSetting *self,
+			    FwupdBiosSettingFlags flag) G_GNUC_WARN_UNUSED_RESULT
+    G_GNUC_NON_NULL(1) G_GNUC_PURE;
+
 guint64
 fwupd_bios_setting_get_upper_bound(FwupdBiosSetting *self) G_GNUC_NON_NULL(1) G_GNUC_PURE;
 guint64
