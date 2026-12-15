@@ -430,6 +430,70 @@ fu_uefi_dbx_test_plugin_update(FuTestFixture *fixture, gconstpointer user_data)
 }
 
 static void
+fu_uefi_dbx_test_plugin_update_crt(FuTestFixture *fixture, gconstpointer user_data)
+{
+	gboolean ret;
+	FuContext *ctx = fixture->ctx;
+	g_autoptr(FuDevice) crt_device = NULL;
+	g_autoptr(FuFirmware) firmware = NULL;
+	g_autoptr(FuPlugin) plugin = fu_plugin_new_from_gtype(FU_TYPE_SNAPD_UEFI_PLUGIN, ctx);
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(FuUefiDevice) dbx_device = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GPtrArray) devices = g_ptr_array_new();
+
+	if (!fixture->mock_snapd_available) {
+		g_test_skip("mock snapd not available");
+		return;
+	}
+	if (!fu_self_test_has_test_data())
+		return;
+
+	/* KeyDBOverride is deliberately not set, so the key database has to come from the proxy */
+	fu_plugin_set_config_default(plugin, "SnapdSocketPathOverride", fixture->socket_path);
+	ret = fu_plugin_runner_startup(plugin, progress, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* set up the same way as the uefi-boot dbx certificate and SVN children */
+	dbx_device = fu_uefi_device_new(ctx, FU_EFI_SECURE_BOOT_SIGLIST_KIND_DBX);
+	crt_device = fu_device_new(ctx);
+	fu_device_set_physical_id(crt_device, "dbx-crt");
+	fu_device_set_proxy_gtype(crt_device, FU_TYPE_UEFI_DEVICE);
+	fu_device_set_proxy(crt_device, FU_DEVICE(dbx_device));
+	fu_device_add_child(FU_DEVICE(dbx_device), crt_device);
+
+	/* the mock snapd verifies the key database is DBX and that the payload matches */
+	firmware = fu_test_mock_dbx_update_firmware();
+	ret = fu_plugin_runner_composite_peek_firmware(plugin,
+						       crt_device,
+						       firmware,
+						       progress,
+						       FWUPD_INSTALL_FLAG_NONE,
+						       &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	fu_self_test_mock_snapd_assert_calls(fixture,
+					     (FuTestSnapdCalls){
+						 .startup = 1,
+						 .prepare = 1,
+					     });
+
+	/* engine invokes cleanup */
+	g_ptr_array_add(devices, crt_device);
+	ret =
+	    fu_plugin_runner_composite_cleanup(plugin, devices, FWUPD_UPDATE_STATE_SUCCESS, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	fu_self_test_mock_snapd_assert_calls(fixture,
+					     (FuTestSnapdCalls){
+						 .startup = 1,
+						 .prepare = 1,
+						 .cleanup = 1,
+					     });
+}
+
+static void
 fu_uefi_dbx_test_plugin_failed_update(FuTestFixture *fixture, gconstpointer user_data)
 {
 	/* update which fails at either write or cleanup steps, this test can only
@@ -792,6 +856,12 @@ main(int argc, char **argv)
 		   &snapd_fde_detected_update,
 		   fu_self_test_set_up,
 		   fu_uefi_dbx_test_plugin_update,
+		   fu_self_test_tear_down);
+	g_test_add("/uefi-dbx/update/snapd/running-in-snap/crt",
+		   FuTestFixture,
+		   &running_in_snap_update,
+		   fu_self_test_set_up,
+		   fu_uefi_dbx_test_plugin_update_crt,
 		   fu_self_test_tear_down);
 	g_test_add("/uefi-dbx/update/snapd/running-in-snap/no_support",
 		   FuTestFixture,
