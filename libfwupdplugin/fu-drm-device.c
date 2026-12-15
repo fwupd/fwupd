@@ -246,7 +246,7 @@ fu_drm_device_probe(FuDevice *device, GError **error)
 						      FU_UDEV_DEVICE_ATTR_READ_TIMEOUT_DEFAULT,
 						      NULL);
 	if (attr_connector_id != NULL && attr_connector_id[0] != '\0')
-		priv->connector_id = g_strdup(attr_connector_id);
+		g_set_str(&priv->connector_id, attr_connector_id);
 
 	/* this is a heuristic */
 	if (physical_id != NULL) {
@@ -361,7 +361,7 @@ fu_drm_device_incorporate(FuDevice *device, FuDevice *donor)
 	if (!priv->enabled && priv_donor->enabled)
 		priv->enabled = priv_donor->enabled;
 	if (priv->connector_id == NULL && priv_donor->connector_id != NULL)
-		priv->connector_id = g_strdup(priv_donor->connector_id);
+		g_set_str(&priv->connector_id, priv_donor->connector_id);
 	if (priv->edid == NULL && priv_donor->edid != NULL)
 		priv->edid = g_object_ref(priv_donor->edid);
 	if (priv->crtc_x == 0 && priv_donor->crtc_x > 0)
