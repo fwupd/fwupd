@@ -1112,6 +1112,8 @@ fu_binder_cli_bridge_modify_bios_settings(AIBinder *binder, GHashTable *settings
 	g_hash_table_iter_init(&iter, settings);
 	while (g_hash_table_iter_next(&iter, &key, &value)) {
 		aidl_fwupd::FwupdKeyValue kv;
+		if (key == NULL || value == NULL)
+			continue;
 		kv.key = std::string((const gchar *)key);
 		kv.value = std::string((const gchar *)value);
 		aidl_kvs.push_back(kv);

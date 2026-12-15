@@ -713,7 +713,7 @@ fu_binder_bios_setting_to_aidl(FwupdBiosSetting *setting)
 		b.possibleValues = values;
 	}
 	b.kind = (int32_t)fwupd_bios_setting_get_kind(setting);
-	b.readOnly = fwupd_bios_setting_get_read_only(setting);
+	b.flags = (int64_t)fwupd_bios_setting_get_flags(setting);
 	b.lowerBound = (int64_t)fwupd_bios_setting_get_lower_bound(setting);
 	b.upperBound = (int64_t)fwupd_bios_setting_get_upper_bound(setting);
 	b.scalarIncrement = (int64_t)fwupd_bios_setting_get_scalar_increment(setting);
@@ -773,7 +773,7 @@ fu_binder_bios_setting_from_aidl(const aidl_fwupd::FwupdBiosSetting &b, GError *
 			fwupd_bios_setting_add_possible_value(setting, value.value().c_str());
 	}
 	fwupd_bios_setting_set_kind(setting, (FwupdBiosSettingKind)b.kind);
-	fwupd_bios_setting_set_read_only(setting, b.readOnly);
+	fwupd_bios_setting_set_flags(setting, (FwupdBiosSettingFlags)b.flags);
 	fwupd_bios_setting_set_lower_bound(setting, (guint64)b.lowerBound);
 	fwupd_bios_setting_set_upper_bound(setting, (guint64)b.upperBound);
 	fwupd_bios_setting_set_scalar_increment(setting, (guint64)b.scalarIncrement);

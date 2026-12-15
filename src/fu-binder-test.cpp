@@ -366,6 +366,9 @@ fu_binder_bios_setting_func(void)
 			==,
 			FWUPD_BIOS_SETTING_KIND_ENUMERATION);
 	g_assert_true(fwupd_bios_setting_get_read_only(setting2));
+	g_assert_cmpuint(fwupd_bios_setting_get_flags(setting2),
+			 ==,
+			 FWUPD_BIOS_SETTING_FLAG_READABLE);
 	g_assert_cmpint(fwupd_bios_setting_get_lower_bound(setting2), ==, 1);
 	g_assert_cmpint(fwupd_bios_setting_get_upper_bound(setting2), ==, 16);
 	g_assert_cmpint(fwupd_bios_setting_get_scalar_increment(setting2), ==, 2);

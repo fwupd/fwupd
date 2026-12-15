@@ -9,7 +9,7 @@ parcelable FwupdBiosSetting {
     @nullable String currentValue;
     @nullable String[] possibleValues;
     int kind;
-    boolean readOnly;
+    long flags;
     long lowerBound;
     long upperBound;
     long scalarIncrement;
