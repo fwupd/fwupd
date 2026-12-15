@@ -97,11 +97,23 @@ Install firmware to bank 2 only.
 
 Since: 2.0.0
 
+### `display-off-for-reset`
+
+Turn off the display output while the scaler resets, as some GPUs cannot recover
+the DisplayPort link if the scaler resets when it is active.
+
+The user is also warned before the update is started.
+
+Since: 2027.0
+
 ## External Interface Access
 
 This plugin requires access to i2c buses associated with the specified
 DisplayPort aux channel, for instance `/dev/i2c-5` and `/dev/drm_dp_aux3`. Note that
 the device number changes in various situations.
+
+Devices with the `display-off-for-reset` flag also need write access to the DRM
+connector `status` attribute in sysfs.
 
 ## Version Considerations
 

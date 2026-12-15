@@ -25,3 +25,5 @@ plugin_builtins += static_library(
   ],
   dependencies: plugin_deps,
 )
+
+device_tests += files('tests/mediatek-scaler.json')
