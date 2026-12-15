@@ -623,6 +623,10 @@ if get_option('tests')
     test_names += 'udev-backend'
   endif
   foreach test_name : test_names
+    test_src = ['fu-' + test_name + '-test.c']
+    if test_name == 'udev-backend'
+      test_src += ['fu-test-other-device.c', 'fu-test-scaler-device.c']
+    endif
     e = executable(
       'fu-' + test_name + '-test',
       fwupdcli_rs,
@@ -633,7 +637,7 @@ if get_option('tests')
       noreqs_test_firmware,
       plugins_hdr,
       firmware_xml_gz_jcat,
-      sources: ['fu-' + test_name + '-test.c'],
+      sources: test_src,
       include_directories: [root_incdir, fwupd_incdir, fwupdplugin_incdir],
       dependencies: [engine_dep],
       link_with: [fwupdengine, fwupdcli, libfutest, plugin_libs],

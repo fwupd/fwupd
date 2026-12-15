@@ -130,10 +130,10 @@ fu_udev_backend_rescan_dpaux_devices(FuUdevBackend *self)
 }
 
 static FuUdevDevice *
-fu_udev_backend_create_device(FuUdevBackend *self,
-			      const gchar *fn,
-			      FuDevice *device_target,
-			      GError **error);
+fu_udev_backend_create_device_uncached(FuUdevBackend *self,
+				       const gchar *fn,
+				       FuDevice *device_target,
+				       GError **error);
 
 static void
 fu_udev_backend_create_ddc_proxy(FuUdevBackend *self, FuUdevDevice *drm_device)
@@ -153,11 +153,12 @@ fu_udev_backend_create_ddc_proxy(FuUdevBackend *self, FuUdevDevice *drm_device)
 	proxy_sysfs_path =
 	    g_canonicalize_filename(symlink_target, fu_udev_device_get_sysfs_path(drm_device));
 
-	/* collect the events from the ddc proxy creation on the DRM device */
-	ddc_proxy = fu_udev_backend_create_device(self,
-						  proxy_sysfs_path,
-						  FU_DEVICE(drm_device),
-						  &error_local);
+	/* collect the events from the ddc proxy creation on the DRM device -- this cannot be shared
+	 * using the coldplug cache as the i2c-dev device would also set itself as the target */
+	ddc_proxy = fu_udev_backend_create_device_uncached(self,
+							   proxy_sysfs_path,
+							   FU_DEVICE(drm_device),
+							   &error_local);
 	if (ddc_proxy == NULL) {
 		g_warning("failed to create DRM DDC device: %s", error_local->message);
 		return;
@@ -277,31 +278,13 @@ fu_udev_backend_create_device_for_donor(FuBackend *backend, FuDevice *donor, GEr
 }
 
 static FuUdevDevice *
-fu_udev_backend_create_device(FuUdevBackend *self,
-			      const gchar *fn,
-			      FuDevice *device_target,
-			      GError **error)
+fu_udev_backend_create_device_uncached(FuUdevBackend *self,
+				       const gchar *fn,
+				       FuDevice *device_target,
+				       GError **error)
 {
 	FuContext *ctx = fu_backend_get_context(FU_BACKEND(self));
-	g_autoptr(FuDevice) device = NULL;
 	g_autoptr(FuUdevDevice) device_donor = NULL;
-	g_autoptr(GError) error_local = NULL;
-
-	/* query the cache to avoid scanning parent devices multiple times */
-	if (!fu_backend_has_flag(FU_BACKEND(self), FU_BACKEND_FLAG_DONE_COLDPLUG)) {
-		FuUdevBackendColdplugCacheItem *item =
-		    g_hash_table_lookup(self->coldplug_cache, fn);
-		if (item != NULL) {
-			if (item->udev_device == NULL) {
-				if (error != NULL)
-					*error = g_error_copy(item->error);
-				return NULL;
-			}
-			if (device_target != NULL)
-				fu_device_set_target(FU_DEVICE(item->udev_device), device_target);
-			return g_object_ref(item->udev_device);
-		}
-	}
 
 	/* use a donor device to probe for the subsystem and devtype */
 	device_donor = fu_udev_device_new(ctx, fn);
@@ -314,23 +297,44 @@ fu_udev_backend_create_device(FuUdevBackend *self,
 					   FWUPD_DEVICE_FLAG_EMULATION_TAG);
 		fu_device_set_target(FU_DEVICE(device_donor), device_target);
 	}
-	if (!fu_device_probe(FU_DEVICE(device_donor), &error_local)) {
-		fu_udev_backend_coldplug_cache_add_error(self, fn, error_local);
-		g_propagate_prefixed_error(error,
-					   g_steal_pointer(&error_local),
-					   "failed to probe donor: ");
+	if (!fu_device_probe(FU_DEVICE(device_donor), error)) {
+		g_prefix_error_literal(error, "failed to probe donor: ");
 		return NULL;
 	}
-	device = fu_udev_backend_create_device_for_donor(FU_BACKEND(self),
-							 FU_DEVICE(device_donor),
-							 &error_local);
+	return FU_UDEV_DEVICE(fu_udev_backend_create_device_for_donor(FU_BACKEND(self),
+								      FU_DEVICE(device_donor),
+								      error));
+}
+
+static FuUdevDevice *
+fu_udev_backend_create_device(FuUdevBackend *self, const gchar *fn, GError **error)
+{
+	g_autoptr(FuUdevDevice) device = NULL;
+	g_autoptr(GError) error_local = NULL;
+
+	/* query the cache to avoid scanning parent devices multiple times */
+	if (!fu_backend_has_flag(FU_BACKEND(self), FU_BACKEND_FLAG_DONE_COLDPLUG)) {
+		FuUdevBackendColdplugCacheItem *item =
+		    g_hash_table_lookup(self->coldplug_cache, fn);
+		if (item != NULL) {
+			if (item->udev_device == NULL) {
+				if (error != NULL)
+					*error = g_error_copy(item->error);
+				return NULL;
+			}
+			return g_object_ref(item->udev_device);
+		}
+	}
+
+	/* create, and cache the result */
+	device = fu_udev_backend_create_device_uncached(self, fn, NULL, &error_local);
 	if (device == NULL) {
 		fu_udev_backend_coldplug_cache_add_error(self, fn, error_local);
 		g_propagate_error(error, g_steal_pointer(&error_local));
 		return NULL;
 	}
-	fu_udev_backend_coldplug_cache_add_device(self, fn, FU_UDEV_DEVICE(device));
-	return FU_UDEV_DEVICE(g_steal_pointer(&device));
+	fu_udev_backend_coldplug_cache_add_device(self, fn, device);
+	return g_steal_pointer(&device);
 }
 
 static void
@@ -430,7 +434,7 @@ fu_udev_backend_coldplug_subsystem(FuUdevBackend *self, const gchar *fn)
 			g_debug("skipping duplicate %s", fn_real);
 			continue;
 		}
-		device = fu_udev_backend_create_device(self, fn_real, NULL, &error_local);
+		device = fu_udev_backend_create_device(self, fn_real, &error_local);
 		if (device == NULL) {
 			if (g_error_matches(error_local, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED))
 				continue;
@@ -911,7 +915,7 @@ fu_udev_backend_get_device_parent(FuBackend *backend,
 			break;
 
 		/* check has matching subsystem and devtype */
-		device_new = fu_udev_backend_create_device(self, dirname, NULL, &error_local);
+		device_new = fu_udev_backend_create_device(self, dirname, &error_local);
 		if (device_new != NULL) {
 			if (fu_udev_device_match_subsystem(device_new, subsystem)) {
 				if (subsystem != NULL) {
@@ -1024,7 +1028,7 @@ fu_udev_backend_get_device_child(FuBackend *backend,
 
 		/* check has matching subsystem and devtype */
 		g_debug("potential child: %s", sysfs_child);
-		device_new = fu_udev_backend_create_device(self, sysfs_child, NULL, &error_local);
+		device_new = fu_udev_backend_create_device(self, sysfs_child, &error_local);
 		if (device_new != NULL) {
 			if (fu_udev_backend_device_match_filter(device_new, filter) &&
 			    fu_udev_device_match_subsystem(device_new, subsystem)) {
@@ -1054,7 +1058,7 @@ static FuDevice *
 fu_udev_backend_create_device_impl(FuBackend *backend, const gchar *backend_id, GError **error)
 {
 	FuUdevBackend *self = FU_UDEV_BACKEND(backend);
-	return FU_DEVICE(fu_udev_backend_create_device(self, backend_id, NULL, error));
+	return FU_DEVICE(fu_udev_backend_create_device(self, backend_id, error));
 }
 
 static void
