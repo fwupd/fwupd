@@ -118,6 +118,24 @@ fu_realtek_rts54hid_pd_device_vendor_cmd_enable(FuRealtekRts54hidPdDevice *self,
 }
 
 static gboolean
+fu_realtek_rts54hid_pd_device_probe(FuDevice *device, GError **error)
+{
+	g_autoptr(FuDevice) usb_parent = NULL;
+
+	/* FuUsbDevice->probe */
+	if (!FU_DEVICE_CLASS(fu_realtek_rts54hid_pd_device_parent_class)->probe(device, error))
+		return FALSE;
+
+	usb_parent = fu_device_get_backend_parent_with_subsystem(device, "usb:usb_device", NULL);
+	if (usb_parent != NULL && fu_device_get_physical_id(usb_parent) != NULL) {
+		fu_device_add_parent_physical_id(device, fu_device_get_physical_id(usb_parent));
+	}
+
+	/* success */
+	return TRUE;
+}
+
+static gboolean
 fu_realtek_rts54hid_pd_device_setup(FuDevice *device, GError **error)
 {
 	FuRealtekRts54hidPdDevice *self = FU_REALTEK_RTS54HID_PD_DEVICE(device);
@@ -259,6 +277,7 @@ fu_realtek_rts54hid_pd_device_class_init(FuRealtekRts54hidPdDeviceClass *klass)
 {
 	FuDeviceClass *device_class = FU_DEVICE_CLASS(klass);
 	device_class->write_firmware = fu_realtek_rts54hid_pd_device_write_firmware;
+	device_class->probe = fu_realtek_rts54hid_pd_device_probe;
 	device_class->setup = fu_realtek_rts54hid_pd_device_setup;
 	device_class->set_progress = fu_realtek_rts54hid_pd_device_set_progress;
 	device_class->attach = fu_realtek_rts54hid_pd_device_attach;
