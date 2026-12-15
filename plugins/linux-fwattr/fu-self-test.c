@@ -7,6 +7,8 @@
 
 #include "config.h"
 
+#include <glib/gstdio.h>
+
 #include "fu-context-private.h"
 #include "fu-linux-fwattr-plugin.h"
 #include "fu-plugin-private.h"
@@ -345,6 +347,147 @@ fu_linux_fwattr_no_quirks_func(void)
 }
 
 static void
+fu_linux_fwattr_write_file(const gchar *dir, const gchar *name, const gchar *contents, gint mode)
+{
+	gboolean ret;
+	g_autofree gchar *fn = g_build_filename(dir, name, NULL);
+	g_autoptr(GError) error = NULL;
+
+	ret = fu_path_mkdir_parent(fn, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = g_file_set_contents(fn, contents, -1, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	if (mode != 0)
+		g_assert_cmpint(g_chmod(fn, mode), ==, 0);
+}
+
+static void
+fu_linux_fwattr_load_amd_wmi_aod_func(void)
+{
+	FuBiosSetting *setting;
+	GPtrArray *values;
+	gboolean ret;
+	g_autofree gchar *tmpdir = NULL;
+	g_autofree gchar *ppt_dir = NULL;
+	g_autofree gchar *mem_dir = NULL;
+	g_autofree gchar *smt_dir = NULL;
+	g_autofree gchar *attrs_dir = NULL;
+	g_autofree gchar *ppt_val_fn = NULL;
+	g_autofree gchar *written = NULL;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuPlugin) plugin = fu_lenovo_thinklmi_linux_fwattr_plugin_new(ctx);
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GPtrArray) items = NULL;
+
+	tmpdir = g_dir_make_tmp("fwupd-linux-fwattr-XXXXXX", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+
+	attrs_dir = g_build_filename(tmpdir, "amd-wmi-aod", "attributes", NULL);
+	ppt_dir = g_build_filename(attrs_dir, "ppt_limit", NULL);
+	mem_dir = g_build_filename(attrs_dir, "mem_clock", NULL);
+	smt_dir = g_build_filename(attrs_dir, "smt_enable", NULL);
+
+	/* write-only integer attribute (mode 0200 current_value) */
+	fu_linux_fwattr_write_file(ppt_dir, "type", "integer\n", 0444);
+	fu_linux_fwattr_write_file(ppt_dir, "display_name", "PPT limit (uW)\n", 0444);
+	fu_linux_fwattr_write_file(ppt_dir, "min_value", "15000000\n", 0444);
+	fu_linux_fwattr_write_file(ppt_dir, "max_value", "230000000\n", 0444);
+	fu_linux_fwattr_write_file(ppt_dir, "scalar_increment", "1000\n", 0444);
+	fu_linux_fwattr_write_file(ppt_dir, "current_value", "", 0200);
+
+	/* read-only enumeration attribute with a single possible value (mode 0400 current_value) */
+	fu_linux_fwattr_write_file(mem_dir, "type", "enumeration\n", 0444);
+	fu_linux_fwattr_write_file(mem_dir, "display_name", "Memory clock (MHz)\n", 0444);
+	fu_linux_fwattr_write_file(mem_dir, "possible_values", "2800\n", 0444);
+	fu_linux_fwattr_write_file(mem_dir, "current_value", "2800\n", 0400);
+
+	/* read-write enumeration attribute (mode 0600 current_value) */
+	fu_linux_fwattr_write_file(smt_dir, "type", "enumeration\n", 0444);
+	fu_linux_fwattr_write_file(smt_dir, "display_name", "SMT enable\n", 0444);
+	fu_linux_fwattr_write_file(smt_dir, "possible_values", "0;1\n", 0444);
+	fu_linux_fwattr_write_file(smt_dir, "current_value", "1\n", 0600);
+
+	/* top-level write-only debug_cmd should be ignored */
+	fu_linux_fwattr_write_file(attrs_dir, "debug_cmd", "", 0200);
+
+	fu_context_set_path(ctx, FU_PATH_KIND_SYSFSDIR_FW_ATTRIB, tmpdir);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_plugin_runner_startup(plugin, progress, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	items = fu_context_get_bios_settings(ctx);
+	g_assert_cmpuint(items->len, ==, 3);
+	g_assert_null(fu_context_get_bios_setting(ctx, "com.amd-wmi-aod.debug_cmd"));
+
+	/* check write-only integer attribute */
+	setting = fu_context_get_bios_setting(ctx, "com.amd-wmi-aod.ppt_limit");
+	g_assert_nonnull(setting);
+	g_assert_cmpint(fu_bios_setting_get_kind(setting), ==, FWUPD_BIOS_SETTING_KIND_INTEGER);
+	g_assert_false(fu_bios_setting_has_flag(setting, FWUPD_BIOS_SETTING_FLAG_READABLE));
+	g_assert_true(fu_bios_setting_has_flag(setting, FWUPD_BIOS_SETTING_FLAG_WRITABLE));
+	g_assert_false(fu_bios_setting_get_read_only(setting));
+	g_assert_null(fu_bios_setting_get_current_value(setting));
+	g_assert_cmpuint(fu_bios_setting_get_lower_bound(setting), ==, 15000000);
+	g_assert_cmpuint(fu_bios_setting_get_upper_bound(setting), ==, 230000000);
+	g_assert_cmpuint(fu_bios_setting_get_scalar_increment(setting), ==, 1000);
+
+	/* writing succeeds and does not cache current_value */
+	ret = fu_bios_setting_write_value(setting, "65000000", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_null(fu_bios_setting_get_current_value(setting));
+	ret = fu_bios_setting_write_value(setting, "65000000", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_null(fu_bios_setting_get_current_value(setting));
+
+	/* verify written contents */
+	ppt_val_fn = g_build_filename(ppt_dir, "current_value", NULL);
+	g_assert_cmpint(g_chmod(ppt_val_fn, 0600), ==, 0);
+	ret = g_file_get_contents(ppt_val_fn, &written, NULL, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpstr(written, ==, "65000000");
+
+	/* check read-only single-value enumeration attribute */
+	setting = fu_context_get_bios_setting(ctx, "com.amd-wmi-aod.mem_clock");
+	g_assert_nonnull(setting);
+	g_assert_cmpint(fu_bios_setting_get_kind(setting), ==, FWUPD_BIOS_SETTING_KIND_ENUMERATION);
+	g_assert_true(fu_bios_setting_has_flag(setting, FWUPD_BIOS_SETTING_FLAG_READABLE));
+	g_assert_false(fu_bios_setting_has_flag(setting, FWUPD_BIOS_SETTING_FLAG_WRITABLE));
+	g_assert_true(fu_bios_setting_get_read_only(setting));
+	g_assert_cmpstr(fu_bios_setting_get_current_value(setting), ==, "2800");
+	values = fu_bios_setting_get_possible_values(setting);
+	g_assert_cmpuint(values->len, ==, 1);
+	g_assert_cmpstr(g_ptr_array_index(values, 0), ==, "2800");
+	ret = fu_bios_setting_write_value(setting, "3200", &error);
+	g_assert_false(ret);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+	g_clear_error(&error);
+
+	/* check read-write enumeration attribute */
+	setting = fu_context_get_bios_setting(ctx, "com.amd-wmi-aod.smt_enable");
+	g_assert_nonnull(setting);
+	g_assert_cmpint(fu_bios_setting_get_kind(setting), ==, FWUPD_BIOS_SETTING_KIND_ENUMERATION);
+	g_assert_true(fu_bios_setting_has_flag(setting, FWUPD_BIOS_SETTING_FLAG_READABLE));
+	g_assert_true(fu_bios_setting_has_flag(setting, FWUPD_BIOS_SETTING_FLAG_WRITABLE));
+	g_assert_false(fu_bios_setting_get_read_only(setting));
+	g_assert_cmpstr(fu_bios_setting_get_current_value(setting), ==, "1");
+
+	/* cleanup */
+	ret = fu_path_rmtree(tmpdir, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+}
+
+static void
 fu_linux_fwattr_context_lifetime_func(void)
 {
 	g_autoptr(FuContext) ctx = fu_context_new();
@@ -371,6 +514,8 @@ main(int argc, char **argv)
 			fu_linux_fwattr_load_dell_xps_9310_func);
 	g_test_add_func("/fwupd/linux-fwattr/load/hp-z2-mini",
 			fu_linux_fwattr_load_hp_z2_mini_func);
+	g_test_add_func("/fwupd/linux-fwattr/load/amd-wmi-aod",
+			fu_linux_fwattr_load_amd_wmi_aod_func);
 	g_test_add_func("/fwupd/linux-fwattr/no-quirks", fu_linux_fwattr_no_quirks_func);
 	g_test_add_func("/fwupd/linux-fwattr/context-lifetime",
 			fu_linux_fwattr_context_lifetime_func);

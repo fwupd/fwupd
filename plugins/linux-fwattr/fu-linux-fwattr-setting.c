@@ -7,6 +7,8 @@
 
 #include "config.h"
 
+#include <glib/gstdio.h>
+
 #include "fu-linux-fwattr-setting.h"
 
 struct _FuLinuxFwattrSetting {
@@ -123,6 +125,12 @@ fu_bios_setting_ensure_enumeration_attrs(FuLinuxFwattrSetting *self,
 		for (guint i = 0; vals[i] != NULL && vals[i][0] != '\0'; i++)
 			fu_bios_setting_add_possible_value(FU_BIOS_SETTING(self), vals[i]);
 	}
+	if (fu_bios_setting_get_kind(FU_BIOS_SETTING(self)) == FWUPD_BIOS_SETTING_KIND_UNKNOWN &&
+	    str[0] != '\0') {
+		fu_bios_setting_set_kind(FU_BIOS_SETTING(self),
+					 FWUPD_BIOS_SETTING_KIND_ENUMERATION);
+		fu_bios_setting_add_possible_value(FU_BIOS_SETTING(self), str);
+	}
 	return TRUE;
 }
 
@@ -219,11 +227,38 @@ fu_linux_fwattr_setting_ensure_file_attributes(FuLinuxFwattrSetting *self, GErro
 }
 
 static gboolean
+fu_linux_fwattr_setting_ensure_permissions(FuLinuxFwattrSetting *self, GError **error)
+{
+	GStatBuf statbuf = {0};
+	g_autofree gchar *fn = NULL;
+
+	fn = g_build_filename(fu_bios_setting_get_path(FU_BIOS_SETTING(self)),
+			      fu_bios_setting_get_filename(FU_BIOS_SETTING(self)),
+			      NULL);
+	if (g_stat(fn, &statbuf) != 0) {
+		g_set_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND, "failed to stat %s", fn);
+		return FALSE;
+	}
+	if ((statbuf.st_mode & 0444) == 0) {
+		fu_bios_setting_remove_flag(FU_BIOS_SETTING(self),
+					    FWUPD_BIOS_SETTING_FLAG_READABLE);
+	}
+	if ((statbuf.st_mode & 0222) == 0) {
+		fu_bios_setting_remove_flag(FU_BIOS_SETTING(self),
+					    FWUPD_BIOS_SETTING_FLAG_WRITABLE);
+	}
+
+	return TRUE;
+}
+
+static gboolean
 fu_linux_fwattr_setting_ensure_folder_attributes(FuLinuxFwattrSetting *self, GError **error)
 {
 	g_autoptr(GError) error_local = NULL;
 
 	if (!fu_linux_fwattr_setting_ensure_type(self, error))
+		return FALSE;
+	if (!fu_linux_fwattr_setting_ensure_permissions(self, error))
 		return FALSE;
 	if (!fwupd_bios_setting_setup(FWUPD_BIOS_SETTING(self), error))
 		return FALSE;
@@ -272,6 +307,7 @@ fu_linux_fwattr_setting_new(FuContext *ctx,
 static gboolean
 fu_linux_fwattr_setting_write_value(FwupdBiosSetting *self, const gchar *value, GError **error)
 {
+	const gchar *write_buf = value[0] != '\0' ? value : "\n";
 	g_autofree gchar *fn = NULL;
 	g_autoptr(FuIOChannel) io = NULL;
 
@@ -285,15 +321,16 @@ fu_linux_fwattr_setting_write_value(FwupdBiosSetting *self, const gchar *value, 
 	if (io == NULL)
 		return FALSE;
 	if (!fu_io_channel_write_raw(io,
-				     (const guint8 *)value,
-				     strlen(value),
+				     (const guint8 *)write_buf,
+				     strlen(write_buf),
 				     1000,
 				     FU_IO_CHANNEL_FLAG_NONE,
 				     error))
 		return FALSE;
 
 	/* success */
-	fwupd_bios_setting_set_current_value(self, value);
+	if (fwupd_bios_setting_has_flag(self, FWUPD_BIOS_SETTING_FLAG_READABLE))
+		fwupd_bios_setting_set_current_value(self, value);
 	g_debug("set %s to %s", fwupd_bios_setting_get_id(self), value);
 	return TRUE;
 }
