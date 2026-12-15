@@ -464,7 +464,10 @@ fu_device_has_private_flag(FuDevice *self, const gchar *flag)
 	return fu_device_has_private_flag_quark(self, flag_quark);
 }
 
-static FuDevice *
+/**
+ * fu_device_get_target: (skip):
+ **/
+FuDevice *
 fu_device_get_target(FuDevice *self)
 {
 	FuDevicePrivate *priv = GET_PRIVATE(self);
@@ -6998,7 +7001,7 @@ fu_device_incorporate(FuDevice *self, FuDevice *donor, FuDeviceIncorporateFlags 
 	if (flag & FU_DEVICE_INCORPORATE_FLAG_EVENTS) {
 		if (priv->fwupd_version == NULL && priv_donor->fwupd_version != NULL)
 			fu_device_set_fwupd_version(self, priv_donor->fwupd_version);
-		if (priv_donor->events != NULL && donor != priv->proxy) {
+		if (priv_donor->events != NULL && donor != priv->proxy && donor != priv->target) {
 			for (guint i = 0; i < priv_donor->events->len; i++) {
 				FuDeviceEvent *event = g_ptr_array_index(priv_donor->events, i);
 				fu_device_add_event(self, event);

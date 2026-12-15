@@ -1988,6 +1988,11 @@ fu_plugin_backend_device_added(FuPlugin *self,
 
 	/* create new device and incorporate existing properties */
 	dev = g_object_new(device_gtype, "context", priv->ctx, NULL);
+
+	/* if the backend proxy already records to the backend device, do the same */
+	proxy = fu_device_get_proxy_internal(device);
+	if (proxy != NULL && fu_device_get_target(proxy) == device)
+		fu_device_set_target(dev, device);
 	fu_device_incorporate(dev, FU_DEVICE(device), FU_DEVICE_INCORPORATE_FLAG_ALL);
 
 	/* any proxy device to create too? */

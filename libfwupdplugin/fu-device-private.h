@@ -93,6 +93,8 @@ fu_device_set_custom_flags(FuDevice *self, const gchar *custom_flags) G_GNUC_NON
 FuDevice *
 fu_device_get_proxy_internal(FuDevice *self) G_GNUC_NON_NULL(1) G_GNUC_PURE;
 FuDevice *
+fu_device_get_target(FuDevice *self) G_GNUC_NON_NULL(1);
+FuDevice *
 fu_device_get_parent_internal(FuDevice *self) G_GNUC_NON_NULL(1) G_GNUC_PURE;
 
 void
