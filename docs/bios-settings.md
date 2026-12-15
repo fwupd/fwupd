@@ -155,7 +155,7 @@ To set BIOS settings, a JSON payload will need to be crafted in advance.  The pa
 # fwupdmgr set-bios-setting ~/foo.json --json
 ```
 
-An important return code to know for programmatic usage is that *2* means nothing was done because all settings are already programmed. This message will also be emitted.
+An important return code to know for programmatic usage is that *2* means nothing was done because all settings are already programmed (or because write-only settings in the JSON payload had no value specified). This message will also be emitted.
 *NOTE:* To debug errors, use the `--verbose` argument to see messages related to the error.
 
 ## Firmware setting policies
@@ -175,6 +175,8 @@ The Linux kernel will offer the following types of BIOS settings:
 * String: The setting will accept a limited length UTF-8 string
 
 All of those setting types are accepted by fwupd. It is expected that drivers or firmware will validate the input, but where possible fwupd will do validation of the input to give better error messages and avoid failures.
+
+Some firmware attributes are **write-only** (when the firmware accepts a new value but does not report the active value back, exposing a `0200` `current_value` in sysfs). These attributes expose `"Flags": ["writable"]` (without `"readable"`), omit `BiosSettingCurrentValue`, and are automatically skipped if a `get-bios-setting --json` dump is imported back into `set-bios-setting` or `/etc/fwupd/bios-settings.d` without supplying a value.
 
 fwupd will also do a mapping where it can accept multiple cases or synonyms for words that are obviously positive or negative.  So for example if the setting expects `Enabled` but the user passes `tRUE` fwupd will map this into `Enabled` before sending it to the driver and the driver sending it to the firmware.
 
