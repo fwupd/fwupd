@@ -1,0 +1,18 @@
+{
+  "name": "Dell Pro 24 All-in-One PLUS QB24250",
+  "interactive": false,
+  "steps": [
+    {
+      "url": "8570d8ea5842b3fa4e68e203d48cb58314c2eb23c84fdcc074eeeb55efaed563-DELL_AIO_D14DP__023_0x68FC_20241115.cab",
+      "emulation-url": "7e41b4f3441bb0f055b53651cc1236a1ea6bf42dd79847131ae18ee2ee04fc48-emulation.zip",
+      "components": [
+        {
+          "version": "5.1.23",
+          "guids": [
+            "5bc25518-d01a-5fb2-b50f-50594f79feb5"
+          ]
+        }
+      ]
+    }
+  ]
+}
