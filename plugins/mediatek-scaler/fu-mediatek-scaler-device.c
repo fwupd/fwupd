@@ -844,7 +844,10 @@ fu_mediatek_scaler_device_write_firmware(FuDevice *device,
 	fu_progress_step_done(progress);
 
 	/* write firmware to device */
-	if (!fu_mediatek_scaler_device_write_firmware_impl(self, stream, progress, error))
+	if (!fu_mediatek_scaler_device_write_firmware_impl(self,
+							   stream,
+							   fu_progress_get_child(progress),
+							   error))
 		return FALSE;
 	fu_progress_step_done(progress);
 
