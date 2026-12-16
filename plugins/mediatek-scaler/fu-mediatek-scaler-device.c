@@ -653,9 +653,10 @@ fu_mediatek_scaler_device_isp_reboot(FuMediatekScalerDevice *self, GError **erro
 
 static gboolean
 fu_mediatek_scaler_device_get_isp_status(FuMediatekScalerDevice *self,
-					 guint8 *isp_status,
+					 FuMediatekScalerIspStatus *isp_status,
 					 GError **error)
 {
+	guint8 tmp8 = 0;
 	g_autoptr(FuStructDdcCmd) st_req = fu_struct_ddc_cmd_new();
 	g_autoptr(GByteArray) st_res = NULL;
 
@@ -665,8 +666,10 @@ fu_mediatek_scaler_device_get_isp_status(FuMediatekScalerDevice *self,
 	if (st_res == NULL)
 		return FALSE;
 
-	if (!fu_memread_uint8_safe(st_res->data, st_res->len, 2, isp_status, error))
+	if (!fu_memread_uint8_safe(st_res->data, st_res->len, 2, &tmp8, error))
 		return FALSE;
+	if (isp_status != NULL)
+		*isp_status = tmp8;
 
 	return TRUE;
 }
@@ -675,17 +678,20 @@ static gboolean
 fu_mediatek_scaler_device_is_update_success_cb(FuDevice *device, gpointer user_data, GError **error)
 {
 	FuMediatekScalerDevice *self = FU_MEDIATEK_SCALER_DEVICE(device);
-	guint8 isp_status = 0;
+	FuMediatekScalerIspStatus isp_status = 0;
 
-	if (!fu_mediatek_scaler_device_get_isp_status(self, &isp_status, error))
+	if (!fu_mediatek_scaler_device_get_isp_status(self, &isp_status, error)) {
+		g_prefix_error_literal(error, "cannot get ISP status: ");
 		return FALSE;
+	}
 
 	if (isp_status != FU_MEDIATEK_SCALER_ISP_STATUS_SUCCESS) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "incorrect isp status, expected: 0x%x, got: 0x%x",
+			    "incorrect isp status, expected: success [0x%x], got: %s [0x%x]",
 			    (guint)FU_MEDIATEK_SCALER_ISP_STATUS_SUCCESS,
+			    fu_mediatek_scaler_isp_status_to_string(isp_status),
 			    isp_status);
 		return FALSE;
 	}
@@ -782,7 +788,7 @@ static gboolean
 fu_mediatek_scaler_device_is_isp_finished_cb(FuDevice *device, gpointer user_data, GError **error)
 {
 	FuMediatekScalerDevice *self = FU_MEDIATEK_SCALER_DEVICE(device);
-	guint8 *isp_status = (guint8 *)user_data;
+	FuMediatekScalerIspStatus *isp_status = (FuMediatekScalerIspStatus *)user_data;
 
 	if (!fu_mediatek_scaler_device_get_isp_status(self, isp_status, error))
 		return FALSE;
@@ -802,7 +808,7 @@ fu_mediatek_scaler_device_is_isp_finished_cb(FuDevice *device, gpointer user_dat
 static gboolean
 fu_mediatek_scaler_device_verify_display_off(FuMediatekScalerDevice *self, GError **error)
 {
-	guint8 isp_status = 0;
+	FuMediatekScalerIspStatus isp_status = 0;
 	g_autoptr(FuDeviceLocker) locker = NULL;
 	g_autoptr(GError) error_local = NULL;
 

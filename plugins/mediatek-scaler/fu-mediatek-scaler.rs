@@ -48,6 +48,7 @@ enum FuDdcciPriority {
     Up,
 }
 
+#[derive(ToString)]
 #[repr(u8)]
 enum FuMediatekScalerIspStatus {
     Busy = 0x00,
