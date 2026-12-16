@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
 "PO-Revision-Date: 2026-05-29 15:31+0000\n"
 "Last-Translator: jonnysemon <jonnysemon@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/fwupd/fwupd/ar/>\n"
@@ -135,6 +135,13 @@ msgstr "ثبّت المشغلات للجهاز غير الموقَّعة"
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "الاستيثاق مطلوب للرجوع إلى إصدار أقدم من المشغّل على جهاز قابل للإزالة"
 
+msgid "Install device firmware without metadata"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr ""
+
 msgid "Unlock the device to allow access"
 msgstr "الغ قفل الجهاز للسماح بالوصول"
 
@@ -169,6 +176,13 @@ msgstr "نشّط المشغّل الجديد على الجهاز"
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "الاستيثاق مطلوب للتبديل إلى إصدار المشغّل الجديد"
+
+msgid "Restart the system to complete a firmware update"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr ""
 
 msgid "Clear stored firmware update results"
 msgstr "امحُ نتائج تحديث المشغّل المخزنة"
@@ -734,6 +748,10 @@ msgstr ""
 msgid "This system does not expose BIOS settings"
 msgstr ""
 
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr ""
+
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
 msgstr ""
@@ -994,14 +1012,14 @@ msgstr ""
 msgid "Firmware installation completed"
 msgstr ""
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr ""
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
+msgstr ""
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
 msgstr ""
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
@@ -1088,16 +1106,6 @@ msgstr ""
 #. TRANSLATORS: fallback name for a security event with no name
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
-msgstr ""
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr ""
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
 msgstr ""
 
 #. TRANSLATORS: fallback name for a device with no name
@@ -1408,6 +1416,12 @@ msgstr "تحديث سمّاعة الرأس المدمجة %s"
 msgid "%s Touchscreen Update"
 msgstr ""
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr ""
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1431,7 +1445,10 @@ msgstr "سلسلة"
 msgid "Setting type"
 msgstr "نوع الإعداد"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr ""
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "شغّل بدون '%s' لترى"
@@ -1511,7 +1528,7 @@ msgstr[3] "%u دقيقة"
 msgstr[4] "%u دقيقة"
 msgstr[5] "%u دقيقة"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1656,6 +1673,10 @@ msgstr "تثبيت إصدار معيّن مطلوب صراحةً"
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
 msgstr "يمكن وسمه للمحاكاة"
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
+msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1961,6 +1982,10 @@ msgstr "مدعوم من المجتمع"
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
 msgstr "اُختُبِرَ من قبل بائع موثوق"
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr ""
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2514,6 +2539,10 @@ msgstr "لا حاجة لإعادة إقلاع"
 msgid "No hardware detected with firmware update capability"
 msgstr "لا أجهزة عتاد مكتشفة لديها قدرة تحديث المشغّل"
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr ""
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr "لم يعثر على أي أجهزة بمُعرّفات GUID مطابقة"
@@ -2803,6 +2832,10 @@ msgstr[3] "المشغّلات المُعتَمدة:"
 msgstr[4] "المشغّلات المُعتَمدة:"
 msgstr[5] "المشغّلات المُعتَمدة:"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr ""
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "هل تعيد إقلاع الـ daemon لجعل التغيير سارياً؟"
@@ -2856,10 +2889,6 @@ msgstr "يمكن لهذه الأداة إضافة وسيط نواة '%s'، لك�
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "اضمن ارتياحك لاستعادة الإعداد من قرص استعادة أو تثبيت، لأن هذا التغيير قد يمنع النظام من الإقلاع إلى لينكس أو يسبّب عدم استقرار آخر للنظام."
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
-msgstr "معرّف أمن المُضيف (HSI) غير مدعوم"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
@@ -3099,6 +3128,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr "تحقّق إذا كانت أي أجهزة تنتظر إعادة إقلاع لإكمال التحديث"
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr ""
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "احصل على كل الأجهزة التي تدعم تحديثات المشغّل"
 
@@ -3129,6 +3162,14 @@ msgstr "مِلَفّ [مُعرّف-الجهاز|GUID]"
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
 msgstr "ثبّت ملف مشغّل بصيغة 'cabinet' على هذا الجهاز الصلب"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr "اِسْم-الْمِلَفّ مُعَرّف-الجهاز [نُسْخَة]"
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3237,6 +3278,10 @@ msgstr "فعّل الأجهزة"
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
 msgstr "اجلب قائمة المشغّل الموافق عليها"
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3599,14 +3644,6 @@ msgstr "فعّل الإضافات محدّدة يدوياً"
 msgid "Location of public key directories used for JCat verification"
 msgstr "موقع أدلة المفاتيح العامة المستخدمة للتحقق من JCat"
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr "شغّل روتين تحضير مكوّن الإضافة عند استخدام install-blob"
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr "شغّل روتين تنظيف مكوّن الإضافة عند استخدام install-blob"
-
 msgid "Prefix for import and output files"
 msgstr "بادئة لملفات الاستيراد والإخراج"
 
@@ -3617,14 +3654,6 @@ msgstr "افرغ بيانات SMBIOS من ملف"
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
 msgstr "احصل على كل لصائق الجهاز التي يدعمها fwupd"
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr "اِسْم-الْمِلَفّ مُعَرّف-الجهاز [نُسْخَة]"
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
-msgstr "ثبّت كائن مشغّل أولي على جهاز"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
@@ -3657,6 +3686,10 @@ msgstr "مِلَفّ-HWIDS"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "احفظ ملفاً يسمح بتوليد مُعرّفات العتاد"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3704,8 +3737,8 @@ msgid "Convert a firmware file"
 msgstr "حوّل ملف مشغّل"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
-msgstr "BUILDER-XML اِسْم-الْمِلَفّ-وَجْهَة"
+msgid "BUILDER-JSON FILENAME-DST"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3720,8 +3753,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "حلّل ملف مشغّل واعرض تفاصيله"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "صدّر بنية ملف مشغّل إلى XML"
+msgid "Export a firmware file structure to JSON"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4599,6 +4632,24 @@ msgstr "تعد HP SureStart ميزة أمان للبرامج الثابتة تح
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "يضمن التحقق من AMD Microcode Signature أن الكود الدقيق للمعالج أصلي ولم يُعبث به."
+
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "معرّف أمن المُضيف (HSI) غير مدعوم"
+
+#~ msgid "Run the plugin composite prepare routine when using install-blob"
+#~ msgstr "شغّل روتين تحضير مكوّن الإضافة عند استخدام install-blob"
+
+#~ msgid "Run the plugin composite cleanup routine when using install-blob"
+#~ msgstr "شغّل روتين تنظيف مكوّن الإضافة عند استخدام install-blob"
+
+#~ msgid "Install a raw firmware blob on a device"
+#~ msgstr "ثبّت كائن مشغّل أولي على جهاز"
+
+#~ msgid "BUILDER-XML FILENAME-DST"
+#~ msgstr "BUILDER-XML اِسْم-الْمِلَفّ-وَجْهَة"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "صدّر بنية ملف مشغّل إلى XML"
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "الأجهزة التي لم تُحدّث بشكل صحيح:"
