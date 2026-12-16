@@ -1,2 +1,3 @@
 [PCI\DRIVER_amdgpu]
 Plugin = amd_gpu
+GType = FuAmdGpuDevice
