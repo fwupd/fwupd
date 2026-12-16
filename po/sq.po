@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
-"PO-Revision-Date: 2026-12-08 12:51+0000\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
+"PO-Revision-Date: 2026-12-16 18:18+0000\n"
 "Last-Translator: Besnik Bleta <besnik_b@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Albanian <https://hosted.weblate.org/projects/fwupd/fwupd/sq/>\n"
 "Language: sq\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
 msgstr "Shërbim Firmware-i Tregtuesi Linux (firmware i qëndrueshëm)"
@@ -44,40 +44,40 @@ msgid "Wake on LAN"
 msgstr ""
 
 msgid "Num Lock"
-msgstr ""
+msgstr "Tasti Num Lock"
 
 msgid "Memory Encryption"
-msgstr ""
+msgstr "Fshehtëzim Kujtese"
 
 msgid "Dedicated Video Memory"
-msgstr ""
+msgstr "Kujtesë Enkas Për Video"
 
 msgid "Camera"
-msgstr ""
+msgstr "Kamerë"
 
 msgid "Microphone"
-msgstr ""
+msgstr "Mikrofon"
 
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 msgid "Wireless LAN"
-msgstr ""
+msgstr "LAN Pa Fill"
 
 msgid "Fingerprint Reader"
-msgstr ""
+msgstr "Lexues Shenjash Gishtash"
 
 msgid "Touchscreen"
-msgstr ""
+msgstr "Ekran me prekje"
 
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 msgid "Media Card Reader"
-msgstr ""
+msgstr "Lexues Kartash Media"
 
 msgid "Keyboard Backlight"
-msgstr ""
+msgstr "Ndriçim i Pasmë Tastiere"
 
 #. TRANSLATORS: description of a BIOS firmware update setting
 msgid "BIOS updates delivered via LVFS or Windows Update"
@@ -128,6 +128,13 @@ msgstr "Instalo firmware të panënshkruar pajisjeje"
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "Që firmware-i në një pajisje të heqshme të zbritet në një version më të hershëm, duhet bërë mirëfilltësimi"
 
+msgid "Install device firmware without metadata"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr ""
+
 msgid "Unlock the device to allow access"
 msgstr "Shkyçni pajisjen që të lejoni hyrje"
 
@@ -163,6 +170,13 @@ msgstr "Aktivizo te pajisja firmware-in e ri"
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "Që të kalohet te një version i ri firmware-i, duhet bërë mirëfilltësimi"
 
+msgid "Restart the system to complete a firmware update"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr ""
+
 msgid "Clear stored firmware update results"
 msgstr "Spastro përfundime të depozituara përditësimesh firmware-i"
 
@@ -192,18 +206,18 @@ msgid "Authentication is required to get the list of configured remotes used for
 msgstr "Që të merret lista e shërbyesve të largët të formësuar të përdorur për përditësime firmware-i, duhet bërë mirëfilltësimi"
 
 msgid "Update the metadata for a configured remote"
-msgstr ""
+msgstr "Përditësoni tejtëdhëna për një shërbyes të largët të formësuar"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the metadata for a configured remote used for firmware updates"
-msgstr ""
+msgstr "Që të përditësohen tejtëdhënat për një shërbyes të largët të formësuar, i përdorur për përditësime firmware-i, duhet bërë mirëfilltësimi"
 
 msgid "Modify a configured remote"
 msgstr "Ndryshoni një shërbyes të largët të formësuar"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to enable or disable a configured remote used for firmware updates"
-msgstr ""
+msgstr "Që të aktivizohet apo çaktivizohet një shërbyes i largët i formësuar, i përdorur për përditësime firmware-i, duhet bërë mirëfilltësimi"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify a configured remote used for firmware updates"
@@ -340,7 +354,7 @@ msgstr "S’u arrit të analizohen argumente"
 
 #. TRANSLATORS: could not do the most basic of setup tasks
 msgid "Failed to load context"
-msgstr ""
+msgstr "S’u arrit të ngarkohej kontekst"
 
 #. TRANSLATORS: could not read existing system data
 #. TRANSLATORS: could not read file
@@ -407,34 +421,34 @@ msgstr "S’u dha veprim!"
 
 #. TRANSLATORS: fallback name shown when a BIOS setting has no name
 msgid "Unnamed setting"
-msgstr ""
+msgstr "Rregullim i paemërtuar"
 
 #. TRANSLATORS: error shown when an invalid value is entered
 msgid "Choose one of the available values"
-msgstr ""
+msgstr "Zgjidhni një nga vlerat e mundshme"
 
 #. TRANSLATORS: error shown when a non-numeric value is entered
 msgid "Enter a valid integer"
-msgstr ""
+msgstr "Jepni një numër të plotë të vlefshëm"
 
 #. TRANSLATORS: error shown when a number is out of range
 #, python-brace-format
 msgid "Value must be between {lower} and {upper}"
-msgstr ""
+msgstr "Vlera duhet të jetë mes {lower} dhe {upper}"
 
 #. TRANSLATORS: error shown when a number is not a valid increment
 #, python-brace-format
 msgid "Value must use an increment of {increment}"
-msgstr ""
+msgstr "Vlera duhet të përdorë një shtim prej {increment}"
 
 #. TRANSLATORS: error shown when text is the wrong length
 #, python-brace-format
 msgid "Text length must be between {lower} and {upper}"
-msgstr ""
+msgstr "Gjatësia e tekstit duhet të jetë mes {lower} dhe {upper}"
 
 #. TRANSLATORS: error shown when a setting type cannot be edited
 msgid "This setting type cannot be changed"
-msgstr ""
+msgstr "Ky lloj rregullimi s’mund të ndryshohet"
 
 #. TRANSLATORS: button to close the editor without saving
 #. TRANSLATORS: button to cancel the confirmation dialog
@@ -445,46 +459,46 @@ msgstr "Anuloje"
 
 #. TRANSLATORS: button to save the edited setting value
 msgid "Save"
-msgstr ""
+msgstr "Ruaje"
 
 #. TRANSLATORS: dialog title for installing a local firmware file
 msgid "Install Local Firmware"
-msgstr ""
+msgstr "Instalo Firmware Vendor"
 
 #. TRANSLATORS: input placeholder for the firmware archive path
 msgid "Path to a .cab firmware archive"
-msgstr ""
+msgstr "Shteg për te arkiv .cab firmware-i"
 
 #. TRANSLATORS: button to proceed with the entered path
 msgid "Continue"
-msgstr ""
+msgstr "Vazhdo"
 
 #. TRANSLATORS: error shown when the entered path does not exist
 msgid "File not found"
-msgstr ""
+msgstr "S’u gjet kartelë"
 
 #. TRANSLATORS: units for displaying a file size (bytes, kilobytes, etc.)
 msgid "bytes"
-msgstr ""
+msgstr "bajte"
 
 msgid "KB"
-msgstr ""
+msgstr "KB"
 
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 msgid "GB"
-msgstr ""
+msgstr "GB"
 
 #. TRANSLATORS: a duration in seconds
 #, python-brace-format
 msgid "{seconds} seconds"
-msgstr ""
+msgstr "{seconds} sekonda"
 
 #. TRANSLATORS: a duration in minutes
 #, python-brace-format
 msgid "{minutes} minutes"
-msgstr ""
+msgstr "{minutes} minuta"
 
 #. TRANSLATORS: host security attribute result: the check passed
 #. TRANSLATORS: Suffix: the HSI result
@@ -561,224 +575,228 @@ msgstr "E pambuluar"
 
 #. TRANSLATORS: host security level label (HSI-1)
 msgid "HSI-1 Critical"
-msgstr ""
+msgstr "HSI-1 Kritike"
 
 #. TRANSLATORS: host security level label (HSI-2)
 msgid "HSI-2 Important"
-msgstr ""
+msgstr "HSI-2 E rëndësishme"
 
 #. TRANSLATORS: host security level label (HSI-3)
 msgid "HSI-3 Theoretical"
-msgstr ""
+msgstr "HSI-3 Teorike"
 
 #. TRANSLATORS: host security level label (HSI-4)
 msgid "HSI-4 System Protection"
-msgstr ""
+msgstr "HSI-4 Mbrojtje Sistemi"
 
 #. TRANSLATORS: host security level label (HSI-5)
 msgid "HSI-5 System Attestation"
-msgstr ""
+msgstr "HSI-5 Atestim Sistemi"
 
 #. TRANSLATORS: application title shown in the header
 msgid "fwupd"
-msgstr ""
+msgstr "fwupd"
 
 #. TRANSLATORS: application subtitle shown in the header
 msgid "Firmware management"
-msgstr ""
+msgstr "Administrim firmware-i"
 
 #. TRANSLATORS: footer label for the key that quits the application
 #. TRANSLATORS: button to quit the application
 msgid "Quit"
-msgstr ""
+msgstr "Dil"
 
 #. TRANSLATORS: footer label for the key that returns to the home screen
 #. TRANSLATORS: button to return to the home screen
 msgid "Home"
-msgstr ""
+msgstr "Shtëpi"
 
 #. TRANSLATORS: footer label for the key that focuses the search box
 msgid "Search"
-msgstr ""
+msgstr "Kërko"
 
 #. TRANSLATORS: footer label for the key that edits the selected setting
 #. TRANSLATORS: button to edit the selected setting
 msgid "Edit"
-msgstr ""
+msgstr "Përpunoni"
 
 #. TRANSLATORS: footer label for the key that applies pending changes
 #. TRANSLATORS: button to apply pending BIOS changes
 msgid "Apply"
-msgstr ""
+msgstr "Aplikoje"
 
 #. TRANSLATORS: footer label for the key that refreshes the current view
 #. TRANSLATORS: button to reload the list of devices
 #. TRANSLATORS: button to reload the security attributes
 msgid "Refresh"
-msgstr ""
+msgstr "Rifreskoje"
 
 #. TRANSLATORS: title of the home menu
 msgid "Firmware Management"
-msgstr ""
+msgstr "Administrim Firmware-i"
 
 #. TRANSLATORS: home screen introductory text
 msgid "Choose what you would like to inspect or change."
-msgstr ""
+msgstr "Zgjidhni ç’do të donit të inspektoni apo ndryshoni."
 
 #. TRANSLATORS: home screen hint on how to navigate the menu
 msgid "Use ↑/↓ and Enter, or press 1, 2, or 3."
-msgstr ""
+msgstr "Përdorni tastet ↑/↓ dhe Enter, ose shtypni 1, 2, ose 3."
 
 #. TRANSLATORS: button to open the BIOS settings view
 msgid "Manage BIOS Settings"
-msgstr ""
+msgstr "Administroni Rregullime BIOS"
 
 #. TRANSLATORS: button to open the devices view
 msgid "Manage Devices"
-msgstr ""
+msgstr "Administroni Pajisje"
 
 #. TRANSLATORS: button to open the host security view
 msgid "View Security Measurement"
-msgstr ""
+msgstr "Shihni Matje Sigurie"
 
 #. TRANSLATORS: search box placeholder for BIOS settings
 msgid "Search BIOS settings"
-msgstr ""
+msgstr "Kërkoni te rregullime BIOS"
 
 #. TRANSLATORS: tree root label for the BIOS settings list
 msgid "BIOS Settings"
-msgstr ""
+msgstr "Rregullime BIOS-i"
 
 #. TRANSLATORS: placeholder shown before a setting is selected
 msgid "Select a setting to view its details."
-msgstr ""
+msgstr "Që t’i shihni hollësitë, përzgjidhni një rregullim."
 
 #. TRANSLATORS: search box placeholder for devices
 msgid "Search devices"
-msgstr ""
+msgstr "Kërko te pajisje"
 
 #. TRANSLATORS: tree root label for the devices list
 msgid "Devices"
-msgstr ""
+msgstr "Pajisje"
 
 #. TRANSLATORS: button to refresh firmware metadata
 msgid "Refresh Metadata"
-msgstr ""
+msgstr "Rifresko Tejtëdhëna"
 
 #. TRANSLATORS: button to enable the LVFS remote
 msgid "Enable LVFS"
-msgstr ""
+msgstr "Aktivizo LVFS"
 
 #. TRANSLATORS: button to install firmware from a local file
 msgid "Install Local File"
-msgstr ""
+msgstr "Instalo Kartelë Vendore"
 
 #. TRANSLATORS: placeholder shown before a device is selected
 msgid "Select a device to view its details."
-msgstr ""
+msgstr "Që t’i shihni hollësitë, përzgjidhni një pajisje."
 
 #. TRANSLATORS: tree root label for the list of releases
 msgid "Available Releases"
-msgstr ""
+msgstr "Hedhje Në Qarkullim të Gatshme"
 
 #. TRANSLATORS: button to unlock the selected device
 msgid "Unlock"
-msgstr ""
+msgstr "Shkyçe"
 
 #. TRANSLATORS: button to verify the device firmware
 msgid "Verify"
-msgstr ""
+msgstr "Verifikoje"
 
 #. TRANSLATORS: button to store the device verification data
 msgid "Store"
-msgstr ""
+msgstr "Depozitoje"
 
 #. TRANSLATORS: button to activate staged device firmware
 msgid "Activate"
-msgstr ""
+msgstr "Aktivizoje"
 
 #. TRANSLATORS: button to install the selected release
 msgid "Install"
-msgstr ""
+msgstr "Instaloje"
 
 #. TRANSLATORS: tree root label for host security attributes
 msgid "Security Attributes"
-msgstr ""
+msgstr "Atribute Sigurie"
 
 #. TRANSLATORS: placeholder shown before an attribute is selected
 msgid "Select a security attribute to view its details."
-msgstr ""
+msgstr "Që të shihni hollësitë e tij, përzgjidhni një atribut sigurie."
 
 #. TRANSLATORS: status message when the fwupd daemon is unavailable
 msgid "fwupd is not connected"
-msgstr ""
+msgstr "fwupd s’është i lidhur"
 
 #. TRANSLATORS: error message when BIOS settings cannot be read
 #, python-brace-format
 msgid "Failed to load BIOS settings: {error}"
-msgstr ""
+msgstr "S’u arrit të ngarkohen rregullime BIOS: {error}"
 
 #. TRANSLATORS: status message showing how many settings are listed
 #, python-brace-format
 msgid "{count} settings"
-msgstr ""
+msgstr "{count} rregullime"
 
 #. TRANSLATORS: status message when the system has no BIOS settings
 msgid "This system does not expose BIOS settings"
+msgstr "Ky sistem nuk ekspozon rregullime BIOS"
+
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
 msgstr ""
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
-msgstr ""
+msgstr "Vlerë e tanishme"
 
 #. TRANSLATORS: field label for a not-yet-applied setting value
 msgid "Pending value"
-msgstr ""
+msgstr "Vlerë pezull"
 
 #. TRANSLATORS: heading for the list of values a setting accepts
 msgid "Available values"
-msgstr ""
+msgstr "Vlera të mundshme"
 
 #. TRANSLATORS: dialog text describing the allowed integer range
 #, python-brace-format
 msgid "Range: {lower}–{upper}, increment {increment}"
-msgstr ""
+msgstr "Interval: {lower}–{upper}, shtim {increment}"
 
 #. TRANSLATORS: dialog text describing the allowed text length
 #, python-brace-format
 msgid "Length: {lower}–{upper} characters"
-msgstr ""
+msgstr "Gjatësi: {lower}–{upper} shenja"
 
 #. TRANSLATORS: dialog text shown when a setting cannot be changed
 msgid "This setting is read-only."
-msgstr ""
+msgstr "Ky rregullim është vetëm-lexim."
 
 #. TRANSLATORS: error message when BIOS settings cannot be changed
 #, python-brace-format
 msgid "Failed to modify BIOS settings: {error}"
-msgstr ""
+msgstr "S’u arrit të ndryshohen rregullime BIOS-i: {error}"
 
 #. TRANSLATORS: status message after a change that needs a reboot
 msgid "BIOS settings changed successfully; reboot required"
-msgstr ""
+msgstr "Rregullimet BIOS u ndryshuan me sukses, lypset rinisje"
 
 #. TRANSLATORS: status message after BIOS settings are changed
 msgid "BIOS settings changed successfully"
-msgstr ""
+msgstr "U ndryshuan me sukses rregullime BIOS-i"
 
 #. TRANSLATORS: error message when the device list cannot be read
 #, python-brace-format
 msgid "Failed to load devices: {error}"
-msgstr ""
+msgstr "S’u arrit të ngarkoheshin pajisje: {error}"
 
 #. TRANSLATORS: status message showing how many devices are listed
 #, python-brace-format
 msgid "{count} devices"
-msgstr ""
+msgstr "{count} pajisje"
 
 #. TRANSLATORS: status message when no devices are available
 msgid "No supported devices were found"
-msgstr ""
+msgstr "S’u gjetën pajisje të mbuluara"
 
 #. TRANSLATORS: device flag label: built into the machine
 #. TRANSLATORS: Device cannot be removed easily
@@ -792,11 +810,11 @@ msgstr "E përditësueshme"
 
 #. TRANSLATORS: device flag label: needs mains power to update
 msgid "Requires AC power"
-msgstr ""
+msgstr "Lyp rrjet energjie"
 
 #. TRANSLATORS: device flag label: available from a remote
 msgid "Supported by a remote"
-msgstr ""
+msgstr "E mbuluar nga një shërbyes i largët"
 
 #. TRANSLATORS: device flag label: a reboot is required
 #. TRANSLATORS: the update state of the specific device
@@ -805,11 +823,11 @@ msgstr "Lyp rinisje"
 
 #. TRANSLATORS: device flag label: a shutdown is required
 msgid "Needs shutdown"
-msgstr ""
+msgstr "Lyp fikje"
 
 #. TRANSLATORS: device flag label: an activation step is required
 msgid "Needs activation"
-msgstr ""
+msgstr "Lyp aktivizim"
 
 #. TRANSLATORS: device flag label: updates are staged before use
 msgid "Stages updates"
@@ -817,7 +835,7 @@ msgstr ""
 
 #. TRANSLATORS: device flag label: the device can self-recover
 msgid "Supports self-recovery"
-msgstr ""
+msgstr "Mbulon vetërimarrje"
 
 #. TRANSLATORS: device flag label: no longer supported by the vendor
 #. TRANSLATORS: the vendor is no longer supporting the device
@@ -826,19 +844,19 @@ msgstr "Fund jete"
 
 #. TRANSLATORS: device flag label: firmware is cryptographically signed
 msgid "Signed payload"
-msgstr ""
+msgstr "Ngarkesë e nënshkruar"
 
 #. TRANSLATORS: device flag label: firmware is not signed
 msgid "Unsigned payload"
-msgstr ""
+msgstr "Ngarkesë e panënshkruar"
 
 #. TRANSLATORS: device flag label: the device is emulated
 msgid "Emulated device"
-msgstr ""
+msgstr "Emuloje pajisjen"
 
 #. TRANSLATORS: fallback name shown when a device has no name
 msgid "Unnamed device"
-msgstr ""
+msgstr "Pajisje e paemërtuar"
 
 #. TRANSLATORS: device field label: lowest allowed version
 #. TRANSLATORS: smallest version number installable on device
@@ -880,29 +898,29 @@ msgstr ""
 #. TRANSLATORS: device field label: last update error
 #. TRANSLATORS: error message from last update attempt
 msgid "Update Error"
-msgstr "Gabim në përditësim"
+msgstr "Gabim Përditësimi"
 
 #. TRANSLATORS: heading for the list of device checksums
 #. TRANSLATORS: heading for the list of release checksums
 msgid "Checksums"
-msgstr ""
+msgstr "Checksum-e"
 
 #. TRANSLATORS: heading for the list of device GUIDs
 msgid "GUIDs"
-msgstr ""
+msgstr "GUID-ra"
 
 #. TRANSLATORS: heading for the list of device instance IDs
 msgid "Instance IDs"
-msgstr ""
+msgstr "ID-ra Instancash"
 
 #. TRANSLATORS: heading for the list of device security issues
 msgid "Security Issues"
-msgstr ""
+msgstr "Probleme Sigurie"
 
 #. TRANSLATORS: heading for the list of device flags
 #. TRANSLATORS: description of plugin state, e.g. disabled
 msgid "Flags"
-msgstr ""
+msgstr "Flamurka"
 
 #. TRANSLATORS: shown in the release list when a version is unknown
 #. TRANSLATORS: shown when the previous security result is unknown
@@ -917,27 +935,27 @@ msgstr "E panjohur"
 #. TRANSLATORS: tree root label showing the number of releases
 #, python-brace-format
 msgid "Available Releases ({count})"
-msgstr ""
+msgstr "Hedhje të Gatshme Në Qarkullim ({count})"
 
 #. TRANSLATORS: action label for installing a newer release
 msgid "Update"
-msgstr ""
+msgstr "Përditësoje"
 
 #. TRANSLATORS: action label for installing an older release
 msgid "Downgrade"
-msgstr ""
+msgstr "Kaloje në version të mëparshëm"
 
 #. TRANSLATORS: action label for reinstalling the current release
 msgid "Reinstall"
-msgstr ""
+msgstr "Riinstaloje"
 
 #. TRANSLATORS: fallback title shown when a release has no name
 msgid "Firmware"
-msgstr ""
+msgstr "Firmware"
 
 #. TRANSLATORS: release field label: the action to perform
 msgid "Action"
-msgstr ""
+msgstr "Veprim"
 
 #. TRANSLATORS: release field label: short summary
 #. TRANSLATORS: one line summary of device
@@ -946,7 +964,7 @@ msgstr "Përmbledhje"
 
 #. TRANSLATORS: release field label: source remote
 msgid "Remote"
-msgstr ""
+msgstr "Shërbyes i largët"
 
 #. TRANSLATORS: release field label: download size
 #. TRANSLATORS: file size of the download
@@ -960,87 +978,87 @@ msgstr "Përditësoni Mesazh"
 
 #. TRANSLATORS: heading for the list of known release issues
 msgid "Issues"
-msgstr ""
+msgstr "Çështje"
 
 #. TRANSLATORS: warning shown before updating an encrypted device
 msgid "Suspend full-disk encryption protection before continuing."
-msgstr ""
+msgstr "Pezullo mbrojtje fshehtëzimi të tërë diskut, para se të vazhdosh."
 
 #. TRANSLATORS: warning that the update changes firmware branch
 msgid "This release switches to an alternate firmware branch."
-msgstr ""
+msgstr "Kjo hedhje në qarkullim kalon në një degë alternative firmware-i."
 
 #. TRANSLATORS: warning that the firmware is community-built
 msgid "This firmware was built by the community."
-msgstr ""
+msgstr "Ky “firmware”qe montuar nga bashkësia."
 
 #. TRANSLATORS: confirmation dialog text before installing a release
 #, python-brace-format
 msgid "{action} {device} to version {version}?"
-msgstr ""
+msgstr "{action} {device} te versioni {version}?"
 
 #. TRANSLATORS: status message while firmware is being installed
 msgid "Installing firmware"
-msgstr ""
+msgstr "Po instalohet firmware-i"
 
 #. TRANSLATORS: status message after firmware is installed
 msgid "Firmware installation completed"
-msgstr ""
-
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr ""
+msgstr "Instalimi i firmware-it u plotësua"
 
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
-msgstr ""
+msgstr "{operation}…"
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
+msgstr "{prefix}: {error}"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
-msgstr ""
+msgstr "S’u arrit të inspektohej kartelë firmware-i"
 
 #. TRANSLATORS: status message when a firmware file has no releases
 msgid "The firmware archive contains no installable releases"
-msgstr ""
+msgstr "Arkivi i firmware-it s’përmban hedhje në qarkullim të instalueshme"
 
 #. TRANSLATORS: placeholder for an unknown firmware version
 msgid "unknown"
-msgstr ""
+msgstr "i panjohur"
 
 #. TRANSLATORS: fallback name for firmware from a local file
 msgid "firmware"
-msgstr ""
+msgstr "firmware"
 
 #. TRANSLATORS: confirmation dialog text before installing a local file
 #, python-brace-format
 msgid "Install {name} version {version} from {path}?"
-msgstr ""
+msgstr "Të instalohet {name} version {version} që nga {path}?"
 
 #. TRANSLATORS: status message after a local file is installed
 msgid "Local firmware installation completed"
-msgstr ""
+msgstr "U plotësua instalimi vendor firmware-i"
 
 #. TRANSLATORS: dialog title and button for installing firmware
 msgid "Install Firmware"
-msgstr ""
+msgstr "Instalo Firmware-in"
 
 #. TRANSLATORS: status message while firmware metadata is refreshed
 msgid "Refreshing metadata"
-msgstr ""
+msgstr "Po rifreskohen tejtëdhëna"
 
 #. TRANSLATORS: status message after firmware metadata is refreshed
 msgid "Firmware metadata refreshed"
-msgstr ""
+msgstr "Tejtëdhënat e firmware-it u freskuan"
 
 #. TRANSLATORS: status message while enabling the LVFS remote
 msgid "Enabling LVFS"
-msgstr ""
+msgstr "Po aktivizohet LVFS"
 
 #. TRANSLATORS: status message after the LVFS remote is enabled
 msgid "LVFS was enabled and its metadata refreshed"
-msgstr ""
+msgstr "LVFS u aktivizua dhe tejtëdhënat për të u rifreskuan"
 
 #. TRANSLATORS: fallback security results: passed ("OK") or unknown
 #. TRANSLATORS: Suffix: the HSI result
@@ -1050,7 +1068,7 @@ msgstr "OK"
 #. TRANSLATORS: error message when security attributes cannot be read
 #, python-brace-format
 msgid "Failed to load security attributes: {error}"
-msgstr ""
+msgstr "S’u arrit të ngarkoheshin atribute sigurie: {error}"
 
 #. TRANSLATORS: tree group label for runtime security attributes
 #. TRANSLATORS:  this is the HSI suffix
@@ -1059,7 +1077,7 @@ msgstr ""
 
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Unknown attribute"
-msgstr ""
+msgstr "Atribut i panjohur"
 
 #. TRANSLATORS: shown when the host security ID cannot be determined
 msgid "Unavailable"
@@ -1072,50 +1090,40 @@ msgstr ""
 #. TRANSLATORS: status message showing the number of attributes
 #, python-brace-format
 msgid "{count} security attributes"
-msgstr ""
+msgstr "{count} atribute sigurie"
 
 #. TRANSLATORS: heading for the list of recent security events
 msgid "Recent Security Events"
-msgstr ""
+msgstr "Akte Sigurie Së Fundi"
 
 #. TRANSLATORS: fallback name for a security event with no name
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
-msgstr ""
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr ""
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
-msgstr ""
+msgstr "Atribut sigurie"
 
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
-msgstr ""
+msgstr "Pajisje e panjohur"
 
 #. TRANSLATORS: heading for the list of per-device security issues
 msgid "Device Security Issues"
-msgstr ""
+msgstr "Probleme Sigurie Pajisjeje"
 
 #. TRANSLATORS: shown when there are no recent security events
 msgid "No recent security events"
-msgstr ""
+msgstr "Pa akte sigurie së fundi"
 
 #. TRANSLATORS: field label for a security attribute's result
 msgid "Result"
-msgstr ""
+msgstr "Përfundim"
 
 #. TRANSLATORS: security attribute field label: HSI level
 msgid "Level"
-msgstr ""
+msgstr "Shkallë"
 
 #. TRANSLATORS: security attribute field label: providing plugin
 msgid "Plugin"
-msgstr ""
+msgstr "Shtojcë"
 
 #. TRANSLATORS: security attribute field label: related BIOS setting
 msgid "Firmware Setting"
@@ -1139,15 +1147,15 @@ msgstr ""
 
 #. TRANSLATORS: security attribute field label: link to more info
 msgid "More Information"
-msgstr ""
+msgstr "Më Tepër Hollësi"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Change the firmware configuration"
-msgstr ""
+msgstr "Ndryshoni formësimin e firmware-it"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Change the operating system configuration"
-msgstr ""
+msgstr "Ndryshoni formësimin e sistemit operativ"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Contact the hardware vendor"
@@ -1155,48 +1163,48 @@ msgstr ""
 
 #. TRANSLATORS: heading for the list of suggested actions
 msgid "Suggested Actions"
-msgstr ""
+msgstr "Veprime të Sigjeruara"
 
 #. TRANSLATORS: status message while the device is being unlocked
 msgid "Unlocking device"
-msgstr ""
+msgstr "Shkyçje pajisjeje"
 
 #. TRANSLATORS: status message after the device is unlocked
 msgid "Device unlocked"
-msgstr ""
+msgstr "Pajisja u shkyç"
 
 #. TRANSLATORS: status message while firmware is being verified
 msgid "Verifying firmware"
-msgstr ""
+msgstr "Po verifikohet firmware-i"
 
 #. TRANSLATORS: status message after firmware verification succeeds
 msgid "Firmware verification succeeded"
-msgstr ""
+msgstr "Verifikimi i firmware-it doli me sukses"
 
 #. TRANSLATORS: status message while verification data is updated
 msgid "Updating verification data"
-msgstr ""
+msgstr "Po përditësohne të dhëna verifikimi"
 
 #. TRANSLATORS: status message after verification data is updated
 msgid "Verification data updated"
-msgstr ""
+msgstr "Të dhënat e verifikimit u përditësuan"
 
 #. TRANSLATORS: status message while firmware is being activated
 msgid "Activating firmware"
-msgstr ""
+msgstr "Po aktivizohet firmware-i"
 
 #. TRANSLATORS: status message after firmware is activated
 msgid "Device firmware activated"
-msgstr ""
+msgstr "Firmware-i i pajisjes u aktivizua"
 
 #. TRANSLATORS: command-line help description for the application
 msgid "Manage firmware and platform security in a terminal interface"
-msgstr ""
+msgstr "Administroni siguri firmware-i dhe platforme në një ndërfaqe terminali"
 
 #. TRANSLATORS: error printed when the fwupd daemon cannot be reached
 #, python-brace-format
 msgid "Failed to initialize fwupd: {error}"
-msgstr ""
+msgstr "S’u arrit të gatitej fwupd: {error}"
 
 #. TRANSLATORS: the vendor did not upload this
 msgid "This firmware is provided by LVFS community members and is not provided (or supported) by the original hardware vendor."
@@ -1401,6 +1409,12 @@ msgstr "Përditësim Kufje-Mikrofon %s"
 msgid "%s Touchscreen Update"
 msgstr ""
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr ""
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1424,7 +1438,10 @@ msgstr "Varg"
 msgid "Setting type"
 msgstr "Lloj rregullimi"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr ""
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "Për ta parë, xhirojeni pa '%s'"
@@ -1440,11 +1457,11 @@ msgstr "Përshkrim"
 
 #. TRANSLATORS: vendor-neutral AppStream identifier of a BIOS setting
 msgid "AppStream ID"
-msgstr ""
+msgstr "ID AppStream"
 
 #. TRANSLATORS: icon name for a BIOS setting
 msgid "Icon"
-msgstr ""
+msgstr "Ikonë"
 
 #. TRANSLATORS: item is TRUE
 msgid "True"
@@ -1496,7 +1513,7 @@ msgid_plural "%u minutes"
 msgstr[0] "%u minutë"
 msgstr[1] "%u minuta"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1632,6 +1649,10 @@ msgstr "Instalimi i një hedhjeje specifike në qarkullim është shprehimisht i
 
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
+msgstr ""
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
 msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
@@ -1931,6 +1952,10 @@ msgstr "Mbuluar nga bashkësia"
 msgid "Tested by trusted vendor"
 msgstr "Testuar nga tregtues i besuar"
 
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr ""
+
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
 msgid "Tested by %s"
@@ -2087,11 +2112,11 @@ msgstr "Raportim i Automatizuar"
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when %s has been unplugged and plugged back in."
-msgstr ""
+msgstr "Përditësimi do të vazhdojë kur %s të jetë hequr dhe rifutur."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device has been unplugged and plugged back in."
-msgstr ""
+msgstr "Përditësimi do të vazhdojë kur pajisja të jetë hequr nga priza dhe të jenë rivënë."
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
@@ -2105,7 +2130,7 @@ msgstr "Përditësimi do të vazhdojë kur kablloja e pajisjes USB të jetë heq
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when the USB cable of %s has been plugged back in."
-msgstr ""
+msgstr "Përditësimi do të vazhdojë kur kablloja USB e %s të jetë hequr dhe rifutur."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device USB cable has been plugged back in."
@@ -2126,16 +2151,16 @@ msgstr ""
 
 #. TRANSLATORS: message text
 msgid "Unplug the device and replug it to continue the update process."
-msgstr ""
+msgstr "Që të vazhdojë procesi i përditësimit, hiqeni pajisjen nga priza dhe rivendoseni."
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when the power cable of %s has been removed and plugged back in."
-msgstr ""
+msgstr "Përditësimi do të vazhdojë kur kablloja e energjisë së %s të jetë hequr dhe rifutur."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device power cable has been removed and plugged back in."
-msgstr ""
+msgstr "Përditësimi do të vazhdojë kur kablloja e energjisë së pajisjes të jetë hequr dhe rifutur në prizë."
 
 #. TRANSLATORS: this is shown as a suffix for obsoleted tests
 msgid "(obsoleted)"
@@ -2211,11 +2236,11 @@ msgstr "Mbrojtje kujtese UEFI tani është e shkyçur"
 
 #. TRANSLATORS: HSI event title
 msgid "UEFI NX bootloader protection is now enabled"
-msgstr ""
+msgstr "Mbrojtja e ngarkuesit UEFI NX tani është aktivizuar"
 
 #. TRANSLATORS: HSI event title
 msgid "UEFI NX bootloader protection is now disabled"
-msgstr ""
+msgstr "Mbrojtja e ngarkuesit UEFI NX tani është çaktivizuar"
 
 #. TRANSLATORS: HSI event title
 msgid "The UEFI certificate store is now up to date"
@@ -2223,11 +2248,11 @@ msgstr "Depoja e dëshmive UEFI tani është e përditësuar"
 
 #. TRANSLATORS: HSI event title
 msgid "The UEFI certificate store no longer contains a test key"
-msgstr ""
+msgstr "Depoja e dëshmive UEFI s’përmban më një kyç provë"
 
 #. TRANSLATORS: HSI event title
 msgid "The UEFI certificate store now contains a test key"
-msgstr ""
+msgstr "Depoja e dëshmive UEFI tani ’përmban një kyç provë"
 
 #. TRANSLATORS: HSI event title
 msgid "HP SureStart is enabled"
@@ -2478,6 +2503,10 @@ msgstr "S’është e nevojshme rinisje"
 #. TRANSLATORS: nothing attached that can be upgraded
 msgid "No hardware detected with firmware update capability"
 msgstr "S’u pikas hardware me aftësi përditësimi firmware-i"
+
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr ""
 
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
@@ -2744,6 +2773,10 @@ msgid_plural "Approved firmware:"
 msgstr[0] "Firmware i miratuar:"
 msgstr[1] "Firmware të miratuar:"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr ""
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "Të riniset demoni, për të bërë ndryshimin të hyjë në fuqi?"
@@ -2797,10 +2830,6 @@ msgstr "Ky mjet mund të shtojë një argument kerneli “%s”, por do të jet�
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "Duhet të garantoni se s’e keni problem të riktheni rregullimin që nga një disk rikthimesh apo instalimesh, ngaqë ky ndryshim mund të bëjë që sistemi të mos niset në Linux, ose të shkaktojë paqëndrueshmëri tjetër sistemi."
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
-msgstr "S’mbulohet ID Sigurie Strehe (HSI)"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
@@ -2919,11 +2948,11 @@ msgstr "S’u arrit të analizoheshin flamurka për %s"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "CLI Options"
-msgstr ""
+msgstr "Mundësi CLI"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "Show CLI options"
-msgstr ""
+msgstr "Shfaq mundësi CLI"
 
 #. TRANSLATORS: this is a command alias, e.g. 'get-devices'
 #, c-format
@@ -3040,6 +3069,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr "Kontrollo nëse ndonjë pajisje është në pritje të rinisjes, që të plotësojë përditësimin"
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr ""
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "Merr krejt pajisjet që mbulojnë përditësime firmware-i"
 
@@ -3070,6 +3103,14 @@ msgstr "KARTELË [ID-PAJISJEJE|GUID]"
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
 msgstr "Instaloni në këtë hardware një kartelë firmware-i në formati “cabinet”"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr "EMËRKARTELE ID-PAJISJEJE [VERSION]"
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3178,6 +3219,10 @@ msgstr "Aktivizo pajisje"
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
 msgstr "Merr listën e firmware-it të miratuar"
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3331,7 +3376,7 @@ msgstr "Për ndihmë përdorni %s"
 
 #. TRANSLATORS: the user just typed in fwupdmgr with no command
 msgid "No command specified"
-msgstr ""
+msgstr "S’u dha urdhër"
 
 #. TRANSLATORS: a feature is something like "can show an image"
 msgid "Failed to set front-end features"
@@ -3536,14 +3581,6 @@ msgstr "Aktivizoni dorazi shtojca të çaktuara"
 msgid "Location of public key directories used for JCat verification"
 msgstr "Vendndodhje e drejtorive të kyçeve publikë të përdorur për verifikim JCat"
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr ""
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr ""
-
 msgid "Prefix for import and output files"
 msgstr ""
 
@@ -3554,14 +3591,6 @@ msgstr "Merr të dhëna SMBIOS prej një kartele"
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
 msgstr "Merr krejt flamurka pajisjesh të mbuluara nga fwupd"
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr "EMËRKARTELE ID-PAJISJEJE [VERSION]"
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
-msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
@@ -3594,6 +3623,10 @@ msgstr "KARTELË-HWIDS"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "Ruani një kartelë që lejon prodhim ID-sh hardware-i"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3641,7 +3674,7 @@ msgid "Convert a firmware file"
 msgstr "Shndërroni një kartelë firmware-i"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
+msgid "BUILDER-JSON FILENAME-DST"
 msgstr ""
 
 #. TRANSLATORS: command description
@@ -3657,8 +3690,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "Analizo dhe shfaq hollësi rreth një kartele firmware-i"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "Eksporto strukturë kartele firmware-i si XML"
+msgid "Export a firmware file structure to JSON"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4169,7 +4202,7 @@ msgstr "HP SureStart"
 
 #. TRANSLATORS: Title: can a user load malicious CPU microcode patches
 msgid "AMD microcode signature"
-msgstr ""
+msgstr "Nënshkrim mikrokodi AMD"
 
 #. TRANSLATORS: Title: firmware refers to the flash chip in the computer
 msgid "Firmware Write Protection"
@@ -4524,6 +4557,12 @@ msgstr "HP SureStart është një veçori sigurie firmware-i që mbron BIOS-in n
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "Verifikimi i AMD Microcode Signature garanton që mikrokodi për CPU-në është i mirëfilltë dhe në të s’janë futur hundët."
+
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "S’mbulohet ID Sigurie Strehe (HSI)"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "Eksporto strukturë kartele firmware-i si XML"
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "Pajisje që s’u përditësuan saktë:"
