@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
 "PO-Revision-Date: 2025-10-24 10:10+0000\n"
 "Last-Translator: Richard Hughes <hughsient@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/fwupd/fwupd/hi/>\n"
@@ -131,6 +131,13 @@ msgstr "अहस्ताक्षरित उपकरण फर्मवे�
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "हटाने योग्य उपकरण पर फर्मवेयर को पदावनत करने के लिए प्रमाणीकरण की आवश्यकता होती है"
 
+msgid "Install device firmware without metadata"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr ""
+
 msgid "Unlock the device to allow access"
 msgstr "पहुंच की अनुमति देने के लिए उपकरण को अनलॉक करें"
 
@@ -165,6 +172,13 @@ msgstr "उपकरण पर नया फर्मवेयर सक्र�
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "नए फर्मवेयर संस्करण पर जाने के लिए प्रमाणीकरण आवश्यक है"
+
+msgid "Restart the system to complete a firmware update"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr ""
 
 msgid "Clear stored firmware update results"
 msgstr ""
@@ -730,6 +744,10 @@ msgstr ""
 msgid "This system does not expose BIOS settings"
 msgstr ""
 
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr ""
+
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
 msgstr ""
@@ -990,14 +1008,14 @@ msgstr ""
 msgid "Firmware installation completed"
 msgstr ""
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr ""
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
+msgstr ""
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
 msgstr ""
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
@@ -1084,16 +1102,6 @@ msgstr ""
 #. TRANSLATORS: fallback name for a security event with no name
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
-msgstr ""
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr ""
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
 msgstr ""
 
 #. TRANSLATORS: fallback name for a device with no name
@@ -1404,6 +1412,12 @@ msgstr ""
 msgid "%s Touchscreen Update"
 msgstr ""
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr ""
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1427,7 +1441,10 @@ msgstr "स्ट्रिंग"
 msgid "Setting type"
 msgstr "सेटिंग प्रकार"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr ""
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "देखने के लिए '%s' के बिना चलाएं"
@@ -1499,7 +1516,7 @@ msgid_plural "%u minutes"
 msgstr[0] "%u मिनट"
 msgstr[1] "%u मिनट"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1635,6 +1652,10 @@ msgstr "एक विशिष्ट रिलीज़ को स्थाप�
 
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
+msgstr ""
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
 msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
@@ -1933,6 +1954,10 @@ msgstr "समुदाय समर्थित"
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
 msgstr "विश्वसनीय विक्रेता द्वारा परीक्षित"
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr ""
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2482,6 +2507,10 @@ msgstr ""
 msgid "No hardware detected with firmware update capability"
 msgstr "फर्मवेयर अद्यतन क्षमता वाला कोई हार्डवेयर नहीं मिला"
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr ""
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr "मेल खाने वाले GUID वाला कोई उपकरण नहीं मिला"
@@ -2747,6 +2776,10 @@ msgid_plural "Approved firmware:"
 msgstr[0] "स्वीकृत फर्मवेयर:"
 msgstr[1] "स्वीकृत फर्मवेयर:"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr ""
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "परिवर्तन को प्रभावी बनाने के लिए डेमॉन को पुनः आरंभ करें?"
@@ -2800,10 +2833,6 @@ msgstr "यह उपकरण '%s' का कर्नेल तर्क ज�
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "आपको यह सुनिश्चित करना चाहिए कि आप पुनर्प्राप्ति या स्थापना डिस्क से सेटिंग को पुनर्स्थापित करने में सहज हैं, क्योंकि इस परिवर्तन के कारण सिस्टम Linux में बूट नहीं हो सकता है या अन्य सिस्टम अस्थिरता का कारण बन सकता है।"
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
-msgstr "होस्ट सुरक्षा ID (HSI) समर्थित नहीं है"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
@@ -3043,6 +3072,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr ""
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr ""
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "फर्मवेयर अद्यतनों का समर्थन करने वाले सभी उपकरण प्राप्त करें"
 
@@ -3073,6 +3106,14 @@ msgstr "फाइल [उपकरण-ID|GUID]"
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
 msgstr "इस हार्डवेयर पर कैबिनेट प्रारूप में फर्मवेयर फाइल स्थापित करें"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr ""
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3181,6 +3222,10 @@ msgstr "उपकरणों को सक्रिय करें"
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
 msgstr "स्वीकृत फर्मवेयर की सूची प्राप्त करता है"
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3539,14 +3584,6 @@ msgstr "विशिष्ट प्लगइन्स को हस्तचा
 msgid "Location of public key directories used for JCat verification"
 msgstr ""
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr "install-blob का उपयोग करते समय प्लगइन कंपोजिट प्रिपेयर रूटीन चलाएं"
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr "install-blob का उपयोग करते समय प्लगइन कम्पोजिट क्लीनअप रूटीन चलाएं"
-
 msgid "Prefix for import and output files"
 msgstr ""
 
@@ -3557,14 +3594,6 @@ msgstr "किसी फाइल से SMBIOS डेटा डंप करे
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
 msgstr "fwupd द्वारा समर्थित सभी उपकरण फ्लैग प्राप्त करें"
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr ""
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
-msgstr "किसी उपकरण पर रॉ फर्मवेयर ब्लॉब स्थापित करें"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
@@ -3597,6 +3626,10 @@ msgstr "HWIDS-फाइल"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "एक फाइल सहेजें जो हार्डवेयर ID बनाने की अनुमति देती है"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3644,8 +3677,8 @@ msgid "Convert a firmware file"
 msgstr "फर्मवेयर फाइल परिवर्तित करें"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
-msgstr "बिल्डर-XML फाइलनाम-DST"
+msgid "BUILDER-JSON FILENAME-DST"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3660,8 +3693,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "फर्मवेयर फाइल का विश्लेषण करें और उसके बारे में विवरण दिखाएं"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "फर्मवेयर फाइल संरचना को XML में निर्यात करें"
+msgid "Export a firmware file structure to JSON"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4527,6 +4560,24 @@ msgstr ""
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr ""
+
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "होस्ट सुरक्षा ID (HSI) समर्थित नहीं है"
+
+#~ msgid "Run the plugin composite prepare routine when using install-blob"
+#~ msgstr "install-blob का उपयोग करते समय प्लगइन कंपोजिट प्रिपेयर रूटीन चलाएं"
+
+#~ msgid "Run the plugin composite cleanup routine when using install-blob"
+#~ msgstr "install-blob का उपयोग करते समय प्लगइन कम्पोजिट क्लीनअप रूटीन चलाएं"
+
+#~ msgid "Install a raw firmware blob on a device"
+#~ msgstr "किसी उपकरण पर रॉ फर्मवेयर ब्लॉब स्थापित करें"
+
+#~ msgid "BUILDER-XML FILENAME-DST"
+#~ msgstr "बिल्डर-XML फाइलनाम-DST"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "फर्मवेयर फाइल संरचना को XML में निर्यात करें"
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "उपकरण जो सही ढंग से अद्यतन नहीं किए गए:"
