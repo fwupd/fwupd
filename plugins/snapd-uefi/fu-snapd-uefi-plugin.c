@@ -36,8 +36,10 @@ fu_snapd_uefi_plugin_device_to_key_database(FuSnapPlugin *self, FuDevice *device
 {
 	FuEfiSecureBootSiglistKind kind = FU_EFI_SECURE_BOOT_SIGLIST_KIND_UNKNOWN;
 
-	/* certificate children are written using the parent key database device */
-	if (FU_IS_EFI_X509_DEVICE(device)) {
+	/* children are written using the parent key database device; the dbx certificate and SVN
+	 * children are private to another plugin and so are matched using the proxy GType */
+	if (FU_IS_EFI_X509_DEVICE(device) ||
+	    g_type_is_a(fu_device_get_proxy_gtype(device), FU_TYPE_UEFI_DEVICE)) {
 		FuDevice *proxy = fu_device_get_proxy(device, NULL);
 		if (proxy != NULL)
 			device = proxy;
