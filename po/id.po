@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
 "PO-Revision-Date: 2026-10-04 05:51+0000\n"
 "Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/fwupd/fwupd/id/>\n"
@@ -132,6 +132,13 @@ msgstr "Pasang firmware perangkat yang tak ditandatangani"
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "Autentikasi diperlukan untuk menuruntingkatkan firmware pada perangkat lepas pasang"
 
+msgid "Install device firmware without metadata"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr ""
+
 msgid "Unlock the device to allow access"
 msgstr "Buka kunci perangkat untuk mengizinkan akses"
 
@@ -166,6 +173,13 @@ msgstr "Aktifkan firmware baru pada perangkat"
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "Autentikasi diperlukan untuk beralih ke versi firmware baru"
+
+msgid "Restart the system to complete a firmware update"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr ""
 
 msgid "Clear stored firmware update results"
 msgstr "Bersihkan hasil pembaruan firmware yang tersimpan"
@@ -731,6 +745,10 @@ msgstr "{count} pengaturan"
 msgid "This system does not expose BIOS settings"
 msgstr "Sistem ini tidak menyediakan pengaturan BIOS"
 
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr ""
+
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
 msgstr "Nilai saat ini"
@@ -991,15 +1009,15 @@ msgstr "Menginstal firmware"
 msgid "Firmware installation completed"
 msgstr "Instalasi firmware selesai"
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
 msgstr "{operation}…"
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
+msgstr "{prefix}: {error}"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
@@ -1086,16 +1104,6 @@ msgstr "Peristiwa Keamanan Terkini"
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
 msgstr "Atribut keamanan"
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr "{time} {name}: {old} → {new}"
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
-msgstr "{device}: {issue}"
 
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
@@ -1405,6 +1413,12 @@ msgstr "Pembaruan Headset %s"
 msgid "%s Touchscreen Update"
 msgstr "Pembaruan Layar Sentuh %s"
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr ""
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1428,7 +1442,10 @@ msgstr "String"
 msgid "Setting type"
 msgstr "Jenis pengaturan"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr ""
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "Jalankan tanpa '%s' untuk melihat"
@@ -1498,7 +1515,7 @@ msgid "%u minute"
 msgid_plural "%u minutes"
 msgstr[0] "%u menit"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1633,6 +1650,10 @@ msgstr "Memasang suatu rilis spesifik diperlukan secara eksplisit"
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
 msgstr "Dapat menandai untuk emulasi"
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
+msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1928,6 +1949,10 @@ msgstr "Didukung komunitas"
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
 msgstr "Diuji oleh vendor terpercaya"
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr ""
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2476,6 +2501,10 @@ msgstr "Tidak perlu reboot"
 msgid "No hardware detected with firmware update capability"
 msgstr "Tidak terdeteksi perangkat keras dengan kapabilitas pemutakhiran firmware"
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr ""
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr "Tidak menemukan perangkat dengan GUID yang cocok"
@@ -2735,6 +2764,10 @@ msgid "Approved firmware:"
 msgid_plural "Approved firmware:"
 msgstr[0] "Firmware yang disetujui:"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr ""
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "Mulai ulang daemon untuk membuat perubahan itu efektif?"
@@ -2788,10 +2821,6 @@ msgstr "Alat ini dapat menambahkan argumen kernel '%s', tetapi hanya akan aktif 
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "Anda harus memastikan bahwa Anda merasa nyaman memulihkan pengaturan dari disk pemulihan atau instalasi, karena perubahan ini dapat menyebabkan sistem tidak boot ke Linux atau menyebabkan ketidakstabilan sistem lainnya."
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
-msgstr "Host Security ID (HSI) tidak didukung"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
@@ -3031,6 +3060,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr "Periksa apakah ada perangkat yang menunggu reboot untuk menyelesaikan pembaruan"
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr ""
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "Dapatkan semua perangkat yang mendukung pemutakhiran firmware"
 
@@ -3061,6 +3094,14 @@ msgstr "BERKAS [ID-PERANTI|GUID]"
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
 msgstr "Pasang berkas firmware dalam format kabinet pada perangkat keras ini"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr "FILENAME DEVICE-ID [VERSION]"
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3169,6 +3210,10 @@ msgstr "Mengaktifkan perangkat"
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
 msgstr "Dapatkan daftar firmware yang disetujui"
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3526,14 +3571,6 @@ msgstr "Aktifkan plugin tertentu secara manual"
 msgid "Location of public key directories used for JCat verification"
 msgstr "Lokasi direktori kunci publik yang digunakan untuk verifikasi JCat"
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr "Menjalankan rutin persiapan komposit saat menggunakan install-blob"
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr "Menjalankan rutin pembersihan komposit plugin saat menggunakan install-blob"
-
 msgid "Prefix for import and output files"
 msgstr "Awalan untuk file impor dan keluaran"
 
@@ -3544,14 +3581,6 @@ msgstr "Curahkan data SMBIOS dari suatu berkas"
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
 msgstr "Dapatkan semua flag perangkat yang didukung oleh fwupd"
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr "FILENAME DEVICE-ID [VERSION]"
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
-msgstr "Pasang suatu blob firmware mentah pada perangkat"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
@@ -3584,6 +3613,10 @@ msgstr "BERKAS-HWIDS"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "Menyimpan berkas yang memungkinkan pembuatan ID perangkat keras"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3631,8 +3664,8 @@ msgid "Convert a firmware file"
 msgstr "Mengonversi berkas firmware"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
-msgstr "BUILDER-XML NAMABERKAS-DST"
+msgid "BUILDER-JSON FILENAME-DST"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3647,8 +3680,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "Uraikan dan tampilkan detail tentang berkas firmware"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "Mengekspor struktur berkas firmware ke XML"
+msgid "Export a firmware file structure to JSON"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4511,6 +4544,32 @@ msgstr "HP SureStart adalah fitur keamanan firmware yang melindungi BIOS dari ma
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "Verifikasi Tanda Tangan Mikrokode AMD memastikan bahwa mikrokode CPU bersifat autentik dan tidak telah dirusak."
+
+#, python-brace-format
+#~ msgid "{time} {name}: {old} → {new}"
+#~ msgstr "{time} {name}: {old} → {new}"
+
+#, python-brace-format
+#~ msgid "{device}: {issue}"
+#~ msgstr "{device}: {issue}"
+
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "Host Security ID (HSI) tidak didukung"
+
+#~ msgid "Run the plugin composite prepare routine when using install-blob"
+#~ msgstr "Menjalankan rutin persiapan komposit saat menggunakan install-blob"
+
+#~ msgid "Run the plugin composite cleanup routine when using install-blob"
+#~ msgstr "Menjalankan rutin pembersihan komposit plugin saat menggunakan install-blob"
+
+#~ msgid "Install a raw firmware blob on a device"
+#~ msgstr "Pasang suatu blob firmware mentah pada perangkat"
+
+#~ msgid "BUILDER-XML FILENAME-DST"
+#~ msgstr "BUILDER-XML NAMABERKAS-DST"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "Mengekspor struktur berkas firmware ke XML"
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "Peranti yang tidak diperbarui dengan benar:"
