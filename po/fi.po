@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
 "PO-Revision-Date: 2026-06-17 09:01+0000\n"
 "Last-Translator: Ricky Tigg <ricky.tigg@gmail.com>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/fwupd/fwupd/fi/>\n"
@@ -136,6 +136,13 @@ msgstr "Asenna allekirjoittamaton laiteohjelmisto"
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "Erillisen laitteen laiteohjelmiston version alentaminen vaatii tunnistautumisen"
 
+msgid "Install device firmware without metadata"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr ""
+
 msgid "Unlock the device to allow access"
 msgstr "Avaa laitteen lukitus salliaksesi käytön"
 
@@ -170,6 +177,13 @@ msgstr "Aktivoi laitteessa oleva uusi laiteohjelmisto"
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "Uuden laiteohjelmistoversion käyttöönotto vaatii tunnistautumisen"
+
+msgid "Restart the system to complete a firmware update"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr ""
 
 msgid "Clear stored firmware update results"
 msgstr "Tyhjennä tallennetut laiteohjelmistopäivitystulokset"
@@ -735,6 +749,10 @@ msgstr ""
 msgid "This system does not expose BIOS settings"
 msgstr ""
 
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr ""
+
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
 msgstr ""
@@ -995,14 +1013,14 @@ msgstr ""
 msgid "Firmware installation completed"
 msgstr ""
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr ""
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
+msgstr ""
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
 msgstr ""
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
@@ -1089,16 +1107,6 @@ msgstr ""
 #. TRANSLATORS: fallback name for a security event with no name
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
-msgstr ""
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr ""
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
 msgstr ""
 
 #. TRANSLATORS: fallback name for a device with no name
@@ -1409,6 +1417,12 @@ msgstr "%s kuulokemikrofoni päivitys"
 msgid "%s Touchscreen Update"
 msgstr "%s Kosketusnäytön päivitys"
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr ""
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1432,7 +1446,10 @@ msgstr "Merkkijono"
 msgid "Setting type"
 msgstr "Asetuksen tyyppi"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr ""
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "Suorita ilman valitsinta ”%s” nähdäksesi"
@@ -1504,7 +1521,7 @@ msgid_plural "%u minutes"
 msgstr[0] "%u minuutti"
 msgstr[1] "%u minuuttia"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1641,6 +1658,10 @@ msgstr "Juuri tietyn julkaisuversion asentaminen vaaditaan"
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
 msgstr "Voidaan merkitä emulointiin"
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
+msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1938,6 +1959,10 @@ msgstr "Yhteisön tukema"
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
 msgstr "Luotettavan valmistajan testaama"
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr ""
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2487,6 +2512,10 @@ msgstr "Uudelleenkäynnistystä ei vaadita"
 msgid "No hardware detected with firmware update capability"
 msgstr "Ei löytynyt laitteita, joille voisi asentaa laiteohjelmistopäivityksiä"
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr ""
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr "Laitteita ei löytynyt vastaavilla GUID-tunnuksilla"
@@ -2752,6 +2781,10 @@ msgid_plural "Approved firmware:"
 msgstr[0] "Hyväksytty laiteohjelmisto:"
 msgstr[1] "Hyväksytyt laiteohjelmistot:"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr ""
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "Käynnistetäänkö taustaprosessi uudelleen, jotta muutos tulee voimaan?"
@@ -2805,10 +2838,6 @@ msgstr "Tämä työkalu voi lisätä kernel argumentin \"%s\", mutta se on aktii
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "Varmista, että voit palauttaa asetuksia palautus- tai asennuslevyltä, koska tämä muutos saattaa aiheuttaa sen, että järjestelmä ei käynnisty Linuxiin tai aiheuttaa muuta järjestelmän epävakautta."
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
-msgstr "Host Security ID (HSI) ei ole tuettu"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
@@ -3048,6 +3077,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr "Tarkista, odottaako jokin laite uudelleenkäynnistystä päivityksen loppuun saattamiseksi"
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr ""
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "Hae kaikki laiteohjelmistopäivityksiä tukevat laitteet"
 
@@ -3078,6 +3111,14 @@ msgstr "TIEDOSTO [LAITETUNNUS|GUID]"
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
 msgstr "Asenna cabinet-muotoinen laiteohjelmisto tähän laitteistoon"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr "TIEDOSTONIMI LAITETUNNUS [VERSIO]"
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3186,6 +3227,10 @@ msgstr "Aktivoi laitteet"
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
 msgstr "Hae hyväksytyn laiteohjelmiston luettelo"
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3544,14 +3589,6 @@ msgstr "Ota manuaalisesti tietyt laajennukset käyttöön"
 msgid "Location of public key directories used for JCat verification"
 msgstr "JCat-tarkistuksessa käytettyjen julkisten avainten hakemistojen sijainti"
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr "Suorita liitännäisen yhteinen valmistelurutiini, kun käytetään komentoa install-blob"
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr "Suorita liitännäisen yhteinen siivousrutiini, kun käytetään komentoa install-blob"
-
 msgid "Prefix for import and output files"
 msgstr "Etuliite tuonti- ja tulostustiedostoille"
 
@@ -3562,14 +3599,6 @@ msgstr "Pura SMBIOS-tiedot tiedostosta"
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
 msgstr "Hae kaikki fwupd:n tukemat laiteliput"
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr "TIEDOSTONIMI LAITETUNNUS [VERSIO]"
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
-msgstr "Asenna raaka blob-laiteohjelmisto laitteeseen"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
@@ -3602,6 +3631,10 @@ msgstr "HWIDS-TIEDOSTO"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "Tallenna tiedosto, joka mahdollistaa laitetunnusten luomisen"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3649,8 +3682,8 @@ msgid "Convert a firmware file"
 msgstr "Muunna laiteohjelmistotiedosto"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
-msgstr "LUONTI-XML TIEDOSTONIMI-KOHDE"
+msgid "BUILDER-JSON FILENAME-DST"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3665,8 +3698,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "Jäsennä ja näytä tiedot laiteohjelmistotiedostosta"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "Vie laiteohjelmiston tiedostorakenne XML-muotoon"
+msgid "Export a firmware file structure to JSON"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4532,6 +4565,24 @@ msgstr "HP SureStart on laiteohjelmiston turvaominaisuus, joka suojaa BIOSia peu
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "AMD:n mikrokoodin allekirjoituksen varmennus varmistaa, että suorittimen mikrokoodi on aito eikä sitä ole peukaloitu."
+
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "Host Security ID (HSI) ei ole tuettu"
+
+#~ msgid "Run the plugin composite prepare routine when using install-blob"
+#~ msgstr "Suorita liitännäisen yhteinen valmistelurutiini, kun käytetään komentoa install-blob"
+
+#~ msgid "Run the plugin composite cleanup routine when using install-blob"
+#~ msgstr "Suorita liitännäisen yhteinen siivousrutiini, kun käytetään komentoa install-blob"
+
+#~ msgid "Install a raw firmware blob on a device"
+#~ msgstr "Asenna raaka blob-laiteohjelmisto laitteeseen"
+
+#~ msgid "BUILDER-XML FILENAME-DST"
+#~ msgstr "LUONTI-XML TIEDOSTONIMI-KOHDE"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "Vie laiteohjelmiston tiedostorakenne XML-muotoon"
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "Laitteet, joita ei päivitetty oikein:"
