@@ -100,6 +100,12 @@ Plugin = ccgx_dmc
 Summary = Dock Management Controller Device
 RemoveDelay = 732000
 
+# Anker 778 Thunderbolt Docking Station (12-in-1, Thunderbolt 4)
+[USB\VID_291A&PID_03A9]
+Plugin = ccgx_dmc
+Summary = Dock Management Controller Device
+RemoveDelay = 732000
+
 # Caldigit ElementHub
 [USB\VID_2188&PID_0035]
 Plugin = ccgx_dmc
