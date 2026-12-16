@@ -156,6 +156,10 @@ enum FwupdDeviceFlags {
     // plugin are marked as update-pending.
     // Since: 2027.0
     CompositeSinglePayload = 1 << 55,
+    // The display may temporarily turn off or flicker during the update.
+    // Clients should warn the user before starting the update.
+    // Since: 2027.0
+    AffectsDisplay = 1 << 56,
     // This flag is not defined, this typically will happen from mismatched fwupd library and
     // clients.
     // Since: 0.7.3

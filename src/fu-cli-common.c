@@ -709,6 +709,10 @@ fu_cli_device_flag_to_string(guint64 device_flag)
 		/* TRANSLATORS: a raw flash chip written using an external programmer */
 		return _("Programmer target");
 	}
+	if (device_flag == FWUPD_DEVICE_FLAG_AFFECTS_DISPLAY) {
+		/* TRANSLATORS: the screen might go black, but will come back without user action */
+		return _("Displays may flicker or turn off during the update");
+	}
 	if (device_flag == FWUPD_DEVICE_FLAG_UNKNOWN)
 		return NULL;
 	return NULL;
