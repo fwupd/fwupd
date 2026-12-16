@@ -75,6 +75,15 @@ if build_daemon == 'dbus'
     build_conf.set('localstatedir', localstatedir)
     build_conf.set('systemd_service', 'SystemdService=fwupd.service')
     rw_directories = []
+
+    # ProtectKernelTunables= can make all of /sys read-only, but plugins have to write to device
+    # attributes, e.g. the DRM connector status. The location depends on the PCI topology, wildcards
+    # are not supported, and /sys/class only contains symlinks -- so this has to be every device.
+    rw_directories += ['-/sys/devices']
+
+    # these are CPU and memory tunables, not devices we update
+    ro_directories = ['-/sys/devices/system']
+
     if allow_uefi
       rw_directories += [
         '-/boot/efi',
@@ -98,6 +107,7 @@ if build_daemon == 'dbus'
 
     dynamic_options = []
     dynamic_options += ['ReadWritePaths=' + ' '.join(rw_directories)]
+    dynamic_options += ['ReadOnlyPaths=' + ' '.join(ro_directories)]
     #pull configuration/cache/state from /etc and /var only if prefix is /usr
     if get_option('prefix') == '/usr'
       dynamic_options += 'ConfigurationDirectory=fwupd'

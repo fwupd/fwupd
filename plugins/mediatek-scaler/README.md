@@ -113,7 +113,8 @@ DisplayPort aux channel, for instance `/dev/i2c-5` and `/dev/drm_dp_aux3`. Note 
 the device number changes in various situations.
 
 Devices with the `display-off-for-reset` flag also need write access to the DRM
-connector `status` attribute in sysfs.
+connector `status` attribute in sysfs. The systemd unit allows this by including
+`/sys/devices` in `ReadWritePaths=`.
 
 ## Version Considerations
 
