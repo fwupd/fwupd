@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
 "PO-Revision-Date: 2026-10-23 09:49+0000\n"
 "Last-Translator: Roy-Magne Mo <gaupe@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Norwegian Nynorsk <https://hosted.weblate.org/projects/fwupd/fwupd/nn/>\n"
@@ -128,6 +128,13 @@ msgstr "Installer usignert einingsfastvare"
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "Autentisering er påkravd for å nedgradere fastvaren på ei flyttbar eining"
 
+msgid "Install device firmware without metadata"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr ""
+
 msgid "Unlock the device to allow access"
 msgstr "Lås opp eininga for å gje tilgang"
 
@@ -162,6 +169,13 @@ msgstr "Aktiver den nye fastvaren på eininga"
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "Autentisering er påkravd for å byte til den nye fastvareversjonen"
+
+msgid "Restart the system to complete a firmware update"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr ""
 
 msgid "Clear stored firmware update results"
 msgstr "Tøm lagra resultat av fastvareoppdateringar"
@@ -727,6 +741,10 @@ msgstr "{count} innstillingar"
 msgid "This system does not expose BIOS settings"
 msgstr "Dette systemet gjer ikkje BIOS-innstillingar tilgjengelege"
 
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr ""
+
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
 msgstr "Noverande verdi"
@@ -987,15 +1005,15 @@ msgstr "Installerer fastvare"
 msgid "Firmware installation completed"
 msgstr "Installasjonen av fastvaren er fullført"
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
 msgstr "{operation}…"
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
+msgstr "{prefix}: {error}"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
@@ -1082,16 +1100,6 @@ msgstr "Nylege tryggleikshendingar"
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
 msgstr "Tryggleiksattributt"
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr "{time} {name}: {old} → {new}"
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
-msgstr "{device}: {issue}"
 
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
@@ -1401,6 +1409,12 @@ msgstr "Oppdatering av %s-hovudsett"
 msgid "%s Touchscreen Update"
 msgstr "Oppdatering av %s-berøringsskjerm"
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr ""
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1424,7 +1438,10 @@ msgstr "Streng"
 msgid "Setting type"
 msgstr "Innstillingstype"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr ""
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "Køyr utan '%s' for å sjå"
@@ -1496,7 +1513,7 @@ msgid_plural "%u minutes"
 msgstr[0] "%u minutt"
 msgstr[1] "%u minutt"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1633,6 +1650,10 @@ msgstr "Installering av ei bestemt utgåve er eksplisitt påkravd"
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
 msgstr "Kan merke for emulering"
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
+msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1930,6 +1951,10 @@ msgstr "Støtta av fellesskapet"
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
 msgstr "Testa av klarert leverandør"
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr ""
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2479,6 +2504,10 @@ msgstr "Omstart er ikkje nødvendig"
 msgid "No hardware detected with firmware update capability"
 msgstr "Fann ingen maskinvare som kan få fastvareoppdateringar"
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr ""
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr "Fann ingen einingar med samsvarande GUID-ar"
@@ -2744,6 +2773,10 @@ msgid_plural "Approved firmware:"
 msgstr[0] "Godkjend fastvare:"
 msgstr[1] "Godkjend fastvare:"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr ""
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "Starte tenesta på nytt for at endringa skal få verknad?"
@@ -2797,10 +2830,6 @@ msgstr "Dette verktøyet kan leggje til kjerneargumentet «%s», men endringa f�
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "Du bør vere trygg på at du kan tilbakestille innstillinga frå ein gjenopprettings- eller installasjonsdisk, sidan denne endringa kan føre til at systemet ikkje startar Linux eller vert ustabilt på annan måte."
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
-msgstr "Tryggleiks-ID for verten (HSI) vert ikkje støtta"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
@@ -3040,6 +3069,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr "Sjå om nokre einingar ventar på omstart for å fullføre ei oppdatering"
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr ""
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "Hent alle einingar som støttar fastvareoppdateringar"
 
@@ -3070,6 +3103,14 @@ msgstr "FILE [DEVICE-ID|GUID]"
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
 msgstr "Installer ei fastvarefil i cabinet-format på denne maskinvara"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr "FILENAME DEVICE-ID [VERSION]"
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3178,6 +3219,10 @@ msgstr "Aktiver einingar"
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
 msgstr "Hentar lista over godkjend fastvare"
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3536,14 +3581,6 @@ msgstr "Slå på bestemte tillegg manuelt"
 msgid "Location of public key directories used for JCat verification"
 msgstr "Plassering av mapper med offentlege nøklar for JCat-kontroll"
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr "Køyr førebuingsrutinen for samansette tillegg ved bruk av install-blob"
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr "Køyr oppryddingsrutinen for samansette tillegg ved bruk av install-blob"
-
 msgid "Prefix for import and output files"
 msgstr "Prefiks for import- og utfiler"
 
@@ -3554,14 +3591,6 @@ msgstr "Skriv ut SMBIOS-data frå ei fil"
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
 msgstr "Hent alle einingsflagg som fwupd støttar"
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr "FILENAME DEVICE-ID [VERSION]"
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
-msgstr "Installer ein rå fastvareblob på ei eining"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
@@ -3594,6 +3623,10 @@ msgstr "HWIDS-FILE"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "Lagre ei fil som gjer det mogleg å generere maskinvare-ID-ar"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3641,8 +3674,8 @@ msgid "Convert a firmware file"
 msgstr "Konverter ei fastvarefil"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
-msgstr "BUILDER-XML FILENAME-DST"
+msgid "BUILDER-JSON FILENAME-DST"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3657,8 +3690,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "Tolk og vis detaljar om ei fastvarefil"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "Eksporter ein fastvarefilstruktur til XML"
+msgid "Export a firmware file structure to JSON"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4524,6 +4557,32 @@ msgstr "HP SureStart er ein tryggleiksfunksjon i fastvaren som vernar BIOS mot m
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "Kontroll av AMD-mikrokodesignaturen sørgjer for at CPU-mikrokoden er ekte og ikkje manipulert."
+
+#, python-brace-format
+#~ msgid "{time} {name}: {old} → {new}"
+#~ msgstr "{time} {name}: {old} → {new}"
+
+#, python-brace-format
+#~ msgid "{device}: {issue}"
+#~ msgstr "{device}: {issue}"
+
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "Tryggleiks-ID for verten (HSI) vert ikkje støtta"
+
+#~ msgid "Run the plugin composite prepare routine when using install-blob"
+#~ msgstr "Køyr førebuingsrutinen for samansette tillegg ved bruk av install-blob"
+
+#~ msgid "Run the plugin composite cleanup routine when using install-blob"
+#~ msgstr "Køyr oppryddingsrutinen for samansette tillegg ved bruk av install-blob"
+
+#~ msgid "Install a raw firmware blob on a device"
+#~ msgstr "Installer ein rå fastvareblob på ei eining"
+
+#~ msgid "BUILDER-XML FILENAME-DST"
+#~ msgstr "BUILDER-XML FILENAME-DST"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "Eksporter ein fastvarefilstruktur til XML"
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "Einingar som ikkje vart rett oppdaterte:"
