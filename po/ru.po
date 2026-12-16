@@ -13,20 +13,21 @@
 # Alex Gurenko <agurenko@protonmail.com>, 2026.
 # Andrei Stepanov <adem4ik@gmail.com>, 2026.
 # MariyaShikunova <mariia@basealt.ru>, 2026.
+# Andrei Stepanov <adem@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
-"PO-Revision-Date: 2026-10-09 10:47+0000\n"
-"Last-Translator: Andrei Stepanov <adem4ik@gmail.com>\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
+"PO-Revision-Date: 2026-12-16 09:04+0000\n"
+"Last-Translator: Andrei Stepanov <adem@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/fwupd/fwupd/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
 msgstr "Linux Vendor Firmware Service (стабильная прошивка)"
@@ -138,6 +139,13 @@ msgstr "Установить неподписанную прошивку уст�
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "Для понижения версии прошивки на съёмном устройстве требуется аутентификация"
 
+msgid "Install device firmware without metadata"
+msgstr "Установить прошивку устройства без метаданных"
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr "Требуется аутентификация для установки прошивки без метаданных"
+
 msgid "Unlock the device to allow access"
 msgstr "Разблокировать устройство для получения доступа"
 
@@ -172,6 +180,13 @@ msgstr "Активировать новую прошивку на устройс
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "Для переключения на новую версию прошивки требуется аутентификация"
+
+msgid "Restart the system to complete a firmware update"
+msgstr "Перезагрузите систему, чтобы завершить обновление прошивки"
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr "Требуется аутентификация для перезагрузки системы, чтобы завершить обновление прошивки"
 
 msgid "Clear stored firmware update results"
 msgstr "Очистить сохранённые результаты обновления прошивки"
@@ -737,6 +752,10 @@ msgstr "{count} параметров"
 msgid "This system does not expose BIOS settings"
 msgstr "Эта система не предоставляет настроек BIOS"
 
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr "Эта настройка доступна только для записи."
+
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
 msgstr "Текущее значение"
@@ -997,15 +1016,15 @@ msgstr "Установка прошивки"
 msgid "Firmware installation completed"
 msgstr "Установка прошивки завершена"
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
 msgstr "{operation}…"
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
+msgstr "{prefix}: {error}"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
@@ -1092,16 +1111,6 @@ msgstr "Недавние события безопасности"
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
 msgstr "Атрибут безопасности"
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr "{time} {name}: {old} → {new}"
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
-msgstr "{device}: {issue}"
 
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
@@ -1411,6 +1420,12 @@ msgstr "Обновление гарнитуры %s"
 msgid "%s Touchscreen Update"
 msgstr "%s обновление сенсорного экрана"
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr "Карта расширения %s"
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1434,7 +1449,10 @@ msgstr "Строка"
 msgid "Setting type"
 msgstr "Тип настройки"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr "Только для записи (не читается)"
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "Запустите без «%s», чтобы увидеть"
@@ -1510,7 +1528,7 @@ msgstr[1] "%u минуты"
 msgstr[2] "%u минут"
 msgstr[3] "%u минут"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1651,6 +1669,10 @@ msgstr "Требуется явная установка определённо�
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
 msgstr "Может быть помечено для эмуляции"
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
+msgstr "Цель программатора"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1952,6 +1974,10 @@ msgstr "Поддерживается сообществом"
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
 msgstr "Проверено доверенным поставщиком"
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr "Локальный"
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2503,6 +2529,10 @@ msgstr "Перезагрузка не требуется"
 msgid "No hardware detected with firmware update capability"
 msgstr "Не обнаружено оборудования с возможностью обновления прошивки"
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr "Требуется действие"
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr "Не найдено устройств с соответствующими GUID"
@@ -2780,6 +2810,10 @@ msgstr[1] "Одобренные прошивки:"
 msgstr[2] "Одобренные прошивки:"
 msgstr[3] "Одобренные прошивки:"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr "Протоколы обновления устройства не найдены."
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "Перезапустить фоновую службу, чтобы изменения вступили в силу?"
@@ -2833,10 +2867,6 @@ msgstr "Этот инструмент может добавить аргумен
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "Убедитесь, что вы можете восстановить настройку с диска восстановления или установки, так как это изменение может привести к невозможности загрузить Linux или к другой нестабильности системы."
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
-msgstr "Идентификатор безопасности хоста (HSI) не поддерживается"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
@@ -3076,6 +3106,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr "Проверить, ожидают ли какие-либо устройства перезагрузки для завершения обновления"
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr "Перезагрузите или выключите систему, чтобы завершить ожидающие обновления"
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "Получить все устройства, которые поддерживают обновления прошивки"
 
@@ -3106,6 +3140,14 @@ msgstr "ФАЙЛ [ИД-УСТРОЙСТВА|GUID]"
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
 msgstr "Установить файл прошивки в формате CAB на этом оборудовании"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr "ИМЯ_ФАЙЛА ИД-УСТРОЙСТВА [ВЕРСИЯ]"
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr "Записать необработанный двоичный образ прошивки на устройство"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3214,6 +3256,10 @@ msgstr "Активировать устройства"
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
 msgstr "Получает список одобренных прошивок"
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr "Получает список протоколов обновления, используемых устройствами"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3574,14 +3620,6 @@ msgstr "Вручную включить определённые плагины"
 msgid "Location of public key directories used for JCat verification"
 msgstr "Расположение каталогов открытых ключей, используемых для проверки JCat"
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr "Запустить процедуру подготовки составного плагина, используя двоичную установку"
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr "Запустить процедуру очистки составного плагина, используя двоичную установку"
-
 msgid "Prefix for import and output files"
 msgstr "Префикс для файлов импорта и вывода"
 
@@ -3592,14 +3630,6 @@ msgstr "Записать данные SMBIOS из файла"
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
 msgstr "Получить все флаги устройств, поддерживаемые fwupd"
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr "ИМЯ_ФАЙЛА ИД-УСТРОЙСТВА [ВЕРСИЯ]"
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
-msgstr "Установить сырой двоичный образ прошивки на устройство"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
@@ -3632,6 +3662,10 @@ msgstr "ФАЙЛ-HWIDS"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "Сохранить файл, позволяющий генерировать идентификаторы оборудования"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr "Загрузить файл, позволяющий генерировать идентификаторы оборудования"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3679,8 +3713,8 @@ msgid "Convert a firmware file"
 msgstr "Преобразовать файл прошивки"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
-msgstr "BUILDER-XML ИМЯ-ФАЙЛА-ЦЕЛЬ"
+msgid "BUILDER-JSON FILENAME-DST"
+msgstr "BUILDER-JSON ИМЯ-ФАЙЛА-НАЗНАЧЕНИЯ"
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3695,8 +3729,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "Разобрать и показать детали о файле прошивки"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "Экспорт структуры файла прошивки в XML"
+msgid "Export a firmware file structure to JSON"
+msgstr "Экспортировать структуру файла прошивки в JSON"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4568,6 +4602,32 @@ msgstr "HP SureStart — это функция безопасности прош
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "Проверка подписи микрокода AMD гарантирует подлинность микрокода ЦП и отсутствие вмешательства."
+
+#, python-brace-format
+#~ msgid "{time} {name}: {old} → {new}"
+#~ msgstr "{time} {name}: {old} → {new}"
+
+#, python-brace-format
+#~ msgid "{device}: {issue}"
+#~ msgstr "{device}: {issue}"
+
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "Идентификатор безопасности хоста (HSI) не поддерживается"
+
+#~ msgid "Run the plugin composite prepare routine when using install-blob"
+#~ msgstr "Запустить процедуру подготовки составного плагина, используя двоичную установку"
+
+#~ msgid "Run the plugin composite cleanup routine when using install-blob"
+#~ msgstr "Запустить процедуру очистки составного плагина, используя двоичную установку"
+
+#~ msgid "Install a raw firmware blob on a device"
+#~ msgstr "Установить сырой двоичный образ прошивки на устройство"
+
+#~ msgid "BUILDER-XML FILENAME-DST"
+#~ msgstr "BUILDER-XML ИМЯ-ФАЙЛА-ЦЕЛЬ"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "Экспорт структуры файла прошивки в XML"
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "Устройства, которые не были правильно обновлены:"
