@@ -33,8 +33,6 @@ struct _FuAmdGpuDevice {
 #define PSPVBFLASH_IN_PROGRESS 0x1
 #define PSPVBFLASH_SUCCESS     0x80000000
 
-#define PART_NUM_STR_SIZE 10
-
 G_DEFINE_TYPE(FuAmdGpuDevice, fu_amd_gpu_device, FU_TYPE_OPROM_DEVICE)
 
 static void
@@ -303,7 +301,8 @@ fu_amd_gpu_device_setup(FuDevice *device, GError **error)
 					      sizeof(vbios_info),
 					      error))
 		return FALSE;
-	self->vbios_pn = fu_strsafe((const gchar *)vbios_info.vbios_pn, PART_NUM_STR_SIZE);
+	self->vbios_pn =
+	    fu_strsafe((const gchar *)vbios_info.vbios_pn, FU_AMD_GPU_PART_NUM_STR_SIZE);
 	part = g_strdup_printf("AMD\\%s", self->vbios_pn);
 	fu_device_add_instance_id(device, part);
 
@@ -352,7 +351,7 @@ fu_amd_gpu_device_check_firmware(FuDevice *device,
 		return FALSE;
 
 	fw_pn = fu_strsafe(fu_amd_gpu_atom_firmware_get_vbios_pn(FU_AMD_GPU_ATOM_FIRMWARE(csm)),
-			   PART_NUM_STR_SIZE);
+			   FU_AMD_GPU_PART_NUM_STR_SIZE);
 	if (g_strcmp0(fw_pn, self->vbios_pn) != 0) {
 		if ((flags & FU_FIRMWARE_PARSE_FLAG_IGNORE_VID_PID) == 0) {
 			g_set_error(error,

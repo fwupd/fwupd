@@ -15,3 +15,5 @@
 
 #define FU_TYPE_AMDGPU_DEVICE (fu_amd_gpu_device_get_type())
 G_DECLARE_FINAL_TYPE(FuAmdGpuDevice, fu_amd_gpu_device, FU, AMDGPU_DEVICE, FuOpromDevice)
+
+#define FU_AMD_GPU_PART_NUM_STR_SIZE 10
