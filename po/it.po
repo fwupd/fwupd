@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
-"PO-Revision-Date: 2026-12-14 17:04+0000\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
+"PO-Revision-Date: 2026-12-15 15:57+0000\n"
 "Last-Translator: Pierfrancesco Passerini <passero@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/fwupd/fwupd/it/>\n"
 "Language: it\n"
@@ -133,6 +133,13 @@ msgstr "Installa firmware non firmato del dispositivo"
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "È richiesta l'autenticazione per installare una versione precedente del firmware su un dispositivo rimovibile"
 
+msgid "Install device firmware without metadata"
+msgstr "Installare il firmware del dispositivo senza metadati"
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr "È richiesta l'autenticazione per installare il firmware senza metadati"
+
 msgid "Unlock the device to allow access"
 msgstr "Sblocco del dispositivo per consentire l'accesso"
 
@@ -167,6 +174,13 @@ msgstr "Attiva il nuovo firmware sul dispositivo"
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "È richiesta l'autenticazione per passare alla nuova versione del firmware"
+
+msgid "Restart the system to complete a firmware update"
+msgstr "Riavviare il sistema per completare un aggiornamento del firmware"
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr "È richiesta l'autenticazione per riavviare il sistema e completare un aggiornamento del firmware"
 
 msgid "Clear stored firmware update results"
 msgstr "Elimina la cronologia degli aggiornamenti firmware"
@@ -262,7 +276,6 @@ msgid "Authentication is required to undo the fix for a host security issue"
 msgstr "È richiesta l'autenticazione per annullare la risoluzione di un problema di sicurezza dell'host"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Load device emulation data"
 msgstr "Carica dati di emulazione del dispositivo"
 
@@ -600,7 +613,6 @@ msgstr "Esci"
 
 #. TRANSLATORS: footer label for the key that returns to the home screen
 #. TRANSLATORS: button to return to the home screen
-#, fuzzy
 msgid "Home"
 msgstr "Home"
 
@@ -733,6 +745,10 @@ msgstr "{count} impostazioni"
 #. TRANSLATORS: status message when the system has no BIOS settings
 msgid "This system does not expose BIOS settings"
 msgstr "Questo sistema non espone impostazioni del BIOS"
+
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr "Questa impostazione è di sola scrittura."
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
@@ -994,15 +1010,15 @@ msgstr "Installazione del firmware"
 msgid "Firmware installation completed"
 msgstr "Installazione del firmware completata"
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
 msgstr "{operation}…"
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
+msgstr "{prefix}: {error}"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
@@ -1090,16 +1106,6 @@ msgstr "Eventi di sicurezza recenti"
 msgid "Security attribute"
 msgstr "Attributo di sicurezza"
 
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr "{time} {name}: {old} → {new}"
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
-msgstr "{device}: {issue}"
-
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
 msgstr "Dispositivo sconosciuto"
@@ -1130,21 +1136,19 @@ msgstr "Impostazione firmware"
 
 #. TRANSLATORS: security attribute field label: current firmware value
 msgid "Current Firmware Value"
-msgstr "Valore attuale del firmware"
+msgstr "Valore firmware attuale"
 
 #. TRANSLATORS: security attribute field label: desired firmware value
-#, fuzzy
 msgid "Target Firmware Value"
-msgstr "Valore previsto del firmware"
+msgstr "Valore firmware previsto"
 
 #. TRANSLATORS: security attribute field label: current kernel value
 msgid "Current Kernel Value"
-msgstr "Valore attuale del kernel"
+msgstr "Valore kernel attuale"
 
 #. TRANSLATORS: security attribute field label: desired kernel value
-#, fuzzy
 msgid "Target Kernel Value"
-msgstr "Valore previsto del kernel"
+msgstr "Valore kernel previsto"
 
 #. TRANSLATORS: security attribute field label: link to more info
 msgid "More Information"
@@ -1391,9 +1395,9 @@ msgid "%s Graphics Tablet Update"
 msgstr "Aggiornamento tavoletta grafica %s"
 
 #. TRANSLATORS: an input device used by gamers, e.g. a joystick
-#, c-format, fuzzy
+#, c-format
 msgid "%s Input Controller Update"
-msgstr "Aggiornamento controller %s"
+msgstr "Aggiornamento controller di input %s"
 
 #. TRANSLATORS: two miniature speakers attached to your ears
 #, c-format
@@ -1406,9 +1410,15 @@ msgid "%s Headset Update"
 msgstr "Aggiornamento cuffie con microfono %s"
 
 #. TRANSLATORS: a display that can detect touch input from a user
-#, c-format, fuzzy
+#, c-format
 msgid "%s Touchscreen Update"
 msgstr "Aggiornamento schermo tattile %s"
+
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr "Scheda di espansione %s"
 
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
@@ -1433,7 +1443,10 @@ msgstr "Stringa"
 msgid "Setting type"
 msgstr "Tipo di impostazione"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr "Sola scrittura (non leggibile)"
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "Eseguire senza '%s' per vedere"
@@ -1507,7 +1520,7 @@ msgstr[0] "%u minuto"
 msgstr[1] "%u minuti"
 msgstr[2] "%u minuti"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1646,6 +1659,10 @@ msgstr "È richiesta l'installazione di una versione specifica"
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
 msgstr "Compatibile con il tag di emulazione"
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
+msgstr "Scrivibile tramite programmatore"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1887,9 +1904,8 @@ msgid "Plugin is only for testing"
 msgstr "Plugin solo per test"
 
 #. TRANSLATORS: The plugin enumeration might change the device current mode
-#, fuzzy
 msgid "Plugin enumeration may change device state"
-msgstr "L'enumerazione del plugin potrebbe modificare lo stato del dispositivo"
+msgstr "L'identificazione dei dispositivi da parte del plugin può modificarne lo stato"
 
 #. TRANSLATORS: a non-free software license
 msgid "Proprietary"
@@ -1921,12 +1937,11 @@ msgstr "Metadati verificati"
 
 #. TRANSLATORS: version is newer
 msgid "Is upgrade"
-msgstr "È aggiornamento"
+msgstr "Versione più recente"
 
 #. TRANSLATORS: version is older
-#, fuzzy
 msgid "Is downgrade"
-msgstr "È retrocessione"
+msgstr "Versione meno recente"
 
 #. TRANSLATORS: version cannot be installed due to policy
 msgid "Blocked version"
@@ -1947,6 +1962,10 @@ msgstr "Supportata dalla comunità"
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
 msgstr "Testato da un produttore attendibile"
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr "Locale"
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2240,12 +2259,10 @@ msgid "The UEFI certificate store is now up to date"
 msgstr "L'archivio certificati UEFI è ora aggiornato"
 
 #. TRANSLATORS: HSI event title
-#, fuzzy
 msgid "The UEFI certificate store no longer contains a test key"
 msgstr "L'archivio certificati UEFI non contiene più una chiave di test"
 
 #. TRANSLATORS: HSI event title
-#, fuzzy
 msgid "The UEFI certificate store now contains a test key"
 msgstr "L'archivio certificati UEFI contiene ora una chiave di test"
 
@@ -2254,27 +2271,26 @@ msgid "HP SureStart is enabled"
 msgstr "HP SureStart è abilitato"
 
 #. TRANSLATORS: HSI event title
-#, fuzzy
 msgid "AMD microcode signature vulnerability fixed"
-msgstr "Vulnerabilità della firma del microcode AMD risolta"
+msgstr "Corretta vulnerabilità della firma del microcodice AMD"
 
 #. TRANSLATORS: %1 refers to some kind of security test, e.g. "SPI BIOS region".
 #. %2 refers to a result value, e.g. "Invalid"
 #, c-format
 msgid "%s disappeared: %s"
-msgstr "%s scomparso: %s"
+msgstr "%s rimosso: %s"
 
 #. TRANSLATORS: %1 refers to some kind of security test, e.g. "Encrypted RAM".
 #. %2 refers to a result value, e.g. "Invalid"
 #, c-format
 msgid "%s appeared: %s"
-msgstr "%s apparso: %s"
+msgstr "%s aggiunto: %s"
 
 #. TRANSLATORS: %1 refers to some kind of security test, e.g. "UEFI platform key".
 #. * %2 and %3 refer to results value, e.g. "Valid" and "Invalid"
 #, c-format
 msgid "%s changed: %s → %s"
-msgstr "%s è cambiato: %s → %s"
+msgstr "%s cambiato: %s → %s"
 
 #. TRANSLATORS: title for host security events
 msgid "Host Security Events"
@@ -2363,9 +2379,9 @@ msgstr "Eseguire l'operazione?"
 
 #. TRANSLATORS: message letting the user know an downgrade is available
 #. * %1 is the device name and %2 and %3 are version strings
-#, c-format, fuzzy
+#, c-format
 msgid "Downgrade %s from %s to %s?"
-msgstr "Effettuare il downgrade di %s da %s a %s?"
+msgstr "Eseguire il downgrade di %s da %s a %s?"
 
 #. TRANSLATORS: message letting the user know an upgrade is available
 #. * %1 is the device name and %2 and %3 are version strings
@@ -2449,14 +2465,12 @@ msgid "This package has not been validated, it may not work properly."
 msgstr "Questo pacchetto non è stato verificato, potrebbe non funzionare correttamente."
 
 #. TRANSLATORS: a list of failed updates
-#, fuzzy
 msgid "Devices that were previously not updated correctly:"
-msgstr "Dispositivi non aggiornati correttamente in precedenza:"
+msgstr "Dispositivi con precedenti aggiornamenti non riusciti:"
 
 #. TRANSLATORS: a list of successful updates
-#, fuzzy
 msgid "Devices that have previously been updated successfully:"
-msgstr "Dispositivi aggiornati con successo in precedenza:"
+msgstr "Dispositivi con precedenti aggiornamenti riusciti:"
 
 #. TRANSLATORS: explain why we want to upload
 msgid "Uploading firmware reports helps hardware vendors to quickly identify failing and successful updates on real devices."
@@ -2502,6 +2516,10 @@ msgstr "Non è necessario riavviare"
 msgid "No hardware detected with firmware update capability"
 msgstr "Non è stato rilevato nessun hardware con capacità di aggiornamento del firmware"
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr "Intervento richiesto"
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr "Nessun dispositivo trovato con GUID corrispondenti"
@@ -2516,7 +2534,7 @@ msgid "Inhibit ID is %s."
 msgstr "L'ID d'inibizione è %s."
 
 #. TRANSLATORS: we can auto-uninhibit after a timeout
-#, c-format, fuzzy
+#, c-format
 msgid "Automatically uninhibiting in %ums…"
 msgstr "Rimozione automatica del blocco tra %ums…"
 
@@ -2525,9 +2543,8 @@ msgid "Use CTRL^C to cancel."
 msgstr "Usare CTRL^C per annullare."
 
 #. TRANSLATORS: this CLI tool is now preventing system updates
-#, fuzzy
 msgid "System Update Inhibited"
-msgstr "Aggiornamento di sistema inibito"
+msgstr "Aggiornamento di sistema bloccato"
 
 #. TRANSLATORS: the device is already connected
 msgid "Device already exists"
@@ -2539,12 +2556,12 @@ msgid "Successfully waited %.0fms for device"
 msgstr "Attesa di %.0fms per il dispositivo completata"
 
 #. TRANSLATORS: device tests can be specific to a CPU type
-#, c-format, fuzzy
+#, c-format
 msgid "%u test was skipped"
 msgid_plural "%u tests were skipped"
-msgstr[0] "%u test è stato saltato"
-msgstr[1] "%u test sono stati saltati"
-msgstr[2] "%u test sono stati saltati"
+msgstr[0] "%u test non eseguito"
+msgstr[1] "%u test non eseguiti"
+msgstr[2] "%u test non eseguiti"
 
 #. TRANSLATORS: success message
 msgid "Successfully installed firmware"
@@ -2577,9 +2594,8 @@ msgstr[1] "%u rapporti caricati con successo"
 msgstr[2] "%u rapporti caricati con successo"
 
 #. TRANSLATORS: key for a offline report filename
-#, fuzzy
 msgid "Saved report"
-msgstr "Rapporto salvato"
+msgstr "Report salvato"
 
 #. TRANSLATORS: %1 is a device name, e.g. "ThinkPad Universal
 #. * ThunderBolt 4 Dock" and %2 is "fwupdmgr activate"
@@ -2627,12 +2643,12 @@ msgstr "Nessun dispositivo è aggiornabile"
 
 #. TRANSLATORS: how many devices could be updated in theory if
 #. we had the firmware locally
-#, c-format, fuzzy
+#, c-format
 msgid "%u device is updatable"
 msgid_plural "%u devices are updatable"
-msgstr[0] "%u dispositivo è aggiornabile"
-msgstr[1] "%u dispositivi sono aggiornabili"
-msgstr[2] "%u dispositivi sono aggiornabili"
+msgstr[0] "%u dispositivo aggiornabile"
+msgstr[1] "%u dispositivi aggiornabili"
+msgstr[2] "%u dispositivi aggiornabili"
 
 #. TRANSLATORS: how many devices have published updates on
 #. something like the LVFS
@@ -2652,9 +2668,8 @@ msgid "No releases available"
 msgstr "Nessuna versione disponibile"
 
 #. TRANSLATORS: no repositories to download from
-#, fuzzy
 msgid "No matching releases for search token"
-msgstr "Nessun rilascio corrispondente per il termine di ricerca"
+msgstr "Nessun aggiornamento corrispondente al criterio di ricerca"
 
 #. TRANSLATORS: get interactive prompt
 msgid "Choose release"
@@ -2740,9 +2755,8 @@ msgid "Successfully disabled remote"
 msgstr "Repository remoto disabilitato con successo"
 
 #. TRANSLATORS: this is now useless
-#, fuzzy
 msgid "Delete the now-unused remote cache files?"
-msgstr "Eliminare i file di cache del remoto ora inutilizzati?"
+msgstr "Eliminare i file di cache del repository remoto?"
 
 #. TRANSLATORS: message letting the user know no device downgrade available
 #. * %1 is the device name
@@ -2777,6 +2791,10 @@ msgstr[0] "Firmware approvato:"
 msgstr[1] "Firmware approvati:"
 msgstr[2] "Firmware approvati:"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr "Nessun protocollo di aggiornamento dei dispositivi trovato."
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "Riavviare il demone per applicare le modifiche?"
@@ -2796,16 +2814,14 @@ msgid "Upload these anonymous results to the %s to help other users?"
 msgstr "Caricare questi risultati anonimi su %s per aiutare altri utenti?"
 
 #. TRANSLATORS: success, so say thank you to the user
-#, fuzzy
 msgid "Host Security ID attributes uploaded successfully, thanks!"
-msgstr "Attributi dell'ID sicurezza host caricati con successo, grazie!"
+msgstr "Attributi Host Security ID (HSI) caricati con successo, grazie!"
 
 #. TRANSLATORS: can we JFDI?
 msgid "Automatically upload every time?"
 msgstr "Caricare automaticamente ogni volta?"
 
 #. TRANSLATORS: title prefix for the BIOS settings dialog
-#, fuzzy
 msgid "Configuration Change Suggested"
 msgstr "Modifica della configurazione suggerita"
 
@@ -2833,11 +2849,6 @@ msgstr "Questo strumento può aggiungere l'argomento del kernel '%s', ma sarà a
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "Assicurarsi di essere in grado di ripristinare l'impostazione da un disco di ripristino o di installazione, poiché questa modifica potrebbe impedire l'avvio di Linux o rendere instabile il sistema."
 
-#. TRANSLATORS: error message for unsupported feature
-#, fuzzy
-msgid "Host Security ID (HSI) is not supported"
-msgstr "L'ID sicurezza host (HSI) non è supportato"
-
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
 msgstr "ID sicurezza host:"
@@ -2847,9 +2858,8 @@ msgid "Show client and daemon versions"
 msgstr "Mostra la versione del client e del demone"
 
 #. TRANSLATORS: command line option
-#, fuzzy
 msgid "Set the download retries for transient errors"
-msgstr "Imposta i tentativi di scaricamento per errori transitori"
+msgstr "Imposta i tentativi di download per gli errori temporanei"
 
 #. TRANSLATORS: command line option
 msgid "Only use peer-to-peer networking when downloading files"
@@ -2896,9 +2906,8 @@ msgid "Do not check for old metadata"
 msgstr "Non controlla i metadati vecchi"
 
 #. TRANSLATORS: command line option
-#, fuzzy
 msgid "Do not check if download remotes should be enabled"
-msgstr "Non controlla se lo scaricamento dai remoti deve essere abilitato"
+msgstr "Non verificare se i repository remoti per il download debbano essere abilitati"
 
 #. TRANSLATORS: command line option
 msgid "Do not check or prompt for reboot after update"
@@ -3021,9 +3030,8 @@ msgid "Device list uploaded successfully, thanks!"
 msgstr "Elenco dei dispositivi caricato con successo, grazie!"
 
 #. TRANSLATORS: we've fixed a security problem on the machine
-#, fuzzy
 msgid "Fix reverted successfully"
-msgstr "Correzione annullata con successo"
+msgstr "Modifica ripristinata con successo"
 
 #. TRANSLATORS: remote refers to a website
 #. distributing fw, %1 is a name e.g. 'lvfs'
@@ -3079,6 +3087,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr "Verifica se ci sono dispositivi in attesa del riavvio per completare l'aggiornamento"
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr "Riavviare o arrestare il sistema per completare gli aggiornamenti in sospeso"
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "Ottiene tutti i dispositivi che supportano gli aggiornamenti del firmware"
 
@@ -3091,9 +3103,8 @@ msgid "Share firmware history with the developers"
 msgstr "Condivide la cronologia del firmware con gli sviluppatori"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Export firmware history for manual upload"
-msgstr "Esporta la cronologia del firmware per il caricamento manuale"
+msgstr "Esportare la cronologia degli aggiornamenti firmware per il caricamento manuale"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[DEVICE-ID|GUID] [VERSION]"
@@ -3112,6 +3123,14 @@ msgid "Install a firmware file in cabinet format on this hardware"
 msgstr "Installa un file di firmware in formato cabinet su questo hardware"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr "NOMEFILE ID-DISPOSITIVO [VERSIONE]"
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr "Scrivere un file firmware grezzo (blob) su un dispositivo"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
 msgstr "FILE"
 
@@ -3120,9 +3139,8 @@ msgid "Gets details about a firmware file"
 msgstr "Ottiene le informazioni su un file di firmware"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Gets the list of updates for all specified devices, or all devices if unspecified"
-msgstr "Ottiene l'elenco degli aggiornamenti per tutti i dispositivi specificati, oppure per tutti i dispositivi se non specificato"
+msgstr "Visualizzare l'elenco degli aggiornamenti per i dispositivi specificati o per tutti se non specificati"
 
 #. TRANSLATORS: command description
 msgid "Updates all specified devices to latest firmware version, or all devices if unspecified"
@@ -3153,19 +3171,16 @@ msgid "Gets the releases for a device"
 msgstr "Ottiene i rilasci di un dispositivo"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-#, fuzzy
 msgid "WORD"
 msgstr "TERMINE"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Finds firmware releases from the metadata"
-msgstr "Trova rilasci di firmware dai metadati"
+msgstr "Cercare aggiornamenti firmware nei metadati"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Gets the configured remotes"
-msgstr "Ottiene i repository remoti configurati"
+msgstr "Mostra i repository remoti configurati"
 
 #. TRANSLATORS: command description
 msgid "Downgrades the firmware on a device"
@@ -3223,6 +3238,10 @@ msgstr "Attiva dispositivi"
 msgid "Gets the list of approved firmware"
 msgstr "Recupera l'elenco dei firmware approvati"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr "Visualizzare l'elenco dei protocolli di aggiornamento utilizzati dai dispositivi"
+
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
 msgstr "NOMEFILE|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3240,7 +3259,6 @@ msgid "SECTION"
 msgstr "SEZIONE"
 
 #. TRANSLATORS: sets something in the daemon configuration file
-#, fuzzy
 msgid "Resets a daemon configuration section"
 msgstr "Ripristina una sezione della configurazione del demone"
 
@@ -3261,7 +3279,6 @@ msgid "Gets the host security attributes"
 msgstr "Recupera gli attributi di sicurezza dell'host"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Sync firmware versions to the chosen configuration"
 msgstr "Sincronizza le versioni del firmware con la configurazione scelta"
 
@@ -3290,19 +3307,16 @@ msgid "[REASON] [TIMEOUT]"
 msgstr "[MOTIVO] [TIMEOUT]"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Inhibit the system to prevent upgrades"
-msgstr "Inibisce il sistema per impedire gli aggiornamenti"
+msgstr "Blocca il sistema per impedire gli aggiornamenti"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-#, fuzzy
 msgid "INHIBIT-ID"
-msgstr "ID-INIBIZIONE"
+msgstr "ID-BLOCCO"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Uninhibit the system to allow upgrades"
-msgstr "Rimuove l'inibizione dal sistema per consentire gli aggiornamenti"
+msgstr "Rimuove il blocco dal sistema per consentire gli aggiornamenti"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "GUID|DEVICE-ID"
@@ -3554,9 +3568,8 @@ msgid "Invalid arguments, expected INDEX KEY [VALUE]"
 msgstr "Argomenti non validi, atteso INDICE CHIAVE [VALORE]"
 
 #. TRANSLATORS: try to treat the legacy format as a hive
-#, fuzzy
 msgid "The EFI boot entry was not in hive format, falling back"
-msgstr "La voce di avvio EFI non era in formato hive, eseguo modalità alternativa"
+msgstr "La voce di avvio EFI non era in formato hive, uso modalità alternativa"
 
 #. TRANSLATORS: the boot entry was in a legacy format
 #, fuzzy
@@ -3565,9 +3578,8 @@ msgstr "La voce di avvio EFI non è in formato hive e shim potrebbe non essere a
 
 #. TRANSLATORS: ask the user if it's okay to convert,
 #. * "it" being the data contained in the EFI boot entry
-#, fuzzy
 msgid "Do you want to convert it now?"
-msgstr "Convertirlo ora?"
+msgstr "Convertirla ora?"
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments, expected GUID"
@@ -3603,14 +3615,6 @@ msgstr "Abilita manualmente i plugin selezionati"
 msgid "Location of public key directories used for JCat verification"
 msgstr "Posizione delle directory delle chiavi pubbliche usate per la verifica JCat"
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr "Esegue la procedura di preparazione del plugin quando si utilizza install-blob"
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr "Esegue la procedura di pulizia del plugin quando si utilizza install-blob"
-
 #, fuzzy
 msgid "Prefix for import and output files"
 msgstr "Prefisso per i file di importazione e di output"
@@ -3623,24 +3627,13 @@ msgstr "Scarica i dati SMBIOS da un file"
 msgid "Get all device flags supported by fwupd"
 msgstr "Ottiene tutti i flag dispositivo supportati da fwupd"
 
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-#, fuzzy
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr "NOMEFILE ID-DISPOSITIVO [VERSIONE]"
-
-#. TRANSLATORS: command description
-#, fuzzy
-msgid "Install a raw firmware blob on a device"
-msgstr "Installa un blob firmware grezzo su un dispositivo"
-
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
 msgstr "Collega in modalità firmware"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Get device report metadata"
-msgstr "Ottiene i metadati del rapporto del dispositivo"
+msgstr "Mostra i metadati del rapporto del dispositivo"
 
 #. TRANSLATORS: command description
 msgid "Detach to bootloader mode"
@@ -3665,6 +3658,10 @@ msgstr "FILE-HWIDS"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "Salva una file che consente di generare ID hardware"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr "Caricare un file che consente la generazione degli ID hardware"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3712,8 +3709,9 @@ msgid "Convert a firmware file"
 msgstr "Converte un file firmware"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
-msgstr "BUILDER-XML NOMEFILE-DST"
+#, fuzzy
+msgid "BUILDER-JSON FILENAME-DST"
+msgstr "JSON-BUILDER FILE-DESTINAZIONE"
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3728,8 +3726,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "Legge e mostra i dettagli riguardo a un file firmware"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "Esporta la struttura di un file firmware in XML"
+msgid "Export a firmware file structure to JSON"
+msgstr "Esporta la struttura di un file firmware in JSON"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -3856,9 +3854,8 @@ msgid "Disables virtual testing devices"
 msgstr "Disabilita i dispositivi di test virtuali"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Get all known version formats"
-msgstr "Ottiene tutti i formati di versione noti"
+msgstr "Mostra tutti i formati di versione noti"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 #, fuzzy
@@ -3975,7 +3972,7 @@ msgid "This tool allows an administrator to use the fwupd plugins without being 
 msgstr "Questo strumento consente a un amministratore di utilizzare i plugin fwupd senza che siano installati sul sistema host."
 
 #. TRANSLATORS: this is shown in the MOTD
-#, c-format, fuzzy
+#, fuzzy, c-format
 msgid "%u device has been updated and needs a reboot."
 msgid_plural "%u devices have been updated and need a reboot."
 msgstr[0] "%u dispositivo è stato aggiornato e richiede un riavvio."
@@ -3983,7 +3980,7 @@ msgstr[1] "%u dispositivi sono stati aggiornati e richiedono un riavvio."
 msgstr[2] "%u dispositivi sono stati aggiornati e richiedono un riavvio."
 
 #. TRANSLATORS: this is shown in the MOTD
-#, c-format, fuzzy
+#, fuzzy, c-format
 msgid "Reboot to complete the update."
 msgstr "Riavviare per completare l'aggiornamento."
 
@@ -4282,9 +4279,8 @@ msgid "UEFI NX protection"
 msgstr "Protezione NX UEFI"
 
 #. TRANSLATORS: Title: is UEFI db up-to-date
-#, fuzzy
 msgid "UEFI db (Microsoft UEFI)"
-msgstr "UEFI db (Microsoft UEFI)"
+msgstr "Database UEFI (Microsoft UEFI)"
 
 #. TRANSLATORS: Title: is UEFI db does not have a test key
 #. TRANSLATORS: Title: is UEFI db up-to-date
@@ -4620,9 +4616,8 @@ msgid "The Intel Management Engine controls device components and needs to have 
 msgstr "Intel Management Engine controlla i componenti del dispositivo e deve essere aggiornato a una versione recente per evitare problemi di sicurezza."
 
 #. TRANSLATORS: longer description
-#, fuzzy
 msgid "Device software updates are provided for this device."
-msgstr "Per questo dispositivo sono forniti aggiornamenti del software del dispositivo."
+msgstr "Per questo dispositivo sono forniti aggiornamenti software."
 
 #. TRANSLATORS: longer description
 #, fuzzy
@@ -4693,6 +4688,34 @@ msgstr "HP SureStart è una funzionalità di sicurezza del firmware che protegge
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "La verifica AMD Microcode Signature garantisce che il microcodice della CPU sia autentico e non sia stato manomesso."
+
+#, python-brace-format
+#~ msgid "{time} {name}: {old} → {new}"
+#~ msgstr "{time} {name}: {old} → {new}"
+
+#, python-brace-format
+#~ msgid "{device}: {issue}"
+#~ msgstr "{device}: {issue}"
+
+#, fuzzy
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "L'ID sicurezza host (HSI) non è supportato"
+
+#~ msgid "Run the plugin composite prepare routine when using install-blob"
+#~ msgstr "Esegue la procedura di preparazione del plugin quando si utilizza install-blob"
+
+#~ msgid "Run the plugin composite cleanup routine when using install-blob"
+#~ msgstr "Esegue la procedura di pulizia del plugin quando si utilizza install-blob"
+
+#, fuzzy
+#~ msgid "Install a raw firmware blob on a device"
+#~ msgstr "Installa un blob firmware grezzo su un dispositivo"
+
+#~ msgid "BUILDER-XML FILENAME-DST"
+#~ msgstr "BUILDER-XML NOMEFILE-DST"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "Esporta la struttura di un file firmware in XML"
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "Dispositivi non aggiornati correttamente:"
