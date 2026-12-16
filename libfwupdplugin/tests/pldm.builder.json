@@ -1,0 +1,17 @@
+{
+  "gtype": "FuPldmFirmware",
+  "version": "1.0",
+  "format_revision": 1,
+  "firmware": [
+    {
+      "gtype": "FuPldmImage",
+      "idx": 1,
+      "version": "comp1",
+      "classification": "firmware",
+      "comparison_stamp": 4294967295,
+      "options": "none",
+      "requested_activation_method": "system-reboot",
+      "data": "aGVsbG8gd29ybGQ="
+    }
+  ]
+}

@@ -1331,6 +1331,11 @@ fu_firmware_builder_round_trip_func(void)
 		FU_FIRMWARE_BUILDER_FLAG_NONE,
 	    },
 	    {
+		"pldm.builder.json",
+		"f2af19dfc39b2db82ae12d15284493e48c7fd90d",
+		FU_FIRMWARE_BUILDER_FLAG_NONE,
+	    },
+	    {
 		"linear.builder.json",
 		"18fa8201652c82dc717df1905d8ab72e46e3d82b",
 		FU_FIRMWARE_BUILDER_FLAG_NONE,

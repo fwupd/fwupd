@@ -37,6 +37,7 @@ fwupdplugin_structs = [
   'fu-path.rs', # fuzzing
   'fu-pefile.rs', # fuzzing
   'fu-pci.rs', # fuzzing
+  'fu-pldm.rs', # fuzzing
   'fu-processor.rs', # fuzzing
   'fu-protobuf.rs', # fuzzing
   'fu-quirks.rs', # fuzzing
@@ -197,6 +198,8 @@ fwupdplugin_src = [
   'fu-pefile-firmware.c', # fuzzing
   'fu-pci-device.c',
   'fu-pkcs7.c', # fuzzing
+  'fu-pldm-firmware.c', # fuzzing
+  'fu-pldm-image.c', # fuzzing
   'fu-processor-device.c',
   'fu-protobuf.c', # fuzzing
   'fu-oprom-device.c',
@@ -365,6 +368,8 @@ fwupdplugin_headers = [
   'fu-pefile-firmware.h',
   'fu-pci-device.h',
   'fu-pkcs7.h',
+  'fu-pldm-firmware.h',
+  'fu-pldm-image.h',
   'fu-plugin.h',
   'fu-plugin-private.h',
   'fu-processor-device.h',
@@ -561,6 +566,7 @@ if get_option('tests')
     'path-store',
     'pci-device',
     'pkcs7',
+    'pldm-firmware',
     'plugin',
     'progress',
     'protobuf',

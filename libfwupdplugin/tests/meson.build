@@ -67,6 +67,7 @@ install_data(
     'metadata.xml',
     'oprom.builder.json',
     'pefile.builder.json',
+    'pldm.builder.json',
     'srec-addr32.builder.json',
     'sbatlevel.builder.json',
     'srec.builder.json',
