@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
 "PO-Revision-Date: 2026-03-21 07:55+0000\n"
 "Last-Translator: \"Марко М. Костић\" <marko.m.kostic@gmail.com>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/fwupd/fwupd/sr/>\n"
@@ -132,6 +132,13 @@ msgstr "Инсталирајте непотписани фирмвер за ур
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "Потребна је пријава за уназађивање фирмвера на преносивом уређају"
 
+msgid "Install device firmware without metadata"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr ""
+
 msgid "Unlock the device to allow access"
 msgstr "Откључајте уређај да бисте дозволили приступ"
 
@@ -166,6 +173,13 @@ msgstr "Активирај нови фирмвер на уређају"
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "Потребно је потврђивање идентитета за пребацивање на ново издање фирмвера"
+
+msgid "Restart the system to complete a firmware update"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr ""
 
 msgid "Clear stored firmware update results"
 msgstr ""
@@ -731,6 +745,10 @@ msgstr ""
 msgid "This system does not expose BIOS settings"
 msgstr ""
 
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr ""
+
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
 msgstr ""
@@ -991,14 +1009,14 @@ msgstr ""
 msgid "Firmware installation completed"
 msgstr ""
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr ""
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
+msgstr ""
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
 msgstr ""
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
@@ -1085,16 +1103,6 @@ msgstr ""
 #. TRANSLATORS: fallback name for a security event with no name
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
-msgstr ""
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr ""
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
 msgstr ""
 
 #. TRANSLATORS: fallback name for a device with no name
@@ -1405,6 +1413,12 @@ msgstr "Ажурирање %s слушалица са микрофоном"
 msgid "%s Touchscreen Update"
 msgstr ""
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr ""
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1428,7 +1442,10 @@ msgstr "Ниска"
 msgid "Setting type"
 msgstr "Врста поставке"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr ""
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "Покрените без „%s“ да бисте видели"
@@ -1502,7 +1519,7 @@ msgstr[0] "%u минут"
 msgstr[1] "%u минута"
 msgstr[2] "%u минута"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1641,6 +1658,10 @@ msgstr "Изричито је потребна инсталација одређ
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
 msgstr "Може се означити за опонашање"
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
+msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1940,6 +1961,10 @@ msgstr "Подржава заједница"
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
 msgstr "Тестирао је поверљиви продавац"
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr ""
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2490,6 +2515,10 @@ msgstr "Није потребно поновно покретање"
 msgid "No hardware detected with firmware update capability"
 msgstr "Нема хардвера којем се може ажурирати фирмвер"
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr ""
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr "Нисам пронашао ниједан уређај са одговарајућим ГУИД-овима"
@@ -2761,6 +2790,10 @@ msgstr[0] "Одобрени фирмвер:"
 msgstr[1] "Одобрени фирмвер:"
 msgstr[2] "Одобрени фирмвер:"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr ""
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "Поново покренути позадинца како би измене ступиле на снагу?"
@@ -2814,10 +2847,6 @@ msgstr "Овај алат може да дода аргумент језгра �
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "Треба да будете сигурни да можете да повратите подешавања са диска за опоравак или инсталацију, јер ова измена може довести до тога да се систем не подигне у Линукс или да изазове другу нестабилност система."
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
-msgstr "ИБ безбедности домаћина (HSI) није подржан"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
@@ -3057,6 +3086,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr "Провери да ли неки уређаји чекају на поновно покретање ради довршавања ажурирања"
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr ""
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "Добави све уређаје који подржавају ажурирање фирмвера"
 
@@ -3087,6 +3120,14 @@ msgstr "ДАТОТЕКА [ИД-УРЕЂАЈА|ГУИД]"
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
 msgstr "Инсталирајте датотеку фирмвера у кабинет формату на овај хардвер"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr "НАЗИВ-ДАТОТЕКЕ ИД-УРЕЂАЈА [ИЗДАЊЕ]"
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3195,6 +3236,10 @@ msgstr "Активирајте уређаје"
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
 msgstr "Добавља списак одобрених фирмвера"
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3554,14 +3599,6 @@ msgstr "Ручно омогући специфичне прикључке"
 msgid "Location of public key directories used for JCat verification"
 msgstr ""
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr "Покрени рутину за композитну припрему прикључка када се користи „install-blob“"
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr "Покрени рутину за композитно чишћење прикључка када се користи „install-blob“"
-
 msgid "Prefix for import and output files"
 msgstr ""
 
@@ -3572,14 +3609,6 @@ msgstr "Ишчитај SMBIOS податке из датотеке"
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
 msgstr "Добави све заставице уређаја које подржава fwupd"
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr "НАЗИВ-ДАТОТЕКЕ ИД-УРЕЂАЈА [ИЗДАЊЕ]"
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
-msgstr "Инсталирај сирову бинарну капљицу (blob) фирмвера на уређај"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
@@ -3612,6 +3641,10 @@ msgstr "ХВИДС-ДАТОТЕКА"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "Сачувајте датотеку која омогућава стварање хардверских ИД-ова"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3659,8 +3692,8 @@ msgid "Convert a firmware file"
 msgstr "Претворите датотеку фирмвера"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
-msgstr "ГРАДИТЕЉ-XML ДАТОТЕКА-ЦИЉ"
+msgid "BUILDER-JSON FILENAME-DST"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3675,8 +3708,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "Обрадите и прикажите детаље о датотеци фирмвера"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "Извезите структуру датотеке фирмвера у XML"
+msgid "Export a firmware file structure to JSON"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4545,6 +4578,24 @@ msgstr "HP SureStart је безбедносна функција фирмвер
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr ""
+
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "ИБ безбедности домаћина (HSI) није подржан"
+
+#~ msgid "Run the plugin composite prepare routine when using install-blob"
+#~ msgstr "Покрени рутину за композитну припрему прикључка када се користи „install-blob“"
+
+#~ msgid "Run the plugin composite cleanup routine when using install-blob"
+#~ msgstr "Покрени рутину за композитно чишћење прикључка када се користи „install-blob“"
+
+#~ msgid "Install a raw firmware blob on a device"
+#~ msgstr "Инсталирај сирову бинарну капљицу (blob) фирмвера на уређај"
+
+#~ msgid "BUILDER-XML FILENAME-DST"
+#~ msgstr "ГРАДИТЕЉ-XML ДАТОТЕКА-ЦИЉ"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "Извезите структуру датотеке фирмвера у XML"
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "Уређаји који нису ажурирани исправно:"
