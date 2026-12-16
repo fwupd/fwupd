@@ -422,6 +422,7 @@ fu_linux_fw_upload_device_write_firmware(FuDevice *device,
 static void
 fu_linux_fw_upload_device_init(FuLinuxFwUploadDevice *self)
 {
+	fu_device_add_protocol(FU_DEVICE(self), "org.kernel.firmware");
 	/* if the device is removed there is no point waiting for the driver any longer */
 	fu_device_retry_add_recovery(FU_DEVICE(self), FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND, NULL);
 }
