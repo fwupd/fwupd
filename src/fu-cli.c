@@ -593,6 +593,33 @@ fu_cli_prompt_warning(FuCli *self,
 }
 
 static gboolean
+fu_cli_prompt_warning_display(FuCli *self, FwupdDevice *dev, GError **error)
+{
+	FuCliPrivate *priv = GET_PRIVATE(self);
+
+	if (!fwupd_device_has_flag(dev, FWUPD_DEVICE_FLAG_AFFECTS_DISPLAY))
+		return TRUE;
+
+	fu_console_box(priv->console,
+		       /* TRANSLATORS: title text, shown as a warning */
+		       _("Displays May Turn Off"),
+		       /* TRANSLATORS: a black screen might look like the machine has crashed */
+		       _("One or more displays may flicker or turn off during the update. "
+			 "Wait for the update to finish, and do not turn off your computer."),
+		       80);
+
+	/* TRANSLATORS: prompt to apply the update */
+	if (!fu_console_input_bool(priv->console, TRUE, "%s", _("Perform operation?"))) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOTHING_TO_DO,
+				    "Request canceled");
+		return FALSE;
+	}
+	return TRUE;
+}
+
+static gboolean
 fu_cli_prompt_warning_fde(FuCli *self, FwupdDevice *dev, GError **error)
 {
 	FuCliPrivate *priv = GET_PRIVATE(self);
@@ -2279,9 +2306,11 @@ fu_cli_write_blob(FuCli *self, gchar **values, GError **error)
 	if (filename == NULL)
 		return FALSE;
 
-	/* detect bitlocker */
+	/* detect a display that will turn off, or bitlocker */
 	if (!fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_NO_SAFETY_CHECK) &&
 	    !fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_ASSUME_YES)) {
+		if (!fu_cli_prompt_warning_display(self, dev, error))
+			return FALSE;
 		if (!fu_cli_prompt_warning_fde(self, dev, error))
 			return FALSE;
 	}
@@ -2344,9 +2373,11 @@ fu_cli_local_install(FuCli *self, gchar **values, GError **error)
 	if (filename == NULL)
 		return FALSE;
 
-	/* detect bitlocker */
+	/* detect a display that will turn off, or bitlocker */
 	if (dev != NULL && !fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_NO_SAFETY_CHECK) &&
 	    !fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_ASSUME_YES)) {
+		if (!fu_cli_prompt_warning_display(self, dev, error))
+			return FALSE;
 		if (!fu_cli_prompt_warning_fde(self, dev, error))
 			return FALSE;
 	}
@@ -3791,6 +3822,8 @@ fu_cli_update_device_with_release(FuCli *self, FwupdDevice *dev, FwupdRelease *r
 	    !fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_ASSUME_YES)) {
 		const gchar *title = fwupd_client_get_host_product(priv->client);
 		if (!fu_cli_prompt_warning(self, dev, rel, title, error))
+			return FALSE;
+		if (!fu_cli_prompt_warning_display(self, dev, error))
 			return FALSE;
 		if (!fu_cli_prompt_warning_fde(self, dev, error))
 			return FALSE;
