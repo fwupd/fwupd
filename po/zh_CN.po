@@ -18,8 +18,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
-"PO-Revision-Date: 2026-10-09 10:47+0000\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
+"PO-Revision-Date: 2026-12-16 09:04+0000\n"
 "Last-Translator: Hosted Weblate user 54392 <hamburger2048@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/projects/fwupd/fwupd/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -27,7 +27,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
 msgstr "Linux 供应商固件服务（稳定固件）"
@@ -139,6 +139,13 @@ msgstr "安装未签名的设备固件"
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "需要认证：在可移动设备上降级固件"
 
+msgid "Install device firmware without metadata"
+msgstr "安装没有元数据的设备固件"
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr "安装没有元数据的固件需要进行身份认证"
+
 msgid "Unlock the device to allow access"
 msgstr "解锁设备以允许访问"
 
@@ -173,6 +180,13 @@ msgstr "激活设备上的新固件"
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "需要认证：切换到新固件版本"
+
+msgid "Restart the system to complete a firmware update"
+msgstr "重启系统来完成固件更新"
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr "重启系统完成固件更新需要进行身份认证"
 
 msgid "Clear stored firmware update results"
 msgstr "清除存储的固件更新结果"
@@ -738,6 +752,10 @@ msgstr "{count} 项设置"
 msgid "This system does not expose BIOS settings"
 msgstr "此系统不暴露 BIOS 设置"
 
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr "此设置仅写入。"
+
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
 msgstr "当前值"
@@ -998,15 +1016,15 @@ msgstr "安装固件中"
 msgid "Firmware installation completed"
 msgstr "固件安装完成"
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
 msgstr "{operation}…"
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
+msgstr "{prefix}: {error}"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
@@ -1093,16 +1111,6 @@ msgstr "近期安全事件"
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
 msgstr "安全属性"
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr "{time} {name}: {old} → {new}"
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
-msgstr "{device}: {issue}"
 
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
@@ -1412,6 +1420,12 @@ msgstr "%s 头戴式耳机更新"
 msgid "%s Touchscreen Update"
 msgstr "%s 触摸屏更新"
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr "%s 扩展卡"
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1435,7 +1449,10 @@ msgstr "字符串"
 msgid "Setting type"
 msgstr "设置类型"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr "仅写入 （不可写入）"
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "没有 '%s' 情况下运行以查看"
@@ -1505,7 +1522,7 @@ msgid "%u minute"
 msgid_plural "%u minutes"
 msgstr[0] "%u 分钟"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1640,6 +1657,10 @@ msgstr "明确要求安装特定发行版本"
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
 msgstr "可打上仿真标签"
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
+msgstr "编程器目标"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1935,6 +1956,10 @@ msgstr "社区支持"
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
 msgstr "由可信厂商测试"
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr "本地"
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2483,6 +2508,10 @@ msgstr "无需重启"
 msgid "No hardware detected with firmware update capability"
 msgstr "没有检测到支持更新固件的硬件"
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr "需要操作"
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr "未找到任何匹配 GUID 的设备"
@@ -2742,6 +2771,10 @@ msgid "Approved firmware:"
 msgid_plural "Approved firmware:"
 msgstr[0] "批准的固件："
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr "未找到设备更新协议。"
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "重启daemon以让更改生效？"
@@ -2795,10 +2828,6 @@ msgstr "本工具可以添加 '%s' 的内核变量，但必须重启计算机才
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "你应该确保对从恢复或安装磁盘恢复设置不感到紧张，因此更改可能导致开机无法进入 Linux 或导致其他系统不稳定。"
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
-msgstr "不支持主机安全 ID (HSI)"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
@@ -3038,6 +3067,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr "监察是否有设备待重启完成更新"
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr "重启或关闭系统来完成未完成的更新"
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "获得所有支持更新固件的硬件列表"
 
@@ -3068,6 +3101,14 @@ msgstr "文件 [设备ID|GUID]"
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
 msgstr "在此硬件上安装 cab 格式的固件文件"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr "FILENAME DEVICE-ID [VERSION]"
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr "在设备上写入原始固件 Blob"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3176,6 +3217,10 @@ msgstr "激活设备"
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
 msgstr "获取已批准固件的列表"
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr "获取设备所用的更新协议列表"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3533,14 +3578,6 @@ msgstr "手动启用指定插件"
 msgid "Location of public key directories used for JCat verification"
 msgstr "用于验证 JCat 的公钥目录的位置"
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr "当使用安装比特块时运行插件组合准备例程"
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr "当使用安装比特块时运行插件组合清理例程"
-
 msgid "Prefix for import and output files"
 msgstr "导入和导出文件的前缀"
 
@@ -3551,14 +3588,6 @@ msgstr "从文件转储 SMBIOS 数据"
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
 msgstr "获取 fwupd 支持的全部设备标志"
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr "FILENAME DEVICE-ID [VERSION]"
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
-msgstr "在设备上安装原始固件 blob"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
@@ -3591,6 +3620,10 @@ msgstr "HWIDS文件"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "保存允许生成硬件 ID 的文件"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr "加载允许生成硬件 ID 的文件"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3638,8 +3671,8 @@ msgid "Convert a firmware file"
 msgstr "转换固件文件"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
-msgstr "生成器XML 目标文件名"
+msgid "BUILDER-JSON FILENAME-DST"
+msgstr "BUILDER-JSON FILENAME-DST"
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3654,8 +3687,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "解析并显示固件文件的详细信息"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "导出 XML 结构的固件文件"
+msgid "Export a firmware file structure to JSON"
+msgstr "导出固件文件结构到 JSON"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4518,6 +4551,32 @@ msgstr "HP SureStart 是保护 BIOS 免遭篡改的固件安全特性。"
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "AMD 微代码签名验证确保 CPU 微代码可信未遭篡改。"
+
+#, python-brace-format
+#~ msgid "{time} {name}: {old} → {new}"
+#~ msgstr "{time} {name}: {old} → {new}"
+
+#, python-brace-format
+#~ msgid "{device}: {issue}"
+#~ msgstr "{device}: {issue}"
+
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "不支持主机安全 ID (HSI)"
+
+#~ msgid "Run the plugin composite prepare routine when using install-blob"
+#~ msgstr "当使用安装比特块时运行插件组合准备例程"
+
+#~ msgid "Run the plugin composite cleanup routine when using install-blob"
+#~ msgstr "当使用安装比特块时运行插件组合清理例程"
+
+#~ msgid "Install a raw firmware blob on a device"
+#~ msgstr "在设备上安装原始固件 blob"
+
+#~ msgid "BUILDER-XML FILENAME-DST"
+#~ msgstr "生成器XML 目标文件名"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "导出 XML 结构的固件文件"
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "未正确更新的设备："
