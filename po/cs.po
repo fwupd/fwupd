@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
 "PO-Revision-Date: 2026-10-13 09:30+0000\n"
 "Last-Translator: Pavel Borecki <pavelbo@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/fwupd/fwupd/cs/>\n"
@@ -137,6 +137,13 @@ msgstr "Instalace nepodepsaného firmwaru zařízení"
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "K návratu na starší verzi firmwaru na výměnném zařízení je vyžadováno ověření se"
 
+msgid "Install device firmware without metadata"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr ""
+
 msgid "Unlock the device to allow access"
 msgstr "Odemknout zařízení a umožnit tak do něj přístup"
 
@@ -171,6 +178,13 @@ msgstr "Aktivovat nový firmware na zařízení"
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "Pro přepnutí na novou verzi firmwaru je vyžadováno ověření se"
+
+msgid "Restart the system to complete a firmware update"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr ""
 
 msgid "Clear stored firmware update results"
 msgstr "Vymazat uložené výsledky firmwarové aktualizace"
@@ -736,6 +750,10 @@ msgstr "{count} nastavení"
 msgid "This system does not expose BIOS settings"
 msgstr "Tento systém nezpřístupňuje nastavení BIOS"
 
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr ""
+
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
 msgstr "Stávající hodnota"
@@ -996,15 +1014,15 @@ msgstr "Instaluje se firmware"
 msgid "Firmware installation completed"
 msgstr "Instalace firmwaru dokončena"
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
 msgstr "{operation}…"
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
+msgstr "{prefix}: {error}"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
@@ -1091,16 +1109,6 @@ msgstr "Nedávné události zabezpečení"
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
 msgstr "Atribut zabezpečení"
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr "{time} {name}: {old} → {new}"
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
-msgstr "{device}: {issue}"
 
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
@@ -1410,6 +1418,12 @@ msgstr "Aktualizace pro náhlavní soupravu %s"
 msgid "%s Touchscreen Update"
 msgstr "%s aktualizace dotykové vrstvy obrazovky"
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr ""
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1433,7 +1447,10 @@ msgstr "Řetězec"
 msgid "Setting type"
 msgstr "Typ nastavení"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr ""
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "Pokud chcete jen zobrazit, spusťte bez „%s“"
@@ -1509,7 +1526,7 @@ msgstr[1] "%u minuty"
 msgstr[2] "%u minut"
 msgstr[3] "%u minuty"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1650,6 +1667,10 @@ msgstr "Je výslovně vyžadována instalace konkrétního vydání"
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
 msgstr "Může označit pro emulaci"
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
+msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1951,6 +1972,10 @@ msgstr "Podporováno komunitou"
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
 msgstr "Vyzkoušeno důvěryhodným výrobcem"
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr ""
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2502,6 +2527,10 @@ msgstr "Není třeba restart"
 msgid "No hardware detected with firmware update capability"
 msgstr "Nezjištěn žádný hardware vybavený pro aktualizaci firmwaru v něm."
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr ""
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr "Nenalezena žádná zařízení, která mají odpovídající GUID identifikátory"
@@ -2779,6 +2808,10 @@ msgstr[1] "Schválené firmwary:"
 msgstr[2] "Schválených firmwarů:"
 msgstr[3] "Schválené firmwary:"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr ""
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "Restartovat proces služby, aby se změny uplatnily?"
@@ -2832,10 +2865,6 @@ msgstr "Tento nástroj může přidat argument jádra systému „%s“, ale tot
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "Měli byste ověřit že dokážete vrátit nastavení zpět ze záchranného nebo instalačního média, protože tato změna může způsobit že systém nenastartuje do Linuxu nebo způsobí jiné nestability systému."
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
-msgstr "Identif. zabezpečení hostitele (HSI) není podporován"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
@@ -3075,6 +3104,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr "Zkontrolovat zda dokončení aktualizace nějakých zařízení nečeká na restart"
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr ""
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "Vypsat všechna zařízení podporující aktualizaci firmwaru"
 
@@ -3105,6 +3138,14 @@ msgstr "SOUBOR [IDENTIF-ZAŘÍZENÍ|GUID]"
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
 msgstr "Nainstalovat soubor s firmwarem (ve formátu cab) na tento hardware"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr "SOUBOR IDENTIFIKATOR-ZARIZENI [VERZE]"
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3213,6 +3254,10 @@ msgstr "Aktivovat zařízení"
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
 msgstr "Získat seznam schválených firmwarů"
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3573,14 +3618,6 @@ msgstr "Ručně zapnout konkrétní zásuvné moduly"
 msgid "Location of public key directories used for JCat verification"
 msgstr "Umístění adresářů veřejných klíčů používaných pro JCat ověřování"
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr "Při použití install-blob spustit zásuvný modul rutina připravení složeného"
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr "Při použití install-blob spustit zásuvný modul rutina vyčištění složeného"
-
 msgid "Prefix for import and output files"
 msgstr "Předpona pro importované a výstupní soubory"
 
@@ -3591,14 +3628,6 @@ msgstr "Vypsat data SMBIOS ze souboru"
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
 msgstr "Vypsat všechny příznaky zařízení podporované fwupd"
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr "SOUBOR IDENTIFIKATOR-ZARIZENI [VERZE]"
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
-msgstr "Nainstalovat na zařízení holý binární soubor s firmwarem"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
@@ -3631,6 +3660,10 @@ msgstr "SOUBOR-S-IDENTIF-HARDWARE"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "Uložit soubor který umožňuje vytváření identifikátorů hardware"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3678,8 +3711,8 @@ msgid "Convert a firmware file"
 msgstr "Převést soubor s firmware"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
-msgstr "XML-PRO-SESTAVENÍ CÍLOVÝ-SOUBOR"
+msgid "BUILDER-JSON FILENAME-DST"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3694,8 +3727,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "Zpracovat a zobrazit podrobnosti o souboru s firmwarem"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "Exportovat strukturu souboru s firmwarem do XML"
+msgid "Export a firmware file structure to JSON"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4567,6 +4600,32 @@ msgstr "HP SureStart je bezpečnostní vlastnost firmware, která chrání BIOS 
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "Ověření signatury AMD mikrokódu zajistí, že mikrokód procesoru pochází od výrobce a nebylo s ním nijak manipulováno."
+
+#, python-brace-format
+#~ msgid "{time} {name}: {old} → {new}"
+#~ msgstr "{time} {name}: {old} → {new}"
+
+#, python-brace-format
+#~ msgid "{device}: {issue}"
+#~ msgstr "{device}: {issue}"
+
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "Identif. zabezpečení hostitele (HSI) není podporován"
+
+#~ msgid "Run the plugin composite prepare routine when using install-blob"
+#~ msgstr "Při použití install-blob spustit zásuvný modul rutina připravení složeného"
+
+#~ msgid "Run the plugin composite cleanup routine when using install-blob"
+#~ msgstr "Při použití install-blob spustit zásuvný modul rutina vyčištění složeného"
+
+#~ msgid "Install a raw firmware blob on a device"
+#~ msgstr "Nainstalovat na zařízení holý binární soubor s firmwarem"
+
+#~ msgid "BUILDER-XML FILENAME-DST"
+#~ msgstr "XML-PRO-SESTAVENÍ CÍLOVÝ-SOUBOR"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "Exportovat strukturu souboru s firmwarem do XML"
 
 #~ msgid "Devices that were not updated correctly:"
 #~ msgstr "Zařízení, která nebyla úspěšně aktualizována:"
