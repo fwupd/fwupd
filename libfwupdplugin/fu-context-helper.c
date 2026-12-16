@@ -45,6 +45,8 @@
 #include <libfwupdplugin/fu-linear-firmware.h>
 #include <libfwupdplugin/fu-oprom-firmware.h>
 #include <libfwupdplugin/fu-pefile-firmware.h>
+#include <libfwupdplugin/fu-pldm-firmware.h>
+#include <libfwupdplugin/fu-pldm-image.h>
 #include <libfwupdplugin/fu-sbatlevel-section.h>
 #include <libfwupdplugin/fu-srec-firmware.h>
 #include <libfwupdplugin/fu-tpm-eventlog-v1.h>
@@ -103,6 +105,8 @@ fu_context_add_firmware_gtypes(FuContext *self)
 	fu_context_add_firmware_gtype(self, FU_TYPE_COSWID_FIRMWARE);
 	fu_context_add_firmware_gtype(self, FU_TYPE_COSWID_COLLECTION);
 	fu_context_add_firmware_gtype(self, FU_TYPE_PEFILE_FIRMWARE);
+	fu_context_add_firmware_gtype(self, FU_TYPE_PLDM_FIRMWARE);
+	fu_context_add_firmware_gtype(self, FU_TYPE_PLDM_IMAGE);
 	fu_context_add_firmware_gtype(self, FU_TYPE_ELF_FIRMWARE);
 	fu_context_add_firmware_gtype(self, FU_TYPE_X509_CERTIFICATE);
 	fu_context_add_firmware_gtype(self, FU_TYPE_INTEL_THUNDERBOLT_FIRMWARE);

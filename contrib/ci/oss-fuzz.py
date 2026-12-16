@@ -508,6 +508,7 @@ def _build(bld: Builder) -> None:
         Fuzzer("hid-descriptor", pattern="hid-descriptor"),
         Fuzzer("ihex"),
         Fuzzer("pefile"),
+        Fuzzer("pldm"),
         Fuzzer("srec"),
         Fuzzer("intel-thunderbolt"),
         Fuzzer("ifwi-cpd"),

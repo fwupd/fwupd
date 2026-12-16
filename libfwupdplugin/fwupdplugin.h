@@ -115,6 +115,8 @@
 #include <libfwupdplugin/fu-pci-device.h>
 #include <libfwupdplugin/fu-pefile-firmware.h>
 #include <libfwupdplugin/fu-pkcs7.h>
+#include <libfwupdplugin/fu-pldm-firmware.h>
+#include <libfwupdplugin/fu-pldm-image.h>
 #include <libfwupdplugin/fu-plugin-vfuncs.h>
 #include <libfwupdplugin/fu-plugin.h>
 #include <libfwupdplugin/fu-processor-device.h>
