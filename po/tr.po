@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
 "PO-Revision-Date: 2026-12-11 16:51+0000\n"
 "Last-Translator: umutcagand <c8dhjp4tyv-bit@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/fwupd/fwupd/tr/>\n"
@@ -140,6 +140,13 @@ msgstr "İmzasız aygıt donanım yazılımını kur"
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "Çıkarılabilir aygıt üzerindeki donanım yazılımının sürümünü düşürmek için kimlik doğrulama gerekir"
 
+msgid "Install device firmware without metadata"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr ""
+
 msgid "Unlock the device to allow access"
 msgstr "Erişime izin vermek için aygıtın kilidini açın"
 
@@ -174,6 +181,13 @@ msgstr "Aygıttaki yeni donanım yazılımını etkinleştir"
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "Bu makine üzerindeki donanım yazılımını güncellemek için kimlik doğrulama gerekir"
+
+msgid "Restart the system to complete a firmware update"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr ""
 
 msgid "Clear stored firmware update results"
 msgstr "Depolanan donanım yazılımı güncelleme sonuçlarını sil"
@@ -739,6 +753,10 @@ msgstr "{count} ayar"
 msgid "This system does not expose BIOS settings"
 msgstr "Bu sistem BIOS ayarlarına erişim sağlamıyor"
 
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr ""
+
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
 msgstr "Geçerli değer"
@@ -999,15 +1017,15 @@ msgstr "Donanım yazılımı yükleniyor"
 msgid "Firmware installation completed"
 msgstr "Donanım yazılımı kurulumu tamamlandı"
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
 msgstr "{operation}…"
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
+msgstr "{prefix}: {error}"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
@@ -1094,16 +1112,6 @@ msgstr "Son Güvenlik Olayları"
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
 msgstr "Güvenlik özniteliği"
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr "{time} {name}: {old} → {new}"
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
-msgstr "{device}: {issue}"
 
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
@@ -1413,6 +1421,12 @@ msgstr "%s Mikrofonlu Kulaklık Güncellemesi"
 msgid "%s Touchscreen Update"
 msgstr "%s Dokunmatik Ekran Güncellemesi"
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr ""
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1436,7 +1450,10 @@ msgstr "Dizge"
 msgid "Setting type"
 msgstr "Ayar türü"
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr ""
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr "Görmek için '%s' olmadan çalıştırın"
@@ -1508,7 +1525,7 @@ msgid_plural "%u minutes"
 msgstr[0] "%u dakika"
 msgstr[1] "%u dakika"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1645,6 +1662,10 @@ msgstr "Belirli bir sürümün kurulması zorunludur"
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
 msgstr "Öykünme için işaretlenebilir"
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
+msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1942,6 +1963,10 @@ msgstr "Topluluk tarafından destekleniyor"
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
 msgstr "Güvenilir bir satıcı tarafından sınandı"
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
+msgstr ""
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2491,6 +2516,10 @@ msgstr "Yeniden başlatma gerekmiyor"
 msgid "No hardware detected with firmware update capability"
 msgstr "Donanım yazılımı güncelleme yeteneğine sahip donanım saptanamadı"
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr ""
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr "GUID'leri eşleşen aygıt bulunamadı"
@@ -2756,6 +2785,10 @@ msgid_plural "Approved firmware:"
 msgstr[0] "Onaylı ürün yazılımı:"
 msgstr[1] "Onaylı donanım yazılımı:"
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr ""
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr "Değişikliklerin etkili olması için art alan hizmeti yeniden başlatılsın mı?"
@@ -2809,10 +2842,6 @@ msgstr "Bu araç '%s' çekirdek parametresini ekleyebilir. Değişiklik, bilgisa
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
 msgstr "Bu değişiklik Linux'un önyüklenmesini engelleyebilir veya başka kararlılık sorunlarına neden olabilir. Gerekirse ayarı bir kurtarma veya kurulum diskiyle geri alabileceğinizden emin olun."
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
-msgstr "Ana Sistem Güvenlik Kimliği (HSI) desteklenmiyor"
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
@@ -3052,6 +3081,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr "Güncellemeyi tamamlamak için yeniden başlatma bekleyen aygıt olup olmadığını denetle"
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr ""
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr "Donanım yazılımı güncellemelerini destekleyen tüm aygıtları al"
 
@@ -3082,6 +3115,14 @@ msgstr "DOSYA [AYGIT-KİMLİĞİ|GUID]"
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
 msgstr ".cab uzantılı donanım yazılımı dosyasını bu donanıma yükle"
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr "DOSYA-ADI AYGIT-KİMLİĞİ [SÜRÜM]"
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3190,6 +3231,10 @@ msgstr "Etkin aygıtlar"
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
 msgstr "Onaylanmış donanım yazılımlarının listesini alır"
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3548,14 +3593,6 @@ msgstr "Belirli eklentileri elle etkinleştir"
 msgid "Location of public key directories used for JCat verification"
 msgstr "JCat doğrulamasında kullanılan açık anahtar dizinlerinin konumu"
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr "install-blob kullanırken eklenti bileşik hazırlama yordamını çalıştır"
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr "install-blob kullanırken eklenti bileşik temizleme yordamını çalıştır"
-
 msgid "Prefix for import and output files"
 msgstr "İçe aktarma ve çıktı dosyalarının ön eki"
 
@@ -3566,14 +3603,6 @@ msgstr "Bir dosyadaki SMBIOS verilerini dök"
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
 msgstr "fwupd tarafından desteklenen tüm aygıt bayraklarını getir"
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr "DOSYA-ADI AYGIT-KİMLİĞİ [SÜRÜM]"
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
-msgstr "Bir aygıta ham donanım yazılımı yükle"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
@@ -3606,6 +3635,10 @@ msgstr "HWIDS-FILE"
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
 msgstr "Donanım kimlikleri üretmek için kullanılabilecek bir dosya kaydet"
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
+msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3653,8 +3686,8 @@ msgid "Convert a firmware file"
 msgstr "Bir donanım yazılımı dosyasını dönüştür"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
-msgstr "OLUŞTURUCU-XML HEDEF-DOSYA"
+msgid "BUILDER-JSON FILENAME-DST"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3669,8 +3702,8 @@ msgid "Parse and show details about a firmware file"
 msgstr "Donanım yazılımı dosyası hakkındaki ayrıntıları ayrıştır ve göster"
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
-msgstr "Donanım yazılımı dosyasının yapısını XML'e aktar"
+msgid "Export a firmware file structure to JSON"
+msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4536,6 +4569,32 @@ msgstr "HP SureStart, BIOS'u izinsiz müdahalelere karşı koruyan bir donanım 
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "AMD mikrokod imzasının doğrulanması, işlemci mikrokodunun özgün olduğunu ve kurcalanmadığını teyit eder."
+
+#, python-brace-format
+#~ msgid "{time} {name}: {old} → {new}"
+#~ msgstr "{time} {name}: {old} → {new}"
+
+#, python-brace-format
+#~ msgid "{device}: {issue}"
+#~ msgstr "{device}: {issue}"
+
+#~ msgid "Host Security ID (HSI) is not supported"
+#~ msgstr "Ana Sistem Güvenlik Kimliği (HSI) desteklenmiyor"
+
+#~ msgid "Run the plugin composite prepare routine when using install-blob"
+#~ msgstr "install-blob kullanırken eklenti bileşik hazırlama yordamını çalıştır"
+
+#~ msgid "Run the plugin composite cleanup routine when using install-blob"
+#~ msgstr "install-blob kullanırken eklenti bileşik temizleme yordamını çalıştır"
+
+#~ msgid "Install a raw firmware blob on a device"
+#~ msgstr "Bir aygıta ham donanım yazılımı yükle"
+
+#~ msgid "BUILDER-XML FILENAME-DST"
+#~ msgstr "OLUŞTURUCU-XML HEDEF-DOSYA"
+
+#~ msgid "Export a firmware file structure to XML"
+#~ msgstr "Donanım yazılımı dosyasının yapısını XML'e aktar"
 
 #~ msgid "Hardware is waiting to be replugged"
 #~ msgstr "Donanım yeniden takılmayı bekliyor"
