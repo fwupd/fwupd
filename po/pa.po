@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 16:01+0100\n"
+"POT-Creation-Date: 2026-12-15 11:34+0000\n"
 "PO-Revision-Date: 2026-07-09 13:01+0000\n"
 "Last-Translator: Aman Alam <aalam@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Punjabi <https://hosted.weblate.org/projects/fwupd/fwupd/pa/>\n"
@@ -132,6 +132,13 @@ msgstr "ਬਿਨ-ਸਾਈਨ ਕੀਤਾ ਡਿਵਾਈਸ ਫਿਰਮਵ�
 msgid "Authentication is required to downgrade the firmware on a removable device"
 msgstr "ਹਟਾਉਣਯੋਗ ਡਿਵਾਈਸ ਉੱਤੇ ਫਿਰਮਵੇਅਰ ਡਾਊਨਗਰੇਡ ਕਰਨ ਲਈ ਪਰਮਾਣਕਿਤਾ ਚਾਹੀਦੀ ਹੈ"
 
+msgid "Install device firmware without metadata"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to install firmware without metadata"
+msgstr ""
+
 msgid "Unlock the device to allow access"
 msgstr "ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਡਿਵਾਈਸ ਅਣ-ਲਾਕ ਕਰੋ"
 
@@ -166,6 +173,13 @@ msgstr "ਡਿਵਾਈਸ ਉੱਤੇ ਨਵਾਂ ਫਿਰਮਵੇਅਰ �
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "ਨਵੇਂ ਫਿਰਮਵੇਅਰ ਵਰਜ਼ਨ ਵਾਸਤੇ ਬਦਲਣ ਲਈ ਪਰਮਾਣਿਤ ਹੋਣ ਦੀ ਲੋੜ ਹੈ"
+
+msgid "Restart the system to complete a firmware update"
+msgstr ""
+
+#. TRANSLATORS: this is the PolicyKit modal dialog
+msgid "Authentication is required to restart the system to complete a firmware update"
+msgstr ""
 
 msgid "Clear stored firmware update results"
 msgstr "ਸੰਭਾਲੇ ਹੋਏ ਫਿਰਮਵੇਅਰ ਅੱਪਡੇਟ ਨਤੀਜਿਆਂ ਨੂੰ ਮਿਟਾਓ"
@@ -731,6 +745,10 @@ msgstr ""
 msgid "This system does not expose BIOS settings"
 msgstr ""
 
+#. TRANSLATORS: dialog text shown when a setting's current value cannot be read
+msgid "This setting is write-only."
+msgstr ""
+
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
 msgstr ""
@@ -991,14 +1009,14 @@ msgstr ""
 msgid "Firmware installation completed"
 msgstr ""
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr ""
-
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
+msgstr ""
+
+#. TRANSLATORS: error message format, "<operation>: <error text>"
+#, python-brace-format
+msgid "{prefix}: {error}"
 msgstr ""
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
@@ -1085,16 +1103,6 @@ msgstr ""
 #. TRANSLATORS: fallback name for a security event with no name
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
-msgstr ""
-
-#. TRANSLATORS: security event line "<time> <name>: <old> → <new>"
-#, python-brace-format
-msgid "{time} {name}: {old} → {new}"
-msgstr ""
-
-#. TRANSLATORS: security issue line "<device>: <issue>"
-#, python-brace-format
-msgid "{device}: {issue}"
 msgstr ""
 
 #. TRANSLATORS: fallback name for a device with no name
@@ -1405,6 +1413,12 @@ msgstr ""
 msgid "%s Touchscreen Update"
 msgstr ""
 
+#. TRANSLATORS: a specific part of hardware,
+#. * the first %s is the device type, e.g. 'HDMI`
+#, c-format
+msgid "%s Expansion Card"
+msgstr ""
+
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
@@ -1428,7 +1442,10 @@ msgstr ""
 msgid "Setting type"
 msgstr ""
 
-#. TRANSLATORS: tell a user how to get information
+#. TRANSLATORS: value of a BIOS setting cannot be read back
+msgid "Write-only (not readable)"
+msgstr ""
+
 #, c-format
 msgid "Run without '%s' to see"
 msgstr ""
@@ -1500,7 +1517,7 @@ msgid_plural "%u minutes"
 msgstr[0] "%u ਮਿੰਟ"
 msgstr[1] "%uਮਿੰਟ"
 
-#. TRANSLATORS: duration in minutes
+#. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
@@ -1636,6 +1653,10 @@ msgstr ""
 
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
+msgstr ""
+
+#. TRANSLATORS: a raw flash chip written using an external programmer
+msgid "Programmer target"
 msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
@@ -1933,6 +1954,10 @@ msgstr ""
 
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
+msgstr ""
+
+#. TRANSLATORS: release came from a local file or directory
+msgid "Local"
 msgstr ""
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
@@ -2483,6 +2508,10 @@ msgstr ""
 msgid "No hardware detected with firmware update capability"
 msgstr ""
 
+#. TRANSLATORS: title: the user needs to do something, e.g. remove the device
+msgid "Action Required"
+msgstr ""
+
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
 msgstr ""
@@ -2748,6 +2777,10 @@ msgid_plural "Approved firmware:"
 msgstr[0] ""
 msgstr[1] ""
 
+#. TRANSLATORS: the update protocol is how firmware is deployed to the device
+msgid "No device update protocols found."
+msgstr ""
+
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
 msgstr ""
@@ -2800,10 +2833,6 @@ msgstr ""
 
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
-msgstr ""
-
-#. TRANSLATORS: error message for unsupported feature
-msgid "Host Security ID (HSI) is not supported"
 msgstr ""
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
@@ -3044,6 +3073,10 @@ msgid "Check if any devices are pending a reboot to complete update"
 msgstr ""
 
 #. TRANSLATORS: command description
+msgid "Restart or shut down the system to complete the pending updates"
+msgstr ""
+
+#. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
 msgstr ""
 
@@ -3073,6 +3106,14 @@ msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
+msgstr ""
+
+#. TRANSLATORS: command argument: uppercase, spaces->dashes
+msgid "FILENAME DEVICE-ID [VERSION]"
+msgstr ""
+
+#. TRANSLATORS: command description
+msgid "Write a raw firmware blob on a device"
 msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
@@ -3181,6 +3222,10 @@ msgstr ""
 
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
+msgstr ""
+
+#. TRANSLATORS: the update protocol is how firmware is deployed
+msgid "Gets the list of update protocols used by devices"
 msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
@@ -3540,14 +3585,6 @@ msgstr ""
 msgid "Location of public key directories used for JCat verification"
 msgstr ""
 
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite prepare routine when using install-blob"
-msgstr ""
-
-#. TRANSLATORS: command line option
-msgid "Run the plugin composite cleanup routine when using install-blob"
-msgstr ""
-
 msgid "Prefix for import and output files"
 msgstr ""
 
@@ -3557,14 +3594,6 @@ msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
-msgstr ""
-
-#. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr ""
-
-#. TRANSLATORS: command description
-msgid "Install a raw firmware blob on a device"
 msgstr ""
 
 #. TRANSLATORS: command description
@@ -3597,6 +3626,10 @@ msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
+msgstr ""
+
+#. TRANSLATORS: command description
+msgid "Load a file that allows generation of hardware IDs"
 msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
@@ -3645,7 +3678,7 @@ msgid "Convert a firmware file"
 msgstr ""
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
-msgid "BUILDER-XML FILENAME-DST"
+msgid "BUILDER-JSON FILENAME-DST"
 msgstr ""
 
 #. TRANSLATORS: command description
@@ -3661,7 +3694,7 @@ msgid "Parse and show details about a firmware file"
 msgstr ""
 
 #. TRANSLATORS: command description
-msgid "Export a firmware file structure to XML"
+msgid "Export a firmware file structure to JSON"
 msgstr ""
 
 #. TRANSLATORS: command description
