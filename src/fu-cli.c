@@ -657,6 +657,45 @@ fu_cli_prompt_warning_fde(FuCli *self, FwupdDevice *dev, GError **error)
 	return TRUE;
 }
 
+static FwupdDevice *
+fu_cli_find_device_with_flag(GPtrArray *devices, FwupdDeviceFlags flag)
+{
+	for (guint i = 0; i < devices->len; i++) {
+		FwupdDevice *dev = g_ptr_array_index(devices, i);
+		if (fwupd_device_has_flag(dev, flag))
+			return dev;
+	}
+	return NULL;
+}
+
+/* the daemon chooses the devices, so find out what would be updated */
+static gboolean
+fu_cli_prompt_warning_for_file(FuCli *self, const gchar *filename, GError **error)
+{
+	FuCliPrivate *priv = GET_PRIVATE(self);
+	FwupdDevice *dev;
+	g_autoptr(GPtrArray) devices = NULL;
+
+	devices = fwupd_client_get_details(priv->client, filename, priv->cancellable, error);
+	if (devices == NULL)
+		return FALSE;
+
+	/* only ask each question once, even if there are multiple devices */
+	dev = fu_cli_find_device_with_flag(devices, FWUPD_DEVICE_FLAG_AFFECTS_DISPLAY);
+	if (dev != NULL) {
+		if (!fu_cli_prompt_warning_display(self, dev, error))
+			return FALSE;
+	}
+	dev = fu_cli_find_device_with_flag(devices, FWUPD_DEVICE_FLAG_AFFECTS_FDE);
+	if (dev != NULL) {
+		if (!fu_cli_prompt_warning_fde(self, dev, error))
+			return FALSE;
+	}
+
+	/* success */
+	return TRUE;
+}
+
 static gboolean
 fu_cli_prompt_warning_composite(FuCli *self, FwupdDevice *dev, FwupdRelease *rel, GError **error)
 {
@@ -2374,12 +2413,17 @@ fu_cli_local_install(FuCli *self, gchar **values, GError **error)
 		return FALSE;
 
 	/* detect a display that will turn off, or bitlocker */
-	if (dev != NULL && !fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_NO_SAFETY_CHECK) &&
+	if (!fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_NO_SAFETY_CHECK) &&
 	    !fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_ASSUME_YES)) {
-		if (!fu_cli_prompt_warning_display(self, dev, error))
-			return FALSE;
-		if (!fu_cli_prompt_warning_fde(self, dev, error))
-			return FALSE;
+		if (dev != NULL) {
+			if (!fu_cli_prompt_warning_display(self, dev, error))
+				return FALSE;
+			if (!fu_cli_prompt_warning_fde(self, dev, error))
+				return FALSE;
+		} else {
+			if (!fu_cli_prompt_warning_for_file(self, filename, error))
+				return FALSE;
+		}
 	}
 
 	if (!fwupd_client_install(priv->client,
