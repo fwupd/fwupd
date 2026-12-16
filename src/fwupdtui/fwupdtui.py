@@ -1393,11 +1393,7 @@ class FwupdTui(App):
             try:
                 operation()
             except GLib.Error as error:
-                # TRANSLATORS: error message format, "<operation>: <error text>"
-                message = _("{prefix}: {error}").format(
-                    prefix=title, error=error.message
-                )
-                self.call_from_thread(status.update, message)
+                self.call_from_thread(status.update, f"{title}: {error.message}")
                 return
             self.call_from_thread(complete, success)
 
