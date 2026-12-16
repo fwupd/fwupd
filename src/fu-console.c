@@ -843,6 +843,15 @@ fu_console_spin_start(FuConsole *self)
 	g_source_attach(self->timer_source, self->main_ctx);
 }
 
+/* group into 10% steps, with a distinct value for an unknown percentage */
+static gint
+fu_console_percentage_to_step(gdouble percentage)
+{
+	if (!fwupd_percentage_is_valid(percentage))
+		return -1;
+	return (gint)(percentage / 10.0);
+}
+
 /**
  * fu_console_set_progress:
  * @self: A #FuConsole
@@ -860,12 +869,18 @@ fu_console_set_progress(FuConsole *self, FwupdStatus status, gdouble percentage)
 	if (status == FWUPD_STATUS_UNKNOWN)
 		return;
 
-	/* cache */
-	self->status = status;
-	self->percentage = percentage;
-
 	/* dumb */
 	if (!self->interactive) {
+		gboolean step_changed =
+		    self->status != status || fu_console_percentage_to_step(self->percentage) !=
+						  fu_console_percentage_to_step(percentage);
+
+		self->status = status;
+		self->percentage = percentage;
+
+		/* avoid flooding the logs, e.g. in CI */
+		if (!step_changed)
+			return;
 		if (fwupd_percentage_is_valid(percentage)) {
 			g_printerr("%s: %.1f%%\n", fu_console_status_to_string(status), percentage);
 		} else {
@@ -873,6 +888,10 @@ fu_console_set_progress(FuConsole *self, FwupdStatus status, gdouble percentage)
 		}
 		return;
 	}
+
+	/* cache */
+	self->status = status;
+	self->percentage = percentage;
 
 	/* if the main loop isn't spinning and we've not had a chance to
 	 * execute the callback just do the refresh now manually */
