@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:34+0000\n"
+"POT-Creation-Date: 2026-12-17 17:10+0000\n"
 "PO-Revision-Date: 2026-11-24 06:51+0000\n"
 "Last-Translator: neko0xff <neko0xff@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/projects/fwupd/fwupd/zh_Hant/>\n"
@@ -1018,11 +1018,6 @@ msgstr ""
 msgid "{operation}…"
 msgstr ""
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr ""
-
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
 msgstr ""
@@ -1657,6 +1652,10 @@ msgstr ""
 
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
+msgstr ""
+
+#. TRANSLATORS: the screen might go black, but will come back without user action
+msgid "Displays may flicker or turn off during the update"
 msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
@@ -2402,6 +2401,14 @@ msgstr ""
 #.
 #, c-format
 msgid "%s must remain plugged into a power source for the duration of the update to avoid damage."
+msgstr ""
+
+#. TRANSLATORS: title text, shown as a warning
+msgid "Displays May Turn Off"
+msgstr ""
+
+#. TRANSLATORS: a black screen might look like the machine has crashed
+msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
 msgstr ""
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
