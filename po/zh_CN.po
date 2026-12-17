@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:34+0000\n"
+"POT-Creation-Date: 2026-12-17 17:10+0000\n"
 "PO-Revision-Date: 2026-12-16 09:04+0000\n"
 "Last-Translator: Hosted Weblate user 54392 <hamburger2048@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/projects/fwupd/fwupd/zh_Hans/>\n"
@@ -1021,11 +1021,6 @@ msgstr "固件安装完成"
 msgid "{operation}…"
 msgstr "{operation}…"
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
-
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
 msgstr "检查固件文件失败"
@@ -1661,6 +1656,10 @@ msgstr "可打上仿真标签"
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
 msgstr "编程器目标"
+
+#. TRANSLATORS: the screen might go black, but will come back without user action
+msgid "Displays may flicker or turn off during the update"
+msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -2405,6 +2404,14 @@ msgstr "更新期间必须保持 %s 的连接以避免损坏。"
 #, c-format
 msgid "%s must remain plugged into a power source for the duration of the update to avoid damage."
 msgstr "更新期间必须保持 %s 接入电源以避免损坏。"
+
+#. TRANSLATORS: title text, shown as a warning
+msgid "Displays May Turn Off"
+msgstr ""
+
+#. TRANSLATORS: a black screen might look like the machine has crashed
+msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
+msgstr ""
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
@@ -4551,6 +4558,10 @@ msgstr "HP SureStart 是保护 BIOS 免遭篡改的固件安全特性。"
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "AMD 微代码签名验证确保 CPU 微代码可信未遭篡改。"
+
+#, python-brace-format
+#~ msgid "{prefix}: {error}"
+#~ msgstr "{prefix}: {error}"
 
 #, python-brace-format
 #~ msgid "{time} {name}: {old} → {new}"
