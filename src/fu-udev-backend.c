@@ -856,12 +856,12 @@ fu_udev_backend_get_device_parent(FuBackend *backend,
 {
 	FuUdevBackend *self = FU_UDEV_BACKEND(backend);
 	g_autofree gchar *sysfs_path = NULL;
-	g_autoptr(FuUdevDevice) device_new = NULL;
 
 	/* emulated */
 	if (fu_device_has_flag(device, FWUPD_DEVICE_FLAG_EMULATED)) {
 		GType gtype = FU_TYPE_UDEV_DEVICE;
 		g_autofree gchar *physical_id = NULL;
+		g_autoptr(FuUdevDevice) device_new = NULL;
 		if (subsystem != NULL) {
 			g_auto(GStrv) split = g_strsplit(subsystem, ":", 2);
 			gtype = fu_udev_backend_get_gtype_for_subsystem_devtype(split[0], split[1]);
@@ -907,6 +907,7 @@ fu_udev_backend_get_device_parent(FuBackend *backend,
 	/* lets just walk up the directories */
 	while (1) {
 		g_autofree gchar *dirname = NULL;
+		g_autoptr(FuUdevDevice) device_new = NULL;
 		g_autoptr(GError) error_local = NULL;
 
 		/* done? */
