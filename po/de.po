@@ -20,7 +20,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:34+0000\n"
+"POT-Creation-Date: 2026-12-17 17:10+0000\n"
 "PO-Revision-Date: 2026-10-22 21:15+0000\n"
 "Last-Translator: Ettore Atalan <atalanttore@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/fwupd/fwupd/de/>\n"
@@ -1023,11 +1023,6 @@ msgstr "Firmware-Installation abgeschlossen"
 msgid "{operation}…"
 msgstr "{operation} …"
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
-
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
 msgstr "Untersuchen der Firmware-Datei ist fehlgeschlagen"
@@ -1666,6 +1661,10 @@ msgstr "Kann für die Emulation markieren"
 
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
+msgstr ""
+
+#. TRANSLATORS: the screen might go black, but will come back without user action
+msgid "Displays may flicker or turn off during the update"
 msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
@@ -2414,6 +2413,14 @@ msgstr "%s muss während der gesamten Dauer der Aktualisierung angeschlossen ble
 #, c-format
 msgid "%s must remain plugged into a power source for the duration of the update to avoid damage."
 msgstr "%s muss während der gesamten Dauer der Aktualisierung an eine Stromquelle angeschlossen bleiben, um Schäden zu vermeiden."
+
+#. TRANSLATORS: title text, shown as a warning
+msgid "Displays May Turn Off"
+msgstr ""
+
+#. TRANSLATORS: a black screen might look like the machine has crashed
+msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
+msgstr ""
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
@@ -4570,6 +4577,10 @@ msgstr "HP SureStart ist ein Firmware-Sicherheitsfeature, welche das BIOS vor Ma
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "Die Signatur des AMD Mikrocodes stellt sicher, dass der CPU-Mikrocode nicht manipuliert wurde."
+
+#, python-brace-format
+#~ msgid "{prefix}: {error}"
+#~ msgstr "{prefix}: {error}"
 
 #, python-brace-format
 #~ msgid "{time} {name}: {old} → {new}"
