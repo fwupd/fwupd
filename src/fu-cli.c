@@ -2346,7 +2346,8 @@ fu_cli_write_blob(FuCli *self, gchar **values, GError **error)
 		return FALSE;
 
 	/* detect a display that will turn off, or bitlocker */
-	if (!fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_NO_SAFETY_CHECK) &&
+	if (!fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_AS_JSON) &&
+	    !fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_NO_SAFETY_CHECK) &&
 	    !fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_ASSUME_YES)) {
 		if (!fu_cli_prompt_warning_display(self, dev, error))
 			return FALSE;
@@ -2413,7 +2414,8 @@ fu_cli_local_install(FuCli *self, gchar **values, GError **error)
 		return FALSE;
 
 	/* detect a display that will turn off, or bitlocker */
-	if (!fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_NO_SAFETY_CHECK) &&
+	if (!fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_AS_JSON) &&
+	    !fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_NO_SAFETY_CHECK) &&
 	    !fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_ASSUME_YES)) {
 		if (dev != NULL) {
 			if (!fu_cli_prompt_warning_display(self, dev, error))
