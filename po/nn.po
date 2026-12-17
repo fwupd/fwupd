@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:34+0000\n"
+"POT-Creation-Date: 2026-12-17 17:10+0000\n"
 "PO-Revision-Date: 2026-10-23 09:49+0000\n"
 "Last-Translator: Roy-Magne Mo <gaupe@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Norwegian Nynorsk <https://hosted.weblate.org/projects/fwupd/fwupd/nn/>\n"
@@ -1010,11 +1010,6 @@ msgstr "Installasjonen av fastvaren er fullført"
 msgid "{operation}…"
 msgstr "{operation}…"
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
-
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
 msgstr "Klarte ikkje inspisere fastvarefila"
@@ -1653,6 +1648,10 @@ msgstr "Kan merke for emulering"
 
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
+msgstr ""
+
+#. TRANSLATORS: the screen might go black, but will come back without user action
+msgid "Displays may flicker or turn off during the update"
 msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
@@ -2401,6 +2400,14 @@ msgstr "%s må vere tilkopla under heile oppdateringa for å unngå skade."
 #, c-format
 msgid "%s must remain plugged into a power source for the duration of the update to avoid damage."
 msgstr "%s må vere kopla til ei straumkjelde under heile oppdateringa for å unngå skade."
+
+#. TRANSLATORS: title text, shown as a warning
+msgid "Displays May Turn Off"
+msgstr ""
+
+#. TRANSLATORS: a black screen might look like the machine has crashed
+msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
+msgstr ""
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
@@ -4557,6 +4564,10 @@ msgstr "HP SureStart er ein tryggleiksfunksjon i fastvaren som vernar BIOS mot m
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "Kontroll av AMD-mikrokodesignaturen sørgjer for at CPU-mikrokoden er ekte og ikkje manipulert."
+
+#, python-brace-format
+#~ msgid "{prefix}: {error}"
+#~ msgstr "{prefix}: {error}"
 
 #, python-brace-format
 #~ msgid "{time} {name}: {old} → {new}"
