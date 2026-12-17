@@ -45,6 +45,20 @@
 /* device private flag */
 #define FWUPD_MEDIATEK_SCALER_FLAG_BANK2_ONLY "bank2-only"
 
+/* the GPU output has to be off when the scaler resets */
+#define FWUPD_MEDIATEK_SCALER_FLAG_DISPLAY_OFF_FOR_RESET "display-off-for-reset"
+
+/* timeout in ms for writing the connector status, as the kernel may reprobe the connector */
+#define FU_MEDIATEK_SCALER_CONNECTOR_STATUS_TIMEOUT 5000
+
+/* the display server has to notice and turn off the output before the scaler resets */
+#define FU_MEDIATEK_SCALER_DISPLAY_OFF_RETRY	100
+#define FU_MEDIATEK_SCALER_DISPLAY_OFF_INTERVAL 100 /* ms */
+
+/* time for the scaler to start and finish the reset, or to lock onto a new video signal -- this has
+ * to be less than the ~10s it takes to go into standby and stop responding without a signal */
+#define FU_MEDIATEK_SCALER_DEVICE_SETTLE_DELAY 5000 /* ms */
+
 typedef struct {
 	FuChunk *chk;
 	guint32 sent_sz;
@@ -418,6 +432,10 @@ fu_mediatek_scaler_device_setup(FuDevice *device, GError **error)
 	if (!fu_mediatek_scaler_device_ensure_firmware_version(self, error))
 		return FALSE;
 
+	/* warn the user before starting the update */
+	if (fu_device_has_private_flag(device, FWUPD_MEDIATEK_SCALER_FLAG_DISPLAY_OFF_FOR_RESET))
+		fu_device_add_flag(device, FWUPD_DEVICE_FLAG_AFFECTS_DISPLAY);
+
 	/* success */
 	return TRUE;
 }
@@ -635,9 +653,10 @@ fu_mediatek_scaler_device_isp_reboot(FuMediatekScalerDevice *self, GError **erro
 
 static gboolean
 fu_mediatek_scaler_device_get_isp_status(FuMediatekScalerDevice *self,
-					 guint8 *isp_status,
+					 FuMediatekScalerIspStatus *isp_status,
 					 GError **error)
 {
+	guint8 tmp8 = 0;
 	g_autoptr(FuStructDdcCmd) st_req = fu_struct_ddc_cmd_new();
 	g_autoptr(GByteArray) st_res = NULL;
 
@@ -647,8 +666,10 @@ fu_mediatek_scaler_device_get_isp_status(FuMediatekScalerDevice *self,
 	if (st_res == NULL)
 		return FALSE;
 
-	if (!fu_memread_uint8_safe(st_res->data, st_res->len, 2, isp_status, error))
+	if (!fu_memread_uint8_safe(st_res->data, st_res->len, 2, &tmp8, error))
 		return FALSE;
+	if (isp_status != NULL)
+		*isp_status = tmp8;
 
 	return TRUE;
 }
@@ -657,17 +678,20 @@ static gboolean
 fu_mediatek_scaler_device_is_update_success_cb(FuDevice *device, gpointer user_data, GError **error)
 {
 	FuMediatekScalerDevice *self = FU_MEDIATEK_SCALER_DEVICE(device);
-	guint8 isp_status = 0;
+	FuMediatekScalerIspStatus isp_status = 0;
 
-	if (!fu_mediatek_scaler_device_get_isp_status(self, &isp_status, error))
+	if (!fu_mediatek_scaler_device_get_isp_status(self, &isp_status, error)) {
+		g_prefix_error_literal(error, "cannot get ISP status: ");
 		return FALSE;
+	}
 
 	if (isp_status != FU_MEDIATEK_SCALER_ISP_STATUS_SUCCESS) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "incorrect isp status, expected: 0x%x, got: 0x%x",
+			    "incorrect isp status, expected: success [0x%x], got: %s [0x%x]",
 			    (guint)FU_MEDIATEK_SCALER_ISP_STATUS_SUCCESS,
+			    fu_mediatek_scaler_isp_status_to_string(isp_status),
 			    isp_status);
 		return FALSE;
 	}
@@ -676,7 +700,64 @@ fu_mediatek_scaler_device_is_update_success_cb(FuDevice *device, gpointer user_d
 }
 
 static gboolean
-fu_mediatek_scaler_device_verify(FuMediatekScalerDevice *self, GError **error)
+fu_mediatek_scaler_device_display_is_off_cb(FuDevice *device, gpointer user_data, GError **error)
+{
+	g_autofree gchar *dpms = NULL;
+
+	dpms = fu_udev_device_read_sysfs(FU_UDEV_DEVICE(device),
+					 "dpms",
+					 FU_UDEV_DEVICE_ATTR_READ_TIMEOUT_DEFAULT,
+					 error);
+	if (dpms == NULL)
+		return FALSE;
+	if (g_strcmp0(dpms, "Off") != 0) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_BUSY,
+			    "display output is still %s",
+			    dpms);
+		return FALSE;
+	}
+	return TRUE;
+}
+
+/* go back to using the real connector state, which also turns the output back on */
+static gboolean
+fu_mediatek_scaler_device_display_detect(FuMediatekScalerDevice *self, GError **error)
+{
+	if (!fu_udev_device_write_sysfs(FU_UDEV_DEVICE(self),
+					"status",
+					"detect",
+					FU_MEDIATEK_SCALER_CONNECTOR_STATUS_TIMEOUT,
+					error)) {
+		g_prefix_error_literal(error, "failed to detect display: ");
+		return FALSE;
+	}
+	return TRUE;
+}
+
+/* pretend the panel is unplugged so that whatever is using the display stops the output */
+static gboolean
+fu_mediatek_scaler_device_display_off(FuMediatekScalerDevice *self, GError **error)
+{
+	if (!fu_udev_device_write_sysfs(FU_UDEV_DEVICE(self),
+					"status",
+					"off",
+					FU_MEDIATEK_SCALER_CONNECTOR_STATUS_TIMEOUT,
+					error)) {
+		g_prefix_error_literal(error, "failed to force display off: ");
+		return FALSE;
+	}
+	return fu_device_retry_full(FU_DEVICE(self),
+				    fu_mediatek_scaler_device_display_is_off_cb,
+				    FU_MEDIATEK_SCALER_DISPLAY_OFF_RETRY,
+				    FU_MEDIATEK_SCALER_DISPLAY_OFF_INTERVAL,
+				    NULL,
+				    error);
+}
+
+static gboolean
+fu_mediatek_scaler_device_wait_for_connected(FuMediatekScalerDevice *self, GError **error)
 {
 	if (!fu_device_retry_full(FU_DEVICE(self),
 				  fu_mediatek_scaler_device_display_is_connected_cb,
@@ -689,17 +770,105 @@ fu_mediatek_scaler_device_verify(FuMediatekScalerDevice *self, GError **error)
 			       (guint)FU_MEDIATEK_SCALER_DEVICE_PRESENT_RETRY);
 		return FALSE;
 	}
+	return TRUE;
+}
 
-	/* ensure isp status */
+static gboolean
+fu_mediatek_scaler_device_wait_for_success(FuMediatekScalerDevice *self, GError **error)
+{
+	return fu_device_retry_full(FU_DEVICE(self),
+				    fu_mediatek_scaler_device_is_update_success_cb,
+				    FU_MEDIATEK_SCALER_DEVICE_PRESENT_RETRY,
+				    FU_MEDIATEK_SCALER_DEVICE_POLL_INTERVAL,
+				    NULL,
+				    error);
+}
+
+static gboolean
+fu_mediatek_scaler_device_is_isp_finished_cb(FuDevice *device, gpointer user_data, GError **error)
+{
+	FuMediatekScalerDevice *self = FU_MEDIATEK_SCALER_DEVICE(device);
+	FuMediatekScalerIspStatus *isp_status = (FuMediatekScalerIspStatus *)user_data;
+
+	if (!fu_mediatek_scaler_device_get_isp_status(self, isp_status, error))
+		return FALSE;
+	if (*isp_status != FU_MEDIATEK_SCALER_ISP_STATUS_SUCCESS &&
+	    *isp_status != FU_MEDIATEK_SCALER_ISP_STATUS_IDLE) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_BUSY,
+			    "isp not finished, got status 0x%x",
+			    *isp_status);
+		return FALSE;
+	}
+	return TRUE;
+}
+
+/* resetting the scaler with an active link can break the GPU output until reboot */
+static gboolean
+fu_mediatek_scaler_device_verify_display_off(FuMediatekScalerDevice *self, GError **error)
+{
+	FuMediatekScalerIspStatus isp_status = 0;
+	g_autoptr(FuDeviceLocker) locker = NULL;
+	g_autoptr(GError) error_local = NULL;
+
+	/* already committed, so carry on even if the output could not be turned off */
+	locker =
+	    fu_device_locker_new_full(FU_DEVICE(self),
+				      (FuDeviceLockerFunc)fu_mediatek_scaler_device_display_off,
+				      (FuDeviceLockerFunc)fu_mediatek_scaler_device_display_detect,
+				      &error_local);
+	if (locker == NULL)
+		g_warning("failed to turn off display: %s", error_local->message);
+
+	/* the device may respond either just before or just after the reset */
+	if (!fu_mediatek_scaler_device_wait_for_connected(self, error))
+		return FALSE;
 	if (!fu_device_retry_full(FU_DEVICE(self),
-				  fu_mediatek_scaler_device_is_update_success_cb,
+				  fu_mediatek_scaler_device_is_isp_finished_cb,
 				  FU_MEDIATEK_SCALER_DEVICE_PRESENT_RETRY,
 				  FU_MEDIATEK_SCALER_DEVICE_POLL_INTERVAL,
-				  NULL,
+				  &isp_status,
 				  error))
 		return FALSE;
 
-	return TRUE;
+	/* if we read success before the scaler resets itself then it waits until the DDC/CI
+	 * priority is restored -- so do that now rather than in FuDevice->close() */
+	if (isp_status == FU_MEDIATEK_SCALER_ISP_STATUS_SUCCESS) {
+		g_debug("restoring priority to reset scaler");
+		if (!fu_mediatek_scaler_device_set_ddc_priority(self,
+								FU_DDCCI_PRIORITY_NORMAL,
+								error))
+			return FALSE;
+		fu_device_sleep(FU_DEVICE(self), FU_MEDIATEK_SCALER_DEVICE_SETTLE_DELAY);
+		if (!fu_mediatek_scaler_device_wait_for_connected(self, error))
+			return FALSE;
+	}
+
+	/* turn the output back on */
+	if (locker != NULL) {
+		if (!fu_device_locker_close(locker, error))
+			return FALSE;
+	}
+
+	/* already reset, so the status is idle until there is a video signal */
+	if (isp_status != FU_MEDIATEK_SCALER_ISP_STATUS_SUCCESS)
+		return fu_mediatek_scaler_device_wait_for_success(self, error);
+
+	/* the scaler may not respond when locking onto the video signal */
+	fu_device_sleep(FU_DEVICE(self), FU_MEDIATEK_SCALER_DEVICE_SETTLE_DELAY);
+	return fu_mediatek_scaler_device_wait_for_connected(self, error);
+}
+
+static gboolean
+fu_mediatek_scaler_device_verify(FuMediatekScalerDevice *self, GError **error)
+{
+	if (fu_device_has_private_flag(FU_DEVICE(self),
+				       FWUPD_MEDIATEK_SCALER_FLAG_DISPLAY_OFF_FOR_RESET))
+		return fu_mediatek_scaler_device_verify_display_off(self, error);
+	if (!fu_mediatek_scaler_device_wait_for_connected(self, error))
+		return FALSE;
+	return fu_mediatek_scaler_device_wait_for_success(self, error);
 }
 
 static gboolean
@@ -836,6 +1005,12 @@ fu_mediatek_scaler_device_write_firmware(FuDevice *device,
 	if (stream == NULL)
 		return FALSE;
 
+	/* ensure we can control the output *before* modifying the device */
+	if (fu_device_has_private_flag(device, FWUPD_MEDIATEK_SCALER_FLAG_DISPLAY_OFF_FOR_RESET)) {
+		if (!fu_mediatek_scaler_device_display_detect(self, error))
+			return FALSE;
+	}
+
 	/* prepare the device to accept firmware image */
 	if (!fu_input_stream_size(stream, &fw_size, error))
 		return FALSE;
@@ -935,4 +1110,6 @@ fu_mediatek_scaler_device_class_init(FuMediatekScalerDeviceClass *klass)
 	device_class->reload = fu_mediatek_scaler_device_setup;
 	device_class->set_progress = fu_mediatek_scaler_device_set_progress;
 	fu_device_register_private_flag(device_class, FWUPD_MEDIATEK_SCALER_FLAG_BANK2_ONLY);
+	fu_device_register_private_flag(device_class,
+					FWUPD_MEDIATEK_SCALER_FLAG_DISPLAY_OFF_FOR_RESET);
 }
