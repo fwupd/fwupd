@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:34+0000\n"
+"POT-Creation-Date: 2026-12-17 17:10+0000\n"
 "PO-Revision-Date: 2026-12-16 09:04+0000\n"
 "Last-Translator: Andrei Stepanov <adem@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/fwupd/fwupd/ru/>\n"
@@ -1021,11 +1021,6 @@ msgstr "Установка прошивки завершена"
 msgid "{operation}…"
 msgstr "{operation}…"
 
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
-
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
 msgstr "Не удалось проверить файл прошивки"
@@ -1673,6 +1668,10 @@ msgstr "Может быть помечено для эмуляции"
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
 msgstr "Цель программатора"
+
+#. TRANSLATORS: the screen might go black, but will come back without user action
+msgid "Displays may flicker or turn off during the update"
+msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -2426,6 +2425,14 @@ msgstr "%s должно оставаться подключённым в теч�
 #, c-format
 msgid "%s must remain plugged into a power source for the duration of the update to avoid damage."
 msgstr "%s должно оставаться подключённым к источнику питания в течение всего обновления, чтобы избежать повреждения."
+
+#. TRANSLATORS: title text, shown as a warning
+msgid "Displays May Turn Off"
+msgstr ""
+
+#. TRANSLATORS: a black screen might look like the machine has crashed
+msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
+msgstr ""
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
@@ -4602,6 +4609,10 @@ msgstr "HP SureStart — это функция безопасности прош
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "Проверка подписи микрокода AMD гарантирует подлинность микрокода ЦП и отсутствие вмешательства."
+
+#, python-brace-format
+#~ msgid "{prefix}: {error}"
+#~ msgstr "{prefix}: {error}"
 
 #, python-brace-format
 #~ msgid "{time} {name}: {old} → {new}"
