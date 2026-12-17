@@ -5,20 +5,21 @@
 # Translators:
 # Remus-Gabriel Chelu <remusgabriel.chelu@disroot.org>, 2024-2025, 2026.
 # Richard Hughes <hughsient@gmail.com>, 2025.
+# Remus-Gabriel Chelu <remus-gabriel@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:34+0000\n"
-"PO-Revision-Date: 2026-10-09 10:47+0000\n"
-"Last-Translator: Remus-Gabriel Chelu <remusgabriel.chelu@disroot.org>\n"
+"POT-Creation-Date: 2026-12-17 17:10+0000\n"
+"PO-Revision-Date: 2026-12-17 21:15+0000\n"
+"Last-Translator: Remus-Gabriel Chelu <remus-gabriel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/fwupd/fwupd/ro/>\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
 msgstr "Serviciul de furnizare a firmware-ului Linux de la producător „LVFS” (firmware stabil)"
@@ -131,11 +132,11 @@ msgid "Authentication is required to downgrade the firmware on a removable devic
 msgstr "Este necesară autentificarea pentru a retrograda firmware-ul la o versiune anterioară pe un dispozitiv amovibil"
 
 msgid "Install device firmware without metadata"
-msgstr ""
+msgstr "Instaleazză firmware-ul dispozitivului fără metadate"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware without metadata"
-msgstr ""
+msgstr "Pentru a instala firmware-ul fără metadate este necesară autentificarea"
 
 msgid "Unlock the device to allow access"
 msgstr "Deblocați dispozitivul pentru a permite accesul"
@@ -173,11 +174,11 @@ msgid "Authentication is required to switch to the new firmware version"
 msgstr "Este necesară autentificarea pentru a trece la noua versiune de firmware"
 
 msgid "Restart the system to complete a firmware update"
-msgstr ""
+msgstr "Reporniți calculatorul pentru a completa actualizarea firmware-ului."
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to restart the system to complete a firmware update"
-msgstr ""
+msgstr "Este necesară autentificarea pentru a reporni sistemul și a completa actualizarea firmware-ului"
 
 msgid "Clear stored firmware update results"
 msgstr "Șterge rezultatele actualizărilor de firmware salvate"
@@ -745,7 +746,7 @@ msgstr "Acest sistem nu expune opțiunile BIOS."
 
 #. TRANSLATORS: dialog text shown when a setting's current value cannot be read
 msgid "This setting is write-only."
-msgstr ""
+msgstr "Această opțiune este doar-scriere."
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
@@ -1011,11 +1012,6 @@ msgstr "Instalarea firmware-ului s-a finalizat cu succes"
 #, python-brace-format
 msgid "{operation}…"
 msgstr "{operation}…"
-
-#. TRANSLATORS: error message format, "<operation>: <error text>"
-#, python-brace-format
-msgid "{prefix}: {error}"
-msgstr "{prefix}: {error}"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
@@ -1415,7 +1411,7 @@ msgstr "Actualizare ecran tactil %s"
 #. * the first %s is the device type, e.g. 'HDMI`
 #, c-format
 msgid "%s Expansion Card"
-msgstr ""
+msgstr "Card de extensie %s"
 
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
@@ -1442,7 +1438,7 @@ msgstr "Tipul parametrului"
 
 #. TRANSLATORS: value of a BIOS setting cannot be read back
 msgid "Write-only (not readable)"
-msgstr ""
+msgstr "Numai-pentru-scriere (nu poate fi citită)"
 
 #, c-format
 msgid "Run without '%s' to see"
@@ -1659,6 +1655,10 @@ msgstr "Se poate eticheta pentru emulare"
 
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
+msgstr "Dispozitiv-țintă al programatorului"
+
+#. TRANSLATORS: the screen might go black, but will come back without user action
+msgid "Displays may flicker or turn off during the update"
 msgstr ""
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
@@ -1962,7 +1962,7 @@ msgstr "Testat de un producător de încredere"
 
 #. TRANSLATORS: release came from a local file or directory
 msgid "Local"
-msgstr ""
+msgstr "Local"
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2411,6 +2411,14 @@ msgstr "%s trebuie să rămână conectat pe durata actualizării pentru a evita
 msgid "%s must remain plugged into a power source for the duration of the update to avoid damage."
 msgstr "%s trebuie să rămână conectat la o sursă de alimentare pe durata actualizării pentru a evita deteriorarea."
 
+#. TRANSLATORS: title text, shown as a warning
+msgid "Displays May Turn Off"
+msgstr ""
+
+#. TRANSLATORS: a black screen might look like the machine has crashed
+msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
+msgstr ""
+
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
 msgstr "Unele dintre secretele platformei pot fi invalidate la actualizarea acestui firmware."
@@ -2515,7 +2523,7 @@ msgstr "Nu a fost detectat niciun hardware cu capacitate de actualizare a firmwa
 
 #. TRANSLATORS: title: the user needs to do something, e.g. remove the device
 msgid "Action Required"
-msgstr ""
+msgstr "Acțiune necesară"
 
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
@@ -2790,7 +2798,7 @@ msgstr[2] "Firmware aprobate:"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed to the device
 msgid "No device update protocols found."
-msgstr ""
+msgstr "Nu s-au găsit protocoale de actualizare a dispozitivelor."
 
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
@@ -3085,7 +3093,7 @@ msgstr "Verifică dacă există dispozitive care așteaptă o repornire pentru a
 
 #. TRANSLATORS: command description
 msgid "Restart or shut down the system to complete the pending updates"
-msgstr ""
+msgstr "Reporniți sau opriți sistemul pentru a finaliza actualizările în așteptare"
 
 #. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
@@ -3125,7 +3133,7 @@ msgstr "NUME_FIȘIER ID-DISPOZITIV [VERSIUNE]"
 
 #. TRANSLATORS: command description
 msgid "Write a raw firmware blob on a device"
-msgstr ""
+msgstr "Scrie un bloc binar brut de firmware (blob) pe un dispozitiv"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3237,7 +3245,7 @@ msgstr "Obține lista de firmware aprobat"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed
 msgid "Gets the list of update protocols used by devices"
-msgstr ""
+msgstr "Obține lista protocoalelor de actualizare utilizate de dispozitive"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3642,7 +3650,7 @@ msgstr "Salvează un fișier care permite generarea ID-urilor hardware"
 
 #. TRANSLATORS: command description
 msgid "Load a file that allows generation of hardware IDs"
-msgstr ""
+msgstr "Încarcă un fișier care permite generarea ID-urilor hardware"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3667,7 +3675,7 @@ msgstr "NUME_FIȘIER [ID-DISPOZITIV|GUID]"
 
 #. TRANSLATORS: command description
 msgid "Read a firmware blob from a device"
-msgstr "Citește un „blob” (colecție binară) de firmware dintr-un dispozitiv"
+msgstr "Citește un „blob” (bloc de date binare) de firmware dintr-un dispozitiv"
 
 #. TRANSLATORS: command description
 msgid "Read a firmware from a device"
@@ -3679,7 +3687,7 @@ msgstr "NUME_FIȘIER POZIȚIE DATE [TIP-FIRMWARE]"
 
 #. TRANSLATORS: command description
 msgid "Patch a firmware blob at a known offset"
-msgstr "Aplică o corecție (patch) unui blob (colecție binară) de firmware la o poziție cunoscută"
+msgstr "Aplică o corecție (patch) unui blob (bloc de date binare) de firmware la o poziție cunoscută"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME-SRC FILENAME-DST [FIRMWARE-TYPE-SRC] [FIRMWARE-TYPE-DST]"
@@ -3691,7 +3699,7 @@ msgstr "Convertește un fișier firmware"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "BUILDER-JSON FILENAME-DST"
-msgstr ""
+msgstr "CONSTRUCTOR-JSON NUME_FIȘIER-DEST"
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3707,11 +3715,11 @@ msgstr "Analizează și afișează detalii despre un fișier firmware"
 
 #. TRANSLATORS: command description
 msgid "Export a firmware file structure to JSON"
-msgstr ""
+msgstr "Exportă o structură de fișiere firmware în format JSON"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
-msgstr "Extrage o colecție binară de firmware în imagini"
+msgstr "Extrage un bloc de date binare (blob) de firmware în imagini"
 
 #. TRANSLATORS: command description
 msgid "List the available firmware types"
@@ -3743,7 +3751,7 @@ msgstr "ARHIVĂ FIRMWARE METAINFO [FIRMWARE] [METAINFO] [ FIȘIER-JCAT]"
 
 #. TRANSLATORS: command description
 msgid "Build a cabinet archive from a firmware blob and XML metadata"
-msgstr "Construiește o arhivă de cabinet dintr- o colecție (blob) de firmware și metadate XML"
+msgstr "Construiește o arhivă de cabinet dintr-un bloc de date binare (blob) de firmware și metadate XML"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgctxt "command-argument"
@@ -4576,6 +4584,10 @@ msgstr "HP SureStart este o caracteristică de securitate a firmware-ului care p
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
 msgstr "Verificarea semnăturii microcodului AMD garantează că microcodul procesorului este autentic și nu a fost modificat(alterat)."
+
+#, python-brace-format
+#~ msgid "{prefix}: {error}"
+#~ msgstr "{prefix}: {error}"
 
 #, python-brace-format
 #~ msgid "{time} {name}: {old} → {new}"
