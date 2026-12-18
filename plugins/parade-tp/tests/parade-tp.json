@@ -1,0 +1,20 @@
+{
+  "name": "Parade Touchscreen",
+  "interactive": false,
+  "steps": [
+    {
+      "url": "7816b6d30ad8d5884eed36bfb710a93435d86a96aa78b008591855bdb903729e-parade-tp.cab",
+      "emulation-url": "d996fac51765ed4518d29cdc40f903d8167761cc09907700f3550db4a651f241-parade-tp-emulation.zip",
+      "emulation-file": "@enumeration_datadir@/parade-tp-setup.json",
+      "components": [
+        {
+          "version": "3.1.1105319.12",
+          "protocol": "com.paradetech.pip",
+          "guids": [
+            "cf4633b6-d2e5-5628-9844-c49b0f325e85"
+          ]
+        }
+      ]
+    }
+  ]
+}
