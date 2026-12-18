@@ -92,8 +92,6 @@ G_DEFINE_AUTOPTR_CLEANUP_FUNC(FuPldmDeviceRecord, fu_pldm_firmware_device_record
  * Gets the DSP0267 package header format revision.
  *
  * Returns: integer value
- *
- * Since: 2027.1
  **/
 guint8
 fu_pldm_firmware_get_format_revision(FuPldmFirmware *self)
@@ -109,8 +107,6 @@ fu_pldm_firmware_get_format_revision(FuPldmFirmware *self)
  * @format_revision: integer value
  *
  * Sets the DSP0267 package header format revision.
- *
- * Since: 2027.1
  **/
 void
 fu_pldm_firmware_set_format_revision(FuPldmFirmware *self, guint8 format_revision)
@@ -1257,8 +1253,6 @@ fu_pldm_firmware_class_init(FuPldmFirmwareClass *klass)
  * Creates a new #FuPldmFirmware.
  *
  * Returns: (transfer full): a #FuFirmware
- *
- * Since: 2027.1
  **/
 FuFirmware *
 fu_pldm_firmware_new(void)

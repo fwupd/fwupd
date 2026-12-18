@@ -36,8 +36,6 @@ G_DEFINE_TYPE_WITH_PRIVATE(FuPldmImage, fu_pldm_image, FU_TYPE_FIRMWARE)
  * Gets the PLDM component classification.
  *
  * Returns: a #FuPldmComponentClassification
- *
- * Since: 2027.1
  **/
 FuPldmComponentClassification
 fu_pldm_image_get_classification(FuPldmImage *self)
@@ -53,8 +51,6 @@ fu_pldm_image_get_classification(FuPldmImage *self)
  * @classification: a #FuPldmComponentClassification
  *
  * Sets the PLDM component classification.
- *
- * Since: 2027.1
  **/
 void
 fu_pldm_image_set_classification(FuPldmImage *self, FuPldmComponentClassification classification)
@@ -71,8 +67,6 @@ fu_pldm_image_set_classification(FuPldmImage *self, FuPldmComponentClassificatio
  * Gets the PLDM component comparison stamp.
  *
  * Returns: integer value
- *
- * Since: 2027.1
  **/
 guint32
 fu_pldm_image_get_comparison_stamp(FuPldmImage *self)
@@ -88,8 +82,6 @@ fu_pldm_image_get_comparison_stamp(FuPldmImage *self)
  * @comparison_stamp: integer value
  *
  * Sets the PLDM component comparison stamp.
- *
- * Since: 2027.1
  **/
 void
 fu_pldm_image_set_comparison_stamp(FuPldmImage *self, guint32 comparison_stamp)
@@ -106,8 +98,6 @@ fu_pldm_image_set_comparison_stamp(FuPldmImage *self, guint32 comparison_stamp)
  * Gets the PLDM component options bitfield.
  *
  * Returns: a #FuPldmComponentOptions
- *
- * Since: 2027.1
  **/
 FuPldmComponentOptions
 fu_pldm_image_get_options(FuPldmImage *self)
@@ -123,8 +113,6 @@ fu_pldm_image_get_options(FuPldmImage *self)
  * @options: a #FuPldmComponentOptions
  *
  * Sets the PLDM component options bitfield.
- *
- * Since: 2027.1
  **/
 void
 fu_pldm_image_set_options(FuPldmImage *self, FuPldmComponentOptions options)
@@ -141,8 +129,6 @@ fu_pldm_image_set_options(FuPldmImage *self, FuPldmComponentOptions options)
  * Gets the PLDM component requested activation method bitfield.
  *
  * Returns: a #FuPldmComponentActivationMethod
- *
- * Since: 2027.1
  **/
 FuPldmComponentActivationMethod
 fu_pldm_image_get_requested_activation_method(FuPldmImage *self)
@@ -158,8 +144,6 @@ fu_pldm_image_get_requested_activation_method(FuPldmImage *self)
  * @requested_activation_method: a #FuPldmComponentActivationMethod
  *
  * Sets the PLDM component requested activation method bitfield.
- *
- * Since: 2027.1
  **/
 void
 fu_pldm_image_set_requested_activation_method(
@@ -333,8 +317,6 @@ fu_pldm_image_class_init(FuPldmImageClass *klass)
  * Creates a new #FuPldmImage.
  *
  * Returns: (transfer full): a #FuFirmware
- *
- * Since: 2027.1
  **/
 FuFirmware *
 fu_pldm_image_new(void)
