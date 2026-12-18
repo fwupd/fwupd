@@ -46,7 +46,7 @@ Since: 2027.0
 
 The system firmware path to use during the mhi driver switch to EDL (Emergency Download) mode.
 
-Since: 2.1.9
+Since: 2027.0
 
 ### `Flags=use-branch`
 
