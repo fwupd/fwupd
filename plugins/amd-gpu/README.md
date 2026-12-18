@@ -58,7 +58,7 @@ revert back to an older firmware present on the inactive partition.
 
 This plugin has been available since fwupd version `1.8.11`.
 PSP Update functionality has been available since fwupd version `1.9.6`.
-PLDM Update functionality has been available since fwupd version `2027.1`.
+PLDM Update functionality has been available since fwupd version `2027.0`.
 
 ## Threat Model
 

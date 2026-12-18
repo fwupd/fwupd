@@ -17,4 +17,4 @@ This plugin requires read access to `/sys/firmware/acpi/tables`.
 
 ## Version Considerations
 
-This plugin has been available since fwupd version `2.1.8`.
+This plugin has been available since fwupd version `2027.0`.
