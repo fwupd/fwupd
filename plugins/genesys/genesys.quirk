@@ -9,6 +9,7 @@ Plugin = genesys
 # Lenovo P34WD-40 USB2.0 Hubs (L1 1121 > L2 1122 > L3 1123)
 [USB\VID_17EF&PID_1121]
 Plugin = genesys
+Name = Lenovo P34WD-40 Monitor
 Flags = verify-project,proxy-required,dual-image,auto-parent-children
 GenesysUsbhubHidProxyId = USB\VID_17EF&PID_F00F
 RemoveDelay = 40000
