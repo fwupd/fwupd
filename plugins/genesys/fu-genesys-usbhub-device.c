@@ -1554,13 +1554,28 @@ fu_genesys_usbhub_device_ensure_hid_proxy(FuGenesysUsbhubDevice *self, GError **
 	g_autoptr(FuDevice) device_child = NULL;
 	g_autoptr(FuDevice) device_usbhub = NULL;
 	g_autoptr(FuDeviceLocker) locker = NULL;
+	g_autoptr(GError) error_child = NULL;
 
 	device_child = fu_device_get_backend_child(FU_DEVICE(self),
 						   "usb:usb_device",
 						   self->hid_proxy_id,
-						   error);
-	if (device_child == NULL)
+						   &error_child);
+	if (device_child == NULL) {
+		/* FuUsbDevice marks FWUPD_ERROR_NOT_FOUND as unrecoverable in
+		 * fu_device_retry_full(); translate a not-yet-enumerated child proxy to
+		 * FWUPD_ERROR_BUSY for retry. */
+		if (fu_device_has_private_flag(FU_DEVICE(self),
+					       FU_GENESYS_USBHUB_FLAG_PROXY_REQUIRED) &&
+		    g_error_matches(error_child, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND)) {
+			g_set_error_literal(error,
+					    FWUPD_ERROR,
+					    FWUPD_ERROR_BUSY,
+					    error_child->message);
+			return FALSE;
+		}
+		g_propagate_error(error, g_steal_pointer(&error_child));
 		return FALSE;
+	}
 	device_usbhub =
 	    fu_device_incorporate_from_donor(FU_TYPE_GENESYS_HUBHID_DEVICE, device_child, error);
 	if (device_usbhub == NULL)
@@ -1809,6 +1824,39 @@ fu_genesys_usbhub_device_setup(FuDevice *device, GError **error)
 		}
 		if (!fu_genesys_usbhub_device_get_info_from_project_ts(self, buf, bufsz, error))
 			return FALSE;
+		fu_device_build_instance_id(device, NULL, "USB", "VID", "PID", "PROJECT", NULL);
+
+		/* retry HID proxy discovery if a project-scoped quirk requires one */
+		if (fu_device_has_private_flag(device, FU_GENESYS_USBHUB_FLAG_PROXY_REQUIRED) &&
+		    fu_device_get_proxy(device, NULL) == NULL) {
+			FuDevice *proxy;
+
+			if (!fu_device_retry_full(device,
+						  fu_genesys_usbhub_device_ensure_hid_proxy_cb,
+						  50,
+						  100,
+						  NULL,
+						  error)) {
+				g_prefix_error_literal(error, "no suitable HID proxy: ");
+				return FALSE;
+			}
+			proxy = fu_device_get_proxy(device, error);
+			if (proxy == NULL)
+				return FALSE;
+			if (!fu_device_open(proxy, error)) {
+				g_autoptr(GError) error_close = NULL;
+
+				if (!fu_device_close(proxy, &error_close)) {
+					g_debug("failed to close HID proxy after open error: %s",
+						error_close->message);
+				}
+				fu_device_set_proxy(device, NULL);
+				fu_device_remove_private_flag(
+				    device,
+				    FU_DEVICE_PRIVATE_FLAG_USE_PROXY_FOR_OPEN);
+				return FALSE;
+			}
+		}
 	}
 
 	if (fu_device_has_private_flag(device, FU_GENESYS_USBHUB_FLAG_HAS_PUBLIC_KEY))
@@ -1910,7 +1958,6 @@ fu_genesys_usbhub_device_setup(FuDevice *device, GError **error)
 				    "VENDORSUP",
 				    NULL);
 	fu_device_build_instance_id(device, NULL, "USB", "VID", "PID", "PUBKEY", NULL);
-	fu_device_build_instance_id(device, NULL, "USB", "VID", "PID", "PROJECT", NULL);
 
 	if (fu_device_has_private_flag(FU_DEVICE(self), FU_GENESYS_USBHUB_FLAG_BUILD_PARENT_ID)) {
 		g_autoptr(FuDevice) device_parent = NULL;
