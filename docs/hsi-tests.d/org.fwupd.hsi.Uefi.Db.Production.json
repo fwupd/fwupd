@@ -17,5 +17,5 @@
   "references": {
     "https://wiki.ubuntu.com/UEFI/SecureBoot/Testing": "Ubuntu SecureBoot Wiki Page"
   },
-  "fwupd-version": "2.1.8"
+  "fwupd-version": "2027.0"
 }
