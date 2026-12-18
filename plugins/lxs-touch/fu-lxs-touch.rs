@@ -9,6 +9,7 @@ enum FuLxsTouchReg {
     InfoInterface   = 0x0150,
     CtrlGetter      = 0x0600,
     CtrlSetter      = 0x0610,
+    CtrlResult      = 0x060A,
     CtrlDfupFlag    = 0x0623,
     FlashIapCtrlCmd = 0x1400,
     ParameterBuffer = 0x6000,
@@ -38,6 +39,27 @@ enum FuLxsTouchReadyStatus {
     None = 0x05,
     Log = 0x77,
     Image = 0xAA,
+}
+
+// Firmware update result codes (read from CtrlResult after the watchdog reset)
+#[derive(ToString)]
+#[repr(u8)]
+enum FuLxsTouchUpdateResult {
+    None = 0,
+    BootOnlySuccess = 1,
+    AppConfigCodeSuccess = 2,
+    ConfigOnlySuccess = 3,
+    TotalCodeSuccess = 4,
+    UnknownFail = 128,
+    BootFail = 129,
+    AppFail = 130,
+    ConfigFail = 131,
+    MagicCodeFail = 132,
+    AppConfigFail = 133,
+    ConnectionFail = 134,
+    TimeoutFail = 135,
+    WriteProtectionDisableFail = 136,
+    Limit = 255,
 }
 
 // Write/Read Command Flags
@@ -71,6 +93,8 @@ struct FuStructLxsTouchPanel {
     y_node: u8,
 }
 
+// The IC headers call these bcdBootVer, bcdCoreVer, bcdPublVer and bcdParaVer. SW47702 keeps the
+// version of its application in the second one (core_ver), as MSB.LSB
 #[derive(Parse)]
 #[repr(C, packed)]
 struct FuStructLxsTouchVersion {
