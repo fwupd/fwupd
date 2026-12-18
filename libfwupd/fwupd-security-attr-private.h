@@ -431,7 +431,7 @@ G_BEGIN_DECLS
  *
  * Host Security ID attribute for UEFI db certificate store (Microsoft UEFI cert)
  *
- * Since: 2.1.8
+ * Since: 2027.0
  **/
 #define FWUPD_SECURITY_ATTR_ID_UEFI_DB_MS_UEFI "org.fwupd.hsi.Uefi.Db.MsUefi"
 /**
@@ -439,7 +439,7 @@ G_BEGIN_DECLS
  *
  * Host Security ID attribute for UEFI db certificate store (no test keys)
  *
- * Since: 2.1.8
+ * Since: 2027.0
  **/
 #define FWUPD_SECURITY_ATTR_ID_UEFI_DB_PRODUCTION "org.fwupd.hsi.Uefi.Db.Production"
 /**
