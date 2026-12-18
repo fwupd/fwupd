@@ -73,6 +73,31 @@ if bluez.allowed()
   fwupd_engine_src += 'fu-bluez-backend.c'
   fwupd_engine_src += 'fu-bluez-device.c'
 endif
+fwupd_android_bluetooth_rs = []
+if android_bluetooth
+  fwupd_android_bluetooth_rs = custom_target(
+    'fu-android-bluetooth-rs',
+    input: 'fu-android-bluetooth.rs',
+    output: ['fu-android-bluetooth-struct.c', 'fu-android-bluetooth-struct.h'],
+    command: [
+      python3,
+      join_paths(meson.project_source_root(), 'libfwupdplugin', 'rustgen.py'),
+      '@INPUT@',
+      '--outc',
+      '@OUTPUT0@',
+      '--outh',
+      '@OUTPUT1@',
+      '--include',
+      'fwupdplugin.h',
+      '--prefix',
+      'Fu',
+    ],
+  )
+  fwupd_engine_src += 'fu-android-bluetooth-common.c'
+  fwupd_engine_src += 'fu-android-bluetooth-backend.c'
+  fwupd_engine_src += 'fu-android-bluetooth-device.c'
+  engine_dep += binder_ndk
+endif
 
 # include event message file
 if host_machine.system() == 'windows'
@@ -236,6 +261,7 @@ fwupdengine_rs = custom_target(
 fwupdengine = library(
   'fwupdengine',
   fwupdengine_rs,
+  fwupd_android_bluetooth_rs,
   resources_src,
   plugins_hdr,
   sources: fwupd_engine_src,
@@ -616,6 +642,9 @@ if get_option('tests')
   if bluez.allowed()
     test_names += 'bluez-device'
   endif
+  if android_bluetooth
+    test_names += 'android-bluetooth-device'
+  endif
   if jcat_crypto in ['gnutls', 'libcrypto']
     test_names += 'jcat'
   endif
@@ -631,6 +660,7 @@ if get_option('tests')
       'fu-' + test_name + '-test',
       fwupdcli_rs,
       fwupdengine_rs,
+      fwupd_android_bluetooth_rs,
       colorhug_test_firmware,
       hwid_test_firmware,
       multiple_rels_test_firmware,

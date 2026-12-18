@@ -71,6 +71,9 @@
 #ifdef HAVE_BLUEZ
 #include "fu-bluez-backend.h"
 #endif
+#ifdef HAVE_ANDROID_BLUETOOTH
+#include "fu-android-bluetooth-backend.h"
+#endif
 
 #ifdef HAVE_SYSTEMD
 #include "fu-systemd.h"
@@ -10150,6 +10153,12 @@ fu_engine_constructed(GObject *obj)
 #ifdef HAVE_BLUEZ
 	{
 		g_autoptr(FuBackend) backend = fu_bluez_backend_new(self->ctx);
+		fu_context_add_backend(self->ctx, backend);
+	}
+#endif
+#ifdef HAVE_ANDROID_BLUETOOTH
+	{
+		g_autoptr(FuBackend) backend = fu_android_bluetooth_backend_new(self->ctx);
 		fu_context_add_backend(self->ctx, backend);
 	}
 #endif
