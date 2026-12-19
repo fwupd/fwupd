@@ -208,8 +208,25 @@ fu_dbus_daemon_client_register(FuDbusDaemon *self,
 	return fu_client_list_register(self->client_list, sender);
 }
 
+/* did the client set the list of supported features or any hints */
+static void
+fu_dbus_daemon_request_apply_client(FuEngineRequest *request, FuClient *client)
+{
+	const gchar *locale;
+
+	if (client == NULL)
+		return;
+	locale = fu_client_lookup_hint(client, "locale");
+	if (locale != NULL)
+		fu_engine_request_set_locale(request, locale);
+	fu_engine_request_set_feature_flags(request, fu_client_get_feature_flags(client));
+}
+
 static FuEngineRequest *
-fu_dbus_daemon_create_request(FuDbusDaemon *self, const gchar *sender, GError **error)
+fu_dbus_daemon_create_request(FuDbusDaemon *self,
+			      GDBusConnection *connection,
+			      const gchar *sender,
+			      GError **error)
 {
 	FuEngine *engine = fu_daemon_get_engine(FU_DAEMON(self));
 	FwupdCodecFlags converter_flags = FWUPD_CODEC_FLAG_NONE;
@@ -221,8 +238,7 @@ fu_dbus_daemon_create_request(FuDbusDaemon *self, const gchar *sender, GError **
 	/* if using FWUPD_DBUS_SOCKET... */
 	if (sender == NULL) {
 #ifdef HAVE_GIO_UNIX
-		GCredentials *credentials =
-		    g_dbus_connection_get_peer_credentials(self->connection);
+		GCredentials *credentials = g_dbus_connection_get_peer_credentials(connection);
 		if (credentials != NULL) {
 			calling_uid = g_credentials_get_unix_user(credentials, error);
 			if (calling_uid == (guint)-1)
@@ -231,18 +247,14 @@ fu_dbus_daemon_create_request(FuDbusDaemon *self, const gchar *sender, GError **
 				converter_flags |= FWUPD_CODEC_FLAG_TRUSTED;
 		}
 #endif
+		client = fu_client_list_get_by_peer(self->client_list, connection);
+		fu_dbus_daemon_request_apply_client(request, client);
 		fu_engine_request_set_converter_flags(request, converter_flags);
 		return g_object_ref(request);
 	}
 
-	/* did the client set the list of supported features or any hints */
 	client = fu_client_list_get_by_sender(self->client_list, sender);
-	if (client != NULL) {
-		const gchar *locale = fu_client_lookup_hint(client, "locale");
-		if (locale != NULL)
-			fu_engine_request_set_locale(request, locale);
-		fu_engine_request_set_feature_flags(request, fu_client_get_feature_flags(client));
-	}
+	fu_dbus_daemon_request_apply_client(request, client);
 
 	/* are we root and therefore trusted? */
 	if (self->proxy_uid == NULL) {
@@ -2928,7 +2940,7 @@ fu_dbus_daemon_method_call(GDBusConnection *connection,
 	};
 
 	/* build request */
-	request = fu_dbus_daemon_create_request(self, sender, &error);
+	request = fu_dbus_daemon_create_request(self, connection, sender, &error);
 	if (request == NULL) {
 		fu_dbus_daemon_method_invocation_return_gerror(invocation, error);
 		return;
