@@ -23,5 +23,9 @@ FuClient *
 fu_client_list_register(FuClientList *self, const gchar *sender) G_GNUC_NON_NULL(1);
 FuClient *
 fu_client_list_get_by_sender(FuClientList *self, const gchar *sender) G_GNUC_NON_NULL(1);
+FuClient *
+fu_client_list_register_peer(FuClientList *self, GDBusConnection *peer) G_GNUC_NON_NULL(1, 2);
+FuClient *
+fu_client_list_get_by_peer(FuClientList *self, GDBusConnection *peer) G_GNUC_NON_NULL(1, 2);
 
 G_END_DECLS

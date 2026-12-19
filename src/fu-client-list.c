@@ -20,6 +20,8 @@ typedef struct {
 	FuClientList *self; /* no-ref */
 	FuClient *client;   /* ref */
 	guint watcher_id;
+	GDBusConnection *peer; /* ref, nullable */
+	gulong peer_closed_id;
 } FuClientListItem;
 
 G_DEFINE_TYPE(FuClientList, fu_client_list, G_TYPE_OBJECT)
@@ -45,16 +47,32 @@ fu_client_list_emit_removed(FuClientList *self, FuClient *client)
 }
 
 static void
-fu_client_list_sender_name_vanished_cb(GDBusConnection *connection,
-				       const gchar *name,
-				       gpointer user_data)
+fu_client_list_item_remove(FuClientListItem *item)
 {
-	FuClientListItem *item = (FuClientListItem *)user_data;
 	FuClientList *self = FU_CLIENT_LIST(item->self);
 	g_autoptr(FuClient) client = g_object_ref(item->client);
 	fu_client_remove_flag(client, FU_CLIENT_FLAG_ACTIVE);
 	g_ptr_array_remove(self->array, item);
 	fu_client_list_emit_removed(self, client);
+}
+
+static void
+fu_client_list_sender_name_vanished_cb(GDBusConnection *connection,
+				       const gchar *name,
+				       gpointer user_data)
+{
+	FuClientListItem *item = (FuClientListItem *)user_data;
+	fu_client_list_item_remove(item);
+}
+
+static void
+fu_client_list_peer_closed_cb(GDBusConnection *connection,
+			      gboolean remote_peer_vanished,
+			      GError *error,
+			      gpointer user_data)
+{
+	FuClientListItem *item = (FuClientListItem *)user_data;
+	fu_client_list_item_remove(item);
 }
 
 FuClient *
@@ -91,6 +109,51 @@ fu_client_list_register(FuClientList *self, const gchar *sender)
 	return g_object_ref(item->client);
 }
 
+/**
+ * fu_client_list_register_peer:
+ * @self: a #FuClientList
+ * @peer: a peer-to-peer #GDBusConnection, e.g. from a #GDBusServer
+ *
+ * Registers a client for a peer-to-peer connection that has no unique bus name, so each
+ * connection gets its own client which is removed when the connection is closed.
+ *
+ * Returns: (transfer full): a #FuClient
+ **/
+FuClient *
+fu_client_list_register_peer(FuClientList *self, GDBusConnection *peer)
+{
+	FuClient *client;
+	FuClientListItem *item;
+
+	g_return_val_if_fail(FU_IS_CLIENT_LIST(self), NULL);
+	g_return_val_if_fail(G_IS_DBUS_CONNECTION(peer), NULL);
+
+	/* already exists */
+	client = fu_client_list_get_by_peer(self, peer);
+	if (client != NULL)
+		return client;
+
+	/* already closed, so the "closed" signal will never be emitted -- do not store */
+	if (g_dbus_connection_is_closed(peer)) {
+		client = fu_client_new(NULL);
+		fu_client_remove_flag(client, FU_CLIENT_FLAG_ACTIVE);
+		return client;
+	}
+
+	/* create and watch */
+	item = g_new0(FuClientListItem, 1);
+	item->self = self;
+	item->client = fu_client_new(NULL);
+	item->peer = g_object_ref(peer);
+	item->peer_closed_id =
+	    g_signal_connect(peer, "closed", G_CALLBACK(fu_client_list_peer_closed_cb), item);
+	g_ptr_array_add(self->array, item);
+
+	/* success */
+	fu_client_list_emit_added(self, item->client);
+	return g_object_ref(item->client);
+}
+
 GPtrArray *
 fu_client_list_get_all(FuClientList *self)
 {
@@ -109,7 +172,22 @@ fu_client_list_get_by_sender(FuClientList *self, const gchar *sender)
 	g_return_val_if_fail(FU_IS_CLIENT_LIST(self), NULL);
 	for (guint i = 0; i < self->array->len; i++) {
 		FuClientListItem *item = g_ptr_array_index(self->array, i);
+		if (item->peer != NULL)
+			continue;
 		if (g_strcmp0(sender, fu_client_get_sender(item->client)) == 0)
+			return g_object_ref(item->client);
+	}
+	return NULL;
+}
+
+FuClient *
+fu_client_list_get_by_peer(FuClientList *self, GDBusConnection *peer)
+{
+	g_return_val_if_fail(FU_IS_CLIENT_LIST(self), NULL);
+	g_return_val_if_fail(G_IS_DBUS_CONNECTION(peer), NULL);
+	for (guint i = 0; i < self->array->len; i++) {
+		FuClientListItem *item = g_ptr_array_index(self->array, i);
+		if (item->peer == peer)
 			return g_object_ref(item->client);
 	}
 	return NULL;
@@ -148,6 +226,10 @@ fu_client_list_item_free(FuClientListItem *item)
 {
 	if (item->watcher_id > 0)
 		g_bus_unwatch_name(item->watcher_id);
+	if (item->peer != NULL) {
+		g_signal_handler_disconnect(item->peer, item->peer_closed_id);
+		g_object_unref(item->peer);
+	}
 	g_object_unref(item->client);
 	g_free(item);
 }
