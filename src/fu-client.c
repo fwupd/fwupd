@@ -8,7 +8,13 @@
 
 #include "config.h"
 
+#include <string.h>
+
 #include "fu-client.h"
+
+#define FU_CLIENT_HINTS_MAX	 32
+#define FU_CLIENT_HINT_KEY_MAX	 64
+#define FU_CLIENT_HINT_VALUE_MAX 1024
 
 struct _FuClient {
 	GObject parent_instance;
@@ -51,13 +57,42 @@ fu_client_lookup_hint(FuClient *self, const gchar *key)
 	return g_hash_table_lookup(self->hints, key);
 }
 
-void
-fu_client_insert_hint(FuClient *self, const gchar *key, const gchar *value)
+gboolean
+fu_client_insert_hint(FuClient *self, const gchar *key, const gchar *value, GError **error)
 {
-	g_return_if_fail(FU_IS_CLIENT(self));
-	g_return_if_fail(key != NULL);
-	g_return_if_fail(value != NULL);
+	g_return_val_if_fail(FU_IS_CLIENT(self), FALSE);
+	g_return_val_if_fail(key != NULL, FALSE);
+	g_return_val_if_fail(value != NULL, FALSE);
+	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	/* sanity check */
+	if (strnlen(key, FU_CLIENT_HINT_KEY_MAX + 1) > FU_CLIENT_HINT_KEY_MAX) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "hint key too long, maximum is %u bytes",
+			    (guint)FU_CLIENT_HINT_KEY_MAX);
+		return FALSE;
+	}
+	if (strnlen(value, FU_CLIENT_HINT_VALUE_MAX + 1) > FU_CLIENT_HINT_VALUE_MAX) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "hint value too long, maximum is %u bytes",
+			    (guint)FU_CLIENT_HINT_VALUE_MAX);
+		return FALSE;
+	}
+	if (!g_hash_table_contains(self->hints, key) &&
+	    g_hash_table_size(self->hints) >= FU_CLIENT_HINTS_MAX) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "too many hints, maximum is %u",
+			    (guint)FU_CLIENT_HINTS_MAX);
+		return FALSE;
+	}
 	g_hash_table_insert(self->hints, g_strdup(key), g_strdup(value));
+	return TRUE;
 }
 
 static void

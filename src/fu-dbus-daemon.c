@@ -193,8 +193,40 @@ fu_dbus_daemon_engine_status_changed_cb(FuEngine *engine, FwupdStatus status, Fu
 		fu_daemon_stop(FU_DAEMON(self), NULL);
 }
 
+/* clients on FWUPD_DBUS_SOCKET have no unique name, so use one client per connection */
+static FuClient *
+fu_dbus_daemon_client_register(FuDbusDaemon *self,
+			       FuEngineRequest *request,
+			       GDBusMethodInvocation *invocation)
+{
+	const gchar *sender = fu_engine_request_get_sender(request);
+	if (sender == NULL) {
+		return fu_client_list_register_peer(
+		    self->client_list,
+		    g_dbus_method_invocation_get_connection(invocation));
+	}
+	return fu_client_list_register(self->client_list, sender);
+}
+
+/* did the client set the list of supported features or any hints */
+static void
+fu_dbus_daemon_request_apply_client(FuEngineRequest *request, FuClient *client)
+{
+	const gchar *locale;
+
+	if (client == NULL)
+		return;
+	locale = fu_client_lookup_hint(client, "locale");
+	if (locale != NULL)
+		fu_engine_request_set_locale(request, locale);
+	fu_engine_request_set_feature_flags(request, fu_client_get_feature_flags(client));
+}
+
 static FuEngineRequest *
-fu_dbus_daemon_create_request(FuDbusDaemon *self, const gchar *sender, GError **error)
+fu_dbus_daemon_create_request(FuDbusDaemon *self,
+			      GDBusConnection *connection,
+			      const gchar *sender,
+			      GError **error)
 {
 	FuEngine *engine = fu_daemon_get_engine(FU_DAEMON(self));
 	FwupdCodecFlags converter_flags = FWUPD_CODEC_FLAG_NONE;
@@ -206,8 +238,7 @@ fu_dbus_daemon_create_request(FuDbusDaemon *self, const gchar *sender, GError **
 	/* if using FWUPD_DBUS_SOCKET... */
 	if (sender == NULL) {
 #ifdef HAVE_GIO_UNIX
-		GCredentials *credentials =
-		    g_dbus_connection_get_peer_credentials(self->connection);
+		GCredentials *credentials = g_dbus_connection_get_peer_credentials(connection);
 		if (credentials != NULL) {
 			calling_uid = g_credentials_get_unix_user(credentials, error);
 			if (calling_uid == (guint)-1)
@@ -216,18 +247,14 @@ fu_dbus_daemon_create_request(FuDbusDaemon *self, const gchar *sender, GError **
 				converter_flags |= FWUPD_CODEC_FLAG_TRUSTED;
 		}
 #endif
+		client = fu_client_list_get_by_peer(self->client_list, connection);
+		fu_dbus_daemon_request_apply_client(request, client);
 		fu_engine_request_set_converter_flags(request, converter_flags);
 		return g_object_ref(request);
 	}
 
-	/* did the client set the list of supported features or any hints */
 	client = fu_client_list_get_by_sender(self->client_list, sender);
-	if (client != NULL) {
-		const gchar *locale = fu_client_lookup_hint(client, "locale");
-		if (locale != NULL)
-			fu_engine_request_set_locale(request, locale);
-		fu_engine_request_set_feature_flags(request, fu_client_get_feature_flags(client));
-	}
+	fu_dbus_daemon_request_apply_client(request, client);
 
 	/* are we root and therefore trusted? */
 	if (self->proxy_uid == NULL) {
@@ -2259,7 +2286,7 @@ fu_dbus_daemon_method_set_feature_flags(FuDbusDaemon *self,
 	g_variant_get(parameters, "(t)", &feature_flags_u64);
 
 	/* old flags for the same sender will be automatically destroyed */
-	client = fu_client_list_register(self->client_list, fu_engine_request_get_sender(request));
+	client = fu_dbus_daemon_client_register(self, request, invocation);
 	fu_client_set_feature_flags(client, feature_flags_u64);
 	g_dbus_method_invocation_return_value(invocation, NULL);
 }
@@ -2277,8 +2304,9 @@ fu_dbus_daemon_method_set_hints(FuDbusDaemon *self,
 	g_autoptr(GVariantIter) iter = NULL;
 
 	g_variant_get(parameters, "(a{ss})", &iter);
-	client = fu_client_list_register(self->client_list, fu_engine_request_get_sender(request));
+	client = fu_dbus_daemon_client_register(self, request, invocation);
 	while (g_variant_iter_next(iter, "{&s&s}", &prop_key, &prop_value)) {
+		g_autoptr(GError) error = NULL;
 		if (++cnt > FU_DBUS_DAEMON_SET_HINTS_MAX) {
 			g_dbus_method_invocation_return_error_literal(invocation,
 								      FWUPD_ERROR,
@@ -2287,7 +2315,10 @@ fu_dbus_daemon_method_set_hints(FuDbusDaemon *self,
 			return;
 		}
 		g_debug("got hint %s=%s", prop_key, prop_value);
-		fu_client_insert_hint(client, prop_key, prop_value);
+		if (!fu_client_insert_hint(client, prop_key, prop_value, &error)) {
+			g_dbus_method_invocation_return_gerror(invocation, error);
+			return;
+		}
 	}
 	g_dbus_method_invocation_return_value(invocation, NULL);
 }
@@ -2485,8 +2516,7 @@ fu_dbus_daemon_method_write_blob(FuDbusDaemon *self,
 	}
 
 	/* track the client so the progress is not shown if it disconnects */
-	helper->client =
-	    fu_client_list_register(self->client_list, fu_engine_request_get_sender(request));
+	helper->client = fu_dbus_daemon_client_register(self, request, invocation);
 	helper->client_sender_changed_id =
 	    g_signal_connect(FU_CLIENT(helper->client),
 			     "notify::flags",
@@ -2606,8 +2636,7 @@ fu_dbus_daemon_method_install(FuDbusDaemon *self,
 		helper->flags |= FWUPD_INSTALL_FLAG_IGNORE_REQUIREMENTS;
 
 	/* install all the things in the store */
-	helper->client =
-	    fu_client_list_register(self->client_list, fu_engine_request_get_sender(request));
+	helper->client = fu_dbus_daemon_client_register(self, request, invocation);
 	helper->client_sender_changed_id =
 	    g_signal_connect(FU_CLIENT(helper->client),
 			     "notify::flags",
@@ -2911,7 +2940,7 @@ fu_dbus_daemon_method_call(GDBusConnection *connection,
 	};
 
 	/* build request */
-	request = fu_dbus_daemon_create_request(self, sender, &error);
+	request = fu_dbus_daemon_create_request(self, connection, sender, &error);
 	if (request == NULL) {
 		fu_dbus_daemon_method_invocation_return_gerror(invocation, error);
 		return;
@@ -3135,22 +3164,30 @@ fu_dbus_daemon_client_list_removed_cb(FuClientList *client_list,
 	fu_dbus_daemon_client_list_ensure_inhibit(self);
 }
 
+/* @connection is the bus used to watch unique names, or %NULL for peer-to-peer connections */
+static void
+fu_dbus_daemon_ensure_client_list(FuDbusDaemon *self, GDBusConnection *connection)
+{
+	g_autoptr(FuClientList) client_list = NULL;
+
+	if (self->client_list != NULL)
+		return;
+	client_list = fu_client_list_new(connection);
+	g_signal_connect(client_list,
+			 "added",
+			 G_CALLBACK(fu_dbus_daemon_client_list_added_cb),
+			 self);
+	g_signal_connect(client_list,
+			 "removed",
+			 G_CALLBACK(fu_dbus_daemon_client_list_removed_cb),
+			 self);
+	self->client_list = g_steal_pointer(&client_list);
+}
+
 static void
 fu_dbus_daemon_set_connection(FuDbusDaemon *self, GDBusConnection *connection)
 {
 	g_set_object(&self->connection, connection);
-	if (connection != NULL) {
-		g_autoptr(FuClientList) client_list = fu_client_list_new(connection);
-		g_signal_connect(client_list,
-				 "added",
-				 G_CALLBACK(fu_dbus_daemon_client_list_added_cb),
-				 self);
-		g_signal_connect(client_list,
-				 "removed",
-				 G_CALLBACK(fu_dbus_daemon_client_list_removed_cb),
-				 self);
-		g_set_object(&self->client_list, client_list);
-	}
 }
 
 static void
@@ -3176,6 +3213,7 @@ fu_dbus_daemon_dbus_bus_acquired_cb(GDBusConnection *connection,
 		return;
 	}
 
+	fu_dbus_daemon_ensure_client_list(self, connection);
 	fu_dbus_daemon_set_connection(self, connection);
 	if (!fu_dbus_daemon_register_object(self, &error)) {
 		g_warning("cannot register object: %s", error->message);
@@ -3215,6 +3253,9 @@ fu_dbus_daemon_dbus_new_connection_cb(GDBusServer *server,
 				      gpointer user_data)
 {
 	FuDbusDaemon *self = FU_DBUS_DAEMON(user_data);
+
+	/* peers have no bus names to watch, and are tracked by connection instead */
+	fu_dbus_daemon_ensure_client_list(self, NULL);
 	fu_dbus_daemon_set_connection(self, connection);
 	g_signal_connect(connection,
 			 "closed",
