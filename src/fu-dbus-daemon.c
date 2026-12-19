@@ -2214,6 +2214,7 @@ fu_dbus_daemon_method_set_hints(FuDbusDaemon *self,
 	g_variant_get(parameters, "(a{ss})", &iter);
 	client = fu_client_list_register(self->client_list, fu_engine_request_get_sender(request));
 	while (g_variant_iter_next(iter, "{&s&s}", &prop_key, &prop_value)) {
+		g_autoptr(GError) error = NULL;
 		if (++cnt > FU_DBUS_DAEMON_SET_HINTS_MAX) {
 			g_dbus_method_invocation_return_error_literal(invocation,
 								      FWUPD_ERROR,
@@ -2222,7 +2223,10 @@ fu_dbus_daemon_method_set_hints(FuDbusDaemon *self,
 			return;
 		}
 		g_debug("got hint %s=%s", prop_key, prop_value);
-		fu_client_insert_hint(client, prop_key, prop_value);
+		if (!fu_client_insert_hint(client, prop_key, prop_value, &error)) {
+			g_dbus_method_invocation_return_gerror(invocation, error);
+			return;
+		}
 	}
 	g_dbus_method_invocation_return_value(invocation, NULL);
 }
