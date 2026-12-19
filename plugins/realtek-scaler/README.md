@@ -62,4 +62,4 @@ kernel module must be loaded.
 
 ## Version Considerations
 
-This plugin has been available since fwupd version `2.2.2`.
+This plugin has been available since fwupd version `2.1.11`.
