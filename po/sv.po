@@ -20,7 +20,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-16 09:04+0000\n"
+"PO-Revision-Date: 2026-12-18 16:42+0000\n"
 "Last-Translator: Anders Jonsson <haaninjo@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/fwupd/fwupd/sv/>\n"
 "Language: sv\n"
@@ -1664,7 +1664,7 @@ msgstr "Programmerarmål"
 
 #. TRANSLATORS: the screen might go black, but will come back without user action
 msgid "Displays may flicker or turn off during the update"
-msgstr ""
+msgstr "Skärmar kan flimra eller stängas av under uppdateringen"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -2415,11 +2415,11 @@ msgstr "%s måste förbli ansluten till en strömkälla under tiden som uppdater
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Displays May Turn Off"
-msgstr ""
+msgstr "Skärmar kan stängas av"
 
 #. TRANSLATORS: a black screen might look like the machine has crashed
 msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
-msgstr ""
+msgstr "En eller flera skärmar kan flimra eller stängas av under uppdateringen. Vänta tills uppdateringen är över, stäng inte av din dator."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."

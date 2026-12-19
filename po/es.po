@@ -18,20 +18,21 @@
 # Libre <6n0n1m0s@proton.me>, 2026.
 # Yago Raña Gayoso <xuars@users.noreply.hosted.weblate.org>, 2026.
 # fserrador <fserrador@users.noreply.hosted.weblate.org>, 2026.
+# David Marzal <dmarzal@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-11-28 21:32+0000\n"
-"Last-Translator: fserrador <fserrador@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-18 16:41+0000\n"
+"Last-Translator: David Marzal <dmarzal@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/fwupd/fwupd/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
 msgstr "«Linux Vendor Firmware Service» (firmware estable)"
@@ -144,11 +145,11 @@ msgid "Authentication is required to downgrade the firmware on a removable devic
 msgstr "Se requiere autenticación para degradar el firmware a una versión anterior en un dispositivo extraíble"
 
 msgid "Install device firmware without metadata"
-msgstr ""
+msgstr "Instalar firmware del dispositivo sin metadatos"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware without metadata"
-msgstr ""
+msgstr "Se requiere autenticación para instalar firmware sin metadatos"
 
 msgid "Unlock the device to allow access"
 msgstr "Desbloquea el dispositivo para permitir acceso"
@@ -186,11 +187,11 @@ msgid "Authentication is required to switch to the new firmware version"
 msgstr "Se requiere autenticación para cambiar a la versión de firmware nueva"
 
 msgid "Restart the system to complete a firmware update"
-msgstr ""
+msgstr "Reinicie el sistema para completar una actualización de firmware"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to restart the system to complete a firmware update"
-msgstr ""
+msgstr "Para completar una actualización de firmware, se requiere autenticación para reiniciar el sistema"
 
 msgid "Clear stored firmware update results"
 msgstr "Purgar firmware almacenado actualiza resultados"
@@ -758,7 +759,7 @@ msgstr "Este sistema no expone ajustes de la BIOS"
 
 #. TRANSLATORS: dialog text shown when a setting's current value cannot be read
 msgid "This setting is write-only."
-msgstr ""
+msgstr "Este ajuste es de solo lectura."
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
@@ -1450,7 +1451,7 @@ msgstr "Tipo paramétrico"
 
 #. TRANSLATORS: value of a BIOS setting cannot be read back
 msgid "Write-only (not readable)"
-msgstr ""
+msgstr "Solo escritura (no legible)"
 
 #, c-format
 msgid "Run without '%s' to see"
@@ -1671,7 +1672,7 @@ msgstr ""
 
 #. TRANSLATORS: the screen might go black, but will come back without user action
 msgid "Displays may flicker or turn off during the update"
-msgstr ""
+msgstr "Las pantallas pueden parpadear o apagarse durante la actualización"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1974,7 +1975,7 @@ msgstr "Probado por proveedor confiado"
 
 #. TRANSLATORS: release came from a local file or directory
 msgid "Local"
-msgstr ""
+msgstr "Local"
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2425,11 +2426,12 @@ msgstr "%s debe permanecer enchufado en un agente de alimentación para la durac
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Displays May Turn Off"
-msgstr ""
+msgstr "Las pantallas puede que se apaguen"
 
 #. TRANSLATORS: a black screen might look like the machine has crashed
+#, fuzzy
 msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
-msgstr ""
+msgstr "Una o más pantallas pueden parpadear o apagarse durante la actualización. Espere a que la actualización termine, y no apague su computadora."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
@@ -2535,7 +2537,7 @@ msgstr "Ningún hardware detectado con capacidad de actualización del firmware"
 
 #. TRANSLATORS: title: the user needs to do something, e.g. remove the device
 msgid "Action Required"
-msgstr ""
+msgstr "Acción requerida"
 
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
@@ -2810,7 +2812,7 @@ msgstr[2] "Firmware aprobados:"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed to the device
 msgid "No device update protocols found."
-msgstr ""
+msgstr "No se han encontrado protocolos de actualización de dispositivos."
 
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
@@ -3105,7 +3107,7 @@ msgstr "Comprobar si algún dispositivo necesita un reinicio para completar la a
 
 #. TRANSLATORS: command description
 msgid "Restart or shut down the system to complete the pending updates"
-msgstr ""
+msgstr "Reinicie o apague el sistema para completar las actualizaciones pendientes"
 
 #. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
@@ -3256,8 +3258,9 @@ msgid "Gets the list of approved firmware"
 msgstr "Obtiene el listado de firmware aprobado"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed
+#, fuzzy
 msgid "Gets the list of update protocols used by devices"
-msgstr ""
+msgstr "Obtiene la lista de protocolos de actualización utilizados por dispositivos"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3662,7 +3665,7 @@ msgstr "Guarda un archivo que permita generación de los ID hardware"
 
 #. TRANSLATORS: command description
 msgid "Load a file that allows generation of hardware IDs"
-msgstr ""
+msgstr "Cargue un archivo que permita la generación de ID de hardware"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3711,7 +3714,7 @@ msgstr "Convierta un archivo firmware"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "BUILDER-JSON FILENAME-DST"
-msgstr ""
+msgstr "BUILDER-JSON FILENAME-DST"
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3727,7 +3730,7 @@ msgstr "Interpreta y muestra detalles acerca de un archivo de firmware"
 
 #. TRANSLATORS: command description
 msgid "Export a firmware file structure to JSON"
-msgstr ""
+msgstr "Exportar una estructura de archivo firmware a JSON"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"

@@ -14,13 +14,14 @@
 # Andrei Stepanov <adem4ik@gmail.com>, 2026.
 # MariyaShikunova <mariia@basealt.ru>, 2026.
 # Andrei Stepanov <adem@users.noreply.hosted.weblate.org>, 2026.
+# Alex Gurenko <agurenko@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-16 09:04+0000\n"
-"Last-Translator: Andrei Stepanov <adem@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-18 16:41+0000\n"
+"Last-Translator: Alex Gurenko <agurenko@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/fwupd/fwupd/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -1671,7 +1672,7 @@ msgstr "Цель программатора"
 
 #. TRANSLATORS: the screen might go black, but will come back without user action
 msgid "Displays may flicker or turn off during the update"
-msgstr ""
+msgstr "Экран может моргать или выключаться во время обновления"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -2428,11 +2429,11 @@ msgstr "%s должно оставаться подключённым к ист�
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Displays May Turn Off"
-msgstr ""
+msgstr "Экран может выключиться"
 
 #. TRANSLATORS: a black screen might look like the machine has crashed
 msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
-msgstr ""
+msgstr "Один или более экранов могут моргать или выключаться во время обновления. Дождитесь окончания обновления и не выключайте компьютер."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
