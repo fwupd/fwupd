@@ -6,3 +6,6 @@
 
 # trivial: reformat codebase with clang-format
 87dcdf5412c4c9da65e4530255b1636fc0d167dd
+
+# Run `meson format -i -r` on all the build files
+dadf7be67b92b59339f00e6e6d12d1305c1eb5c6
