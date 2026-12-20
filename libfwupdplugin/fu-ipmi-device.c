@@ -314,8 +314,10 @@ fu_ipmi_device_errcode_to_error(guint8 errcode, GError **error)
 	if (errcode == IPMI_CC_NO_ERROR)
 		return TRUE;
 
-	/* data not found, seemingly Lenovo specific */
-	if (errcode == IPMI_INVALID_DATA_FIELD_ERR || errcode == IPMI_NOT_FOUND_ERR) {
+	/* data not found, seemingly Lenovo specific, or a parameter such as a user ID past the
+	 * limit of the BMC, which no retry can fix */
+	if (errcode == IPMI_INVALID_DATA_FIELD_ERR || errcode == IPMI_NOT_FOUND_ERR ||
+	    errcode == IPMI_OUT_OF_RANGE_ERR) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_FOUND,
