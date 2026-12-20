@@ -492,6 +492,15 @@ fu_redfish_plugin_ipmi_create_user(FuPlugin *plugin, GError **error)
 							 FU_REDFISH_REQUEST_PERFORM_FLAG_USE_ETAG,
 						     error))
 			return FALSE;
+		if (fu_redfish_request_get_status_code(request_name) >= 400) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INTERNAL,
+				    "failed to change the password at %s: %li",
+				    uri,
+				    fu_redfish_request_get_status_code(request_name));
+			return FALSE;
+		}
 	}
 	fu_redfish_backend_set_password(self->backend, password_new);
 
