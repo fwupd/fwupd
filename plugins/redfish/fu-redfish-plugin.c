@@ -355,10 +355,20 @@ fu_redfish_plugin_ipmi_create_user(FuPlugin *plugin, GError **error)
 
 	/* check for existing user, and if not then remember the first spare slot */
 	for (guint8 i = 2; i < 0xFF; i++) {
-		g_autofree gchar *username = fu_ipmi_device_get_user_password(device, i, NULL);
-		if (username == NULL && user_id == G_MAXUINT8) {
-			g_debug("KCS slot %u free", i);
-			user_id = i;
+		g_autoptr(GError) error_slot = NULL;
+		g_autofree gchar *username =
+		    fu_ipmi_device_get_user_password(device, i, &error_slot);
+		if (username == NULL) {
+			/* a slot that could not be read may still be in use */
+			if (!g_error_matches(error_slot, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA) &&
+			    !g_error_matches(error_slot, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND)) {
+				g_debug("ignoring KCS slot %u: %s", i, error_slot->message);
+				continue;
+			}
+			if (user_id == G_MAXUINT8) {
+				g_debug("KCS slot %u free", i);
+				user_id = i;
+			}
 			continue;
 		}
 		if (g_strcmp0(username, username_fwupd) == 0) {
