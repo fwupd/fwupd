@@ -400,7 +400,8 @@ fu_dfu_target_avr_get_chip_signature_for_addr(FuDfuTarget *target,
 	fu_progress_step_done(progress);
 
 	/* get data back */
-	buf = fu_dfu_target_upload_chunk(target, 0x00, 0x01, progress, error);
+	buf =
+	    fu_dfu_target_upload_chunk(target, 0x00, 0x01, fu_progress_get_child(progress), error);
 	if (buf == NULL)
 		return NULL;
 	if (g_bytes_get_size(buf) != 1) {
@@ -674,10 +675,10 @@ fu_dfu_target_avr_download_element(FuDfuTarget *target,
 	/* select a memory and erase everything */
 	if (!fu_dfu_target_avr_select_memory_unit(target,
 						  fu_dfu_target_get_alt_setting(target),
-						  progress,
+						  fu_progress_get_child(progress),
 						  error))
 		return FALSE;
-	if (!fu_dfu_target_avr_mass_erase(target, progress, error))
+	if (!fu_dfu_target_avr_mass_erase(target, fu_progress_get_child(progress), error))
 		return FALSE;
 	fu_progress_step_done(progress);
 
