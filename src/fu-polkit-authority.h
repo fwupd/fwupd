@@ -31,7 +31,7 @@ fu_polkit_authority_check(FuPolkitAuthority *self,
 			  FuPolkitAuthorityCheckFlags flags,
 			  GCancellable *cancellable,
 			  GAsyncReadyCallback callback,
-			  gpointer user_data) G_GNUC_NON_NULL(1, 3);
+			  gpointer user_data) G_GNUC_NON_NULL(1, 2, 3);
 gboolean
 fu_polkit_authority_check_finish(FuPolkitAuthority *self, GAsyncResult *res, GError **error)
     G_GNUC_NON_NULL(1, 2);

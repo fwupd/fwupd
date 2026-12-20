@@ -32,11 +32,10 @@ xvfb-run meson setup .. \
     --sysconfdir="etc" \
     --libexecdir="bin" \
     --bindir="bin" \
-    -Dbuild=dbus \
+    -Dbuild=standalone \
     -Dman=false \
     -Dtests=false \
     -Dbuildtype=release \
-    -Ddbus_socket_address="tcp:host=localhost,port=1341" \
     -Dfish_completion=false \
     -Dbash_completion=false \
     -Dfirmware-packager=false \
@@ -130,12 +129,6 @@ find "$DESTDIR" |
         --var "var.DESTDIR" \
         --component-group "CG.fwupd-files" |
     tee "$build/contrib/fwupd-files.wxs"
-
-#add service install key
-sed -i "$build/contrib/fwupd-files.wxs" -f - <<EOF
-s,fwupd.exe"/>,fwupd.exe"/>\\
-          <ServiceInstall Id="FwupdServiceInstaller" Interactive="no" ErrorControl="normal" Name="fwupd" DisplayName="fwupd" Description="fwupd" Start="auto" Type="ownProcess" Arguments=""/>,
-EOF
 
 MSI_FILENAME="$DESTDIR/setup/fwupd-$VERSION-setup-x86_64.msi"
 mkdir -p "$DESTDIR/setup"

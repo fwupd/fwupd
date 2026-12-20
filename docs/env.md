@@ -14,7 +14,6 @@ with a non-standard filesystem layout.
 * `FWUPD_SUPPORTED` overrides the `-Dsupported_build` meson option at runtime
 * `FWUPD_LOG_DOMAINS` is set when using custom logging specified by `VerboseDomains` in `fwupd.conf`
 * `FWUPD_XMLB_VERBOSE` can be set to show Xmlb silo regeneration and quirk matches
-* `FWUPD_DBUS_SOCKET` is used to set the socket filename if running without a dbus-daemon
 * `FWUPD_PROFILE` can be used to set the profile traceback threshold value in ms
 * `FWUPD_FUZZER_RUNNING` if the firmware format is being fuzzed
 * `FWUPD_POLKIT_NOCHECK` if we should not check for polkit policies to be installed

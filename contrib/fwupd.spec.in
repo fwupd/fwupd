@@ -267,6 +267,7 @@ tar xfs %{SOURCE2}
 
 %if 0%{?libfwupd_19x_version}
 cd fwupd-1.9.%{libfwupd_19x_version}
+# these options are for the old 1.9.x tarball, not the current tree
 %meson \
     -Dbuild=library \
     -Ddocs=disabled \

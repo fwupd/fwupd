@@ -16,10 +16,7 @@ G_DECLARE_DERIVABLE_TYPE(FuDaemon, fu_daemon, FU, DAEMON, GObject)
 
 struct _FuDaemonClass {
 	GObjectClass parent_class;
-	gboolean (*setup)(FuDaemon *self,
-			  const gchar *socket_address,
-			  FuProgress *progress,
-			  GError **error);
+	gboolean (*setup)(FuDaemon *self, FuProgress *progress, GError **error);
 	gboolean (*start)(FuDaemon *self, GError **error);
 	gboolean (*stop)(FuDaemon *self, GError **error);
 };
@@ -32,7 +29,7 @@ fu_daemon_schedule_housekeeping(FuDaemon *self) G_GNUC_NON_NULL(1);
 gboolean
 fu_daemon_schedule_process_quit(FuDaemon *self, GError **error) G_GNUC_NON_NULL(1);
 gboolean
-fu_daemon_setup(FuDaemon *self, const gchar *socket_address, GError **error) G_GNUC_NON_NULL(1);
+fu_daemon_setup(FuDaemon *self, GError **error) G_GNUC_NON_NULL(1);
 gboolean
 fu_daemon_start(FuDaemon *self, GError **error) G_GNUC_NON_NULL(1);
 gboolean
