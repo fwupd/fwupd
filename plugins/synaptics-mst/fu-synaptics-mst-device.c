@@ -736,6 +736,7 @@ fu_synaptics_mst_device_update_tesla_leaf_firmware_cb(FuDevice *device,
 	g_debug("waiting for flash clear to settle");
 	fu_device_sleep(FU_DEVICE(self), FLASH_SETTLE_TIME);
 
+	fu_progress_set_id(helper->progress, G_STRLOC);
 	fu_progress_set_steps(helper->progress, fu_chunk_array_length(helper->chunks));
 	for (guint i = 0; i < fu_chunk_array_length(helper->chunks); i++) {
 		g_autoptr(FuChunk) chk = NULL;
@@ -864,6 +865,7 @@ fu_synaptics_mst_device_update_panamera_firmware_cb(FuDevice *device,
 	fu_device_sleep(FU_DEVICE(self), FLASH_SETTLE_TIME);
 
 	/* write */
+	fu_progress_set_id(helper->progress, G_STRLOC);
 	fu_progress_set_steps(helper->progress, fu_chunk_array_length(helper->chunks));
 	for (guint i = 0; i < fu_chunk_array_length(helper->chunks); i++) {
 		g_autoptr(FuChunk) chk = NULL;
@@ -1216,6 +1218,7 @@ fu_synaptics_mst_device_update_firmware_cb(FuDevice *device, gpointer user_data,
 	g_debug("waiting for flash clear to settle");
 	fu_device_sleep(FU_DEVICE(self), FLASH_SETTLE_TIME);
 
+	fu_progress_set_id(helper->progress, G_STRLOC);
 	fu_progress_set_steps(helper->progress, fu_chunk_array_length(helper->chunks));
 	for (guint i = 0; i < fu_chunk_array_length(helper->chunks); i++) {
 		g_autoptr(FuChunk) chk = NULL;
@@ -1449,7 +1452,12 @@ fu_synaptics_mst_device_write_firmware(FuDevice *device,
 	/* progress */
 	fu_progress_set_id(progress, G_STRLOC);
 	fu_progress_add_flag(progress, FU_PROGRESS_FLAG_GUESSED);
-	fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_WRITE, 90, NULL);
+	if (self->family == FU_SYNAPTICS_MST_FAMILY_PANAMERA) {
+		fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_WRITE, 65, "esm");
+		fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_WRITE, 25, NULL);
+	} else {
+		fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_WRITE, 90, NULL);
+	}
 	fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_RESTART, 10, NULL);
 
 	fw = fu_firmware_get_bytes(firmware, error);
@@ -1479,10 +1487,11 @@ fu_synaptics_mst_device_write_firmware(FuDevice *device,
 	switch (self->family) {
 	case FU_SYNAPTICS_MST_FAMILY_TESLA:
 	case FU_SYNAPTICS_MST_FAMILY_LEAF:
-		if (!fu_synaptics_mst_device_update_tesla_leaf_firmware(self,
-									fw,
-									progress,
-									error)) {
+		if (!fu_synaptics_mst_device_update_tesla_leaf_firmware(
+			self,
+			fw,
+			fu_progress_get_child(progress),
+			error)) {
 			g_prefix_error_literal(error, "firmware update failed: ");
 			return FALSE;
 		}
@@ -1492,11 +1501,19 @@ fu_synaptics_mst_device_write_firmware(FuDevice *device,
 			g_prefix_error_literal(error, "failed to prepare for write: ");
 			return FALSE;
 		}
-		if (!fu_synaptics_mst_device_update_esm(self, fw, progress, error)) {
+		if (!fu_synaptics_mst_device_update_esm(self,
+							fw,
+							fu_progress_get_child(progress),
+							error)) {
 			g_prefix_error_literal(error, "ESM update failed: ");
 			return FALSE;
 		}
-		if (!fu_synaptics_mst_device_update_panamera_firmware(self, fw, progress, error)) {
+		fu_progress_step_done(progress);
+		if (!fu_synaptics_mst_device_update_panamera_firmware(
+			self,
+			fw,
+			fu_progress_get_child(progress),
+			error)) {
 			g_prefix_error_literal(error, "firmware update failed: ");
 			return FALSE;
 		}
@@ -1504,7 +1521,10 @@ fu_synaptics_mst_device_write_firmware(FuDevice *device,
 	case FU_SYNAPTICS_MST_FAMILY_CAYENNE:
 	case FU_SYNAPTICS_MST_FAMILY_SPYDER:
 	case FU_SYNAPTICS_MST_FAMILY_CARRERA:
-		if (!fu_synaptics_mst_device_update_firmware(self, fw, progress, error)) {
+		if (!fu_synaptics_mst_device_update_firmware(self,
+							     fw,
+							     fu_progress_get_child(progress),
+							     error)) {
 			g_prefix_error_literal(error, "firmware update failed: ");
 			return FALSE;
 		}
