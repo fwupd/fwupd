@@ -285,7 +285,7 @@ fu_wacom_usb_module_bluetooth_id9_write_firmware(FuDevice *device,
 		return FALSE;
 	fu_progress_step_done(progress);
 
-	/* send "flash start" command to programer */
+	/* send "flash start" command to programmer */
 	if (!fu_wacom_usb_module_bluetooth_id9_write_block(
 		self,
 		FU_WACOM_USB_MODULE_BLUETOOTH_ID9_LOADER_BEGIN,

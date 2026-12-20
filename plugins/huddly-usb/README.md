@@ -24,7 +24,7 @@ These devices use the standard USB DeviceInstanceId values, e.g.
 
 ## Update Behavior
 
-* The firmware is deployed when the device in in normal runtime mode.
+* The firmware is deployed when the device is in normal runtime mode.
 * The device will reboot and re-enumerate after the firmware has been written.
 * The firmware file is deployed again after the reboot for verification.
 

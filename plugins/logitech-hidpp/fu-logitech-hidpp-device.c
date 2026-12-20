@@ -1343,7 +1343,7 @@ fu_logitech_hidpp_device_setup(FuDevice *device, GError **error)
 		self->device_idx = FU_LOGITECH_HIDPP_DEVICE_IDX_RECEIVER;
 
 	/* the bolt receiver seems to report junk if we query it too quickly -- we're probably
-	 * racing with wither the kernel or Solaar */
+	 * racing with either the kernel or Solaar */
 	if (self->device_idx == FU_LOGITECH_HIDPP_DEVICE_IDX_RECEIVER)
 		fu_device_sleep(device, 50); /* ms */
 
