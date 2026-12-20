@@ -35,7 +35,8 @@ enum FuRedfishInterfaceType {
 }
 
 enum FuRedfishIpAssignmentType {
-    Static = 0x00,
+    Unknown = 0x00,
+    Static = 0x01,
     Dhcp = 0x02,
     AutoConfig = 0x03,
     HostSelect = 0x04,
