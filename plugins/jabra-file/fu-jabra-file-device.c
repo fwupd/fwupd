@@ -46,13 +46,8 @@ fu_jabra_file_device_probe(FuDevice *device, GError **error)
 	g_autoptr(GPtrArray) ifaces = NULL;
 
 	ifaces = fu_usb_device_get_interfaces(FU_USB_DEVICE(self), error);
-	if (ifaces == NULL) {
-		g_set_error_literal(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_NOT_FOUND,
-				    "update interface not found");
+	if (ifaces == NULL)
 		return FALSE;
-	}
 	for (guint i = 0; i < ifaces->len; i++) {
 		g_autoptr(GPtrArray) endpoints = NULL;
 		FuUsbEndpoint *ep1 = NULL;
