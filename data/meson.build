@@ -125,6 +125,12 @@ if build_daemon == 'dbus'
     )
       device_allows += ['char-nvme']
     endif
+    if cc.has_header(
+      'linux/ipmi.h',
+      required: false,
+    )
+      device_allows += ['char-ipmidev']
+    endif
     if allow_uefi
       # for BLKSSZGET
       device_allows += ['block-blkext']
