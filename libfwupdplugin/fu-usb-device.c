@@ -1017,7 +1017,7 @@ fu_usb_device_ensure_bos_descriptors(FuUsbDevice *self, GError **error)
 		rc = libusb_get_bos_descriptor(priv->handle, &bos);
 		if (!fu_usb_device_libusb_error_to_gerror(rc, error))
 			return FALSE;
-#ifdef __FreeBSD__
+#ifdef HAVE_LIBUSB_BOS_BNUM_DEVICE_CAPABILITIES
 		num_device_caps = bos->bNumDeviceCapabilities;
 #else
 		num_device_caps = bos->bNumDeviceCaps;

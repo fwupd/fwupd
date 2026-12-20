@@ -17,8 +17,6 @@ import xml.etree.ElementTree as etree
 
 # Maps the dependency id in dependencies.xml to the meson dependency() name.
 # Only includes packages that have versioned control entries in the XML.
-# libusb-1.0-0-dev is intentionally omitted: its Debian package version (e.g. 1.0.27)
-# uses a different scheme than the pkg-config version checked by meson (e.g. 0.1.27).
 MESON_ID_MAP: dict[str, str] = {
     "libglib2.0-dev": "gio-2.0",
     "gnutls-dev": "gnutls",
@@ -26,6 +24,7 @@ MESON_ID_MAP: dict[str, str] = {
     "libjcat-dev": "jcat",
     "libcurl4-gnutls-dev": "libcurl",
     "libpolkit-gobject-1-dev": "polkit-gobject-1",
+    "libusb-1.0-0-dev": "libusb-1.0",
     "gi-docgen": "gi-docgen",
     "systemd": "systemd",
 }

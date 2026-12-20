@@ -346,7 +346,7 @@ if build_standalone
   # FreeBSD is missing some libusb symbols
   libusb = dependency(
     'libusb-1.0',
-    version: '>= 0.1.27',
+    version: '>= 1.0.27',
   )
   conf.set_quoted('LIBUSB_VERSION', libusb.version())
   if libusb.type_name() == 'internal'
@@ -377,6 +377,15 @@ if build_standalone
       dependencies: libusb,
     )
       conf.set('HAVE_LIBUSB_GET_PARENT', '1')
+    endif
+    # See https://github.com/freebsd/freebsd-src/commit/f84a0da4e0608a970c775f3d605f8de2b0b8d322
+    if not cc.has_member(
+      'struct libusb_bos_descriptor',
+      'bNumDeviceCaps',
+      prefix: '#include <libusb.h>',
+      dependencies: libusb,
+    )
+      conf.set('HAVE_LIBUSB_BOS_BNUM_DEVICE_CAPABILITIES', '1')
     endif
     if cc.has_header_symbol(
       'libusb.h',
