@@ -360,8 +360,7 @@ fu_redfish_plugin_ipmi_create_user(FuPlugin *plugin, GError **error)
 		    fu_ipmi_device_get_user_password(device, i, &error_slot);
 		if (username == NULL) {
 			/* a slot that could not be read may still be in use */
-			if (!g_error_matches(error_slot, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA) &&
-			    !g_error_matches(error_slot, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND)) {
+			if (!g_error_matches(error_slot, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND)) {
 				g_debug("ignoring KCS slot %u: %s", i, error_slot->message);
 				continue;
 			}
