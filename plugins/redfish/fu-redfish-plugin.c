@@ -48,6 +48,35 @@ fu_redfish_plugin_to_string(FuPlugin *plugin, guint idt, GString *str)
 }
 
 static gboolean
+fu_redfish_plugin_set_password(FuRedfishRequest *request,
+			       const gchar *uri,
+			       FwupdJsonObject *json_obj,
+			       GError **error)
+{
+	glong status_code;
+
+	if (!fu_redfish_request_perform_full(request,
+					     uri,
+					     "PATCH",
+					     json_obj,
+					     FU_REDFISH_REQUEST_PERFORM_FLAG_LOAD_JSON |
+						 FU_REDFISH_REQUEST_PERFORM_FLAG_USE_ETAG,
+					     error))
+		return FALSE;
+	status_code = fu_redfish_request_get_status_code(request);
+	if (status_code < 200 || status_code >= 300) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INTERNAL,
+			    "failed to change the password at %s: %li",
+			    uri,
+			    status_code);
+		return FALSE;
+	}
+	return TRUE;
+}
+
+static gboolean
 fu_redfish_plugin_change_expired(FuPlugin *plugin, GError **error)
 {
 	FuRedfishPlugin *self = FU_REDFISH_PLUGIN(plugin);
@@ -74,13 +103,7 @@ fu_redfish_plugin_change_expired(FuPlugin *plugin, GError **error)
 	if (request == NULL)
 		return FALSE;
 	fwupd_json_object_add_string(json_obj, "Password", password_new);
-	if (!fu_redfish_request_perform_full(request,
-					     uri,
-					     "PATCH",
-					     json_obj,
-					     FU_REDFISH_REQUEST_PERFORM_FLAG_LOAD_JSON |
-						 FU_REDFISH_REQUEST_PERFORM_FLAG_USE_ETAG,
-					     error))
+	if (!fu_redfish_plugin_set_password(request, uri, json_obj, error))
 		return FALSE;
 	fu_redfish_backend_set_password(self->backend, password_new);
 
@@ -377,35 +400,6 @@ fu_redfish_plugin_ipmi_find_account_uri(FuRedfishPlugin *self,
 }
 
 static gboolean
-fu_redfish_plugin_ipmi_set_password(FuRedfishRequest *request,
-				    const gchar *uri,
-				    FwupdJsonObject *json_obj,
-				    GError **error)
-{
-	glong status_code;
-
-	if (!fu_redfish_request_perform_full(request,
-					     uri,
-					     "PATCH",
-					     json_obj,
-					     FU_REDFISH_REQUEST_PERFORM_FLAG_LOAD_JSON |
-						 FU_REDFISH_REQUEST_PERFORM_FLAG_USE_ETAG,
-					     error))
-		return FALSE;
-	status_code = fu_redfish_request_get_status_code(request);
-	if (status_code < 200 || status_code >= 300) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_INTERNAL,
-			    "failed to change the password at %s: %li",
-			    uri,
-			    status_code);
-		return FALSE;
-	}
-	return TRUE;
-}
-
-static gboolean
 fu_redfish_plugin_ipmi_create_user(FuPlugin *plugin, GError **error)
 {
 	FuRedfishPlugin *self = FU_REDFISH_PLUGIN(plugin);
@@ -500,7 +494,7 @@ fu_redfish_plugin_ipmi_create_user(FuPlugin *plugin, GError **error)
 		return FALSE;
 	uri = g_strdup_printf("/redfish/v1/AccountService/Accounts/%u", (guint)user_id);
 	fwupd_json_object_add_string(json_obj, "Password", password_new);
-	if (!fu_redfish_plugin_ipmi_set_password(request, uri, json_obj, &error_local)) {
+	if (!fu_redfish_plugin_set_password(request, uri, json_obj, &error_local)) {
 		g_autoptr(FuRedfishRequest) request_name = NULL;
 
 		/* some BMCs, e.g. OpenBMC, use the user name as the account Id */
@@ -516,7 +510,7 @@ fu_redfish_plugin_ipmi_create_user(FuPlugin *plugin, GError **error)
 		request_name = fu_redfish_backend_request_new(self->backend, error);
 		if (request_name == NULL)
 			return FALSE;
-		if (!fu_redfish_plugin_ipmi_set_password(request_name, uri, json_obj, error))
+		if (!fu_redfish_plugin_set_password(request_name, uri, json_obj, error))
 			return FALSE;
 	}
 	fu_redfish_backend_set_password(self->backend, password_new);
