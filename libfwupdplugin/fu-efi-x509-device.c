@@ -145,7 +145,11 @@ fu_efi_x509_device_write_firmware(FuDevice *device,
 		fw = fu_firmware_get_bytes(img, error);
 		if (fw == NULL)
 			return FALSE;
-		if (!device_class->write_firmware(proxy, img, progress, flags, error)) {
+		if (!device_class->write_firmware(proxy,
+						  img,
+						  fu_progress_get_child(progress),
+						  flags,
+						  error)) {
 			g_prefix_error(error, "failed to write %s: ", fu_firmware_get_id(img));
 			return FALSE;
 		}
