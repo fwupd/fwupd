@@ -629,6 +629,10 @@ fu_ipmi_device_get_user_password(FuIpmiDevice *self, guint8 user_id, GError **er
 			    (guint)resp_len);
 		return NULL;
 	}
+	if (resp[0] == 0x0) {
+		g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND, "no user name");
+		return NULL;
+	}
 
 	/* success */
 	return fu_memstrsafe(resp, sizeof(resp), 0x0, resp_len, error);
