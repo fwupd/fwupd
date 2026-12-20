@@ -262,7 +262,7 @@ fu_tpm_plugin_add_security_attr_eventlog(FuPlugin *plugin, FuSecurityAttrs *attr
 		return;
 	}
 
-	/* did nto match */
+	/* did not match */
 	fu_security_attr_set_result(attr, FWUPD_SECURITY_ATTR_RESULT_NOT_VALID);
 }
 

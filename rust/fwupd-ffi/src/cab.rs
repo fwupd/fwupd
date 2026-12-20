@@ -6,7 +6,7 @@
 
 //! C-compatible FFI wrappers for the CAB archive parser.
 //!
-//! The archive is created from a a Rust-backed stream, parsed in full at
+//! The archive is created from a Rust-backed stream, parsed in full at
 //! construction time, and then provides lazy indexed access to
 //! each contained file. File content is read through the file-entry pointer
 //! returned by [`fu_rs_cab_archive_get_file`].

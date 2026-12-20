@@ -1043,7 +1043,7 @@ fu_logitech_bulkcontroller_device_verify_cb(FuDevice *device, gpointer user_data
 	 * Host->Device FU_LOGITECH_BULKCONTROLLER_CMD_ACK
 	 *
 	 * use lower timeout to quickly flush any kUpdateStateDownloading progress events,
-	 * accumulated while host busy sending firmware image. Device queue stores upto 100 events.
+	 * accumulated while host busy sending firmware image. Device queue stores up to 100 events.
 	 * These events are not removed from the queue, unless properly acknowledged
 	 */
 	buf = fu_logitech_bulkcontroller_device_sync_wait_cmd(

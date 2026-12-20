@@ -62,7 +62,7 @@ These devices use the standard USB DeviceInstanceId values, e.g.
 ## Update Behavior
 
 The device usually presents in runtime HID mode, but on detach re-enumerates
-with with a DMC or HPI interface. On attach the device again re-enumerates
+with a DMC or HPI interface. On attach the device again re-enumerates
 back to the runtime HID mode.
 
 ## Vendor ID Security
