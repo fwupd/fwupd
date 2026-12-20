@@ -726,10 +726,7 @@ fu_hpi_cfu_device_send_append_untransmitted(FuHpiCfuDevice *self,
 								  untransmitted_data->len,
 								  fill_from_position,
 								  error)) {
-				g_set_error_literal(error,
-						    FWUPD_ERROR,
-						    FWUPD_ERROR_INVALID_DATA,
-						    "to set untransmitted_data");
+				g_prefix_error_literal(error, "failed to set untransmitted data: ");
 				return FALSE;
 			}
 		}
