@@ -9,20 +9,21 @@
 # Yaron Shahrabani <sh.yaron@gmail.com>, 2021,2023-2024, 2025, 2026.
 # Yosef Or Boczko <yoseforb@gmail.com>, 2023
 # Richard Hughes <hughsient@gmail.com>, 2025.
+# Yaron Shahrabani <yaron@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-04-15 14:10+0000\n"
-"Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
+"PO-Revision-Date: 2026-12-20 09:01+0000\n"
+"Last-Translator: Yaron Shahrabani <yaron@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/fwupd/fwupd/he/>\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n == 2) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17.1-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
 msgstr "שירות קושחת יצרנים ללינוקס (קושחה יציבה)"
@@ -53,37 +54,37 @@ msgid "Num Lock"
 msgstr ""
 
 msgid "Memory Encryption"
-msgstr ""
+msgstr "הצפנת זיכרון"
 
 msgid "Dedicated Video Memory"
-msgstr ""
+msgstr "זיכרון וידאו מוקצה"
 
 msgid "Camera"
-msgstr ""
+msgstr "מצלמה"
 
 msgid "Microphone"
-msgstr ""
+msgstr "מיקרופון"
 
 msgid "Bluetooth"
-msgstr ""
+msgstr "בלוטות׳"
 
 msgid "Wireless LAN"
 msgstr ""
 
 msgid "Fingerprint Reader"
-msgstr ""
+msgstr "קורא טביעות אצבע"
 
 msgid "Touchscreen"
-msgstr ""
+msgstr "מסך מגע"
 
 msgid "Audio"
-msgstr ""
+msgstr "שמע"
 
 msgid "Media Card Reader"
-msgstr ""
+msgstr "קורא כרטיסי מדיה"
 
 msgid "Keyboard Backlight"
-msgstr ""
+msgstr "תאורה אחורית של מקלדת"
 
 #. TRANSLATORS: description of a BIOS firmware update setting
 msgid "BIOS updates delivered via LVFS or Windows Update"
@@ -135,11 +136,11 @@ msgid "Authentication is required to downgrade the firmware on a removable devic
 msgstr "נדרש אימות כדי לשנמך חומרה על התקן נשלף"
 
 msgid "Install device firmware without metadata"
-msgstr ""
+msgstr "התקנת קושחת התקן בלי נתוני על"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware without metadata"
-msgstr ""
+msgstr "נדרש אימות כדי להתקין קושחה ללא נתוני על"
 
 msgid "Unlock the device to allow access"
 msgstr "יש לשחרר את ההתקן כדי לאפשר גישה"
@@ -163,11 +164,11 @@ msgid "Authentication is required to reset daemon configuration to defaults"
 msgstr "נדרש אימות כדי לאפס את הגדרות הסוכן לברירות המחדל"
 
 msgid "Modify a device property"
-msgstr ""
+msgstr "שינוי מאפיין התקן"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify a device property"
-msgstr ""
+msgstr "נדרש אימות כדי לשנות מאפיין התקן"
 
 msgid "Activate the new firmware on the device"
 msgstr "הפעלת קושחה חדשה בהתקן"
@@ -177,25 +178,25 @@ msgid "Authentication is required to switch to the new firmware version"
 msgstr "נדרש אימות כדי לעבור לגרסת הקושחה החדשה"
 
 msgid "Restart the system to complete a firmware update"
-msgstr ""
+msgstr "יש להפעיל את המערכת מחדש כדי להשלים את עדכון הקושחה"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to restart the system to complete a firmware update"
-msgstr ""
+msgstr "נדרש אימות כדי להפעיל את המערכת מחדש כדי להשלים את עדכון הקושחה"
 
 msgid "Clear stored firmware update results"
-msgstr ""
+msgstr "איפוס תוצאות עדכון קושחה מאוחסנות"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to clear firmware update results"
-msgstr ""
+msgstr "נדרש אימות כדי לאפס תוצאות עדכון קושחה"
 
 msgid "Verify device firmware"
-msgstr ""
+msgstr "אימות קושחת התקן"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to verify firmware on a device"
-msgstr ""
+msgstr "נדרש אימות כדי לאמת קושחה בהתקן"
 
 msgid "Update the stored device verification information"
 msgstr "עדכון פרטי אימות ההתקן המאוחסנים"
@@ -300,11 +301,11 @@ msgid "Authentication is required to enable emulation data collection"
 msgstr "נדרש אימות כדי להפעיל איסוף נתוני הדמיה"
 
 msgid "Install firmware on emulated device"
-msgstr ""
+msgstr "התקנת קושחה על התקנים מדומים"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware on an emulated device"
-msgstr ""
+msgstr "נדרש אימות כדי להתקין קושחה על התקן מדומה"
 
 #. TRANSLATORS: this is shown when updating the firmware after the reboot
 msgid "Installing firmware update…"
@@ -360,7 +361,7 @@ msgstr "פענוח הארגומנטים נכשל"
 
 #. TRANSLATORS: could not do the most basic of setup tasks
 msgid "Failed to load context"
-msgstr ""
+msgstr "טעינת ההקשר נכשלה"
 
 #. TRANSLATORS: could not read existing system data
 #. TRANSLATORS: could not read file
@@ -427,20 +428,20 @@ msgstr "לא צוינה פעולה!"
 
 #. TRANSLATORS: fallback name shown when a BIOS setting has no name
 msgid "Unnamed setting"
-msgstr ""
+msgstr "הגדרה ללא שם"
 
 #. TRANSLATORS: error shown when an invalid value is entered
 msgid "Choose one of the available values"
-msgstr ""
+msgstr "נא לבחור את אחד מהערכים הזמינים"
 
 #. TRANSLATORS: error shown when a non-numeric value is entered
 msgid "Enter a valid integer"
-msgstr ""
+msgstr "נא למלא מספר שלם תקף"
 
 #. TRANSLATORS: error shown when a number is out of range
 #, python-brace-format
 msgid "Value must be between {lower} and {upper}"
-msgstr ""
+msgstr "הערך חייב להיות בין {lower} ל־{upper}"
 
 #. TRANSLATORS: error shown when a number is not a valid increment
 #, python-brace-format
@@ -450,11 +451,11 @@ msgstr ""
 #. TRANSLATORS: error shown when text is the wrong length
 #, python-brace-format
 msgid "Text length must be between {lower} and {upper}"
-msgstr ""
+msgstr "אורך הטקסט חייב להיות בין {lower} לבין {upper}"
 
 #. TRANSLATORS: error shown when a setting type cannot be edited
 msgid "This setting type cannot be changed"
-msgstr ""
+msgstr "אי אפשר לשנות את סוג ההגדרה הזה"
 
 #. TRANSLATORS: button to close the editor without saving
 #. TRANSLATORS: button to cancel the confirmation dialog
@@ -465,46 +466,46 @@ msgstr "ביטול"
 
 #. TRANSLATORS: button to save the edited setting value
 msgid "Save"
-msgstr ""
+msgstr "שמירה"
 
 #. TRANSLATORS: dialog title for installing a local firmware file
 msgid "Install Local Firmware"
-msgstr ""
+msgstr "התקנת קושחה מקומית"
 
 #. TRANSLATORS: input placeholder for the firmware archive path
 msgid "Path to a .cab firmware archive"
-msgstr ""
+msgstr "נתיב לארכיון קושחה מסוג ‎.cab"
 
 #. TRANSLATORS: button to proceed with the entered path
 msgid "Continue"
-msgstr ""
+msgstr "להמשיך"
 
 #. TRANSLATORS: error shown when the entered path does not exist
 msgid "File not found"
-msgstr ""
+msgstr "הקובץ לא נמצא"
 
 #. TRANSLATORS: units for displaying a file size (bytes, kilobytes, etc.)
 msgid "bytes"
-msgstr ""
+msgstr "בתים"
 
 msgid "KB"
-msgstr ""
+msgstr "ק״ב"
 
 msgid "MB"
-msgstr ""
+msgstr "מ״ב"
 
 msgid "GB"
-msgstr ""
+msgstr "ג״ב"
 
 #. TRANSLATORS: a duration in seconds
 #, python-brace-format
 msgid "{seconds} seconds"
-msgstr ""
+msgstr "{seconds} שניות"
 
 #. TRANSLATORS: a duration in minutes
 #, python-brace-format
 msgid "{minutes} minutes"
-msgstr ""
+msgstr "{minutes} דקות"
 
 #. TRANSLATORS: host security attribute result: the check passed
 #. TRANSLATORS: Suffix: the HSI result
@@ -605,204 +606,204 @@ msgstr ""
 
 #. TRANSLATORS: application subtitle shown in the header
 msgid "Firmware management"
-msgstr ""
+msgstr "ניהול קושחה"
 
 #. TRANSLATORS: footer label for the key that quits the application
 #. TRANSLATORS: button to quit the application
 msgid "Quit"
-msgstr ""
+msgstr "יציאה"
 
 #. TRANSLATORS: footer label for the key that returns to the home screen
 #. TRANSLATORS: button to return to the home screen
 msgid "Home"
-msgstr ""
+msgstr "בית"
 
 #. TRANSLATORS: footer label for the key that focuses the search box
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 #. TRANSLATORS: footer label for the key that edits the selected setting
 #. TRANSLATORS: button to edit the selected setting
 msgid "Edit"
-msgstr ""
+msgstr "עריכה"
 
 #. TRANSLATORS: footer label for the key that applies pending changes
 #. TRANSLATORS: button to apply pending BIOS changes
 msgid "Apply"
-msgstr ""
+msgstr "החלה"
 
 #. TRANSLATORS: footer label for the key that refreshes the current view
 #. TRANSLATORS: button to reload the list of devices
 #. TRANSLATORS: button to reload the security attributes
 msgid "Refresh"
-msgstr ""
+msgstr "ריענון"
 
 #. TRANSLATORS: title of the home menu
 msgid "Firmware Management"
-msgstr ""
+msgstr "ניהול קושחה"
 
 #. TRANSLATORS: home screen introductory text
 msgid "Choose what you would like to inspect or change."
-msgstr ""
+msgstr "נא לבחור מה לבחון או לשנות."
 
 #. TRANSLATORS: home screen hint on how to navigate the menu
 msgid "Use ↑/↓ and Enter, or press 1, 2, or 3."
-msgstr ""
+msgstr "יש להשתמש ב־↑/↓ וב־Enter, או ללחוץ על 1, 2 או 3."
 
 #. TRANSLATORS: button to open the BIOS settings view
 msgid "Manage BIOS Settings"
-msgstr ""
+msgstr "ניהול הגדרות BIOS"
 
 #. TRANSLATORS: button to open the devices view
 msgid "Manage Devices"
-msgstr ""
+msgstr "ניהול התקנים"
 
 #. TRANSLATORS: button to open the host security view
 msgid "View Security Measurement"
-msgstr ""
+msgstr "הצגת מדדי אבטחת מידע"
 
 #. TRANSLATORS: search box placeholder for BIOS settings
 msgid "Search BIOS settings"
-msgstr ""
+msgstr "חיפוש בהגדרות ה־BIOS"
 
 #. TRANSLATORS: tree root label for the BIOS settings list
 msgid "BIOS Settings"
-msgstr ""
+msgstr "הגדרות BIOS"
 
 #. TRANSLATORS: placeholder shown before a setting is selected
 msgid "Select a setting to view its details."
-msgstr ""
+msgstr "יש לבחור הגדרה כדי לצפות בפרטיה."
 
 #. TRANSLATORS: search box placeholder for devices
 msgid "Search devices"
-msgstr ""
+msgstr "חיפוש התקנים"
 
 #. TRANSLATORS: tree root label for the devices list
 msgid "Devices"
-msgstr ""
+msgstr "התקנים"
 
 #. TRANSLATORS: button to refresh firmware metadata
 msgid "Refresh Metadata"
-msgstr ""
+msgstr "ריענון נתוני על"
 
 #. TRANSLATORS: button to enable the LVFS remote
 msgid "Enable LVFS"
-msgstr ""
+msgstr "הפעלת LVFS"
 
 #. TRANSLATORS: button to install firmware from a local file
 msgid "Install Local File"
-msgstr ""
+msgstr "התקנת קובץ מקומי"
 
 #. TRANSLATORS: placeholder shown before a device is selected
 msgid "Select a device to view its details."
-msgstr ""
+msgstr "יש לבחור התקן כדי לצפות בפרטיו."
 
 #. TRANSLATORS: tree root label for the list of releases
 msgid "Available Releases"
-msgstr ""
+msgstr "מהדורות זמינות"
 
 #. TRANSLATORS: button to unlock the selected device
 msgid "Unlock"
-msgstr ""
+msgstr "שחרור נעילה"
 
 #. TRANSLATORS: button to verify the device firmware
 msgid "Verify"
-msgstr ""
+msgstr "אימות"
 
 #. TRANSLATORS: button to store the device verification data
 msgid "Store"
-msgstr ""
+msgstr "אחסון"
 
 #. TRANSLATORS: button to activate staged device firmware
 msgid "Activate"
-msgstr ""
+msgstr "הפעלה"
 
 #. TRANSLATORS: button to install the selected release
 msgid "Install"
-msgstr ""
+msgstr "התקנה"
 
 #. TRANSLATORS: tree root label for host security attributes
 msgid "Security Attributes"
-msgstr ""
+msgstr "מאפייני אבטחת מידע"
 
 #. TRANSLATORS: placeholder shown before an attribute is selected
 msgid "Select a security attribute to view its details."
-msgstr ""
+msgstr "יש לבחור מאפיין אבטחת מידע כדי לצפות בפרטיו."
 
 #. TRANSLATORS: status message when the fwupd daemon is unavailable
 msgid "fwupd is not connected"
-msgstr ""
+msgstr "fwupd לא מחובר"
 
 #. TRANSLATORS: error message when BIOS settings cannot be read
 #, python-brace-format
 msgid "Failed to load BIOS settings: {error}"
-msgstr ""
+msgstr "טעינת הגדרות ה־BIOS נכשלה: {error}"
 
 #. TRANSLATORS: status message showing how many settings are listed
 #, python-brace-format
 msgid "{count} settings"
-msgstr ""
+msgstr "{count} הגדרות"
 
 #. TRANSLATORS: status message when the system has no BIOS settings
 msgid "This system does not expose BIOS settings"
-msgstr ""
+msgstr "המערכת הזאת לא חושפת הגדרות BIOS"
 
 #. TRANSLATORS: dialog text shown when a setting's current value cannot be read
 msgid "This setting is write-only."
-msgstr ""
+msgstr "ההגדרה הזאת היא לכתיבה בלבד."
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
-msgstr ""
+msgstr "הערך הנוכחי"
 
 #. TRANSLATORS: field label for a not-yet-applied setting value
 msgid "Pending value"
-msgstr ""
+msgstr "ערך ממתין"
 
 #. TRANSLATORS: heading for the list of values a setting accepts
 msgid "Available values"
-msgstr ""
+msgstr "ערכים זמינים"
 
 #. TRANSLATORS: dialog text describing the allowed integer range
 #, python-brace-format
 msgid "Range: {lower}–{upper}, increment {increment}"
-msgstr ""
+msgstr "טווח: {lower}–{upper}, הגדלה של {increment}"
 
 #. TRANSLATORS: dialog text describing the allowed text length
 #, python-brace-format
 msgid "Length: {lower}–{upper} characters"
-msgstr ""
+msgstr "אורך: {lower}–{upper} תווים"
 
 #. TRANSLATORS: dialog text shown when a setting cannot be changed
 msgid "This setting is read-only."
-msgstr ""
+msgstr "ההגדרה הזאת היא לקריאה בלבד."
 
 #. TRANSLATORS: error message when BIOS settings cannot be changed
 #, python-brace-format
 msgid "Failed to modify BIOS settings: {error}"
-msgstr ""
+msgstr "שינוי הגדרות ה־BIOS נכשלה: {error}"
 
 #. TRANSLATORS: status message after a change that needs a reboot
 msgid "BIOS settings changed successfully; reboot required"
-msgstr ""
+msgstr "הגדרות ה־BIOS השתנו בהצלחה, צריך להפעיל מחדש"
 
 #. TRANSLATORS: status message after BIOS settings are changed
 msgid "BIOS settings changed successfully"
-msgstr ""
+msgstr "הגדרות ה־BIOS השתנו בהצלחה"
 
 #. TRANSLATORS: error message when the device list cannot be read
 #, python-brace-format
 msgid "Failed to load devices: {error}"
-msgstr ""
+msgstr "טעינת ההתקנים נכשלה: {error}"
 
 #. TRANSLATORS: status message showing how many devices are listed
 #, python-brace-format
 msgid "{count} devices"
-msgstr ""
+msgstr "{count} התקנים"
 
 #. TRANSLATORS: status message when no devices are available
 msgid "No supported devices were found"
-msgstr ""
+msgstr "לא נמצאו התקנים נתמכים"
 
 #. TRANSLATORS: device flag label: built into the machine
 #. TRANSLATORS: Device cannot be removed easily
@@ -816,37 +817,37 @@ msgstr "ניתן לעדכון"
 
 #. TRANSLATORS: device flag label: needs mains power to update
 msgid "Requires AC power"
-msgstr ""
+msgstr "דורש חיבור לחשמל"
 
 #. TRANSLATORS: device flag label: available from a remote
 msgid "Supported by a remote"
-msgstr ""
+msgstr "נתמך על ידי מרוחק"
 
 #. TRANSLATORS: device flag label: a reboot is required
 #. TRANSLATORS: the update state of the specific device
 msgid "Needs reboot"
-msgstr ""
+msgstr "דורש הפעלה מחדש"
 
 #. TRANSLATORS: device flag label: a shutdown is required
 msgid "Needs shutdown"
-msgstr ""
+msgstr "דורש כיבוי"
 
 #. TRANSLATORS: device flag label: an activation step is required
 msgid "Needs activation"
-msgstr ""
+msgstr "דורש הפעלה"
 
 #. TRANSLATORS: device flag label: updates are staged before use
 msgid "Stages updates"
-msgstr ""
+msgstr "עדכוני שלבים"
 
 #. TRANSLATORS: device flag label: the device can self-recover
 msgid "Supports self-recovery"
-msgstr ""
+msgstr "תמיכה בשיקום עצמי"
 
 #. TRANSLATORS: device flag label: no longer supported by the vendor
 #. TRANSLATORS: the vendor is no longer supporting the device
 msgid "End of life"
-msgstr ""
+msgstr "סוף החיים"
 
 #. TRANSLATORS: device flag label: firmware is cryptographically signed
 msgid "Signed payload"
