@@ -503,7 +503,9 @@ fu_corsair_device_probe(FuDevice *device, GError **error)
 		return FALSE;
 
 	ifaces = fu_usb_device_get_interfaces(FU_USB_DEVICE(self), error);
-	if (ifaces == NULL || (ifaces->len < (self->vendor_interface + 1u))) {
+	if (ifaces == NULL)
+		return FALSE;
+	if (ifaces->len < (self->vendor_interface + 1u)) {
 		g_set_error_literal(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_FOUND,
