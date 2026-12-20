@@ -30,3 +30,7 @@ const gchar *
 fu_redfish_smbios_get_mac_addr(FuRedfishSmbios *self);
 const gchar *
 fu_redfish_smbios_get_ip_addr(FuRedfishSmbios *self);
+const gchar *
+fu_redfish_smbios_get_host_ip_addr(FuRedfishSmbios *self);
+guint8
+fu_redfish_smbios_get_host_ip_prefix(FuRedfishSmbios *self);

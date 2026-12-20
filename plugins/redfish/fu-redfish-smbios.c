@@ -17,6 +17,8 @@ struct _FuRedfishSmbios {
 	gchar *hostname;
 	gchar *mac_addr;
 	gchar *ip_addr;
+	gchar *host_ip_addr;
+	guint8 host_ip_prefix;
 	guint16 vid;
 	guint16 pid;
 };
@@ -63,6 +65,18 @@ const gchar *
 fu_redfish_smbios_get_ip_addr(FuRedfishSmbios *self)
 {
 	return self->ip_addr;
+}
+
+const gchar *
+fu_redfish_smbios_get_host_ip_addr(FuRedfishSmbios *self)
+{
+	return self->host_ip_addr;
+}
+
+guint8
+fu_redfish_smbios_get_host_ip_prefix(FuRedfishSmbios *self)
+{
+	return self->host_ip_prefix;
 }
 
 static void
@@ -247,6 +261,22 @@ fu_redfish_smbios_parse_over_ip(FuRedfishSmbios *self,
 	st = fu_struct_redfish_protocol_over_ip_parse_stream(stream, offset, error);
 	if (st == NULL)
 		return FALSE;
+
+	/* the address the host must give its end of the link, if the platform sets one */
+	if (fu_struct_redfish_protocol_over_ip_get_host_ip_assignment_type(st) ==
+		FU_REDFISH_IP_ASSIGNMENT_TYPE_STATIC &&
+	    fu_struct_redfish_protocol_over_ip_get_host_ip_address_format(st) ==
+		FU_REDFISH_IP_ADDRESS_FORMAT_V4) {
+		const guint8 *mask = fu_struct_redfish_protocol_over_ip_get_host_ip_mask(st, NULL);
+		g_free(self->host_ip_addr);
+		self->host_ip_addr = fu_redfish_common_buffer_to_ipv4(
+		    fu_struct_redfish_protocol_over_ip_get_host_ip_address(st, NULL));
+		self->host_ip_prefix = 0;
+		for (guint i = 0; i < 4; i++) {
+			for (guint8 b = mask[i]; b != 0; b >>= 1)
+				self->host_ip_prefix += b & 1;
+		}
+	}
 	fu_redfish_smbios_set_port(self,
 				   fu_struct_redfish_protocol_over_ip_get_service_ip_port(st));
 	service_ip_address_format =
@@ -428,6 +458,7 @@ fu_redfish_smbios_finalize(GObject *object)
 	g_free(self->hostname);
 	g_free(self->mac_addr);
 	g_free(self->ip_addr);
+	g_free(self->host_ip_addr);
 	G_OBJECT_CLASS(fu_redfish_smbios_parent_class)->finalize(object);
 }
 
