@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-17 21:15+0000\n"
+"PO-Revision-Date: 2026-12-18 16:41+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remus-gabriel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/fwupd/fwupd/ro/>\n"
 "Language: ro\n"
@@ -1659,7 +1659,7 @@ msgstr "Dispozitiv-țintă al programatorului"
 
 #. TRANSLATORS: the screen might go black, but will come back without user action
 msgid "Displays may flicker or turn off during the update"
-msgstr ""
+msgstr "Ecranele pot să pâlpâie sau să se stingă în timpul actualizării"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -2413,11 +2413,11 @@ msgstr "%s trebuie să rămână conectat la o sursă de alimentare pe durata ac
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Displays May Turn Off"
-msgstr ""
+msgstr "Ecranele se pot stinge"
 
 #. TRANSLATORS: a black screen might look like the machine has crashed
 msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
-msgstr ""
+msgstr "Unul sau mai multe ecrane pot pâlpâi sau se pot stinge în timpul actualizării. Așteptați finalizarea actualizării și nu opriți calculatorul."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
