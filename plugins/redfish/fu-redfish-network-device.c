@@ -106,6 +106,92 @@ fu_redfish_network_device_connect(FuRedfishNetworkDevice *self, GError **error)
 	return FALSE;
 }
 
+gboolean
+fu_redfish_network_device_connect_static(FuRedfishNetworkDevice *self,
+					 const gchar *address,
+					 guint8 prefix,
+					 GError **error)
+{
+	GVariantBuilder conn;
+	GVariantBuilder section;
+	GVariantBuilder addrs;
+	GVariantBuilder addr;
+	GVariantBuilder opts;
+	g_autoptr(GDBusProxy) proxy = NULL;
+	g_autoptr(GTimer) timer = g_timer_new();
+	g_autoptr(GVariant) success = NULL;
+
+	g_return_val_if_fail(FU_IS_REDFISH_NETWORK_DEVICE(self), FALSE);
+	g_return_val_if_fail(address != NULL, FALSE);
+	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	proxy = g_dbus_proxy_new_for_bus_sync(G_BUS_TYPE_SYSTEM,
+					      G_DBUS_PROXY_FLAGS_DO_NOT_CONNECT_SIGNALS,
+					      NULL,
+					      NETWORK_MANAGER_SERVICE_NAME,
+					      NETWORK_MANAGER_PATH,
+					      NETWORK_MANAGER_INTERFACE,
+					      NULL,
+					      error);
+	if (proxy == NULL)
+		return FALSE;
+
+	/* a connection that exists only until it is deactivated, with the address the platform
+	 * asks for, as no saved connection gives the device one */
+	g_variant_builder_init(&conn, G_VARIANT_TYPE("a{sa{sv}}"));
+	g_variant_builder_init(&section, G_VARIANT_TYPE("a{sv}"));
+	g_variant_builder_add(&section,
+			      "{sv}",
+			      "id",
+			      g_variant_new_string("Redfish Host Interface"));
+	g_variant_builder_add(&section, "{sv}", "type", g_variant_new_string("802-3-ethernet"));
+	g_variant_builder_add(&section, "{sv}", "autoconnect", g_variant_new_boolean(FALSE));
+	g_variant_builder_add(&conn, "{sa{sv}}", "connection", &section);
+	g_variant_builder_init(&addr, G_VARIANT_TYPE("a{sv}"));
+	g_variant_builder_add(&addr, "{sv}", "address", g_variant_new_string(address));
+	g_variant_builder_add(&addr, "{sv}", "prefix", g_variant_new_uint32(prefix));
+	g_variant_builder_init(&addrs, G_VARIANT_TYPE("aa{sv}"));
+	g_variant_builder_add_value(&addrs, g_variant_builder_end(&addr));
+	g_variant_builder_init(&section, G_VARIANT_TYPE("a{sv}"));
+	g_variant_builder_add(&section, "{sv}", "method", g_variant_new_string("manual"));
+	g_variant_builder_add(&section, "{sv}", "address-data", g_variant_builder_end(&addrs));
+	g_variant_builder_add(&conn, "{sa{sv}}", "ipv4", &section);
+	g_variant_builder_init(&section, G_VARIANT_TYPE("a{sv}"));
+	g_variant_builder_add(&section, "{sv}", "method", g_variant_new_string("ignore"));
+	g_variant_builder_add(&conn, "{sa{sv}}", "ipv6", &section);
+	g_variant_builder_init(&opts, G_VARIANT_TYPE("a{sv}"));
+	g_variant_builder_add(&opts, "{sv}", "persist", g_variant_new_string("volatile"));
+	success = g_dbus_proxy_call_sync(
+	    proxy,
+	    "AddAndActivateConnection2",
+	    g_variant_new("(a{sa{sv}}ooa{sv})", &conn, self->object_path, "/", &opts),
+	    G_DBUS_CALL_FLAGS_NONE,
+	    -1,
+	    NULL,
+	    error);
+	if (success == NULL)
+		return FALSE;
+
+	/* wait until the network interface comes up */
+	do {
+		FuRedfishNetworkDeviceState state = FU_REDFISH_NETWORK_DEVICE_STATE_UNKNOWN;
+		if (!fu_redfish_network_device_get_state(self, &state, error))
+			return FALSE;
+		if (state == FU_REDFISH_NETWORK_DEVICE_STATE_ACTIVATED)
+			return TRUE;
+		g_usleep(50 * 1000);
+	} while (g_timer_elapsed(timer, NULL) < 5.f);
+
+	/* timed out */
+	g_set_error(error,
+		    FWUPD_ERROR,
+		    FWUPD_ERROR_TIMED_OUT,
+		    "could not activate a connection with %s/%u",
+		    address,
+		    (guint)prefix);
+	return FALSE;
+}
+
 gchar *
 fu_redfish_network_device_get_address(FuRedfishNetworkDevice *self, GError **error)
 {

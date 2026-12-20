@@ -27,3 +27,8 @@ gchar *
 fu_redfish_network_device_get_address(FuRedfishNetworkDevice *self, GError **error);
 gboolean
 fu_redfish_network_device_connect(FuRedfishNetworkDevice *self, GError **error);
+gboolean
+fu_redfish_network_device_connect_static(FuRedfishNetworkDevice *self,
+					 const gchar *address,
+					 guint8 prefix,
+					 GError **error);
