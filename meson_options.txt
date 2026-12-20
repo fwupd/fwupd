@@ -33,12 +33,6 @@ option(
   description: 'Mark the binder service VINTF-stable',
 )
 option(
-  'dbus_socket_address',
-  type: 'string',
-  value: '',
-  description: 'D-Bus socket address to use for p2p mode',
-)
-option(
   'docs',
   type: 'feature',
   description: 'Build developer documentation',
@@ -86,12 +80,6 @@ option(
   'introspection',
   type: 'feature',
   description: 'generate GObject Introspection data',
-)
-option(
-  'launchd_agent_dir',
-  type: 'string',
-  value: '/Library/LaunchAgents',
-  description: 'Directory to put the launchd agent',
 )
 option(
   'libdrm',

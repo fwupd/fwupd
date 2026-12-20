@@ -19,8 +19,7 @@ meson setup .. \
     --sysconfdir="etc" \
     --libexecdir="bin" \
     --bindir="bin" \
-    -Dbuild=dbus \
-    -Ddbus_socket_address="tcp:host=localhost,port=1341" \
+    -Dbuild=standalone \
     -Dman=false \
     -Dfish_completion=false \
     -Dbash_completion=false \

@@ -9,10 +9,9 @@
 #include "config.h"
 
 #include <fwupdplugin.h>
-#ifdef HAVE_GIO_UNIX
+
 #include <gio/gunixfdlist.h>
 #include <gio/gunixoutputstream.h>
-#endif
 #include <glib/gstdio.h>
 
 #include "fwupd-enums-private.h"
@@ -202,23 +201,6 @@ fu_dbus_daemon_create_request(FuDbusDaemon *self, const gchar *sender, GError **
 	g_autoptr(FuClient) client = NULL;
 	g_autoptr(FuEngineRequest) request = fu_engine_request_new(sender);
 	g_autoptr(GVariant) value = NULL;
-
-	/* if using FWUPD_DBUS_SOCKET... */
-	if (sender == NULL) {
-#ifdef HAVE_GIO_UNIX
-		GCredentials *credentials =
-		    g_dbus_connection_get_peer_credentials(self->connection);
-		if (credentials != NULL) {
-			calling_uid = g_credentials_get_unix_user(credentials, error);
-			if (calling_uid == (guint)-1)
-				return NULL;
-			if (fu_engine_is_uid_trusted(engine, calling_uid))
-				converter_flags |= FWUPD_CODEC_FLAG_TRUSTED;
-		}
-#endif
-		fu_engine_request_set_converter_flags(request, converter_flags);
-		return g_object_ref(request);
-	}
 
 	/* did the client set the list of supported features or any hints */
 	client = fu_client_list_get_by_sender(self->client_list, sender);
@@ -690,7 +672,6 @@ fu_dbus_daemon_engine_request_get_authority_check_flags(FuEngineRequest *request
 	return auth_flags;
 }
 
-#ifdef HAVE_GIO_UNIX
 static void
 fu_dbus_daemon_authorize_install_queue(FuMainAuthHelper *helper);
 
@@ -772,7 +753,6 @@ fu_dbus_daemon_authorize_install_queue(FuMainAuthHelper *helper_ref)
 	/* success */
 	g_dbus_method_invocation_return_value(helper->invocation, NULL);
 }
-#endif /* HAVE_GIO_UNIX */
 
 typedef struct {
 	gchar *id;
@@ -824,7 +804,6 @@ fu_dbus_daemon_inhibit_name_vanished_cb(GDBusConnection *connection,
 	fu_dbus_daemon_ensure_system_inhibit(self);
 }
 
-#ifdef HAVE_GIO_UNIX
 static void
 fu_dbus_daemon_client_flags_notify_cb(FuClient *client, GParamSpec *pspec, FuMainAuthHelper *helper)
 {
@@ -835,12 +814,10 @@ fu_dbus_daemon_client_flags_notify_cb(FuClient *client, GParamSpec *pspec, FuMai
 		fu_progress_add_flag(helper->progress, FU_PROGRESS_FLAG_NO_SENDER);
 	}
 }
-#endif
 
 static FuInputStream *
 fu_dbus_daemon_invocation_get_input_stream(GDBusMethodInvocation *invocation, GError **error)
 {
-#ifdef HAVE_GIO_UNIX
 	GDBusMessage *message;
 	GUnixFDList *fd_list;
 	g_autofd gint fd = -1;
@@ -891,16 +868,11 @@ fu_dbus_daemon_invocation_get_input_stream(GDBusMethodInvocation *invocation, GE
 
 	/* success */
 	return g_steal_pointer(&stream_safe);
-#else
-	g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_INTERNAL, "unsupported feature");
-	return NULL;
-#endif
 }
 
 static GOutputStream *
 fu_dbus_daemon_invocation_get_output_stream(GDBusMethodInvocation *invocation, GError **error)
 {
-#ifdef HAVE_GIO_UNIX
 	GDBusMessage *message;
 	GUnixFDList *fd_list;
 	g_autofd gint fd = -1;
@@ -935,10 +907,6 @@ fu_dbus_daemon_invocation_get_output_stream(GDBusMethodInvocation *invocation, G
 		return NULL;
 	}
 	return g_steal_pointer(&stream);
-#else
-	g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_INTERNAL, "unsupported feature");
-	return NULL;
-#endif
 }
 
 static gboolean
@@ -1711,7 +1679,6 @@ fu_dbus_daemon_method_get_results(FuDbusDaemon *self,
 	g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(&val, 1));
 }
 
-#ifdef HAVE_GIO_UNIX
 static void
 fu_dbus_daemon_authorize_update_metadata_cb(GObject *source, GAsyncResult *res, gpointer user_data)
 {
@@ -1786,7 +1753,6 @@ fu_dbus_daemon_authorize_update_metadata_cb(GObject *source, GAsyncResult *res, 
 	}
 	g_dbus_method_invocation_return_value(helper->invocation, NULL);
 }
-#endif /* HAVE_GIO_UNIX */
 
 static void
 fu_dbus_daemon_method_update_metadata(FuDbusDaemon *self,
@@ -1794,7 +1760,6 @@ fu_dbus_daemon_method_update_metadata(FuDbusDaemon *self,
 				      FuEngineRequest *request,
 				      GDBusMethodInvocation *invocation)
 {
-#ifdef HAVE_GIO_UNIX
 	const gchar *remote_id = NULL;
 	gint fd_data;
 	gint fd_sig;
@@ -1816,12 +1781,6 @@ fu_dbus_daemon_method_update_metadata(FuDbusDaemon *self,
 				  NULL,
 				  fu_dbus_daemon_authorize_update_metadata_cb,
 				  g_steal_pointer(&helper));
-#else
-	g_dbus_method_invocation_return_error_literal(invocation,
-						      FWUPD_ERROR,
-						      FWUPD_ERROR_INTERNAL,
-						      "unsupported feature");
-#endif /* HAVE_GIO_UNIX */
 }
 
 static void
@@ -1880,7 +1839,6 @@ fu_dbus_daemon_method_activate(FuDbusDaemon *self,
 
 static gboolean
 fu_dbus_daemon_get_caller_credentials(FuDbusDaemon *self,
-				      GDBusConnection *connection,
 				      const gchar *sender,
 				      guint *uid,
 				      guint *pid,
@@ -1888,27 +1846,6 @@ fu_dbus_daemon_get_caller_credentials(FuDbusDaemon *self,
 {
 	g_autoptr(GVariant) val = NULL;
 	g_autoptr(GVariant) dict = NULL;
-
-	/* if using FWUPD_DBUS_SOCKET... */
-	if (sender == NULL) {
-#ifdef HAVE_GIO_UNIX
-		GCredentials *credentials = g_dbus_connection_get_peer_credentials(connection);
-		if (credentials != NULL) {
-			*uid = g_credentials_get_unix_user(credentials, error);
-			if (*uid == (guint)-1)
-				return FALSE;
-			*pid = g_credentials_get_unix_pid(credentials, NULL);
-			if (*pid == (guint)-1)
-				*pid = 0;
-			return TRUE;
-		}
-#endif
-		g_set_error_literal(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "no credentials for the peer");
-		return FALSE;
-	}
 
 	/* ask the bus */
 	if (self->proxy_uid == NULL) {
@@ -1958,13 +1895,11 @@ fu_dbus_daemon_authorize_reboot_cb(GObject *source, GAsyncResult *res, gpointer 
 	}
 
 	/* used to check for other users */
-	if (!fu_dbus_daemon_get_caller_credentials(
-		helper->self,
-		g_dbus_method_invocation_get_connection(helper->invocation),
-		fu_engine_request_get_sender(helper->request),
-		&caller_uid,
-		&caller_pid,
-		&error)) {
+	if (!fu_dbus_daemon_get_caller_credentials(helper->self,
+						   fu_engine_request_get_sender(helper->request),
+						   &caller_uid,
+						   &caller_pid,
+						   &error)) {
 		fu_dbus_daemon_method_invocation_return_gerror(helper->invocation, error);
 		return;
 	}
@@ -2356,7 +2291,6 @@ fu_dbus_daemon_method_inhibit(FuDbusDaemon *self,
 	g_dbus_method_invocation_return_value(invocation, g_variant_new("(s)", inhibit->id));
 }
 
-#ifdef HAVE_GIO_UNIX
 static void
 fu_dbus_daemon_authorize_write_blob_cb(GObject *source, GAsyncResult *res, gpointer user_data)
 {
@@ -2419,7 +2353,6 @@ fu_dbus_daemon_authorize_write_blob_cb(GObject *source, GAsyncResult *res, gpoin
 	/* success */
 	g_dbus_method_invocation_return_value(helper->invocation, NULL);
 }
-#endif /* HAVE_GIO_UNIX */
 
 static void
 fu_dbus_daemon_method_write_blob(FuDbusDaemon *self,
@@ -2427,7 +2360,6 @@ fu_dbus_daemon_method_write_blob(FuDbusDaemon *self,
 				 FuEngineRequest *request,
 				 GDBusMethodInvocation *invocation)
 {
-#ifdef HAVE_GIO_UNIX
 	FuEngine *engine = fu_daemon_get_engine(FU_DAEMON(self));
 	GVariant *prop_value;
 	const gchar *device_id = NULL;
@@ -2503,12 +2435,6 @@ fu_dbus_daemon_method_write_blob(FuDbusDaemon *self,
 				  NULL,
 				  fu_dbus_daemon_authorize_write_blob_cb,
 				  g_steal_pointer(&helper));
-#else
-	g_dbus_method_invocation_return_error_literal(invocation,
-						      FWUPD_ERROR,
-						      FWUPD_ERROR_INTERNAL,
-						      "unsupported feature");
-#endif /* HAVE_GIO_UNIX */
 }
 
 static void
@@ -2517,7 +2443,6 @@ fu_dbus_daemon_method_install(FuDbusDaemon *self,
 			      FuEngineRequest *request,
 			      GDBusMethodInvocation *invocation)
 {
-#ifdef HAVE_GIO_UNIX
 	FuEngine *engine = fu_daemon_get_engine(FU_DAEMON(self));
 	FuContext *ctx = fu_engine_get_context(engine);
 	GVariant *prop_value;
@@ -2625,12 +2550,6 @@ fu_dbus_daemon_method_install(FuDbusDaemon *self,
 	/* authenticate all things in the action_ids */
 	fu_daemon_set_status(FU_DAEMON(self), FWUPD_STATUS_WAITING_FOR_AUTH);
 	fu_dbus_daemon_authorize_install_queue(g_steal_pointer(&helper));
-#else
-	g_dbus_method_invocation_return_error_literal(invocation,
-						      FWUPD_ERROR,
-						      FWUPD_ERROR_INTERNAL,
-						      "unsupported feature");
-#endif /* HAVE_GIO_UNIX */
 }
 
 static void
@@ -2680,7 +2599,6 @@ fu_dbus_daemon_method_get_details(FuDbusDaemon *self,
 				  FuEngineRequest *request,
 				  GDBusMethodInvocation *invocation)
 {
-#ifdef HAVE_GIO_UNIX
 	FuEngine *engine = fu_daemon_get_engine(FU_DAEMON(self));
 	gint32 fd_handle = 0;
 	g_autoptr(GError) error = NULL;
@@ -2706,12 +2624,6 @@ fu_dbus_daemon_method_get_details(FuDbusDaemon *self,
 	g_dbus_method_invocation_return_value(
 	    invocation,
 	    fwupd_codec_array_to_variant(results, fu_engine_request_get_converter_flags(request)));
-#else
-	g_dbus_method_invocation_return_error_literal(invocation,
-						      FWUPD_ERROR,
-						      FWUPD_ERROR_INTERNAL,
-						      "unsupported feature");
-#endif /* HAVE_GIO_UNIX */
 }
 
 static void
@@ -3136,29 +3048,12 @@ fu_dbus_daemon_client_list_removed_cb(FuClientList *client_list,
 }
 
 static void
-fu_dbus_daemon_set_connection(FuDbusDaemon *self, GDBusConnection *connection)
-{
-	g_set_object(&self->connection, connection);
-	if (connection != NULL) {
-		g_autoptr(FuClientList) client_list = fu_client_list_new(connection);
-		g_signal_connect(client_list,
-				 "added",
-				 G_CALLBACK(fu_dbus_daemon_client_list_added_cb),
-				 self);
-		g_signal_connect(client_list,
-				 "removed",
-				 G_CALLBACK(fu_dbus_daemon_client_list_removed_cb),
-				 self);
-		g_set_object(&self->client_list, client_list);
-	}
-}
-
-static void
 fu_dbus_daemon_dbus_bus_acquired_cb(GDBusConnection *connection,
 				    const gchar *name,
 				    gpointer user_data)
 {
 	FuDbusDaemon *self = FU_DBUS_DAEMON(user_data);
+	g_autoptr(FuClientList) client_list = fu_client_list_new(connection);
 	g_autoptr(GError) error = NULL;
 
 	/* connect to D-Bus directly */
@@ -3176,7 +3071,17 @@ fu_dbus_daemon_dbus_bus_acquired_cb(GDBusConnection *connection,
 		return;
 	}
 
-	fu_dbus_daemon_set_connection(self, connection);
+	/* track clients */
+	g_set_object(&self->connection, connection);
+	g_signal_connect(client_list,
+			 "added",
+			 G_CALLBACK(fu_dbus_daemon_client_list_added_cb),
+			 self);
+	g_signal_connect(client_list,
+			 "removed",
+			 G_CALLBACK(fu_dbus_daemon_client_list_removed_cb),
+			 self);
+	g_set_object(&self->client_list, client_list);
 	if (!fu_dbus_daemon_register_object(self, &error)) {
 		g_warning("cannot register object: %s", error->message);
 		return;
@@ -3199,30 +3104,6 @@ fu_dbus_daemon_dbus_name_lost_cb(GDBusConnection *connection, const gchar *name,
 	fu_daemon_stop(FU_DAEMON(self), NULL);
 }
 
-static void
-fu_dbus_daemon_dbus_connection_closed_cb(GDBusConnection *connection,
-					 gboolean remote_peer_vanished,
-					 GError *error,
-					 gpointer user_data)
-{
-	if (remote_peer_vanished)
-		g_info("client connection closed: %s", error != NULL ? error->message : "unknown");
-}
-
-static gboolean
-fu_dbus_daemon_dbus_new_connection_cb(GDBusServer *server,
-				      GDBusConnection *connection,
-				      gpointer user_data)
-{
-	FuDbusDaemon *self = FU_DBUS_DAEMON(user_data);
-	fu_dbus_daemon_set_connection(self, connection);
-	g_signal_connect(connection,
-			 "closed",
-			 G_CALLBACK(fu_dbus_daemon_dbus_connection_closed_cb),
-			 self);
-	return fu_dbus_daemon_register_object(self, NULL);
-}
-
 static GDBusNodeInfo *
 fu_dbus_daemon_load_introspection(const gchar *filename, GError **error)
 {
@@ -3240,10 +3121,7 @@ fu_dbus_daemon_load_introspection(const gchar *filename, GError **error)
 }
 
 static gboolean
-fu_dbus_daemon_setup(FuDaemon *daemon,
-		     const gchar *socket_address,
-		     FuProgress *progress,
-		     GError **error)
+fu_dbus_daemon_setup(FuDaemon *daemon, FuProgress *progress, GError **error)
 {
 	FuDbusDaemon *self = FU_DBUS_DAEMON(daemon);
 	FuEngine *engine = fu_daemon_get_engine(daemon);
@@ -3315,41 +3193,15 @@ fu_dbus_daemon_setup(FuDaemon *daemon,
 	fu_progress_step_done(progress);
 
 	/* own the object */
-	if (socket_address != NULL) {
-		g_autofree gchar *guid = g_dbus_generate_guid();
-		g_autoptr(GDBusServer) server = NULL;
-
-		server = g_dbus_server_new_sync(socket_address,
-#ifdef _WIN32
-						G_DBUS_SERVER_FLAGS_AUTHENTICATION_ALLOW_ANONYMOUS,
-#else
-						G_DBUS_SERVER_FLAGS_AUTHENTICATION_REQUIRE_SAME_USER,
-#endif
-						guid,
-						NULL,
-						NULL,
-						error);
-		if (server == NULL) {
-			g_prefix_error_literal(error, "failed to create D-Bus server: ");
-			return FALSE;
-		}
-		g_message("using socket address: %s", g_dbus_server_get_client_address(server));
-		g_dbus_server_start(server);
-		g_signal_connect(server,
-				 "new-connection",
-				 G_CALLBACK(fu_dbus_daemon_dbus_new_connection_cb),
-				 self);
-	} else {
-		self->owner_id = g_bus_own_name(G_BUS_TYPE_SYSTEM,
-						FWUPD_DBUS_SERVICE,
-						G_BUS_NAME_OWNER_FLAGS_ALLOW_REPLACEMENT |
-						    G_BUS_NAME_OWNER_FLAGS_REPLACE,
-						fu_dbus_daemon_dbus_bus_acquired_cb,
-						fu_dbus_daemon_dbus_name_acquired_cb,
-						fu_dbus_daemon_dbus_name_lost_cb,
-						self,
-						NULL);
-	}
+	self->owner_id = g_bus_own_name(G_BUS_TYPE_SYSTEM,
+					FWUPD_DBUS_SERVICE,
+					G_BUS_NAME_OWNER_FLAGS_ALLOW_REPLACEMENT |
+					    G_BUS_NAME_OWNER_FLAGS_REPLACE,
+					fu_dbus_daemon_dbus_bus_acquired_cb,
+					fu_dbus_daemon_dbus_name_acquired_cb,
+					fu_dbus_daemon_dbus_name_lost_cb,
+					self,
+					NULL);
 	fu_progress_step_done(progress);
 
 	/* success */

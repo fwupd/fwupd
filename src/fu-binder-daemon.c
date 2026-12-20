@@ -699,7 +699,7 @@ fu_binder_daemon_init(FuBinderDaemon *self)
 }
 
 static gboolean
-fu_binder_daemon_setup(FuDaemon *daemon, const gchar *address, FuProgress *progress, GError **error)
+fu_binder_daemon_setup(FuDaemon *daemon, FuProgress *progress, GError **error)
 {
 	FuBinderDaemon *self = FU_BINDER_DAEMON(daemon);
 	FuEngine *engine = fu_daemon_get_engine(daemon);

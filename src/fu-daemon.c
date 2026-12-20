@@ -249,7 +249,7 @@ fu_daemon_check_syscall_filtering(GError **error)
 }
 
 gboolean
-fu_daemon_setup(FuDaemon *self, const gchar *socket_address, GError **error)
+fu_daemon_setup(FuDaemon *self, GError **error)
 {
 	FuDaemonClass *klass = FU_DAEMON_GET_CLASS(self);
 	FuEngine *engine = fu_daemon_get_engine(self);
@@ -267,7 +267,7 @@ fu_daemon_setup(FuDaemon *self, const gchar *socket_address, GError **error)
 		return FALSE;
 
 	/* proxy on */
-	if (!klass->setup(self, socket_address, progress, error))
+	if (!klass->setup(self, progress, error))
 		return FALSE;
 
 	/* how did we do */

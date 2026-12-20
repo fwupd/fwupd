@@ -783,7 +783,6 @@ class Checker:
             "fu-fuzzer-main.c",
             "fu-gcab.c",
             "fu-main.c",
-            "fu-main-windows.c",
             "fu-self-test.c",
             "fu-tpm-eventlog.c",
             "fwupd-self-test.c",

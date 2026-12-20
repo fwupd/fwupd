@@ -238,6 +238,9 @@ add_project_arguments(
 
 # sanity check
 if get_option('build') == 'dbus'
+  if host_machine.system() in ['windows', 'darwin']
+    error('the D-Bus daemon requires a system bus, use -Dbuild=standalone instead')
+  endif
   build_standalone = true
   build_daemon = 'dbus'
 elif get_option('build') == 'binder'
@@ -304,7 +307,7 @@ gio = dependency(
 giounix = dependency(
   'gio-unix-2.0',
   version: '>= 2.80.0',
-  required: false,
+  required: build_daemon == 'dbus',
 )
 if giounix.found()
   conf.set('HAVE_GIO_UNIX', '1')
@@ -723,22 +726,9 @@ if host_machine.system() == 'freebsd'
   endif
 endif
 
-launchctl = find_program(
-  'launchctl',
-  required: host_machine.system() == 'darwin',
-)
-
 # this is way less hassle than including TargetConditionals.h and looking for TARGET_OS_MAC=1
 if host_machine.system() == 'darwin'
   conf.set('HOST_MACHINE_SYSTEM_DARWIN', '1')
-  summary(
-    {
-      'launchctl': launchctl,
-      'launchd_agent_dir': get_option('launchd_agent_dir'),
-    },
-    section: 'Darwin options',
-    bool_yn: true,
-  )
 endif
 
 # EFI
@@ -829,10 +819,6 @@ endif
 conf.set_quoted('GETTEXT_PACKAGE', meson.project_name())
 conf.set_quoted('PACKAGE_NAME', meson.project_name())
 conf.set_quoted('VERSION', meson.project_version())
-
-if get_option('dbus_socket_address') != ''
-  conf.set_quoted('FWUPD_DBUS_SOCKET_ADDRESS', get_option('dbus_socket_address'))
-endif
 
 motd_file = '85-fwupd'
 motd_dir = 'motd.d'
@@ -1038,7 +1024,6 @@ summary(
 
 summary(
   {
-    'dbus_socket_address': get_option('dbus_socket_address'),
     'vendor_ids_dir': vendor_ids_dir,
     'docs': build_docs,
     'gnutls': gnutls,

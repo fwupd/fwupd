@@ -379,19 +379,12 @@ if build_standalone
   endif
 endif
 
-# the StartServiceCtrlDispatcherA design is so different use a different source file
-if host_machine.system() == 'windows'
-  daemon_loader_src = 'fu-main-windows.c'
-else
-  daemon_loader_src = 'fu-main.c'
-endif
-
 if build_daemon == 'dbus'
   executable(
     'fwupd',
     fwupdengine_rs,
     plugins_hdr,
-    sources: [daemon_loader_src, 'fu-daemon.c', 'fu-dbus-daemon.c'],
+    sources: ['fu-main.c', 'fu-daemon.c', 'fu-dbus-daemon.c'],
     include_directories: [root_incdir, fwupd_incdir, fwupdplugin_incdir],
     dependencies: [valgrind, libsystemd, engine_dep],
     link_with: [fwupdengine, plugin_libs],
@@ -485,7 +478,7 @@ if build_daemon == 'binder'
     fwupdengine_rs,
     plugins_hdr,
     sources: [
-      daemon_loader_src,
+      'fu-main.c',
       'fu-daemon.c',
       'fu-binder-common.cpp',
       'fu-binder-daemon.c',

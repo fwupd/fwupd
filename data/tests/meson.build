@@ -24,14 +24,6 @@ configure_file(
 )
 
 configure_file(
-  input: 'fwupdmgr-p2p.test.in',
-  output: 'fwupdmgr-p2p.test',
-  configuration: con2,
-  install: true,
-  install_dir: installed_test_datadir,
-)
-
-configure_file(
   input: 'fwupdtool.test.in',
   output: 'fwupdtool.test',
   configuration: con2,
@@ -81,14 +73,6 @@ endif
 configure_file(
   input: 'fwupd.test.in',
   output: 'fwupd.test',
-  configuration: con2,
-  install: true,
-  install_dir: installed_test_datadir,
-)
-
-configure_file(
-  input: 'fwupdmgr-p2p.sh',
-  output: 'fwupdmgr-p2p.sh',
   configuration: con2,
   install: true,
   install_dir: installed_test_datadir,

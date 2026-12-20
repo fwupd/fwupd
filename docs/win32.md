@@ -37,6 +37,4 @@ Then `fwupdtool.exe` can be used just like `fwupdtool` on Linux or macOS.
 
 ![term again](win32-term2.png)
 
-Note: the `fwupd.exe` process also works, and you can use another Command Prompt window to run `fwupdmgr.exe` from the same location.
-
-There is no dbus-daemon on Windows, and so any local D-Bus client should also then connect to IP address 127.0.0.1 with TCP port 1341 rather than resolving the well-known `org.freedesktop.fwupd` bus name.
+Note: there is no system D-Bus on Windows, and so the `fwupd.exe` daemon and `fwupdmgr.exe` client are not included.
