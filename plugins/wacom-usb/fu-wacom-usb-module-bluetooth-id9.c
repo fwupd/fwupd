@@ -195,10 +195,7 @@ fu_wacom_usb_module_bluetooth_id9_prepare_firmware(FuDevice *device,
 	 */
 	blob = g_bytes_get_data(fw, &blob_len);
 	if (!fu_memread_uint16_safe(blob, blob_len, 0, &loader_len, G_BIG_ENDIAN, error)) {
-		g_set_error_literal(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_INVALID_FILE,
-				    "invalid firmware size");
+		g_prefix_error_literal(error, "invalid firmware size: ");
 		return NULL;
 	}
 
