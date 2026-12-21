@@ -24,6 +24,7 @@
 struct _FuUdevBackend {
 	FuBackend parent_instance;
 	gint netlink_fd;
+	GSource *netlink_source;
 	GHashTable *map_paths;	    /* of str:None */
 	GHashTable *coldplug_cache; /* of str:FuUdevBackendColdplugCacheItem */
 	GPtrArray *dpaux_devices;   /* of FuDpauxDevice */
@@ -743,7 +744,6 @@ fu_udev_backend_netlink_setup(FuUdevBackend *self, GError **error)
 	    .nl_groups = FU_UDEV_MONITOR_NETLINK_GROUP_KERNEL,
 #endif
 	};
-	g_autoptr(GSource) source = NULL;
 
 	/* minijail -p prevents access */
 	if (nls.nl_pid <= 2) {
@@ -773,11 +773,14 @@ fu_udev_backend_netlink_setup(FuUdevBackend *self, GError **error)
 			    fwupd_strerror(errno));
 		return FALSE;
 	}
-	source = g_unix_fd_source_new(self->netlink_fd, G_IO_IN);
-	g_source_set_static_name(source, "netlink");
-	g_source_set_callback(source, (GSourceFunc)fu_udev_backend_netlink_cb, self, NULL);
-	g_source_set_can_recurse(source, TRUE);
-	g_source_attach(source, fu_context_get_main_context(ctx));
+	self->netlink_source = g_unix_fd_source_new(self->netlink_fd, G_IO_IN);
+	g_source_set_static_name(self->netlink_source, "netlink");
+	g_source_set_callback(self->netlink_source,
+			      (GSourceFunc)fu_udev_backend_netlink_cb,
+			      self,
+			      NULL);
+	g_source_set_can_recurse(self->netlink_source, TRUE);
+	g_source_attach(self->netlink_source, fu_context_get_main_context(ctx));
 
 	/* success */
 	return TRUE;
@@ -1069,6 +1072,10 @@ fu_udev_backend_finalize(GObject *object)
 	if (self->dpaux_devices_rescan_source != NULL) {
 		g_source_destroy(self->dpaux_devices_rescan_source);
 		g_source_unref(self->dpaux_devices_rescan_source);
+	}
+	if (self->netlink_source != NULL) {
+		g_source_destroy(self->netlink_source);
+		g_source_unref(self->netlink_source);
 	}
 	if (self->netlink_fd > 0)
 		g_close(self->netlink_fd, NULL);
