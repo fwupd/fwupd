@@ -134,7 +134,7 @@ fu_jabra_device_set_quirk_kv(FuDevice *device, const gchar *key, const gchar *va
 
 	if (g_strcmp0(key, "JabraMagic") == 0) {
 		if (value != NULL && strlen(value) == 4) {
-			self->magic = g_strdup(value);
+			g_set_str(&self->magic, value);
 			return TRUE;
 		}
 		g_set_error_literal(error,
