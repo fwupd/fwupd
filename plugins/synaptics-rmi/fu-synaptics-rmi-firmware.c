@@ -719,8 +719,8 @@ fu_synaptics_rmi_firmware_build(FuFirmware *firmware, FwupdJsonObject *json_obje
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "product_id not supported, %u of %u bytes",
-				    (guint)product_id_sz,
+				    "product_id not supported, %zu of %u bytes",
+				    product_id_sz,
 				    (guint)RMI_PRODUCT_ID_LENGTH);
 			return FALSE;
 		}

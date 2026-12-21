@@ -362,8 +362,8 @@ fu_edid_build(FuFirmware *firmware, FwupdJsonObject *json_object, GError **error
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "pnp_id not supported, %u of %u bytes",
-				    (guint)valuesz,
+				    "pnp_id not supported, %zu of %u bytes",
+				    valuesz,
 				    (guint)3);
 			return FALSE;
 		}
@@ -377,8 +377,8 @@ fu_edid_build(FuFirmware *firmware, FwupdJsonObject *json_object, GError **error
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "serial_number not supported, %u of %u bytes",
-				    (guint)valuesz,
+				    "serial_number not supported, %zu of %u bytes",
+				    valuesz,
 				    (guint)FU_STRUCT_EDID_DESCRIPTOR_SIZE_DATA);
 			return FALSE;
 		}
@@ -392,8 +392,8 @@ fu_edid_build(FuFirmware *firmware, FwupdJsonObject *json_object, GError **error
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "eisa_id not supported, %u of %u bytes",
-				    (guint)valuesz,
+				    "eisa_id not supported, %zu of %u bytes",
+				    valuesz,
 				    (guint)FU_STRUCT_EDID_DESCRIPTOR_SIZE_DATA);
 			return FALSE;
 		}

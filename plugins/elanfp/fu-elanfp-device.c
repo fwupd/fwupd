@@ -107,9 +107,9 @@ fu_elanfp_device_iap_send_command(FuElanfpDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "send length (%u) is not match with the request (%u)",
-			    (guint)actual,
-			    (guint)sendsz);
+			    "send length (%zu) is not match with the request (%zu)",
+			    actual,
+			    sendsz);
 		return FALSE;
 	}
 
@@ -139,9 +139,9 @@ fu_elanfp_device_iap_recv_status(FuElanfpDevice *self, guint8 *buf, gsize bufsz,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "received length (%u) is not match with the request (%u)",
-			    (guint)actual,
-			    (guint)bufsz);
+			    "received length (%zu) is not match with the request (%zu)",
+			    actual,
+			    bufsz);
 
 		return FALSE;
 	}

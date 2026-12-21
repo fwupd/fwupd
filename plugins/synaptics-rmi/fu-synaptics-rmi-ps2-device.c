@@ -603,14 +603,14 @@ fu_synaptics_rmi_ps2_device_read(FuSynapticsRmiDevice *rmi_device,
 			fu_byte_array_append_uint8(buf, tmp);
 		}
 		if (buf->len != req_sz) {
-			g_debug("buf->len(%u) != req_sz(%u)", buf->len, (guint)req_sz);
+			g_debug("buf->len(%u) != req_sz(%zu)", buf->len, req_sz);
 			if (retries++ > 2) {
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_INVALID_DATA,
-					    "buffer length did not match: %u vs %u",
+					    "buffer length did not match: %u vs %zu",
 					    buf->len,
-					    (guint)req_sz);
+					    req_sz);
 				return NULL;
 			}
 			continue;

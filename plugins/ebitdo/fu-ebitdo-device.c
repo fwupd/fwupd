@@ -527,8 +527,8 @@ fu_ebitdo_device_write_image(FuEbitdoDevice *self,
 		chk = fu_chunk_array_index(chunks, i, error);
 		if (chk == NULL)
 			return FALSE;
-		g_debug("writing %u bytes to 0x%04zx of 0x%04zx",
-			(guint)fu_chunk_get_data_sz(chk),
+		g_debug("writing %zu bytes to 0x%04zx of 0x%04zx",
+			fu_chunk_get_data_sz(chk),
 			fu_chunk_get_address(chk),
 			fu_chunk_get_data_sz(chk));
 		if (!fu_ebitdo_device_send(self,

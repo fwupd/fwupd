@@ -240,7 +240,7 @@ fu_pixart_tp_device_register_read_array(FuPixartTpDevice *self,
 						       (guint8)(addr + i),
 						       &val,
 						       error)) {
-			g_prefix_error(error, "failed to read array at index %u: ", (guint)i);
+			g_prefix_error(error, "failed to read array at index %zu: ", i);
 			return NULL;
 		}
 		g_byte_array_append(array, &val, 1);
@@ -333,7 +333,7 @@ fu_pixart_tp_device_register_user_read_array(FuPixartTpDevice *self,
 							    (guint8)(addr + i),
 							    &val,
 							    error)) {
-			g_prefix_error(error, "failed to read user array at index %u: ", (guint)i);
+			g_prefix_error(error, "failed to read user array at index %zu: ", i);
 			return NULL;
 		}
 		g_byte_array_append(array, &val, 1);

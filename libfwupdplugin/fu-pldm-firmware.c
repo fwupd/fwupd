@@ -330,8 +330,8 @@ fu_pldm_firmware_read_version(FuPldmFirmware *self,
 		if (bytes_utf16 == NULL)
 			bytes_utf16 = g_bytes_ref(bytes);
 		if (g_bytes_get_size(bytes_utf16) % 2 != 0) {
-			g_debug("ignoring UTF-16 version string with odd length %u",
-				(guint)g_bytes_get_size(bytes_utf16));
+			g_debug("ignoring UTF-16 version string with odd length %zu",
+				g_bytes_get_size(bytes_utf16));
 			return g_strdup("");
 		}
 		str = fu_utf16_to_utf8_bytes(bytes_utf16, endian, &error_local);
