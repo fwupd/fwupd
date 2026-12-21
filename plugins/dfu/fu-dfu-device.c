@@ -485,7 +485,7 @@ fu_dfu_device_set_chip_id(FuDfuDevice *self, const gchar *chip_id)
 	FuDfuDevicePrivate *priv = GET_PRIVATE(self);
 	g_return_if_fail(FU_IS_DFU_DEVICE(self));
 	g_debug("chip ID set to: %s", chip_id);
-	priv->chip_id = g_strdup(chip_id);
+	g_set_str(&priv->chip_id, chip_id);
 }
 
 static void
