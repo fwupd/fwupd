@@ -368,6 +368,7 @@ fwupdplugin_headers = [
   'fu-pefile-firmware.h',
   'fu-pci-device.h',
   'fu-pkcs7.h',
+  'fu-pkcs7-private.h',
   'fu-pldm-firmware.h',
   'fu-pldm-image.h',
   'fu-plugin.h',

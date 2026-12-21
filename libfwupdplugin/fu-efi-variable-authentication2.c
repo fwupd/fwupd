@@ -15,7 +15,7 @@
 #include "fu-input-stream.h"
 #include "fu-mem.h"
 #include "fu-partial-input-stream.h"
-#include "fu-pkcs7.h"
+#include "fu-pkcs7-private.h"
 
 /**
  * FuEfiVariableAuthentication2:
@@ -75,54 +75,6 @@ fu_efi_variable_authentication2_validate(FuFirmware *firmware,
 	return fu_struct_efi_variable_authentication2_validate_stream(stream, offset, error);
 }
 
-/* reads the ASN.1 header of a SEQUENCE, supporting any DER length form up to 4 bytes */
-static gboolean
-fu_efi_variable_authentication2_read_sequence_header(const guint8 *buf,
-						     gsize bufsz,
-						     gsize *hdrsz,
-						     gsize *contentsz,
-						     GError **error)
-{
-	guint8 tag = 0;
-	guint8 len0 = 0;
-	gsize sz = 0;
-
-	if (!fu_memread_uint8_safe(buf, bufsz, 0x0, &tag, error))
-		return FALSE;
-	if (tag != 0x30) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_INVALID_DATA,
-			    "not ASN.1 SEQUENCE, got 0x%x",
-			    tag);
-		return FALSE;
-	}
-	if (!fu_memread_uint8_safe(buf, bufsz, 0x1, &len0, error))
-		return FALSE;
-	if ((len0 & 0x80) == 0) {
-		*hdrsz = 2;
-		*contentsz = len0;
-		return TRUE;
-	}
-	if (len0 == 0x80 || (len0 & 0x7F) > 4) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_INVALID_DATA,
-			    "unsupported ASN.1 length 0x%x",
-			    len0);
-		return FALSE;
-	}
-	for (guint i = 0; i < (guint)(len0 & 0x7F); i++) {
-		guint8 tmp = 0;
-		if (!fu_memread_uint8_safe(buf, bufsz, 0x2 + i, &tmp, error))
-			return FALSE;
-		sz = (sz << 8) | tmp;
-	}
-	*hdrsz = 2 + (len0 & 0x7F);
-	*contentsz = sz;
-	return TRUE;
-}
-
 /* appends a DER definite length, using the minimum number of bytes */
 static void
 fu_efi_variable_authentication2_append_der_length(GByteArray *buf, gsize sz)
@@ -163,7 +115,6 @@ static gboolean
 fu_efi_variable_authentication2_add_content_info_prefix(GByteArray *buf, GError **error)
 {
 	gsize hdrsz = 0;
-	gsize contentsz = 0;
 	gsize signed_data_sz = 0;
 	gsize explicit_sz = 0;
 	const guint8 oid_signed_data[] =
@@ -172,11 +123,7 @@ fu_efi_variable_authentication2_add_content_info_prefix(GByteArray *buf, GError 
 	g_autoptr(GByteArray) buf_explicit = g_byte_array_new();
 
 	/* check is ASN.1 SEQUENCE */
-	if (!fu_efi_variable_authentication2_read_sequence_header(buf->data,
-								  buf->len,
-								  &hdrsz,
-								  &contentsz,
-								  error)) {
+	if (!fu_pkcs7_get_sequence_size(buf, &hdrsz, &signed_data_sz, error)) {
 		g_prefix_error_literal(error, "not ASN.1 SEQUENCE: ");
 		return FALSE;
 	}
@@ -192,10 +139,6 @@ fu_efi_variable_authentication2_add_content_info_prefix(GByteArray *buf, GError 
 			   NULL))
 		return TRUE;
 
-	/* total size of SignedData including its own header */
-	signed_data_sz = hdrsz;
-	if (!fu_size_checked_inc(&signed_data_sz, contentsz, error))
-		return FALSE;
 	if (signed_data_sz > buf->len) {
 		g_set_error(error,
 			    FWUPD_ERROR,
