@@ -354,6 +354,7 @@ fu_redfish_plugin_ipmi_get_account_uri(FuPlugin *plugin,
 	FuRedfishPlugin *self = FU_REDFISH_PLUGIN(plugin);
 	g_autoptr(FuRedfishRequest) request = NULL;
 	g_autoptr(FwupdJsonObject) json_obj = NULL;
+	g_autoptr(FwupdJsonObject) json_oem = NULL;
 
 	/* OpenBMC always uses the user name as the account Id */
 	request = fu_redfish_backend_request_new(self->backend, error);
@@ -367,15 +368,9 @@ fu_redfish_plugin_ipmi_get_account_uri(FuPlugin *plugin,
 	json_obj = fu_redfish_request_get_json_object(request, error);
 	if (json_obj == NULL)
 		return NULL;
-	if (fwupd_json_object_has_node(json_obj, "Oem")) {
-		g_autoptr(FwupdJsonObject) json_oem = NULL;
-
-		json_oem = fwupd_json_object_get_object(json_obj, "Oem", error);
-		if (json_oem == NULL)
-			return NULL;
-		if (fwupd_json_object_has_node(json_oem, "OpenBMC"))
-			return g_strdup_printf("/redfish/v1/AccountService/Accounts/%s", username);
-	}
+	json_oem = fwupd_json_object_get_object(json_obj, "Oem", NULL);
+	if (json_oem != NULL && fwupd_json_object_has_node(json_oem, "OpenBMC"))
+		return g_strdup_printf("/redfish/v1/AccountService/Accounts/%s", username);
 
 	/* XCC is the only BMC implementation that does not map the user_ids 1:1 */
 	if (fu_context_has_hwid_guid(fu_plugin_get_context(plugin),
