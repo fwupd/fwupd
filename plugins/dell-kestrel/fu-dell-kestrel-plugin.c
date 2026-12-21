@@ -363,7 +363,7 @@ fu_dell_kestrel_plugin_composite_cleanup(FuPlugin *plugin,
 			FuDevice *dev = g_ptr_array_index(devices, i);
 
 			if (fu_device_has_flag(dev, FWUPD_DEVICE_FLAG_NEEDS_ACTIVATION)) {
-				g_autoptr(FuProgress) progress = fu_progress_new(NULL);
+				g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
 				if (!fu_device_activate(dev, progress, error))
 					return FALSE;
 			}

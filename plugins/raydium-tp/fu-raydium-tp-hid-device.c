@@ -660,7 +660,7 @@ fu_raydium_tp_hid_device_bl_write_flash(FuRaydiumTpHidDevice *self,
 						error);
 	if (chunks == NULL)
 		return FALSE;
-	fu_progress_set_id(progress, G_STRFUNC);
+	fu_progress_set_id(progress, G_STRLOC);
 	fu_progress_set_steps(progress, fu_chunk_array_length(chunks));
 	for (guint i = 0; i < fu_chunk_array_length(chunks); i++) {
 		g_autoptr(FuChunk) chk = NULL;
