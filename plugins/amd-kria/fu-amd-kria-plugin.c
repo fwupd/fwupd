@@ -36,7 +36,7 @@ fu_amd_kria_plugin_process_image(FuPlugin *plugin, FuDevice *dev, GError **error
 {
 	g_autoptr(GBytes) bytes = NULL;
 	g_autoptr(FuFirmware) firmware = NULL;
-	g_autoptr(FuProgress) progress = fu_progress_new(NULL);
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
 
 	bytes = fu_device_dump_firmware(dev, progress, error);
 	if (bytes == NULL)
@@ -57,7 +57,7 @@ fu_amd_kria_plugin_process_persistent(FuPlugin *plugin, FuDevice *dev, GError **
 	FuAmdKriaPlugin *self = FU_AMD_KRIA_PLUGIN(plugin);
 	g_autoptr(GBytes) bytes = NULL;
 	g_autoptr(FuFirmware) firmware = NULL;
-	g_autoptr(FuProgress) progress = fu_progress_new(NULL);
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
 
 	bytes = fu_device_dump_firmware(dev, progress, error);
 	if (bytes == NULL)
