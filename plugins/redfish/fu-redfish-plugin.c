@@ -346,57 +346,42 @@ fu_redfish_plugin_autoconnect_network_device(FuRedfishPlugin *self, GError **err
 #ifdef HAVE_LINUX_IPMI_H
 
 static gchar *
-fu_redfish_plugin_ipmi_find_account_uri(FuRedfishPlugin *self,
-					const gchar *username,
-					GError **error)
+fu_redfish_plugin_ipmi_get_account_uri(FuPlugin *plugin,
+				       guint8 user_id,
+				       const gchar *username,
+				       GError **error)
 {
+	FuRedfishPlugin *self = FU_REDFISH_PLUGIN(plugin);
 	g_autoptr(FuRedfishRequest) request = NULL;
-	g_autoptr(FwupdJsonArray) json_members = NULL;
 	g_autoptr(FwupdJsonObject) json_obj = NULL;
 
+	/* OpenBMC always uses the user name as the account Id */
 	request = fu_redfish_backend_request_new(self->backend, error);
 	if (request == NULL)
 		return NULL;
 	if (!fu_redfish_request_perform(request,
-					"/redfish/v1/AccountService/Accounts",
+					"/redfish/v1/AccountService",
 					FU_REDFISH_REQUEST_PERFORM_FLAG_LOAD_JSON,
 					error))
 		return NULL;
 	json_obj = fu_redfish_request_get_json_object(request, error);
 	if (json_obj == NULL)
 		return NULL;
-	json_members = fwupd_json_object_get_array(json_obj, "Members", error);
-	if (json_members == NULL)
-		return NULL;
-	for (guint i = 0; i < fwupd_json_array_get_size(json_members); i++) {
-		const gchar *uri;
-		g_autoptr(FuRedfishRequest) request_account = NULL;
-		g_autoptr(FwupdJsonObject) json_member = NULL;
-		g_autoptr(FwupdJsonObject) json_account = NULL;
+	if (fwupd_json_object_has_node(json_obj, "Oem")) {
+		g_autoptr(FwupdJsonObject) json_oem = NULL;
 
-		json_member = fwupd_json_array_get_object(json_members, i, error);
-		if (json_member == NULL)
+		json_oem = fwupd_json_object_get_object(json_obj, "Oem", error);
+		if (json_oem == NULL)
 			return NULL;
-		uri = fwupd_json_object_get_string(json_member, "@odata.id", error);
-		if (uri == NULL)
-			return NULL;
-		request_account = fu_redfish_backend_request_new(self->backend, error);
-		if (request_account == NULL)
-			return NULL;
-		if (!fu_redfish_request_perform(request_account,
-						uri,
-						FU_REDFISH_REQUEST_PERFORM_FLAG_LOAD_JSON,
-						error))
-			return NULL;
-		json_account = fu_redfish_request_get_json_object(request_account, error);
-		if (json_account == NULL)
-			return NULL;
-		if (g_strcmp0(fwupd_json_object_get_string(json_account, "UserName", NULL),
-			      username) == 0)
-			return g_strdup(uri);
+		if (fwupd_json_object_has_node(json_oem, "OpenBMC"))
+			return g_strdup_printf("/redfish/v1/AccountService/Accounts/%s", username);
 	}
-	g_set_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND, "no account for %s", username);
-	return NULL;
+
+	/* XCC is the only BMC implementation that does not map the user_ids 1:1 */
+	if (fu_context_has_hwid_guid(fu_plugin_get_context(plugin),
+				     "42f00735-c9ab-5374-bd63-a5deee5881e0"))
+		user_id -= 1;
+	return g_strdup_printf("/redfish/v1/AccountService/Accounts/%u", (guint)user_id);
 }
 
 static gboolean
@@ -412,7 +397,6 @@ fu_redfish_plugin_ipmi_create_user(FuPlugin *plugin, GError **error)
 	g_autoptr(FuIpmiDevice) device = fu_ipmi_device_new(fu_plugin_get_context(plugin));
 	g_autoptr(FuRedfishRequest) request = NULL;
 	g_autoptr(FwupdJsonObject) json_obj = fwupd_json_object_new();
-	g_autoptr(GError) error_local = NULL;
 
 	/* generate both passwords */
 	password_tmp = fu_common_get_random_string(15, error);
@@ -474,36 +458,16 @@ fu_redfish_plugin_ipmi_create_user(FuPlugin *plugin, GError **error)
 	/* wait for Redfish to sync */
 	g_usleep(2 * G_USEC_PER_SEC);
 
-	/* XCC is the only BMC implementation that does not map the user_ids 1:1 */
-	if (fu_context_has_hwid_guid(fu_plugin_get_context(plugin),
-				     "42f00735-c9ab-5374-bd63-a5deee5881e0"))
-		user_id -= 1;
-
 	/* now use Redfish to change the temporary password to the actual password */
+	uri = fu_redfish_plugin_ipmi_get_account_uri(plugin, user_id, username_fwupd, error);
+	if (uri == NULL)
+		return FALSE;
 	request = fu_redfish_backend_request_new(self->backend, error);
 	if (request == NULL)
 		return FALSE;
-	uri = g_strdup_printf("/redfish/v1/AccountService/Accounts/%u", (guint)user_id);
 	fwupd_json_object_add_string(json_obj, "Password", password_new);
-	if (!fu_redfish_plugin_set_password(request, uri, json_obj, &error_local)) {
-		g_autoptr(FuRedfishRequest) request_name = NULL;
-
-		/* some BMCs, e.g. OpenBMC, use the user name as the account Id */
-		if (fu_redfish_request_get_status_code(request) != 404) {
-			g_propagate_error(error, g_steal_pointer(&error_local));
-			return FALSE;
-		}
-		g_debug("no account at %s: %s", uri, error_local->message);
-		g_free(uri);
-		uri = fu_redfish_plugin_ipmi_find_account_uri(self, username_fwupd, error);
-		if (uri == NULL)
-			return FALSE;
-		request_name = fu_redfish_backend_request_new(self->backend, error);
-		if (request_name == NULL)
-			return FALSE;
-		if (!fu_redfish_plugin_set_password(request_name, uri, json_obj, error))
-			return FALSE;
-	}
+	if (!fu_redfish_plugin_set_password(request, uri, json_obj, error))
+		return FALSE;
 	fu_redfish_backend_set_password(self->backend, password_new);
 
 	/* success */
