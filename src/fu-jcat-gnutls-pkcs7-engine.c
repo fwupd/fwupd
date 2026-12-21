@@ -203,13 +203,14 @@ fu_jcat_gnutls_pkcs7_engine_ensure_message_digest(gnutls_pkcs7_signature_info_st
 			return FALSE;
 		}
 		if (data.size < digest_size) {
-			g_set_error(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_INVALID_DATA,
-				    "PKCS7 messageDigest too short for %s: got 0x%x, expected 0x%x",
-				    gnutls_digest_get_name(dig),
-				    data.size,
-				    (guint)digest_size);
+			g_set_error(
+			    error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "PKCS7 messageDigest too short for %s: got 0x%x, expected 0x%zx",
+			    gnutls_digest_get_name(dig),
+			    data.size,
+			    digest_size);
 			return FALSE;
 		}
 		return TRUE;

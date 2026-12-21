@@ -73,8 +73,8 @@ fu_synaptics_prometheus_device_cmd_send(FuSynapticsPrometheusDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "only sent 0x%04x of 0x%04x",
-			    (guint)actual_len,
+			    "only sent 0x%04zx of 0x%04x",
+			    actual_len,
 			    request->len);
 		return FALSE;
 	}
@@ -439,8 +439,8 @@ fu_synaptics_prometheus_device_attach(FuDevice *device, FuProgress *progress, GE
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "only sent 0x%04x of 0x%04x",
-			    (guint)actual_len,
+			    "only sent 0x%04zx of 0x%04x",
+			    actual_len,
 			    (guint)sizeof(data));
 		return FALSE;
 	}
@@ -482,8 +482,8 @@ fu_synaptics_prometheus_device_detach(FuDevice *device, FuProgress *progress, GE
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "only sent 0x%04x of 0x%04x",
-			    (guint)actual_len,
+			    "only sent 0x%04zx of 0x%04x",
+			    actual_len,
 			    (guint)sizeof(data));
 		return FALSE;
 	}

@@ -938,8 +938,8 @@ fu_genesys_scaler_device_read_flash(FuGenesysScalerDevice *self,
 						    GENESYS_SCALER_USB_TIMEOUT,
 						    error)) {
 			g_prefix_error(error,
-				       "error reading flash at 0x%06x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "error reading flash at 0x%06zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);
@@ -1251,8 +1251,8 @@ fu_genesys_scaler_device_erase_flash(FuGenesysScalerDevice *self,
 									 fu_chunk_get_address(chk),
 									 error)) {
 			g_prefix_error(error,
-				       "error erasing flash at address 0x%06x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "error erasing flash at address 0x%06zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);
@@ -1352,8 +1352,8 @@ fu_genesys_scaler_device_flash_control_page_program(FuGenesysScalerDevice *self,
 						    error)) {
 			g_prefix_error(
 			    error,
-			    "error sending flash control page program at address 0x%06x: ",
-			    (guint)fu_chunk_get_address(chk));
+			    "error sending flash control page program at address 0x%06zx: ",
+			    fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);
@@ -1520,8 +1520,8 @@ fu_genesys_scaler_device_get_firmware_packet_version(FuGenesysScalerDevice *self
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INTERNAL,
-				    "error dddci length too large, got 0x%x, expected <= 0x%zx",
-				    (guint)len,
+				    "error dddci length too large, got 0x%zx, expected <= 0x%zx",
+				    len,
 				    sizeof(buf));
 			return FALSE;
 		}
@@ -1750,8 +1750,8 @@ fu_genesys_scaler_device_check_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware too large, got 0x%x, expected <= 0x%x",
-			    (guint)g_bytes_get_size(blob_payload),
+			    "firmware too large, got 0x%zx, expected <= 0x%x",
+			    g_bytes_get_size(blob_payload),
 			    (guint)fu_device_get_firmware_size_max(device));
 		return FALSE;
 	}

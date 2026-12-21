@@ -669,9 +669,9 @@ fu_mtd_device_setup(FuDevice *device, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "offset of metadata (0x%x) greater than image size (0x%x)",
+			    "offset of metadata (0x%x) greater than image size (0x%zx)",
 			    (guint)priv->metadata_offset,
-			    (guint)firmware_size_max);
+			    firmware_size_max);
 		return FALSE;
 	}
 	if (priv->metadata_size > firmware_size_max - priv->metadata_offset) {
@@ -982,8 +982,8 @@ fu_mtd_device_write(FuMtdDevice *self, FuChunkArray *chunks, FuProgress *progres
 					   fu_chunk_get_data_sz(chk),
 					   error)) {
 			g_prefix_error(error,
-				       "failed to write @0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to write @0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);
@@ -1017,17 +1017,15 @@ fu_mtd_device_verify(FuMtdDevice *self, FuChunkArray *chunks, FuProgress *progre
 					  buf,
 					  fu_chunk_get_data_sz(chk),
 					  error)) {
-			g_prefix_error(error,
-				       "failed to read @0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+			g_prefix_error(error, "failed to read @0x%zx: ", fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		blob1 = fu_chunk_get_bytes(chk);
 		blob2 = g_bytes_new_static(buf, fu_chunk_get_data_sz(chk));
 		if (!fu_bytes_compare(blob1, blob2, error)) {
 			g_prefix_error(error,
-				       "failed to verify @0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to verify @0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);
@@ -1104,9 +1102,7 @@ fu_mtd_device_dump_firmware(FuDevice *device, FuProgress *progress, GError **err
 					  fu_chunk_get_data_out(chk),
 					  fu_chunk_get_data_sz(chk),
 					  error)) {
-			g_prefix_error(error,
-				       "failed to read @0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+			g_prefix_error(error, "failed to read @0x%zx: ", fu_chunk_get_address(chk));
 			return NULL;
 		}
 		fu_progress_step_done(progress);
@@ -1212,10 +1208,10 @@ fu_mtd_device_fmap_prepare_firmware(FuMtdDevice *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
-				    "FMAP region %s size mismatch, device 0x%x and firmware 0x%x",
+				    "FMAP region %s size mismatch, device 0x%zx and firmware 0x%zx",
 				    fmap_region,
-				    (guint)fu_firmware_get_size(img_device),
-				    (guint)fu_firmware_get_size(img_firmware));
+				    fu_firmware_get_size(img_device),
+				    fu_firmware_get_size(img_firmware));
 			return NULL;
 		}
 	}
@@ -1267,8 +1263,8 @@ fu_mtd_device_write_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware too large, got 0x%x, expected <= 0x%x",
-			    (guint)streamsz,
+			    "firmware too large, got 0x%zx, expected <= 0x%x",
+			    streamsz,
 			    (guint)fu_device_get_firmware_size_max(device));
 		return FALSE;
 	}

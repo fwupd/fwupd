@@ -247,14 +247,14 @@ fu_ccgx_pure_hid_device_check_firmware(FuDevice *device,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
 				    "expected block length %u, got %u: array id=0x%02x, "
-				    "row=0x%04x (:%02x%04x%04x)",
+				    "row=0x%04x (:%02x%04x%04zx)",
 				    (guint)self->flash_row_size,
 				    (guint)record_size,
 				    record->array_id,
 				    record->row_number,
 				    record->array_id,
 				    record->row_number,
-				    (guint)record_size);
+				    record_size);
 			return FALSE;
 		}
 		fw_size += record_size;

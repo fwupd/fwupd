@@ -70,9 +70,9 @@ fu_qc_s5gen2_device_msg_in(FuQcS5gen2Device *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "read 0x%x bytes, buffer is 0x%x",
+			    "read 0x%x bytes, buffer is 0x%zx",
 			    (guint)*read_len,
-			    (guint)bufsz);
+			    bufsz);
 		return FALSE;
 	}
 
@@ -277,8 +277,8 @@ fu_qc_s5gen2_device_cmd_validation(FuQcS5gen2Device *self, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "read 0x%x bytes, larger than inbound buffer (0x%x bytes)",
-			    (guint)read_len,
+			    "read 0x%zx bytes, larger than inbound buffer (0x%x bytes)",
+			    read_len,
 			    (guint)FU_STRUCT_QC_VALIDATION_REQ_SIZE);
 		return FALSE;
 	}
@@ -607,7 +607,7 @@ fu_qc_s5gen2_device_write_blocks(FuQcS5gen2Device *self,
 		fu_progress_set_percentage_full(progress, data_sz + cur_offset, blobsz);
 
 		cur_offset += data_sz;
-		g_debug("written 0x%x bytes of 0x%x", (guint)cur_offset, (guint)blobsz);
+		g_debug("written 0x%x bytes of 0x%zx", (guint)cur_offset, blobsz);
 
 		/* FIXME: petentially infinite loop if device requesting wrong data?
 		   some counter or timeout? */

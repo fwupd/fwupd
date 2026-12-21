@@ -503,8 +503,8 @@ fu_asus_hid_device_write_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "payload of 0x%x bytes is not a multiple of the 0x%x block size",
-			    (guint)bufsz,
+			    "payload of 0x%zx bytes is not a multiple of the 0x%x block size",
+			    bufsz,
 			    (guint)FU_ASUS_HID_DEVICE_BLOCK_SIZE);
 		return FALSE;
 	}

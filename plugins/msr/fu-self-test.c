@@ -24,7 +24,7 @@ fu_test_msr_device_add_pread(FuDevice *device, /* nocheck:name */
 			     gsize bufsz)
 {
 	g_autofree gchar *event_id =
-	    g_strdup_printf("Pread:Port=0x%x,Length=0x%x", (guint)port, (guint)bufsz);
+	    g_strdup_printf("Pread:Port=0x%x,Length=0x%zx", (guint)port, bufsz);
 	g_autoptr(FuDeviceEvent) event = fu_device_event_new(event_id);
 	fu_device_event_set_data(event, "Data", buf, bufsz);
 	fu_device_add_event(device, event);

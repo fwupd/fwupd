@@ -410,9 +410,9 @@ fu_pldm_firmware_verify_payload_checksum(FuPldmFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "stream size 0x%x smaller than header size 0x%x",
-			    (guint)streamsz,
-			    (guint)header_size);
+			    "stream size 0x%zx smaller than header size 0x%zx",
+			    streamsz,
+			    header_size);
 		return FALSE;
 	}
 	if (streamsz > header_size) {
@@ -888,9 +888,9 @@ fu_pldm_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "package header size 0x%x larger than package size 0x%x",
+			    "package header size 0x%x larger than package size 0x%zx",
 			    header_size,
-			    (guint)streamsz);
+			    streamsz);
 		return FALSE;
 	}
 	if ((flags & FU_FIRMWARE_PARSE_FLAG_IGNORE_CHECKSUM) == 0) {
@@ -1112,8 +1112,8 @@ fu_pldm_firmware_write(FuFirmware *firmware, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "PLDM header size 0x%x exceeds maximum",
-			    (guint)header_size);
+			    "PLDM header size 0x%zx exceeds maximum",
+			    header_size);
 		return NULL;
 	}
 

@@ -325,8 +325,8 @@ fu_ep963x_device_write_firmware(FuDevice *device,
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_WRITE,
-					    "failed to write 0x%x: %s",
-					    (guint)fu_chunk_get_address(chk),
+					    "failed to write 0x%zx: %s",
+					    fu_chunk_get_address(chk),
 					    error_loop->message);
 				return FALSE;
 			}
@@ -342,8 +342,8 @@ fu_ep963x_device_write_firmware(FuDevice *device,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_WRITE,
-				    "failed to write 0x%x: %s",
-				    (guint)fu_chunk_get_address(chk2),
+				    "failed to write 0x%zx: %s",
+				    fu_chunk_get_address(chk2),
 				    error_local->message);
 			return FALSE;
 		}

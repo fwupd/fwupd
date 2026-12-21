@@ -641,8 +641,8 @@ fu_legion_hid_device_get_id(FuInputStream *stream, FuLegionHidDeviceId *id, GErr
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware too small, got 0x%x",
-			    (guint)streamsz);
+			    "firmware too small, got 0x%zx",
+			    streamsz);
 		return FALSE;
 	}
 	offset =

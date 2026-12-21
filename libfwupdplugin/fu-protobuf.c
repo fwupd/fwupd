@@ -252,8 +252,8 @@ fu_protobuf_process(FuProtobuf *self,
 		FuProtobufWireType wire_type = 0;
 		if (!fu_protobuf_get_tag(self, &wire_type, &field_number_tmp, &offset, error))
 			return FALSE;
-		g_debug("@0x%x, got wire type %s for field %u",
-			(guint)offset,
+		g_debug("@0x%zx, got wire type %s for field %u",
+			offset,
 			fu_protobuf_wire_type_to_string(wire_type),
 			field_number_tmp);
 		if (fnums_msg->len > 0)

@@ -487,8 +487,8 @@ fu_synaptics_cape_device_write_firmware_header(FuSynapticsCapeDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware size 0x%x not aligned to 32-bit boundary",
-			    (guint)bufsz);
+			    "firmware size 0x%zx not aligned to 32-bit boundary",
+			    bufsz);
 		return FALSE;
 	}
 	buf32 = g_new0(guint32, bufsz / sizeof(guint32));
@@ -546,8 +546,8 @@ fu_synaptics_cape_device_write_firmware_image(FuSynapticsCapeDevice *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "chunk size 0x%x not aligned to 32-bit boundary",
-				    (guint)bufsz);
+				    "chunk size 0x%zx not aligned to 32-bit boundary",
+				    bufsz);
 			return FALSE;
 		}
 		buf32 = g_new0(guint32, bufsz / sizeof(guint32));

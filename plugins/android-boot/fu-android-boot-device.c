@@ -198,8 +198,8 @@ fu_android_boot_device_write(FuAndroidBootDevice *self,
 					   fu_chunk_get_data_sz(chk),
 					   error)) {
 			g_prefix_error(error,
-				       "failed to write @0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to write @0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);
@@ -253,17 +253,15 @@ fu_android_boot_device_verify(FuAndroidBootDevice *self,
 					  buf,
 					  fu_chunk_get_data_sz(chk),
 					  error)) {
-			g_prefix_error(error,
-				       "failed to read @0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+			g_prefix_error(error, "failed to read @0x%zx: ", fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		blob1 = fu_chunk_get_bytes(chk);
 		blob2 = g_bytes_new_static(buf, fu_chunk_get_data_sz(chk));
 		if (!fu_bytes_compare(blob1, blob2, error)) {
 			g_prefix_error(error,
-				       "failed to verify @0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to verify @0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);

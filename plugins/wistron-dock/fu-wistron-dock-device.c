@@ -306,8 +306,8 @@ fu_wistron_dock_device_write_blocks(FuWistronDockDevice *self,
 							    fu_chunk_get_address(chk),
 							    error)) {
 			g_prefix_error(error,
-				       "failed to set img address 0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to set img address 0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 
@@ -317,8 +317,8 @@ fu_wistron_dock_device_write_blocks(FuWistronDockDevice *self,
 							   fu_chunk_get_data_sz(chk),
 							   error)) {
 			g_prefix_error(error,
-				       "failed to write img data 0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to write img data 0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 
@@ -361,8 +361,8 @@ fu_wistron_dock_device_prepare_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "WDFL signature size invalid, got 0x%x, expected >= 0x%x",
-			    (guint)fu_firmware_get_size(fw_wsig),
+			    "WDFL signature size invalid, got 0x%zx, expected >= 0x%x",
+			    fu_firmware_get_size(fw_wsig),
 			    (guint)FU_WISTRON_DOCK_WDFL_SIG_SIZE);
 		return NULL;
 	}
@@ -370,8 +370,8 @@ fu_wistron_dock_device_prepare_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "WDFL size invalid, got 0x%x, expected 0x%x",
-			    (guint)fu_firmware_get_size(fw_wdfl),
+			    "WDFL size invalid, got 0x%zx, expected 0x%x",
+			    fu_firmware_get_size(fw_wdfl),
 			    (guint)FU_WISTRON_DOCK_WDFL_DATA_SIZE);
 		return NULL;
 	}

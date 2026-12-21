@@ -620,8 +620,8 @@ fu_cros_ec_usb_device_transfer_section(FuCrosEcUsbDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "image (0x%x bytes) and section (0x%x bytes) sizes do not match",
-			    (guint)data_len,
+			    "image (0x%zx bytes) and section (0x%x bytes) sizes do not match",
+			    data_len,
 			    (guint)section->size);
 		return FALSE;
 	}
@@ -630,7 +630,7 @@ fu_cros_ec_usb_device_transfer_section(FuCrosEcUsbDevice *self,
 	while (data_len > 1 && (data_ptr[data_len - 1] == 0xff))
 		data_len--;
 	g_debug("trimmed %zu trailing bytes", section->size - data_len);
-	g_debug("sending 0x%x bytes to 0x%x", (guint)data_len, section->offset);
+	g_debug("sending 0x%zx bytes to 0x%x", data_len, section->offset);
 
 	/* send in chunks of PDU size */
 	blocks = fu_chunk_array_new(data_ptr,

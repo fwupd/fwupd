@@ -96,9 +96,9 @@ fu_ifwi_cpd_firmware_parse_manifest(FuIfwiCpdFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid manifest length, got 0x%x, expected 0x%x",
+			    "invalid manifest length, got 0x%x, expected 0x%zx",
 			    size * 4,
-			    (guint)streamsz);
+			    streamsz);
 		return FALSE;
 	}
 

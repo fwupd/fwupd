@@ -38,8 +38,8 @@ fu_lxs_touch_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "invalid firmware size 0x%x, expected 0x%x or 0x%x",
-			    (guint)streamsz,
+			    "invalid firmware size 0x%zx, expected 0x%x or 0x%x",
+			    streamsz,
 			    (guint)FU_LXS_TOUCH_FW_SIZE_APP_ONLY,
 			    (guint)FU_LXS_TOUCH_FW_SIZE_BOOT_APP);
 		return FALSE;

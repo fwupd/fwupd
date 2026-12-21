@@ -102,8 +102,8 @@ fu_hid_descriptor_parse(FuFirmware *firmware,
 				    error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "table invalid @0x%x, too many duplicate global %s tokens",
-				    (guint)offset,
+				    "table invalid @0x%zx, too many duplicate global %s tokens",
+				    offset,
 				    fu_firmware_get_id(FU_FIRMWARE(item)));
 				return FALSE;
 			}
@@ -116,8 +116,8 @@ fu_hid_descriptor_parse(FuFirmware *firmware,
 				    error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "table invalid @0x%x, too many duplicate %s %s:0x%x tokens",
-				    (guint)offset,
+				    "table invalid @0x%zx, too many duplicate %s %s:0x%x tokens",
+				    offset,
 				    fu_hid_item_kind_to_string(fu_hid_report_item_get_kind(item)),
 				    fu_firmware_get_id(FU_FIRMWARE(item)),
 				    fu_hid_report_item_get_value(item));

@@ -74,9 +74,9 @@ fu_egis_moc_device_ctrl_cmd(FuEgisMocDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "only sent 0x%04x of 0x%04x",
-			    (guint)actual_len,
-			    (guint)length);
+			    "only sent 0x%04zx of 0x%04zx",
+			    actual_len,
+			    length);
 		return FALSE;
 	}
 

@@ -627,8 +627,8 @@ fu_ipmi_device_get_user_password(FuIpmiDevice *self, guint8 user_id, GError **er
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "failed to retrieve username from IPMI, got 0x%x bytes",
-			    (guint)resp_len);
+			    "failed to retrieve username from IPMI, got 0x%zx bytes",
+			    resp_len);
 		return NULL;
 	}
 	if (resp[0] == 0x0) {

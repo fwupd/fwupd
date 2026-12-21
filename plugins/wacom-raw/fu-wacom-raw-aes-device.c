@@ -236,9 +236,9 @@ fu_wacom_raw_aes_device_write_block(FuWacomRawAesDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "block size 0x%x != 0x%x untested",
-			    (guint)datasz,
-			    (guint)blocksz);
+			    "block size 0x%zx != 0x%zx untested",
+			    datasz,
+			    blocksz);
 		return FALSE;
 	}
 

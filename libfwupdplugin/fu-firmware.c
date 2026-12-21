@@ -1061,9 +1061,9 @@ fu_firmware_parse_stream(FuFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "stream size 0x%x is smaller than offset 0x%x",
-			    (guint)streamsz,
-			    (guint)offset);
+			    "stream size 0x%zx is smaller than offset 0x%zx",
+			    streamsz,
+			    offset);
 		return FALSE;
 	}
 
@@ -1077,9 +1077,9 @@ fu_firmware_parse_stream(FuFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "offset 0x%x exceeds stream size 0x%x",
-			    (guint)offset,
-			    (guint)streamsz);
+			    "offset 0x%zx exceeds stream size 0x%zx",
+			    offset,
+			    streamsz);
 		return FALSE;
 	}
 
@@ -1785,9 +1785,9 @@ fu_firmware_write_chunk(FuFirmware *self, guint64 address, guint64 chunk_sz_max,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_FOUND,
-			    "offset 0x%x larger than data size 0x%x",
+			    "offset 0x%x larger than data size 0x%zx",
 			    (guint)offset,
-			    (guint)g_bytes_get_size(priv->bytes));
+			    g_bytes_get_size(priv->bytes));
 		return NULL;
 	}
 
@@ -2870,7 +2870,7 @@ fu_firmware_new_from_gtypes(FuInputStream *stream,
 		g_autoptr(FuFirmware) firmware = g_object_new(gtype, NULL);
 		g_autoptr(GError) error_local = NULL;
 		if (!fu_firmware_parse_stream(firmware, stream, offset, flags, &error_local)) {
-			g_debug("@0x%x %s", (guint)offset, error_local->message);
+			g_debug("@0x%zx %s", offset, error_local->message);
 			if (error_all == NULL) {
 				g_propagate_error(&error_all, g_steal_pointer(&error_local));
 			} else {

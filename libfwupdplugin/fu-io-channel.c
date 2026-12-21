@@ -108,8 +108,8 @@ fu_io_channel_seek(FuIOChannel *self, gsize offset, GError **error)
 #else
 			    G_IO_ERROR_FAILED, /* nocheck:blocked */
 #endif
-			    "failed to seek to 0x%04x: %s",
-			    (guint)offset,
+			    "failed to seek to 0x%04zx: %s",
+			    offset,
 			    fwupd_strerror(errno));
 		fwupd_error_convert(error);
 		return FALSE;

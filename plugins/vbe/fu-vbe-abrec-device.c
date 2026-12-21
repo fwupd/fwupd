@@ -746,8 +746,8 @@ fu_vbe_abrec_device_prepare_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "image size 0x%x does not fit below the slot info at 0x%x",
-			    (guint)streamsz,
+			    "image size 0x%zx does not fit below the slot info at 0x%x",
+			    streamsz,
 			    (guint)self->slot_info_offset);
 		return NULL;
 	}
@@ -823,8 +823,8 @@ fu_vbe_abrec_device_write_firmware(FuDevice *device,
 					   fu_chunk_get_data_sz(chk),
 					   error)) {
 			g_prefix_error(error,
-				       "failed to write B at 0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to write B at 0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(fu_progress_get_child(progress));

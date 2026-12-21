@@ -117,8 +117,8 @@ fu_acpi_phat_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "PHAT table invalid size, got 0x%x, expected 0x%x",
-			    (guint)streamsz,
+			    "PHAT table invalid size, got 0x%zx, expected 0x%x",
+			    streamsz,
 			    length);
 		return FALSE;
 	}

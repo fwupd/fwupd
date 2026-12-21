@@ -257,8 +257,8 @@ fu_dediprog_cfi_device_validate_image(FuDediprogCfiDevice *self, GBytes *fw, GEr
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "image size 0x%x is not a multiple of page size 0x%x",
-			    (guint)sz,
+			    "image size 0x%zx is not a multiple of page size 0x%x",
+			    sz,
 			    (guint)page_size);
 		return FALSE;
 	}
@@ -266,8 +266,8 @@ fu_dediprog_cfi_device_validate_image(FuDediprogCfiDevice *self, GBytes *fw, GEr
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "cannot write 0x%x bytes using 3-byte addressing",
-			    (guint)sz);
+			    "cannot write 0x%zx bytes using 3-byte addressing",
+			    sz);
 		return FALSE;
 	}
 	return TRUE;

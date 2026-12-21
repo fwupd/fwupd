@@ -102,20 +102,20 @@ fu_input_stream_read_safe(FuInputStream *stream,
 	if (!fu_memchk_write(bufsz, offset, count, error))
 		return FALSE;
 	if (!g_seekable_seek(G_SEEKABLE(stream), seek_set, G_SEEK_SET, NULL, error)) {
-		g_prefix_error(error, "seek to 0x%x: ", (guint)seek_set);
+		g_prefix_error(error, "seek to 0x%zx: ", seek_set);
 		return FALSE;
 	}
 	rc = fu_input_stream_read(stream, buf + offset, count, NULL, error);
 	if (rc == -1) {
-		g_prefix_error(error, "failed read of 0x%x: ", (guint)count);
+		g_prefix_error(error, "failed read of 0x%zx: ", count);
 		return FALSE;
 	}
 	if ((gsize)rc != count) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_READ,
-			    "requested 0x%x and got 0x%x",
-			    (guint)count,
+			    "requested 0x%zx and got 0x%x",
+			    count,
 			    (guint)rc);
 		return FALSE;
 	}
@@ -516,9 +516,9 @@ fu_input_stream_compute_sum16_cb(const guint8 *buf, gsize bufsz, gpointer user_d
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_READ,
-			    "not aligned to %u bytes, got 0x%x",
+			    "not aligned to %u bytes, got 0x%zx",
 			    (guint)sizeof(*value),
-			    (guint)bufsz);
+			    bufsz);
 		return FALSE;
 	}
 	*value += fu_sum16(buf, bufsz);
@@ -552,9 +552,9 @@ fu_input_stream_compute_sum32_cb(const guint8 *buf, gsize bufsz, gpointer user_d
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_READ,
-			    "not aligned to %u bytes, got 0x%x",
+			    "not aligned to %u bytes, got 0x%zx",
 			    (guint)sizeof(*value),
-			    (guint)bufsz);
+			    bufsz);
 		return FALSE;
 	}
 	*value += fu_sum32(buf, bufsz);
@@ -790,7 +790,7 @@ fu_input_stream_find(FuInputStream *stream,
 	g_set_error(error,
 		    FWUPD_ERROR,
 		    FWUPD_ERROR_NOT_FOUND,
-		    "failed to find buffer of size 0x%x",
-		    (guint)bufsz);
+		    "failed to find buffer of size 0x%zx",
+		    bufsz);
 	return FALSE;
 }

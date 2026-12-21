@@ -253,9 +253,9 @@ fu_synaptics_rmi_v7_device_write_blocks(FuSynapticsRmiDevice *self,
 						   FU_SYNAPTICS_RMI_DEVICE_FLAG_NONE,
 						   error)) {
 			g_prefix_error(error,
-				       "failed to write block @0x%x:%x: ",
+				       "failed to write block @0x%x:%zx: ",
 				       address,
-				       (guint)fu_chunk_get_address(chk));
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 	}

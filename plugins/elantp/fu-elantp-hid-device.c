@@ -673,9 +673,9 @@ fu_elantp_hid_device_write_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "IAP address 0x%x beyond firmware size 0x%x",
+			    "IAP address 0x%x beyond firmware size 0x%zx",
 			    iap_addr,
-			    (guint)bufsz);
+			    bufsz);
 		return FALSE;
 	}
 	if (self->fw_page_size == 0) {

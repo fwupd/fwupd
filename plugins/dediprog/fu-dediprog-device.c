@@ -57,9 +57,9 @@ fu_dediprog_device_ctrl(FuDediprogDevice *self,
 			    FWUPD_ERROR,
 			    direction == FU_USB_DIRECTION_DEVICE_TO_HOST ? FWUPD_ERROR_READ
 									 : FWUPD_ERROR_WRITE,
-			    "only transferred 0x%x of 0x%x bytes",
-			    (guint)actual_length,
-			    (guint)bufsz);
+			    "only transferred 0x%zx of 0x%zx bytes",
+			    actual_length,
+			    bufsz);
 		return FALSE;
 	}
 	return TRUE;
@@ -204,15 +204,15 @@ fu_dediprog_device_bulk_read_segment(FuDediprogDevice *self,
 						 &actual_length,
 						 FU_DEDIPROG_DEVICE_TIMEOUT,
 						 error)) {
-			g_prefix_error(error, "failed to read page 0x%x: ", (guint)i);
+			g_prefix_error(error, "failed to read page 0x%zx: ", i);
 			return FALSE;
 		}
 		if (actual_length != sizeof(page)) {
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_READ,
-				    "only read 0x%x of 0x%x",
-				    (guint)actual_length,
+				    "only read 0x%zx of 0x%x",
+				    actual_length,
 				    (guint)sizeof(page));
 			return FALSE;
 		}
@@ -237,8 +237,8 @@ fu_dediprog_device_bulk_read(FuDediprogDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "cannot read 0x%x bytes using %u-byte addressing",
-			    (guint)sz,
+			    "cannot read 0x%zx bytes using %u-byte addressing",
+			    sz,
 			    addr_4byte ? 4u : 3u);
 		return NULL;
 	}
@@ -288,8 +288,8 @@ fu_dediprog_device_bulk_write(FuDediprogDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "cannot write 0x%x bytes using page size 0x%x",
-			    (guint)sz,
+			    "cannot write 0x%zx bytes using page size 0x%x",
+			    sz,
 			    (guint)page_size);
 		return FALSE;
 	}
@@ -365,8 +365,8 @@ fu_dediprog_device_bulk_write(FuDediprogDevice *self,
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_WRITE,
-					    "only wrote 0x%x of 0x%x",
-					    (guint)actual_length,
+					    "only wrote 0x%zx of 0x%x",
+					    actual_length,
 					    (guint)sizeof(packet));
 				return FALSE;
 			}

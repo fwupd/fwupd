@@ -381,7 +381,7 @@ fu_kinetic_dp_secure_device_send_chunk(FuKineticDpSecureDevice *self,
 					   fu_chunk_get_data_sz(chk),
 					   FU_KINETIC_DP_DEVICE_TIMEOUT,
 					   error)) {
-			g_prefix_error(error, "failed at 0x%x: ", (guint)fu_chunk_get_address(chk));
+			g_prefix_error(error, "failed at 0x%zx: ", fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);
@@ -428,8 +428,8 @@ fu_kinetic_dp_secure_device_send_payload(FuKineticDpSecureDevice *self,
 							    fu_progress_get_child(progress),
 							    error)) {
 			g_prefix_error(error,
-				       "failed to AUX write at 0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to AUX write at 0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 

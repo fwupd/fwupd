@@ -59,8 +59,8 @@ fu_fresco_pd_device_transfer_read(FuFrescoPdDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "read 0x%x bytes of 0x%x",
-			    (guint)actual_length,
+			    "read 0x%zx bytes of 0x%x",
+			    actual_length,
 			    bufsz);
 		return FALSE;
 	}
@@ -102,8 +102,8 @@ fu_fresco_pd_device_transfer_write(FuFrescoPdDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "wrote 0x%x bytes of 0x%x",
-			    (guint)actual_length,
+			    "wrote 0x%zx bytes of 0x%x",
+			    actual_length,
 			    bufsz);
 		return FALSE;
 	}
@@ -265,8 +265,8 @@ fu_fresco_pd_device_write_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware size 0x%x too small, expected at least 0x4231",
-			    (guint)bufsz);
+			    "firmware size 0x%zx too small, expected at least 0x4231",
+			    bufsz);
 		return FALSE;
 	}
 

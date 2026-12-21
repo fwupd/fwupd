@@ -441,8 +441,8 @@ fu_vli_pd_device_check_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware too large, got 0x%x, expected <= 0x%x",
-			    (guint)fu_firmware_get_size(firmware),
+			    "firmware too large, got 0x%zx, expected <= 0x%x",
+			    fu_firmware_get_size(firmware),
 			    (guint)fu_device_get_firmware_size_max(device));
 		return FALSE;
 	}

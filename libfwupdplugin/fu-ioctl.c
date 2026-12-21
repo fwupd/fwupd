@@ -81,14 +81,14 @@ fu_ioctl_append_key(GString *event_id, const gchar *key, const gchar *value)
 static void
 fu_ioctl_append_key_as_u8(GString *event_id, const gchar *key, gsize value)
 {
-	g_autofree gchar *value2 = g_strdup_printf("0x%02x", (guint)value);
+	g_autofree gchar *value2 = g_strdup_printf("0x%02zx", value);
 	fu_ioctl_append_key(event_id, key, value2);
 }
 
 static void
 fu_ioctl_append_key_as_u16(GString *event_id, const gchar *key, gsize value)
 {
-	g_autofree gchar *value2 = g_strdup_printf("0x%04x", (guint)value);
+	g_autofree gchar *value2 = g_strdup_printf("0x%04zx", value);
 	fu_ioctl_append_key(event_id, key, value2);
 }
 
@@ -105,7 +105,7 @@ fu_ioctl_append_key_from_buf(GString *event_id, const gchar *key, const guint8 *
 	g_autofree gchar *key_data = g_strdup_printf("%sData", key != NULL ? key : "");
 	g_autofree gchar *value_data = fu_base64_encode(buf, bufsz);
 	g_autofree gchar *key_length = g_strdup_printf("%sLength", key != NULL ? key : "");
-	g_autofree gchar *value_length = g_strdup_printf("0x%x", (guint)bufsz);
+	g_autofree gchar *value_length = g_strdup_printf("0x%zx", bufsz);
 
 	fu_ioctl_append_key(event_id, key_data, value_data);
 	fu_ioctl_append_key(event_id, key_length, value_length);

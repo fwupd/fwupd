@@ -87,9 +87,9 @@ fu_ti_tps6598x_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "offset 0x%x exceeds stream size 0x%x",
-			    (guint)offset,
-			    (guint)streamsz);
+			    "offset 0x%zx exceeds stream size 0x%zx",
+			    offset,
+			    streamsz);
 		return FALSE;
 	}
 	stream_payload = fu_partial_input_stream_new(stream, offset, streamsz - offset, error);

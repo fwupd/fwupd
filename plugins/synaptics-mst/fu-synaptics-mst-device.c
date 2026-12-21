@@ -278,9 +278,9 @@ fu_synaptics_mst_device_rc_set_command(FuSynapticsMstDevice *self,
 		FuChunk *chk = g_ptr_array_index(chunks, i);
 		guint8 buf2[4] = {0};
 
-		g_debug("writing chunk of 0x%x bytes at offset 0x%x",
-			(guint)fu_chunk_get_data_sz(chk),
-			(guint)fu_chunk_get_address(chk));
+		g_debug("writing chunk of 0x%zx bytes at offset 0x%zx",
+			fu_chunk_get_data_sz(chk),
+			fu_chunk_get_address(chk));
 
 		/* write data */
 		if (!fu_dpaux_device_write(FU_DPAUX_DEVICE(self),
@@ -356,9 +356,9 @@ fu_synaptics_mst_device_rc_get_command(FuSynapticsMstDevice *self,
 		FuChunk *chk = g_ptr_array_index(chunks, i);
 		guint8 buf2[4] = {0};
 
-		g_debug("reading chunk of 0x%x bytes at offset 0x%x",
-			(guint)fu_chunk_get_data_sz(chk),
-			(guint)fu_chunk_get_address(chk));
+		g_debug("reading chunk of 0x%zx bytes at offset 0x%zx",
+			fu_chunk_get_data_sz(chk),
+			fu_chunk_get_address(chk));
 
 		/* write offset */
 		fu_memwrite_uint32(buf2, fu_chunk_get_address(chk), G_LITTLE_ENDIAN);
@@ -753,8 +753,8 @@ fu_synaptics_mst_device_update_tesla_leaf_firmware_cb(FuDevice *device,
 			fu_chunk_get_data(chk),
 			fu_chunk_get_data_sz(chk),
 			&error_local)) {
-			g_warning("failed to write flash offset 0x%04x: %s, retrying",
-				  (guint)fu_chunk_get_address(chk),
+			g_warning("failed to write flash offset 0x%04zx: %s, retrying",
+				  fu_chunk_get_address(chk),
 				  error_local->message);
 			/* repeat once */
 			if (!fu_synaptics_mst_device_rc_set_command(
@@ -765,8 +765,8 @@ fu_synaptics_mst_device_update_tesla_leaf_firmware_cb(FuDevice *device,
 				fu_chunk_get_data_sz(chk),
 				error)) {
 				g_prefix_error(error,
-					       "can't write flash offset 0x%04x: ",
-					       (guint)fu_chunk_get_address(chk));
+					       "can't write flash offset 0x%04zx: ",
+					       fu_chunk_get_address(chk));
 				return FALSE;
 			}
 		}
@@ -1235,8 +1235,8 @@ fu_synaptics_mst_device_update_firmware_cb(FuDevice *device, gpointer user_data,
 			fu_chunk_get_data(chk),
 			fu_chunk_get_data_sz(chk),
 			&error_local)) {
-			g_warning("failed to write flash offset 0x%04x: %s, retrying",
-				  (guint)fu_chunk_get_address(chk),
+			g_warning("failed to write flash offset 0x%04zx: %s, retrying",
+				  fu_chunk_get_address(chk),
 				  error_local->message);
 			/* repeat once */
 			if (!fu_synaptics_mst_device_rc_set_command(
@@ -1247,8 +1247,8 @@ fu_synaptics_mst_device_update_firmware_cb(FuDevice *device, gpointer user_data,
 				fu_chunk_get_data_sz(chk),
 				error)) {
 				g_prefix_error(error,
-					       "can't write flash offset 0x%04x: ",
-					       (guint)fu_chunk_get_address(chk));
+					       "can't write flash offset 0x%04zx: ",
+					       fu_chunk_get_address(chk));
 				return FALSE;
 			}
 		}

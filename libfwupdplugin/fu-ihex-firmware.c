@@ -264,7 +264,7 @@ fu_ihex_firmware_parse(FuFirmware *firmware,
 		/* debug */
 		g_debug("%s:", fu_ihex_firmware_record_type_to_string(rcd->record_type));
 		g_debug("length:\t0x%02x", rcd->data->len);
-		g_debug("addr:\t0x%08x", (guint)addr);
+		g_debug("addr:\t0x%08zx", addr);
 
 		/* sanity check */
 		if (rcd->record_type != FU_IHEX_FIRMWARE_RECORD_TYPE_EOF && rcd->data->len == 0) {
@@ -305,8 +305,8 @@ fu_ihex_firmware_parse(FuFirmware *firmware,
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_INVALID_FILE,
-					    "invalid address 0x%x, last was 0x%x on line %u",
-					    (guint)addr,
+					    "invalid address 0x%zx, last was 0x%x on line %u",
+					    addr,
 					    (guint)addr_last,
 					    rcd->ln);
 				return FALSE;
@@ -337,8 +337,8 @@ fu_ihex_firmware_parse(FuFirmware *firmware,
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_INVALID_FILE,
-					    "overflow of address 0x%x on line %u",
-					    (guint)addr,
+					    "overflow of address 0x%zx on line %u",
+					    addr,
 					    rcd->ln);
 				return FALSE;
 			}
@@ -451,7 +451,7 @@ fu_ihex_firmware_emit_chunk(GString *str,
 			    gsize sz)
 {
 	guint8 checksum = 0x00;
-	g_string_append_printf(str, ":%02X%04X%02X", (guint)sz, (guint)address, (guint)record_type);
+	g_string_append_printf(str, ":%02zX%04X%02X", sz, (guint)address, (guint)record_type);
 	for (gsize j = 0; j < sz; j++)
 		g_string_append_printf(str, "%02X", data[j]);
 	checksum = (guint8)sz;

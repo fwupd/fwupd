@@ -213,10 +213,10 @@ fu_vbe_simple_device_write_firmware_img(FuVbeSimpleDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_WRITE,
-			    "image '%s' store_offset=0x%x, bufsz=0x%x, area_size=0x%x",
+			    "image '%s' store_offset=0x%x, bufsz=0x%zx, area_size=0x%x",
 			    fu_firmware_get_id(FU_FIRMWARE(img)),
 			    (guint)store_offset,
-			    (guint)bufsz,
+			    bufsz,
 			    (guint)self->area_size);
 		return FALSE;
 	}
@@ -224,22 +224,22 @@ fu_vbe_simple_device_write_firmware_img(FuVbeSimpleDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_WRITE,
-			    "image '%s' skip_offset=0x%x, bufsz=0x%x, area_size=0x%x",
+			    "image '%s' skip_offset=0x%x, bufsz=0x%zx, area_size=0x%x",
 			    fu_firmware_get_id(FU_FIRMWARE(img)),
 			    (guint)self->skip_offset,
-			    (guint)bufsz,
+			    bufsz,
 			    (guint)self->area_size);
 		return FALSE;
 	}
 
 	/* write to the correct address */
 	seek_to = self->area_start + store_offset + self->skip_offset;
-	g_debug("writing image '%s' bufsz 0x%x (skipping 0x%x) to store_offset 0x%x, seek 0x%x",
+	g_debug("writing image '%s' bufsz 0x%zx (skipping 0x%x) to store_offset 0x%x, seek 0x%zx",
 		fu_firmware_get_id(FU_FIRMWARE(img)),
-		(guint)bufsz,
+		bufsz,
 		(guint)self->skip_offset,
 		(guint)store_offset,
-		(guint)seek_to);
+		seek_to);
 	if (!fu_udev_device_pwrite(FU_UDEV_DEVICE(self),
 				   seek_to,
 				   buf + self->skip_offset,

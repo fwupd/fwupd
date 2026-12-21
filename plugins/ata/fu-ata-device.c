@@ -321,8 +321,8 @@ fu_ata_device_parse_id(FuAtaDevice *self, const guint8 *buf, gsize sz, GError **
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "ID incorrect size, got 0x%02x",
-			    (guint)sz);
+			    "ID incorrect size, got 0x%02zx",
+			    sz);
 		return FALSE;
 	}
 

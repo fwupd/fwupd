@@ -262,9 +262,9 @@ fu_fdt_firmware_parse_dt_struct(FuFdtFirmware *self, GBytes *fw, GByteArray *str
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid token 0x%x @0x%x",
+			    "invalid token 0x%x @0x%zx",
 			    token,
-			    (guint)offset);
+			    offset);
 		return FALSE;
 	}
 
@@ -345,8 +345,8 @@ fu_fdt_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "truncated image, got 0x%x, expected >= 0x%x",
-			    (guint)streamsz,
+			    "truncated image, got 0x%zx, expected >= 0x%x",
+			    streamsz,
 			    (guint)totalsize);
 		return FALSE;
 	}

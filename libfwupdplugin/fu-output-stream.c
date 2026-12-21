@@ -85,9 +85,9 @@ fu_output_stream_write_bytes(GOutputStream *stream,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_WRITE,
-			    "only wrote 0x%x of 0x%x",
-			    (guint)total_written,
-			    (guint)bufsz);
+			    "only wrote 0x%zx of 0x%zx",
+			    total_written,
+			    bufsz);
 		return FALSE;
 	}
 

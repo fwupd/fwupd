@@ -97,8 +97,8 @@ fu_himax_tp_firmware_checksum_cb(const guint8 *buf, gsize bufsz, gpointer user_d
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "buffer invalid size: 0x%x",
-			    (guint)bufsz);
+			    "buffer invalid size: 0x%zx",
+			    bufsz);
 		return FALSE;
 	}
 	*crc = fu_himax_tp_firmware_calculate_crc32c(*crc, buf, bufsz);

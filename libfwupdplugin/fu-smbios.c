@@ -108,8 +108,8 @@ fu_smbios_setup_from_data(FuSmbios *self, const guint8 *buf, gsize bufsz, GError
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
-				    "structure smaller than allowed @0x%x",
-				    (guint)offset);
+				    "structure smaller than allowed @0x%zx",
+				    offset);
 			return FALSE;
 		}
 
@@ -315,8 +315,8 @@ fu_smbios_setup_from_path(FuSmbios *self, const gchar *path, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "invalid smbios entry point got 0x%x bytes, expected 0x%x or 0x%x",
-			    (guint)sz,
+			    "invalid smbios entry point got 0x%zx bytes, expected 0x%x or 0x%x",
+			    sz,
 			    (guint)FU_STRUCT_SMBIOS_EP32_SIZE,
 			    (guint)FU_STRUCT_SMBIOS_EP64_SIZE);
 		return FALSE;
@@ -349,8 +349,8 @@ fu_smbios_setup_from_path(FuSmbios *self, const gchar *path, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "invalid DMI data size, got 0x%x bytes, expected 0x%x",
-			    (guint)sz,
+			    "invalid DMI data size, got 0x%zx bytes, expected 0x%x",
+			    sz,
 			    self->structure_table_len);
 		return FALSE;
 	}

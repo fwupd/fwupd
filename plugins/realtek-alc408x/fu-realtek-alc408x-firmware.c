@@ -78,9 +78,9 @@ fu_realtek_alc408x_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "wrong file size, expected 0x%x and got 0x%x",
+			    "wrong file size, expected 0x%x and got 0x%zx",
 			    (guint)FU_REALTEK_ALC408X_FIRMWARE_SIZE,
-			    (guint)streamsz);
+			    streamsz);
 		return FALSE;
 	}
 

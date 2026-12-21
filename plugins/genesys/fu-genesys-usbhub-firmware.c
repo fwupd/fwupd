@@ -575,9 +575,9 @@ fu_genesys_usbhub_firmware_build(FuFirmware *firmware, FwupdJsonObject *json_obj
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "invalid mask_project_code %s, got 0x%x length",
+				    "invalid mask_project_code %s, got 0x%zx length",
 				    tmp,
-				    (guint)len);
+				    len);
 			return FALSE;
 		}
 		g_set_str(&self->mask_project_code, tmp);
@@ -595,9 +595,9 @@ fu_genesys_usbhub_firmware_build(FuFirmware *firmware, FwupdJsonObject *json_obj
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "invalid mask_project_ic_type %s, got 0x%x length",
+				    "invalid mask_project_ic_type %s, got 0x%zx length",
 				    tmp,
-				    (guint)len);
+				    len);
 			return FALSE;
 		}
 		g_set_str(&self->mask_project_ic_type, tmp);

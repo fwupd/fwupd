@@ -297,24 +297,24 @@ fu_dfu_target_stm_download_element1(FuDfuTarget *target,
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_NOT_SUPPORTED,
-					    "no memory sector at 0x%04x",
-					    (guint)address + offset_dev);
+					    "no memory sector at 0x%04zx",
+					    address + offset_dev);
 				return FALSE;
 			}
 			if (fu_dfu_sector_get_size(sector) == 0) {
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_NOT_SUPPORTED,
-					    "invalid zero-sized sector at 0x%04x",
-					    (guint)address + offset_dev);
+					    "invalid zero-sized sector at 0x%04zx",
+					    address + offset_dev);
 				return FALSE;
 			}
 			if (!fu_dfu_sector_has_cap(sector, FU_DFU_SECTOR_CAP_WRITABLE)) {
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_NOT_SUPPORTED,
-					    "memory sector at 0x%04x is not writable",
-					    (guint)address + offset_dev);
+					    "memory sector at 0x%04zx is not writable",
+					    address + offset_dev);
 				return FALSE;
 			}
 
@@ -397,15 +397,15 @@ fu_dfu_target_stm_download_element3(FuDfuTarget *target,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
-				    "no valid sector for 0x%x",
-				    (guint)fu_chunk_get_address(chk_tmp));
+				    "no valid sector for 0x%zx",
+				    fu_chunk_get_address(chk_tmp));
 			return FALSE;
 		}
 
 		/* manually set the sector address */
 		if (fu_dfu_sector_get_zone(sector) != zone_last) {
 			g_autoptr(FuProgress) progress_tmp = fu_progress_new(G_STRLOC);
-			g_debug("setting address to 0x%04x", (guint)fu_chunk_get_address(chk_tmp));
+			g_debug("setting address to 0x%04zx", fu_chunk_get_address(chk_tmp));
 			if (!fu_dfu_target_stm_set_address(target,
 							   (guint32)fu_chunk_get_address(chk_tmp),
 							   progress_tmp,
@@ -416,8 +416,8 @@ fu_dfu_target_stm_download_element3(FuDfuTarget *target,
 
 		/* we have to write one final zero-sized chunk for EOF */
 		bytes_tmp = fu_chunk_get_bytes(chk_tmp);
-		g_debug("writing sector at 0x%04x (0x%zu)",
-			(guint)fu_chunk_get_address(chk_tmp),
+		g_debug("writing sector at 0x%04zx (0x%zu)",
+			fu_chunk_get_address(chk_tmp),
 			g_bytes_get_size(bytes_tmp));
 
 		/* ST uses wBlockNum=0 for DfuSe commands and wBlockNum=1 is reserved */

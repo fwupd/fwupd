@@ -302,9 +302,9 @@ fu_efi_section_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "invalid section size, got 0x%x from stream of size 0x%x",
+			    "invalid section size, got 0x%x from stream of size 0x%zx",
 			    (guint)size,
-			    (guint)streamsz);
+			    streamsz);
 		return FALSE;
 	}
 

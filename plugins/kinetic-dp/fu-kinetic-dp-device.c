@@ -92,8 +92,8 @@ fu_kinetic_dp_device_dpcd_read_oui(FuKineticDpDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "aux dpcd read buffer size [0x%x] is too small to read IEEE OUI",
-			    (guint)bufsz);
+			    "aux dpcd read buffer size [0x%zx] is too small to read IEEE OUI",
+			    bufsz);
 		return FALSE;
 	}
 	if (!fu_dpaux_device_read(FU_DPAUX_DEVICE(self),

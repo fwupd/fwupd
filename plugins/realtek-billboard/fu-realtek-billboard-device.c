@@ -453,9 +453,9 @@ fu_realtek_billboard_device_write_firmware_data(FuRealtekBillboardDevice *self,
 								      fu_chunk_get_data_sz(chk),
 								      error)) {
 			g_prefix_error(error,
-				       "failed to write 0x%x bytes at 0x%x: ",
-				       (guint)fu_chunk_get_data_sz(chk),
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to write 0x%zx bytes at 0x%zx: ",
+				       fu_chunk_get_data_sz(chk),
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		/* the device has a single packet buffer that is only released once

@@ -74,16 +74,16 @@ fu_wch_ch341a_device_write(FuWchCh341aDevice *self, guint8 *buf, gsize bufsz, GE
 					 &actual_length,
 					 WCH_CH341A_USB_TIMEOUT,
 					 error)) {
-		g_prefix_error(error, "failed to write 0x%x bytes: ", (guint)bufsz);
+		g_prefix_error(error, "failed to write 0x%zx bytes: ", bufsz);
 		return FALSE;
 	}
 	if (bufsz != actual_length) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "only wrote 0x%x of 0x%x",
-			    (guint)actual_length,
-			    (guint)bufsz);
+			    "only wrote 0x%zx of 0x%zx",
+			    actual_length,
+			    bufsz);
 		return FALSE;
 	}
 
@@ -103,16 +103,16 @@ fu_wch_ch341a_device_read(FuWchCh341aDevice *self, guint8 *buf, gsize bufsz, GEr
 					 &actual_length,
 					 WCH_CH341A_USB_TIMEOUT,
 					 error)) {
-		g_prefix_error(error, "failed to read 0x%x bytes: ", (guint)bufsz);
+		g_prefix_error(error, "failed to read 0x%zx bytes: ", bufsz);
 		return FALSE;
 	}
 	if (bufsz != actual_length) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "only read 0x%x of 0x%x",
-			    (guint)actual_length,
-			    (guint)bufsz);
+			    "only read 0x%zx of 0x%zx",
+			    actual_length,
+			    bufsz);
 		return FALSE;
 	}
 

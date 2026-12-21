@@ -98,9 +98,9 @@ fu_fpc_device_dfu_cmd(FuFpcDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "only sent 0x%04x of 0x%04x",
-			    (guint)actual_len,
-			    (guint)length);
+			    "only sent 0x%04zx of 0x%04zx",
+			    actual_len,
+			    length);
 		return FALSE;
 	}
 	return TRUE;
@@ -136,9 +136,9 @@ fu_fpc_device_fw_cmd(FuFpcDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "only sent 0x%04x of 0x%04x",
-			    (guint)actual_len,
-			    (guint)length);
+			    "only sent 0x%04zx of 0x%04zx",
+			    actual_len,
+			    length);
 		return FALSE;
 	}
 	return TRUE;
@@ -420,8 +420,8 @@ fu_fpc_device_write_ff2_blocks(FuFpcDevice *self, FuInputStream *stream, GError 
 					   FALSE,
 					   error)) {
 			g_prefix_error(error,
-				       "failed to write at 0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to write at 0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 	}

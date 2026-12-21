@@ -218,8 +218,8 @@ fu_ccgx_firmware_parse_md_block(FuCcgxFirmware *self, FuFirmwareParseFlags flags
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "invalid metadata 0x@%x, expected 0x%04x, got 0x%04x",
-			    (guint)md_offset,
+			    "invalid metadata 0x@%zx, expected 0x%04x, got 0x%04x",
+			    md_offset,
 			    (guint)FU_STRUCT_CCGX_METADATA_HDR_DEFAULT_METADATA_VALID,
 			    (guint)fu_struct_ccgx_metadata_hdr_get_metadata_valid(st_metadata));
 		return FALSE;

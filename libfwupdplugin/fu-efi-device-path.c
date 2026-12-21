@@ -119,9 +119,9 @@ fu_efi_device_path_parse(FuFirmware *firmware,
 	dp_length = fu_struct_efi_device_path_get_length(st);
 	if (streamsz > 4 && dp_length > streamsz) {
 		dp_length = streamsz - 0x4;
-		g_debug("fixing up DP length from 0x%x to 0x%x, because of a bug in efiboot",
+		g_debug("fixing up DP length from 0x%x to 0x%zx, because of a bug in efiboot",
 			fu_struct_efi_device_path_get_length(st),
-			(guint)dp_length);
+			dp_length);
 	}
 	if (dp_length > st->buf->len) {
 		g_autoptr(GBytes) payload = NULL;

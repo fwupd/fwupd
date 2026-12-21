@@ -122,7 +122,7 @@ fu_linear_firmware_parse(FuFirmware *firmware,
 					      0x0,
 					      flags | FU_FIRMWARE_PARSE_FLAG_NO_SEARCH,
 					      error)) {
-			g_prefix_error(error, "failed to parse at 0x%x: ", (guint)offset);
+			g_prefix_error(error, "failed to parse at 0x%zx: ", offset);
 			return FALSE;
 		}
 		fu_firmware_set_offset(img, offset);

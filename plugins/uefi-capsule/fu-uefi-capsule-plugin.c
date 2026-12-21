@@ -291,10 +291,10 @@ fu_uefi_capsule_plugin_add_security_attrs_bootservices(FuPlugin *plugin, FuSecur
 			    (data_attr & FU_EFI_VARIABLE_ATTR_RUNTIME_ACCESS) == 0) {
 				g_autofree gchar *flags =
 				    fu_efi_variable_attrs_to_string(data_attr);
-				g_debug("%s-%s attr of size 0x%x had flags %s",
+				g_debug("%s-%s attr of size 0x%zx had flags %s",
 					name,
 					guids[j],
-					(guint)data_sz,
+					data_sz,
 					flags);
 				fu_security_attr_add_metadata(attr, "guid", guids[j]);
 				fu_security_attr_add_metadata(attr, "name", name);

@@ -611,9 +611,9 @@ fu_synaptics_rmi_device_check_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "file firmware invalid size 0x%04x, expected 0x%04x",
-			    (guint)g_bytes_get_size(bytes_bin),
-			    (guint)size_expected);
+			    "file firmware invalid size 0x%04zx, expected 0x%04zx",
+			    g_bytes_get_size(bytes_bin),
+			    size_expected);
 		return FALSE;
 	}
 	bytes_cfg = fu_firmware_get_image_by_id_bytes(firmware, "config", error);
@@ -624,9 +624,9 @@ fu_synaptics_rmi_device_check_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "file config invalid size 0x%04x, expected 0x%04x",
-			    (guint)g_bytes_get_size(bytes_cfg),
-			    (guint)size_expected);
+			    "file config invalid size 0x%04zx, expected 0x%04zx",
+			    g_bytes_get_size(bytes_cfg),
+			    size_expected);
 		return FALSE;
 	}
 

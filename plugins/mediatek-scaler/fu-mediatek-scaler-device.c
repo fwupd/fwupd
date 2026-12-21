@@ -145,8 +145,8 @@ fu_mediatek_scaler_device_ddc_read(FuMediatekScalerDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid read buffer: size 0x%02x exceeded 0x%02x",
-			    (guint)report_data_sz,
+			    "invalid read buffer: size 0x%02zx exceeded 0x%02x",
+			    report_data_sz,
 			    (guint)sizeof(buf));
 		return NULL;
 	}
@@ -469,8 +469,8 @@ fu_mediatek_scaler_device_prepare_update_cb(FuDevice *device, gpointer user_data
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "device nak the incoming filesize, requested: 0x%x, ack: %u",
-			    (guint)fw_sz,
+			    "device nak the incoming filesize, requested: 0x%zx, ack: %u",
+			    fw_sz,
 			    acksz);
 		return FALSE;
 	}

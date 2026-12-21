@@ -237,8 +237,8 @@ fu_blestech_tp_hid_device_program_page_cb(FuDevice *device, gpointer user_data, 
 		FuChunk *chk_page = g_ptr_array_index(pages, i);
 		if (!fu_blestech_tp_hid_device_program_page(self, chk_page, error)) {
 			g_prefix_error(error,
-				       "program failed @0x%08x: ",
-				       (guint)fu_chunk_get_address(chk_page));
+				       "program failed @0x%08zx: ",
+				       fu_chunk_get_address(chk_page));
 			return FALSE;
 		}
 		fu_device_sleep(FU_DEVICE(self), 1);

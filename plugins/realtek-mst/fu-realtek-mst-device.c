@@ -608,8 +608,8 @@ fu_realtek_mst_device_write_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid size, got 0x%x, expected 0x%x",
-			    (guint)g_bytes_get_size(firmware_bytes),
+			    "invalid size, got 0x%zx, expected 0x%x",
+			    g_bytes_get_size(firmware_bytes),
 			    (guint)FLASH_USER_SIZE);
 		return FALSE;
 	}

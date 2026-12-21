@@ -89,8 +89,8 @@ fu_logitech_tap_touch_firmware_validate(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "unexpected firmware size, got 0x%x expected 0x%x",
-			    (guint32)streamsz,
+			    "unexpected firmware size, got 0x%zx expected 0x%x",
+			    streamsz,
 			    (guint32)FU_LOGITECH_TAP_TOUCH_MAX_FW_FILE_SIZE);
 		return FALSE;
 	}

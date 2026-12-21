@@ -201,9 +201,9 @@ fu_synaptics_cxaudio_device_operation(FuSynapticsCxaudioDevice *self,
 					    payload_max,
 					    error)) {
 				g_prefix_error(error,
-					       "failed to verify on packet %u @0x%x: ",
+					       "failed to verify on packet %u @0x%zx: ",
 					       fu_chunk_get_idx(chk),
-					       (guint)fu_chunk_get_address(chk));
+					       fu_chunk_get_address(chk));
 				return FALSE;
 			}
 		}

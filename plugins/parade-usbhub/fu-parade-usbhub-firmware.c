@@ -40,9 +40,9 @@ fu_parade_usbhub_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "wrong file size, expected 0x%x and got 0x%x",
+			    "wrong file size, expected 0x%x and got 0x%zx",
 			    (guint)FU_PARADE_USBHUB_SPI_ROM_SIZE,
-			    (guint)streamsz);
+			    streamsz);
 		return FALSE;
 	}
 

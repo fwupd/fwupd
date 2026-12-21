@@ -222,9 +222,9 @@ fu_fdt_image_get_attr_u32(FuFdtImage *self, const gchar *key, guint32 *val, GErr
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid data size for %s, got 0x%x, expected 0x%x",
+			    "invalid data size for %s, got 0x%zx, expected 0x%x",
 			    key,
-			    (guint)g_bytes_get_size(blob),
+			    g_bytes_get_size(blob),
 			    (guint)sizeof(guint32));
 		return FALSE;
 	}
@@ -260,9 +260,9 @@ fu_fdt_image_get_attr_u64(FuFdtImage *self, const gchar *key, guint64 *val, GErr
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid data size for %s, got 0x%x, expected 0x%x",
+			    "invalid data size for %s, got 0x%zx, expected 0x%x",
 			    key,
-			    (guint)g_bytes_get_size(blob),
+			    g_bytes_get_size(blob),
 			    (guint)sizeof(guint64));
 		return FALSE;
 	}
@@ -301,9 +301,9 @@ fu_fdt_image_get_attr_strlist(FuFdtImage *self, const gchar *key, gchar ***val, 
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid data size for %s, got 0x%x",
+			    "invalid data size for %s, got 0x%zx",
 			    key,
-			    (guint)g_bytes_get_size(blob));
+			    g_bytes_get_size(blob));
 		return FALSE;
 	}
 
@@ -314,9 +314,9 @@ fu_fdt_image_get_attr_strlist(FuFdtImage *self, const gchar *key, gchar ***val, 
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "nonprintable character 0x%02x at offset 0x%x in %s",
+				    "nonprintable character 0x%02x at offset 0x%zx in %s",
 				    buf[i],
-				    (guint)i,
+				    i,
 				    key);
 			return FALSE;
 		}
@@ -362,9 +362,9 @@ fu_fdt_image_get_attr_str(FuFdtImage *self, const gchar *key, gchar **val, GErro
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid data size for %s, got 0x%x",
+			    "invalid data size for %s, got 0x%zx",
 			    key,
-			    (guint)g_bytes_get_size(blob));
+			    g_bytes_get_size(blob));
 		return FALSE;
 	}
 
@@ -375,9 +375,9 @@ fu_fdt_image_get_attr_str(FuFdtImage *self, const gchar *key, gchar **val, GErro
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "nonprintable character 0x%02x at offset 0x%x in %s",
+				    "nonprintable character 0x%02x at offset 0x%zx in %s",
 				    buf[i],
-				    (guint)i,
+				    i,
 				    key);
 			return FALSE;
 		}

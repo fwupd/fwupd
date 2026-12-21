@@ -229,8 +229,8 @@ fu_vli_device_spi_read(FuVliDevice *self,
 						  fu_chunk_get_data_sz(chk),
 						  error)) {
 			g_prefix_error(error,
-				       "SPI data read failed @0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "SPI data read failed @0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return NULL;
 		}
 		fu_progress_step_done(progress);
@@ -253,13 +253,13 @@ fu_vli_device_spi_write_block(FuVliDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "cannot write 0x%x in one block",
-			    (guint)bufsz);
+			    "cannot write 0x%zx in one block",
+			    bufsz);
 		return FALSE;
 	}
 
 	/* write */
-	g_debug("writing 0x%x block @0x%x", (guint)bufsz, address);
+	g_debug("writing 0x%zx block @0x%x", bufsz, address);
 	if (!fu_vli_device_spi_write_enable(self, error)) {
 		g_prefix_error_literal(error, "enabling SPI write failed: ");
 		return FALSE;
@@ -295,7 +295,7 @@ fu_vli_device_spi_write(FuVliDevice *self,
 	fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_WRITE, 1, "device-write-chk0");
 
 	/* write SPI data, then CRC bytes last */
-	g_debug("writing 0x%x bytes @0x%x", (guint)bufsz, address);
+	g_debug("writing 0x%zx bytes @0x%x", bufsz, address);
 	chunks = fu_chunk_array_new(buf, bufsz, 0x0, 0x0, FU_VLI_DEVICE_TXSIZE, error);
 	if (chunks == NULL)
 		return FALSE;
@@ -396,18 +396,18 @@ fu_vli_device_spi_erase(FuVliDevice *self,
 	chunks = fu_chunk_array_new(NULL, sz, addr, 0x0, 0x1000, error);
 	if (chunks == NULL)
 		return FALSE;
-	g_debug("erasing 0x%x bytes @0x%x", (guint)sz, addr);
+	g_debug("erasing 0x%zx bytes @0x%x", sz, addr);
 	fu_progress_set_id(progress, G_STRLOC);
 	fu_progress_set_steps(progress, chunks->len);
 	for (guint i = 0; i < chunks->len; i++) {
 		FuChunk *chk = g_ptr_array_index(chunks, i);
-		g_debug("erasing @0x%x", (guint)fu_chunk_get_address(chk));
+		g_debug("erasing @0x%zx", fu_chunk_get_address(chk));
 		if (!fu_vli_device_spi_erase_sector(FU_VLI_DEVICE(self),
 						    fu_chunk_get_address(chk),
 						    error)) {
 			g_prefix_error(error,
-				       "failed to erase FW sector @0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to erase FW sector @0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);

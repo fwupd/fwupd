@@ -409,10 +409,10 @@ fu_dfu_target_avr_get_chip_signature_for_addr(FuDfuTarget *target,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
 			    "cannot read signature memory page:0x%02x "
-			    "addr:0x%02x, got 0x%02x bytes",
+			    "addr:0x%02x, got 0x%02zx bytes",
 			    (guint)page,
 			    addr,
-			    (guint)g_bytes_get_size(buf));
+			    g_bytes_get_size(buf));
 		return NULL;
 	}
 	fu_progress_step_done(progress);
@@ -723,9 +723,9 @@ fu_dfu_target_avr_download_element(FuDfuTarget *target,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "address offset 0x%x is larger than data 0x%x",
+			    "address offset 0x%x is larger than data 0x%zx",
 			    (guint)address_offset,
-			    (guint)g_bytes_get_size(blob));
+			    g_bytes_get_size(blob));
 		return FALSE;
 	}
 	chunks = fu_chunk_array_new(data + address_offset,
@@ -862,9 +862,7 @@ fu_dfu_target_avr_upload_element_chunks(FuDfuTarget *target,
 	/* truncate the image if any sectors are empty, i.e. all 0xff -- unless the caller
 	 * asked for a specific size, in which case keep the readback bytes as-is */
 	if (expected_size > 0) {
-		g_debug("keeping all %u chunks as expected size 0x%x",
-			blobs->len,
-			(guint)expected_size);
+		g_debug("keeping all %u chunks as expected size 0x%zx", blobs->len, expected_size);
 	} else if (chunk_valid == G_MAXUINT) {
 		g_debug("all %u chunks are empty", blobs->len);
 		g_ptr_array_set_size(blobs, 0);

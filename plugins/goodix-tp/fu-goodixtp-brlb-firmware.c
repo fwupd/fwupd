@@ -96,8 +96,8 @@ fu_goodixtp_brlb_firmware_parse_config(FuGoodixtpFirmware *self,
 	if (!fu_firmware_add_image(FU_FIRMWARE(self), img, error))
 		return FALSE;
 	*cfg_ver = (guint8)fu_firmware_get_version_raw(img);
-	g_debug("config size:0x%x, config ver:0x%02x",
-		(guint)fu_firmware_get_size(img),
+	g_debug("config size:0x%zx, config ver:0x%02x",
+		fu_firmware_get_size(img),
 		(guint)fu_firmware_get_version_raw(img));
 
 	/* success */
