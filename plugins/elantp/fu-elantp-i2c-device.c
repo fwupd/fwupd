@@ -125,9 +125,11 @@ fu_elantp_i2c_device_probe(FuDevice *device, GError **error)
 				    "no device file");
 		return FALSE;
 	}
+	g_free(self->bind_path);
 	self->bind_path = g_build_filename("/sys/bus/i2c/drivers",
 					   fu_udev_device_get_driver(FU_UDEV_DEVICE(device)),
 					   NULL);
+	g_free(self->bind_id);
 	self->bind_id = g_path_get_basename(fu_udev_device_get_sysfs_path(FU_UDEV_DEVICE(device)));
 
 	/* set the physical ID */
