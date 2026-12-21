@@ -45,11 +45,7 @@ fwupd_memory_input_stream_read_fn(FwupdInputStream *stream,
 	if (rc < 0) {
 		g_set_error(error,
 			    G_IO_ERROR, /* nocheck:error */
-#ifdef HAVE_ERRNO_H
 			    g_io_error_from_errno(-rc),
-#else
-			    G_IO_ERROR_FAILED, /* nocheck:blocked */
-#endif
 			    "failed to read %zu bytes: %s",
 			    count,
 			    fwupd_strerror(-rc));

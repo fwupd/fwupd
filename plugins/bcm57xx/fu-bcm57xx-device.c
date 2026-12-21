@@ -7,9 +7,7 @@
 
 #include "config.h"
 
-#ifdef HAVE_ERRNO_H
 #include <errno.h>
-#endif
 #include <glib/gstdio.h>
 #include <string.h>
 #ifdef HAVE_ETHTOOL_H
@@ -580,11 +578,7 @@ fu_bcm57xx_device_open(FuDevice *device, GError **error)
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
 			    "failed to open socket: %s",
-#ifdef HAVE_ERRNO_H
 			    fwupd_strerror(errno));
-#else
-			    "unspecified error");
-#endif
 		return FALSE;
 	}
 	io_channel = fu_io_channel_unix_new(g_steal_fd(&fd));

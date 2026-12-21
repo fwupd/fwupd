@@ -607,9 +607,6 @@ endif
 if cc.has_header('termios.h')
   conf.set('HAVE_TERMIOS_H', '1')
 endif
-if cc.has_header('errno.h')
-  conf.set('HAVE_ERRNO_H', '1')
-endif
 if cc.has_header('sys/socket.h')
   conf.set('HAVE_SOCKET_H', '1')
 endif

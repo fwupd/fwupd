@@ -103,11 +103,7 @@ fu_io_channel_seek(FuIOChannel *self, gsize offset, GError **error)
 	if (lseek(self->fd, offset, SEEK_SET) < 0) {
 		g_set_error(error,
 			    G_IO_ERROR, /* nocheck:error */
-#ifdef HAVE_ERRNO_H
 			    g_io_error_from_errno(errno),
-#else
-			    G_IO_ERROR_FAILED, /* nocheck:blocked */
-#endif
 			    "failed to seek to 0x%04zx: %s",
 			    offset,
 			    fwupd_strerror(errno));
@@ -418,11 +414,7 @@ fu_io_channel_read_byte_array(FuIOChannel *self,
 			if (len < 0) {
 				g_set_error(error,
 					    G_IO_ERROR, /* nocheck:error */
-#ifdef HAVE_ERRNO_H
 					    g_io_error_from_errno(errno),
-#else
-					    G_IO_ERROR_FAILED, /* nocheck:blocked */
-#endif
 					    "failed to read %i: %s",
 					    self->fd,
 					    fwupd_strerror(errno));
@@ -467,11 +459,7 @@ fu_io_channel_read_byte_array(FuIOChannel *self,
 					continue;
 				g_set_error(error,
 					    G_IO_ERROR, /* nocheck:error */
-#ifdef HAVE_ERRNO_H
 					    g_io_error_from_errno(errno),
-#else
-					    G_IO_ERROR_FAILED, /* nocheck:blocked */
-#endif
 					    "failed to read %i: %s",
 					    self->fd,
 					    fwupd_strerror(errno));
@@ -643,11 +631,7 @@ fu_io_channel_new_file(const gchar *filename, FuIoChannelOpenFlags open_flags, G
 	if (fd < 0) {
 		g_set_error(error,
 			    G_IO_ERROR, /* nocheck:error */
-#ifdef HAVE_ERRNO_H
 			    g_io_error_from_errno(errno),
-#else
-			    G_IO_ERROR_FAILED, /* nocheck:blocked */
-#endif
 			    "failed to open %s: %s",
 			    filename,
 			    fwupd_strerror(errno));
@@ -679,11 +663,7 @@ fu_io_channel_virtual_new(const gchar *name, GError **error)
 	if (fd < 0) {
 		g_set_error(error,
 			    G_IO_ERROR, /* nocheck:error */
-#ifdef HAVE_ERRNO_H
 			    g_io_error_from_errno(errno),
-#else
-			    G_IO_ERROR_FAILED, /* nocheck:blocked */
-#endif
 			    "failed to create %s: %s",
 			    name,
 			    fwupd_strerror(errno));
