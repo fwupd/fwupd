@@ -244,6 +244,7 @@ fu_common_crc_func(void)
 
 	g_assert_cmpint(fu_crc8(FU_CRC_KIND_B8_STANDARD, buf, sizeof(buf)), ==, (guint8)~0x7A);
 	g_assert_cmpint(fu_crc16(FU_CRC_KIND_B16_USB, buf, sizeof(buf)), ==, 0x4DF1);
+	g_assert_cmpint(fu_crc16(FU_CRC_KIND_B16_CCITT_FALSE, buf, sizeof(buf)), ==, 0x3B0A);
 	g_assert_cmpint(fu_crc_misr16(0, buf, (sizeof(buf) / 2) * 2), ==, 0x40D);
 	g_assert_cmpint(fu_crc_misr16(0xFFFF, buf, (sizeof(buf) / 2) * 2), ==, 0xFBFA);
 

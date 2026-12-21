@@ -20,6 +20,7 @@ enum FuCrcKind {
     B16Umts,
     B16Tms37157,
     B16Bnr,
+    B16CcittFalse,
     B8Wcdma,
     B8Tech3250,
     B8Standard,
