@@ -1164,6 +1164,8 @@ fu_logitech_bulkcontroller_device_write_firmware(FuDevice *device,
 
 	/* calculate firmware checksum, weirdly as a base64 string */
 	md5_str = fu_firmware_get_checksum(firmware, G_CHECKSUM_MD5, error);
+	if (md5_str == NULL)
+		return FALSE;
 	md5_buf = fu_byte_array_from_string(md5_str, error);
 	if (md5_buf == NULL)
 		return FALSE;
