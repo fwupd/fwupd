@@ -1970,6 +1970,7 @@ fu_cli_inhibit(FuCli *self, gchar **values, GError **error)
 	const gchar *reason = "not set";
 	guint64 timeout_ms = 0;
 	g_autoptr(FuCliInhibitHelper) helper = g_new0(FuCliInhibitHelper, 1);
+	g_autoptr(GSource) source = NULL;
 	g_autoptr(GString) str = g_string_new(NULL);
 
 	if (g_strv_length(values) > 0)
@@ -1990,7 +1991,7 @@ fu_cli_inhibit(FuCli *self, gchar **values, GError **error)
 	if (helper->inhibit_id == NULL)
 		return FALSE;
 	if (timeout_ms > 0) {
-		g_autoptr(GSource) source = g_timeout_source_new(timeout_ms);
+		source = g_timeout_source_new(timeout_ms);
 		g_source_set_callback(source, (GSourceFunc)fu_cli_inhibit_timeout_cb, helper, NULL);
 		g_source_attach(source, priv->main_ctx);
 	}
@@ -2010,6 +2011,10 @@ fu_cli_inhibit(FuCli *self, gchar **values, GError **error)
 	/* TRANSLATORS: this CLI tool is now preventing system updates */
 	fu_console_box(priv->console, _("System Update Inhibited"), str->str, 80);
 	fu_cli_loop_run(self);
+
+	/* the helper is about to be freed, so the timeout must not fire */
+	if (source != NULL)
+		g_source_destroy(source);
 	return TRUE;
 }
 
