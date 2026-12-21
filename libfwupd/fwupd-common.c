@@ -505,7 +505,7 @@ fwupd_unix_input_stream_from_bytes(GBytes *bytes, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "failed to write %" G_GSSIZE_FORMAT,
+			    "failed to write %zd",
 			    rc);
 		return NULL;
 	}
