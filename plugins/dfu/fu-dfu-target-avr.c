@@ -847,9 +847,7 @@ fu_dfu_target_avr_upload_element_chunks(FuDfuTarget *target,
 
 		/* this page has valid data */
 		if (!fu_bytes_is_empty(blob_tmp)) {
-			g_debug("chunk %u has data (page %" G_GUINT32_FORMAT ")",
-				i,
-				fu_chunk_get_page(chk));
+			g_debug("chunk %u has data (page %u)", i, fu_chunk_get_page(chk));
 			chunk_valid = i;
 		} else {
 			g_debug("chunk %u is empty", i);

@@ -113,7 +113,7 @@ fu_version_from_uint32(guint32 val, FwupdVersionFormat kind)
 	}
 	if (kind == FWUPD_VERSION_FORMAT_NUMBER || kind == FWUPD_VERSION_FORMAT_PLAIN) {
 		/* AABBCCDD */
-		return g_strdup_printf("%" G_GUINT32_FORMAT, val);
+		return g_strdup_printf("%u", val);
 	}
 	if (kind == FWUPD_VERSION_FORMAT_BCD) {
 		/* AA.BB.CC.DD, but BCD */
@@ -267,7 +267,7 @@ fu_version_from_uint24(guint32 val, FwupdVersionFormat kind)
 	}
 	if (kind == FWUPD_VERSION_FORMAT_NUMBER || kind == FWUPD_VERSION_FORMAT_PLAIN) {
 		/* BBCCDD */
-		return g_strdup_printf("%" G_GUINT32_FORMAT, val);
+		return g_strdup_printf("%u", val);
 	}
 	if (kind == FWUPD_VERSION_FORMAT_HEX) {
 		/* 0xBBCCDD */
@@ -314,7 +314,7 @@ fu_version_from_uint16(guint16 val, FwupdVersionFormat kind)
 				       (guint)val & 0xFF);
 	}
 	if (kind == FWUPD_VERSION_FORMAT_NUMBER || kind == FWUPD_VERSION_FORMAT_PLAIN)
-		return g_strdup_printf("%" G_GUINT16_FORMAT, val);
+		return g_strdup_printf("%u", val);
 	if (kind == FWUPD_VERSION_FORMAT_HEX) {
 		/* 0xAABB */
 		return g_strdup_printf("0x%04x", val);

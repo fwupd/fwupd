@@ -888,7 +888,7 @@ fu_dfu_target_upload_element_dfu(FuDfuTarget *self,
 			break;
 
 		/* add to array */
-		g_debug("got #%04x chunk of size %" G_GUINT32_FORMAT, idx, chunk_size);
+		g_debug("got #%04x chunk of size %u", idx, chunk_size);
 		g_ptr_array_add(chunks, g_steal_pointer(&chunk_tmp));
 
 		/* update UI */

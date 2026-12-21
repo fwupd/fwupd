@@ -923,8 +923,7 @@ fu_mtd_device_erase(FuMtdDevice *self,
 		/* the last chunk may be smaller than the erasesize. if it is, extend the last erase
 		 * up to the erasesize */
 		if (erase.length < priv->erasesize) {
-			g_debug("extending last erase from %" G_GUINT32_FORMAT
-				" bytes to %" G_GUINT64_FORMAT " bytes",
+			g_debug("extending last erase from %u bytes to %" G_GUINT64_FORMAT " bytes",
 				erase.length,
 				priv->erasesize);
 			erase.length = priv->erasesize;

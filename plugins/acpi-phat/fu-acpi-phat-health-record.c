@@ -56,7 +56,7 @@ fu_acpi_phat_health_record_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "record length not valid: %" G_GUINT16_FORMAT,
+			    "record length not valid: %u",
 			    rcdlen);
 		return FALSE;
 	}

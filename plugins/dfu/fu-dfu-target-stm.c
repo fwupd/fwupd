@@ -161,10 +161,7 @@ fu_dfu_target_stm_upload_element(FuDfuTarget *target,
 
 		/* add to array */
 		chunk_size = (guint32)g_bytes_get_size(chunk_tmp);
-		g_debug("got #%04x chunk @0x%x of size %" G_GUINT32_FORMAT,
-			idx,
-			offset,
-			chunk_size);
+		g_debug("got #%04x chunk @0x%x of size %u", idx, offset, chunk_size);
 		g_ptr_array_add(chunks, chunk_tmp);
 		if (!fu_size_checked_inc(&total_size, chunk_size, error)) {
 			g_prefix_error(error, "size overflow at chunk #%04x: ", idx);

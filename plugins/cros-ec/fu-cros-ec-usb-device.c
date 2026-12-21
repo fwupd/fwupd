@@ -123,7 +123,7 @@ fu_cros_ec_usb_device_probe(FuDevice *device, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "wMaxPacketSize isn't valid: %" G_GUINT16_FORMAT,
+			    "wMaxPacketSize isn't valid: %u",
 			    priv->chunk_len);
 		return FALSE;
 	}
@@ -703,9 +703,7 @@ fu_cros_ec_usb_device_send_subcommand(FuCrosEcUsbDevice *self,
 					   resp_size,
 					   FALSE,
 					   error)) {
-		g_prefix_error(error,
-			       "failed to send subcommand %" G_GUINT16_FORMAT ": ",
-			       subcommand);
+		g_prefix_error(error, "failed to send subcommand %u: ", subcommand);
 		return FALSE;
 	}
 
