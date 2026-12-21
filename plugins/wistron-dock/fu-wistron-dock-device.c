@@ -786,6 +786,10 @@ fu_wistron_dock_device_attach(FuDevice *device, FuProgress *progress, GError **e
 	/* set a timeout, which will trigger as we're waiting for the device --
 	 * no sync sleep is possible as the device will re-enumerate one more time */
 	fu_progress_set_status(progress, FWUPD_STATUS_DEVICE_BUSY);
+	if (self->device_insert_source != NULL) {
+		g_source_destroy(self->device_insert_source);
+		g_source_unref(self->device_insert_source);
+	}
 	self->device_insert_source =
 	    fu_context_add_timeout_seconds(ctx, 20, fu_wistron_dock_device_insert_cb, self);
 
