@@ -92,11 +92,11 @@ fu_amd_kria_plugin_device_registered(FuPlugin *plugin, FuDevice *dev)
 	if (g_strcmp0(name, "Image A") == 0) {
 		if (!fu_amd_kria_plugin_process_image(plugin, dev, &error_local))
 			g_warning("%s", error_local->message);
-		self->version_a = g_strdup(fu_device_get_version(dev));
+		g_set_str(&self->version_a, fu_device_get_version(dev));
 	} else if (g_strcmp0(name, "Image B") == 0) {
 		if (!fu_amd_kria_plugin_process_image(plugin, dev, &error_local))
 			g_warning("%s", error_local->message);
-		self->version_b = g_strdup(fu_device_get_version(dev));
+		g_set_str(&self->version_b, fu_device_get_version(dev));
 	} else if (g_strcmp0(name, "Persistent Register") == 0) {
 		if (!fu_amd_kria_plugin_process_persistent(plugin, dev, &error_local))
 			g_warning("%s", error_local->message);
