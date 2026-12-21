@@ -85,10 +85,13 @@ fu_steelseries_fizz_tunnel_wait_for_reconnect_cb(FuDevice *device,
 						 GError **error)
 {
 	FuSteelseriesFizzTunnel *self = FU_STEELSERIES_FIZZ_TUNNEL(device);
-	FuDevice *parent = fu_device_get_parent(FU_DEVICE(self), error);
+	FuDevice *parent;
 	FuSteelseriesFizzConnectionStatus status;
 	gboolean reached;
 
+	parent = fu_device_get_parent(FU_DEVICE(self), error);
+	if (parent == NULL)
+		return FALSE;
 	if (!fu_steelseries_fizz_get_connection_status(FU_STEELSERIES_FIZZ(parent),
 						       &status,
 						       error)) {
