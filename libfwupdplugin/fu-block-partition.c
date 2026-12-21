@@ -256,9 +256,9 @@ fu_block_partition_setup(FuDevice *device, GError **error)
 		event = fu_device_load_event(FU_DEVICE(self), event_id, error);
 		if (event == NULL)
 			return FALSE;
-		priv->fs_type = g_strdup(fu_device_event_get_str(event, "FsType", NULL));
-		priv->fs_uuid = g_strdup(fu_device_event_get_str(event, "FsUuid", NULL));
-		priv->fs_label = g_strdup(fu_device_event_get_str(event, "FsLabel", NULL));
+		g_set_str(&priv->fs_type, fu_device_event_get_str(event, "FsType", NULL));
+		g_set_str(&priv->fs_uuid, fu_device_event_get_str(event, "FsUuid", NULL));
+		g_set_str(&priv->fs_label, fu_device_event_get_str(event, "FsLabel", NULL));
 		return TRUE;
 	}
 
