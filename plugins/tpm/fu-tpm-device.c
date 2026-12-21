@@ -27,7 +27,7 @@ fu_tpm_device_set_family(FuTpmDevice *self, const gchar *family)
 {
 	FuTpmDevicePrivate *priv = GET_PRIVATE(self);
 	g_return_if_fail(FU_IS_TPM_DEVICE(self));
-	priv->family = g_strdup(family);
+	g_set_str(&priv->family, family);
 }
 
 const gchar *
