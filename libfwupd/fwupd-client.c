@@ -68,8 +68,8 @@ typedef struct {
 	guint32 battery_level;
 	guint32 battery_threshold;
 	guint download_retries;
-	GMutex idle_mutex; /* for @idle_id and @idle_sources */
-	guint idle_id;
+	GMutex idle_mutex; /* for @idle_source and @idle_sources */
+	GSource *idle_source;
 	GPtrArray *idle_sources; /* element-type FwupdClientContextHelper */
 	gchar *daemon_version;
 	gchar *host_bkc;
@@ -252,7 +252,7 @@ fwupd_client_context_idle_cb(gpointer user_data)
 
 	/* all done */
 	g_ptr_array_set_size(priv->idle_sources, 0);
-	priv->idle_id = 0;
+	g_clear_pointer(&priv->idle_source, g_source_unref);
 	return G_SOURCE_REMOVE;
 }
 
@@ -265,10 +265,10 @@ fwupd_client_context_helper(FwupdClient *self, FwupdClientContextHelper *helper)
 	g_return_if_fail(locker != NULL);
 
 	/* no source already attached to the context */
-	if (priv->idle_id == 0) {
-		g_autoptr(GSource) source = g_idle_source_new();
-		g_source_set_callback(source, fwupd_client_context_idle_cb, self, NULL);
-		priv->idle_id = g_source_attach(source, priv->main_ctx);
+	if (priv->idle_source == NULL) {
+		priv->idle_source = g_idle_source_new();
+		g_source_set_callback(priv->idle_source, fwupd_client_context_idle_cb, self, NULL);
+		g_source_attach(priv->idle_source, priv->main_ctx);
 	}
 
 	/* run in the correct GMainContext and thread */
@@ -9133,11 +9133,13 @@ fwupd_client_finalize(GObject *object)
 	g_free(priv->proxy_name_owner);
 	g_hash_table_unref(priv->hints);
 	g_hash_table_unref(priv->immediate_requests);
+	if (priv->idle_source != NULL) {
+		g_source_destroy(priv->idle_source);
+		g_source_unref(priv->idle_source);
+	}
 	g_mutex_clear(&priv->idle_mutex);
 	g_mutex_clear(&priv->download_items_mutex);
 	g_mutex_clear(&priv->immediate_requests_mutex);
-	if (priv->idle_id != 0)
-		g_source_remove(priv->idle_id);
 	g_ptr_array_unref(priv->idle_sources);
 	g_ptr_array_unref(priv->download_items);
 	g_mutex_clear(&priv->proxy_mutex);
