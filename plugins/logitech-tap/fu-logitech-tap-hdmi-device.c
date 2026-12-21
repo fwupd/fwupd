@@ -191,8 +191,8 @@ fu_logitech_tap_hdmi_device_set_xu_control(FuLogitechTapHdmiDevice *self,
 			      error))
 		return FALSE;
 
-	g_debug("received set xu control response, size: %u unit: 0x%x selector: 0x%x",
-		(guint)bufsz,
+	g_debug("received set xu control response, size: %zu unit: 0x%x selector: 0x%x",
+		bufsz,
 		unit_id,
 		control_selector);
 

@@ -246,10 +246,10 @@ fu_ccgx_pure_hid_device_check_firmware(FuDevice *device,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
-				    "expected block length %u, got %u: array id=0x%02x, "
+				    "expected block length %u, got %zu: array id=0x%02x, "
 				    "row=0x%04x (:%02x%04x%04zx)",
 				    (guint)self->flash_row_size,
-				    (guint)record_size,
+				    record_size,
 				    record->array_id,
 				    record->row_number,
 				    record->array_id,
@@ -259,7 +259,7 @@ fu_ccgx_pure_hid_device_check_firmware(FuDevice *device,
 		}
 		fw_size += record_size;
 	}
-	g_debug("firmware size: %u", (guint)fw_size);
+	g_debug("firmware size: %zu", fw_size);
 
 	/* Check the target VID and PID */
 	/* FIXME: address is guessed: 0036 and 0206 for fw1 and fw2 */

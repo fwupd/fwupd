@@ -219,8 +219,8 @@ fu_kinetic_dp_secure_device_read_dpcd_reply_data_reg(FuKineticDpSecureDevice *se
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "buffer size [%u] is not enough to read DPCD_ISP_REPLY_DATA_REG [%u]",
-			    (guint)bufsz,
+			    "buffer size [%zu] is not enough to read DPCD_ISP_REPLY_DATA_REG [%u]",
+			    bufsz,
 			    read_data_len);
 		return FALSE;
 	}
@@ -253,8 +253,8 @@ fu_kinetic_dp_secure_device_write_dpcd_reply_data_reg(FuKineticDpSecureDevice *s
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "length bigger than DPCD_SIZE_ISP_REPLY_DATA_REG [%u]",
-			    (guint)len);
+			    "length bigger than DPCD_SIZE_ISP_REPLY_DATA_REG [%zu]",
+			    len);
 		return FALSE;
 	}
 

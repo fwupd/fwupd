@@ -177,7 +177,7 @@ fu_coswid_firmware_parse_evidence(FuCborItem *item, gpointer user_data, GError *
 
 		fu_cbor_item_map_index(item, i, &item_key, &item_value);
 		if (!fu_coswid_read_tag(item_key, &tag_id, error)) {
-			g_prefix_error(error, "failed to parse evidence tag %u: ", (guint)i);
+			g_prefix_error(error, "failed to parse evidence tag %zu: ", i);
 			return FALSE;
 		}
 		if (tag_id == FU_COSWID_TAG_DEVICE_ID) {
@@ -213,7 +213,7 @@ fu_coswid_firmware_parse_link(FuCborItem *item, gpointer user_data, GError **err
 
 		fu_cbor_item_map_index(item, i, &item_key, &item_value);
 		if (!fu_coswid_read_tag(item_key, &tag_id, error)) {
-			g_prefix_error(error, "failed to parse link tag %u: ", (guint)i);
+			g_prefix_error(error, "failed to parse link tag %zu: ", i);
 			return FALSE;
 		}
 		if (tag_id == FU_COSWID_TAG_HREF) {
@@ -319,7 +319,7 @@ fu_coswid_firmware_parse_file(FuCborItem *item, gpointer user_data, GError **err
 
 		fu_cbor_item_map_index(item, i, &item_key, &item_value);
 		if (!fu_coswid_read_tag(item_key, &tag_id, error)) {
-			g_prefix_error(error, "failed to parse file tag %u: ", (guint)i);
+			g_prefix_error(error, "failed to parse file tag %zu: ", i);
 			return FALSE;
 		}
 		if (tag_id == FU_COSWID_TAG_FS_NAME) {
@@ -389,7 +389,7 @@ fu_coswid_firmware_parse_path_elements(FuCborItem *item, gpointer user_data, GEr
 
 		fu_cbor_item_map_index(item, i, &item_key, &item_value);
 		if (!fu_coswid_read_tag(item_key, &tag_id, error)) {
-			g_prefix_error(error, "failed to parse elements tag %u: ", (guint)i);
+			g_prefix_error(error, "failed to parse elements tag %zu: ", i);
 			return FALSE;
 		}
 		if (tag_id == FU_COSWID_TAG_FILE) {
@@ -421,7 +421,7 @@ fu_coswid_firmware_parse_directory(FuCborItem *item, gpointer user_data, GError 
 
 		fu_cbor_item_map_index(item, i, &item_key, &item_value);
 		if (!fu_coswid_read_tag(item_key, &tag_id, error)) {
-			g_prefix_error(error, "failed to parse directory tag %u: ", (guint)i);
+			g_prefix_error(error, "failed to parse directory tag %zu: ", i);
 			return FALSE;
 		}
 		if (tag_id == FU_COSWID_TAG_PATH_ELEMENTS) {
@@ -453,7 +453,7 @@ fu_coswid_firmware_parse_payload(FuCborItem *item, gpointer user_data, GError **
 
 		fu_cbor_item_map_index(item, i, &item_key, &item_value);
 		if (!fu_coswid_read_tag(item_key, &tag_id, error)) {
-			g_prefix_error(error, "failed to parse payload tag %u: ", (guint)i);
+			g_prefix_error(error, "failed to parse payload tag %zu: ", i);
 			return FALSE;
 		}
 		if (tag_id == FU_COSWID_TAG_FILE) {
@@ -582,7 +582,7 @@ fu_coswid_firmware_parse_entity(FuCborItem *item, gpointer user_data, GError **e
 
 		fu_cbor_item_map_index(item, i, &item_key, &item_value);
 		if (!fu_coswid_read_tag(item_key, &tag_id, error)) {
-			g_prefix_error(error, "failed to parse entity tag %u: ", (guint)i);
+			g_prefix_error(error, "failed to parse entity tag %zu: ", i);
 			return FALSE;
 		}
 		if (tag_id == FU_COSWID_TAG_ENTITY_NAME) {
@@ -666,7 +666,7 @@ fu_coswid_firmware_parse(FuFirmware *firmware,
 
 		fu_cbor_item_map_index(item, i, &item_key, &item_value);
 		if (!fu_coswid_read_tag(item_key, &tag_id, error)) {
-			g_prefix_error(error, "failed to parse root tag %u: ", (guint)i);
+			g_prefix_error(error, "failed to parse root tag %zu: ", i);
 			return FALSE;
 		}
 
