@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-12 22:05+0000\n"
+"PO-Revision-Date: 2026-12-21 11:08+0000\n"
 "Last-Translator: NooB9496 <noob9496@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/fwupd/fwupd/pl/>\n"
 "Language: pl\n"
@@ -133,11 +133,11 @@ msgid "Authentication is required to downgrade the firmware on a removable devic
 msgstr "Wymagane jest uwierzytelnienie, aby zainstalować poprzednią wersję oprogramowania sprzętowego urządzenia wymiennego"
 
 msgid "Install device firmware without metadata"
-msgstr ""
+msgstr "Zainstaluj oprogramowanie sprzętowe urządzenia bez metadanych"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware without metadata"
-msgstr ""
+msgstr "Aby zainstalować oprogramowanie układowe bez metadanych, konieczne jest uwierzytelnienie"
 
 msgid "Unlock the device to allow access"
 msgstr "Odblokowanie urządzenia"
@@ -175,11 +175,11 @@ msgid "Authentication is required to switch to the new firmware version"
 msgstr "Wymagane jest uwierzytelnienie, aby przełączyć na nową wersję oprogramowania sprzętowego"
 
 msgid "Restart the system to complete a firmware update"
-msgstr ""
+msgstr "Uruchom ponownie system, aby zakończyć aktualizację oprogramowania układowego"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to restart the system to complete a firmware update"
-msgstr ""
+msgstr "Aby ponownie uruchomić system i zakończyć aktualizację oprogramowania układowego, konieczne jest uwierzytelnienie"
 
 msgid "Clear stored firmware update results"
 msgstr "Wyczyść zapisane wyniki aktualizacji oprogramowania sprzętowego"
@@ -747,7 +747,7 @@ msgstr "Ten komputer nie udostępnia ustawień BIOS-u"
 
 #. TRANSLATORS: dialog text shown when a setting's current value cannot be read
 msgid "This setting is write-only."
-msgstr ""
+msgstr "To ustawienie jest tylko do zapisu."
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
@@ -1412,7 +1412,7 @@ msgstr "%s Aktualizacja ekranu dotykowego"
 #. * the first %s is the device type, e.g. 'HDMI`
 #, c-format
 msgid "%s Expansion Card"
-msgstr ""
+msgstr "Karta rozszerzeń %s"
 
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
@@ -1439,7 +1439,7 @@ msgstr "Typ ustawienia"
 
 #. TRANSLATORS: value of a BIOS setting cannot be read back
 msgid "Write-only (not readable)"
-msgstr ""
+msgstr "Tylko do zapisu (bez możliwości odczytu)"
 
 #, c-format
 msgid "Run without '%s' to see"
@@ -1660,11 +1660,11 @@ msgstr "Może być oznaczone do emulacji"
 
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
-msgstr ""
+msgstr "Docelowy programator"
 
 #. TRANSLATORS: the screen might go black, but will come back without user action
 msgid "Displays may flicker or turn off during the update"
-msgstr ""
+msgstr "Podczas aktualizacji wyświetlacz może migotać lub wyłączyć się"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1969,7 +1969,7 @@ msgstr "Przetestowane przez zaufanego dostawcę"
 
 #. TRANSLATORS: release came from a local file or directory
 msgid "Local"
-msgstr ""
+msgstr "Lokalne"
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2421,11 +2421,11 @@ msgstr "Urządzenie %s musi być podłączone do prądu podczas trwania aktualiz
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Displays May Turn Off"
-msgstr ""
+msgstr "Wyświetlacze mogą się wyłączyć"
 
 #. TRANSLATORS: a black screen might look like the machine has crashed
 msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
-msgstr ""
+msgstr "Podczas aktualizacji jeden lub więcej wyświetlaczy może migotać lub wyłączyć się. Należy poczekać na zakończenie aktualizacji i nie wyłączać komputera."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
@@ -2531,7 +2531,7 @@ msgstr "Nie wykryto sprzętu z możliwością aktualizacji jego oprogramowania"
 
 #. TRANSLATORS: title: the user needs to do something, e.g. remove the device
 msgid "Action Required"
-msgstr ""
+msgstr "Wymagane działanie"
 
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
@@ -2812,7 +2812,7 @@ msgstr[3] "Zatwierdzone oprogramowanie sprzętowe:"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed to the device
 msgid "No device update protocols found."
-msgstr ""
+msgstr "Nie znaleziono żadnych protokołów aktualizacji urządzeń."
 
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
@@ -3107,7 +3107,7 @@ msgstr "Sprawdza, czy jakieś urządzenia oczekują na ponowne uruchomienie, aby
 
 #. TRANSLATORS: command description
 msgid "Restart or shut down the system to complete the pending updates"
-msgstr ""
+msgstr "Uruchom ponownie lub wyłącz system, aby zakończyć instalację oczekujących aktualizacji"
 
 #. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
@@ -3147,7 +3147,7 @@ msgstr "NAZWA-PLIKU IDENTYFIKATOR-URZĄDZENIA [WERSJA]"
 
 #. TRANSLATORS: command description
 msgid "Write a raw firmware blob on a device"
-msgstr ""
+msgstr "Zapisz nieprzetworzony plik oprogramowania układowego na urządzeniu"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3259,7 +3259,7 @@ msgstr "Uzyskuje listę zatwierdzonego oprogramowania sprzętowego"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed
 msgid "Gets the list of update protocols used by devices"
-msgstr ""
+msgstr "Pobiera listę protokołów aktualizacji używanych przez urządzenia"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3665,7 +3665,7 @@ msgstr "Zapisuje plik umożliwiający utworzenie identyfikatorów sprzętu"
 
 #. TRANSLATORS: command description
 msgid "Load a file that allows generation of hardware IDs"
-msgstr ""
+msgstr "Załaduj plik umożliwiający generowanie identyfikatorów sprzętowych"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3714,7 +3714,7 @@ msgstr "Konwertuje plik oprogramowania sprzętowego"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "BUILDER-JSON FILENAME-DST"
-msgstr ""
+msgstr "BUILDER-JSON NAZWAPLIKU-DST"
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3730,7 +3730,7 @@ msgstr "Przetwarza i wyświetla informacje o pliku oprogramowania sprzętowego
 
 #. TRANSLATORS: command description
 msgid "Export a firmware file structure to JSON"
-msgstr ""
+msgstr "Eksportuj strukturę pliku oprogramowania układowego do formatu JSON"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
