@@ -325,8 +325,17 @@ fu_redfish_plugin_autoconnect_network_device(FuRedfishPlugin *self, GError **err
 		       fu_redfish_network_device_state_to_string(state),
 		       state);
 		if (state == FU_REDFISH_NETWORK_DEVICE_STATE_DISCONNECTED) {
-			if (!fu_redfish_network_device_connect(device, error))
-				return FALSE;
+			g_autoptr(GError) error_connect = NULL;
+			if (!fu_redfish_network_device_connect(device, &error_connect)) {
+				/* no saved connection could be activated, and the static
+				 * host address below may be the only way to reach the BMC */
+				if (fu_redfish_smbios_get_host_ip_addr(self->smbios) == NULL) {
+					g_propagate_error(error, g_steal_pointer(&error_connect));
+					return FALSE;
+				}
+				g_info("failed to activate a saved connection: %s",
+				       error_connect->message);
+			}
 		}
 		if (state != FU_REDFISH_NETWORK_DEVICE_STATE_UNMANAGED &&
 		    state != FU_REDFISH_NETWORK_DEVICE_STATE_UNAVAILABLE &&
