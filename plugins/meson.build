@@ -114,6 +114,7 @@ plugins = {
   'novatek-ts': false,
   'nvme': false,
   'parade-lspcon': false,
+  'parade-tp': false,
   'parade-usbhub': false,
   'pci-bcr': false,
   'pci-psp': false,

@@ -1,0 +1,15 @@
+# Googlebook
+[HIDRAW\VEN_1DA0&DEV_0005]
+Plugin = parade_tp
+
+# Googlebook
+[HIDRAW\VEN_1DA0&DEV_3087]
+Plugin = parade_tp
+
+# Googlebook
+[HIDRAW\VEN_1DA0&DEV_3088]
+Plugin = parade_tp
+
+# Googlebook
+[HIDRAW\VEN_1DA0&DEV_308D]
+Plugin = parade_tp
