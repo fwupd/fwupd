@@ -81,14 +81,18 @@ fu_ioctl_append_key(GString *event_id, const gchar *key, const gchar *value)
 static void
 fu_ioctl_append_key_as_u8(GString *event_id, const gchar *key, gsize value)
 {
-	g_autofree gchar *value2 = g_strdup_printf("0x%02zx", value);
+	/* truncate to 32 bits as the event ID has to match existing emulation data, where
+	 * signed values such as SG_DXFER_FROM_DEV were recorded as 0xfffffffd */
+	g_autofree gchar *value2 = g_strdup_printf("0x%02x", (guint)value);
 	fu_ioctl_append_key(event_id, key, value2);
 }
 
 static void
 fu_ioctl_append_key_as_u16(GString *event_id, const gchar *key, gsize value)
 {
-	g_autofree gchar *value2 = g_strdup_printf("0x%04zx", value);
+	/* truncate to 32 bits as the event ID has to match existing emulation data, where
+	 * signed values such as SG_DXFER_FROM_DEV were recorded as 0xfffffffd */
+	g_autofree gchar *value2 = g_strdup_printf("0x%04x", (guint)value);
 	fu_ioctl_append_key(event_id, key, value2);
 }
 
