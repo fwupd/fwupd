@@ -36,6 +36,9 @@ fu_device_list_get_by_guid(FuDeviceList *self, const gchar *guid, GError **error
 gboolean
 fu_device_list_wait_for_replug(FuDeviceList *self, GError **error) G_GNUC_NON_NULL(1);
 void
+fu_device_list_set_authorization_timeout(FuDeviceList *self, guint authorization_timeout)
+    G_GNUC_NON_NULL(1);
+void
 fu_device_list_depsolve_order(FuDeviceList *self, FuDevice *device) G_GNUC_NON_NULL(1, 2);
 
 G_END_DECLS

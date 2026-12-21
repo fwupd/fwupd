@@ -10,8 +10,14 @@
 
 #include <string.h>
 
+#include "fu-context-private.h"
 #include "fu-device-list.h"
 #include "fu-device-private.h"
+#ifdef HAVE_UDEV
+#include "fu-udev-backend.h"
+#endif
+
+#define FU_DEVICE_LIST_AUTHORIZATION_TIMEOUT_DEFAULT 600000 /* 10 min in ms */
 
 /**
  * FuDeviceList:
@@ -34,6 +40,8 @@ struct _FuDeviceList {
 	FuContext *ctx;
 	GPtrArray *devices; /* of FuDeviceItem */
 	GRWLock devices_mutex;
+	guint authorization_timeout; /* ms */
+	guint waiting_for_replug;
 };
 
 enum { SIGNAL_ADDED, SIGNAL_REMOVED, SIGNAL_CHANGED, SIGNAL_LAST };
@@ -497,6 +505,40 @@ fu_device_list_get_by_guids_removed(FuDeviceList *self, GPtrArray *guids)
 }
 
 static gboolean
+fu_device_list_device_is_unauthorized(FuDeviceList *self, FuDevice *device)
+{
+#ifdef HAVE_UDEV
+	GPtrArray *backends;
+	if (self->ctx == NULL)
+		return FALSE;
+	backends = fu_context_get_backends(self->ctx);
+	for (guint i = 0; i < backends->len; i++) {
+		FuBackend *backend = g_ptr_array_index(backends, i);
+		if (FU_IS_UDEV_BACKEND(backend) &&
+		    fu_udev_backend_is_device_unauthorized(FU_UDEV_BACKEND(backend), device))
+			return TRUE;
+	}
+#endif
+	return FALSE;
+}
+
+static gboolean
+fu_device_list_device_is_waiting_for_replug(FuDevice *device)
+{
+	if (fu_device_has_flag(device, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG))
+		return TRUE;
+	if (!fu_device_has_private_flag(device, FU_DEVICE_PRIVATE_FLAG_NO_AUTO_REMOVE_CHILDREN)) {
+		GPtrArray *children = fu_device_get_children(device);
+		for (guint i = 0; i < children->len; i++) {
+			FuDevice *child = g_ptr_array_index(children, i);
+			if (fu_device_has_flag(child, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG))
+				return TRUE;
+		}
+	}
+	return FALSE;
+}
+
+static gboolean
 fu_device_list_device_delayed_remove_cb(gpointer user_data)
 {
 	FuDeviceItem *item = (FuDeviceItem *)user_data;
@@ -504,6 +546,19 @@ fu_device_list_device_delayed_remove_cb(gpointer user_data)
 
 	/* no longer valid */
 	g_clear_pointer(&item->remove_source, g_source_unref);
+
+	/* never remove an item out from under an active replug wait */
+	if (self->waiting_for_replug > 0 &&
+	    fu_device_list_device_is_waiting_for_replug(item->device)) {
+		guint remove_delay = fu_device_get_remove_delay(item->device);
+		guint poll_ms = CLAMP(remove_delay, 50u, 1000u);
+		item->remove_source =
+		    fu_context_add_timeout(self->ctx,
+					   poll_ms,
+					   fu_device_list_device_delayed_remove_cb,
+					   item);
+		return G_SOURCE_REMOVE;
+	}
 
 	/* remove any children associated with device */
 	if (!fu_device_has_private_flag(item->device,
@@ -989,6 +1044,21 @@ fu_device_list_get_wait_for_replug(FuDeviceList *self)
 }
 
 /**
+ * fu_device_list_set_authorization_timeout:
+ * @self: a device list
+ * @authorization_timeout: timeout in milliseconds
+ *
+ * Sets the maximum time to pause a replug wait while a device awaits USB
+ * authorization. Intended for self-tests.
+ **/
+void
+fu_device_list_set_authorization_timeout(FuDeviceList *self, guint authorization_timeout)
+{
+	g_return_if_fail(FU_IS_DEVICE_LIST(self));
+	self->authorization_timeout = authorization_timeout;
+}
+
+/**
  * fu_device_list_wait_for_replug:
  * @self: a device list
  * @error: (nullable): optional return location for an error
@@ -1005,7 +1075,11 @@ gboolean
 fu_device_list_wait_for_replug(FuDeviceList *self, GError **error)
 {
 	guint remove_delay = 0;
+	guint max_auth_delay;
+	gboolean awaiting_auth = FALSE;
+	gboolean awaiting_auth_logged = FALSE;
 	g_autoptr(GTimer) timer = g_timer_new();
+	g_autoptr(GTimer) total_timer = g_timer_new();
 	g_autoptr(GPtrArray) devices_wfr1 = NULL;
 	g_autoptr(GPtrArray) devices_wfr2 = NULL;
 
@@ -1036,17 +1110,48 @@ fu_device_list_wait_for_replug(FuDeviceList *self, GError **error)
 		g_info("waiting %ums for replug", remove_delay);
 	}
 
+	max_auth_delay = MAX(remove_delay, self->authorization_timeout);
+	self->waiting_for_replug++;
+
 	/* time to unplug and then re-plug */
 	do {
 		g_autoptr(GPtrArray) devices_wfr_tmp = NULL;
-		g_usleep(1000);
+		gboolean any_unauthorized = FALSE;
+
+		g_usleep(awaiting_auth ? 50000 : 1000);
 		while (g_main_context_iteration(fu_context_get_main_context(self->ctx), FALSE)) {
 			/* nothing needs to be done here */
 		};
 		devices_wfr_tmp = fu_device_list_get_wait_for_replug(self);
 		if (devices_wfr_tmp->len == 0)
 			break;
-	} while (g_timer_elapsed(timer, NULL) * 1000.f < remove_delay);
+
+		for (guint i = 0; i < devices_wfr_tmp->len; i++) {
+			FuDevice *device_tmp = g_ptr_array_index(devices_wfr_tmp, i);
+			if (fu_device_list_device_is_unauthorized(self, device_tmp)) {
+				any_unauthorized = TRUE;
+				break;
+			}
+		}
+		if (any_unauthorized) {
+			awaiting_auth = TRUE;
+			if (!awaiting_auth_logged) {
+				g_info("pausing replug timeout while device awaits USB "
+				       "authorization (max %ums)",
+				       max_auth_delay);
+				awaiting_auth_logged = TRUE;
+			}
+			g_timer_reset(timer);
+			if (g_timer_elapsed(total_timer, NULL) * 1000.f >= max_auth_delay)
+				break;
+		} else {
+			awaiting_auth = FALSE;
+			if (g_timer_elapsed(timer, NULL) * 1000.f >= remove_delay)
+				break;
+		}
+	} while (TRUE);
+
+	self->waiting_for_replug--;
 
 	/* check that no other devices are still waiting for replug */
 	devices_wfr2 = fu_device_list_get_wait_for_replug(self);
@@ -1069,8 +1174,9 @@ fu_device_list_wait_for_replug(FuDeviceList *self, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_FOUND,
-			    "device %s did not come back",
-			    device_ids_str);
+			    "device %s did not come back%s",
+			    device_ids_str,
+			    awaiting_auth ? " (waiting for USB authorization)" : "");
 		return FALSE;
 	}
 
@@ -1206,6 +1312,7 @@ static void
 fu_device_list_init(FuDeviceList *self)
 {
 	self->devices = g_ptr_array_new_with_free_func((GDestroyNotify)fu_device_list_item_free);
+	self->authorization_timeout = FU_DEVICE_LIST_AUTHORIZATION_TIMEOUT_DEFAULT;
 	g_rw_lock_init(&self->devices_mutex);
 }
 

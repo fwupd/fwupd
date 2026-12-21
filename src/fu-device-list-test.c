@@ -10,6 +10,9 @@
 #include "fu-device-list.h"
 #include "fu-device-private.h"
 #include "fu-test.h"
+#ifdef HAVE_UDEV
+#include "fu-udev-backend.h"
+#endif
 
 static void
 fu_device_list_count_cb(FuDeviceList *device_list, FuDevice *device, gpointer user_data)
@@ -672,6 +675,173 @@ fu_device_list_func(void)
 	g_assert_cmpstr(fu_device_get_id(device), ==, "1a8d0d9a96ad3e67ba76cf3033623625dc6d6882");
 }
 
+#ifdef HAVE_UDEV
+typedef struct {
+	FuDeviceList *device_list;
+	FuUdevBackend *udev_backend;
+	FuDevice *device_old;
+	FuDevice *device_new;
+	GBytes *blob_unauth_add;
+	GBytes *blob_unauth_remove;
+	gchar *authorized_fn;
+} FuDeviceListUsbAuthHelper;
+
+static void
+fu_device_list_usb_auth_detach_cb(gpointer user_data)
+{
+	FuDeviceListUsbAuthHelper *helper = (FuDeviceListUsbAuthHelper *)user_data;
+	g_autoptr(GError) error = NULL;
+	gboolean ret;
+
+	fu_device_list_remove(helper->device_list, helper->device_old);
+	ret = fu_udev_backend_parse_uevent(helper->udev_backend,
+					   helper->blob_unauth_add,
+					   FU_UDEV_BACKEND_EVENT_SOURCE_UDEV,
+					   &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+}
+
+static void
+fu_device_list_usb_auth_approve_cb(gpointer user_data)
+{
+	FuDeviceListUsbAuthHelper *helper = (FuDeviceListUsbAuthHelper *)user_data;
+	g_autoptr(GError) error = NULL;
+	gboolean ret;
+
+	ret = g_file_set_contents(helper->authorized_fn, "1\n", -1, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_udev_backend_parse_uevent(helper->udev_backend,
+					   helper->blob_unauth_remove,
+					   FU_UDEV_BACKEND_EVENT_SOURCE_UDEV,
+					   &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	fu_device_list_add(helper->device_list, helper->device_new);
+}
+
+static void
+fu_device_list_usb_auth_unplug_cb(gpointer user_data)
+{
+	FuDeviceListUsbAuthHelper *helper = (FuDeviceListUsbAuthHelper *)user_data;
+	g_autoptr(GError) error = NULL;
+	gboolean ret;
+
+	ret = fu_udev_backend_parse_uevent(helper->udev_backend,
+					   helper->blob_unauth_remove,
+					   FU_UDEV_BACKEND_EVENT_SOURCE_UDEV,
+					   &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+}
+
+static void
+fu_device_list_replug_usb_auth_func(void)
+{
+	gboolean ret;
+	const gchar uevent_usb_add[] =
+	    "ACTION=add\0DEVPATH=/devices/usb1/1-1\0SUBSYSTEM=usb\0DEVTYPE=usb_device\0"
+	    "BUSNUM=001\0DEVNUM=016\0";
+	const gchar uevent_usb_remove[] =
+	    "ACTION=remove\0DEVPATH=/devices/usb1/1-1\0SUBSYSTEM=usb\0DEVTYPE=usb_device\0";
+	g_autofree gchar *sysfs_usb = NULL;
+	g_autofree gchar *authorized_fn = NULL;
+	g_autoptr(FuBackend) backend = NULL;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuDevice) device1 = fu_device_new(ctx);
+	g_autoptr(FuDevice) device2 = fu_device_new(ctx);
+	g_autoptr(FuDeviceList) device_list = fu_device_list_new(ctx);
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(GBytes) blob_add = g_bytes_new_static(uevent_usb_add, sizeof(uevent_usb_add) - 1);
+	g_autoptr(GBytes) blob_remove =
+	    g_bytes_new_static(uevent_usb_remove, sizeof(uevent_usb_remove) - 1);
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GTimer) timer = NULL;
+	FuDeviceListUsbAuthHelper helper = {0};
+
+	tmpdir = fu_temporary_directory_new("device-list-usb-auth", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+
+	sysfs_usb = fu_temporary_directory_build(tmpdir, "devices/usb1/1-1", NULL);
+	g_assert_cmpint(g_mkdir_with_parents(sysfs_usb, 0700), ==, 0);
+	authorized_fn = g_build_filename(sysfs_usb, "authorized", NULL);
+	ret = g_file_set_contents(authorized_fn, "0\n", -1, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	fu_context_set_path(ctx, FU_PATH_KIND_SYSFSDIR, fu_temporary_directory_get_path(tmpdir));
+	fu_context_add_udev_subsystem(ctx, "usb", NULL);
+	backend = fu_udev_backend_new(ctx);
+	fu_context_add_backend(ctx, backend);
+
+	fu_device_set_id(device1, "device1");
+	fu_device_set_backend_id(device1, sysfs_usb);
+	fu_device_set_physical_id(device1, "1-1");
+	fu_device_add_private_flag(device1, FU_DEVICE_PRIVATE_FLAG_REPLUG_MATCH_GUID);
+	fu_device_set_plugin(device1, "self-test");
+	fu_device_set_remove_delay(device1, 80);
+
+	fu_device_set_id(device2, "device2");
+	fu_device_set_backend_id(device2, sysfs_usb);
+	fu_device_set_physical_id(device2, "1-1");
+	fu_device_add_private_flag(device2, FU_DEVICE_PRIVATE_FLAG_REPLUG_MATCH_GUID);
+	fu_device_set_plugin(device2, "self-test");
+	fu_device_set_remove_delay(device2, 80);
+
+	helper.device_list = device_list;
+	helper.udev_backend = FU_UDEV_BACKEND(backend);
+	helper.device_old = device1;
+	helper.device_new = device2;
+	helper.blob_unauth_add = blob_add;
+	helper.blob_unauth_remove = blob_remove;
+	helper.authorized_fn = authorized_fn;
+
+	/* replug succeeds past normal remove_delay (80ms) while device awaits authorization */
+	fu_device_list_set_authorization_timeout(device_list, 500);
+	fu_device_list_add(device_list, device1);
+	fu_device_add_flag(device1, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG);
+	g_timeout_add_once(20, fu_device_list_usb_auth_detach_cb, &helper);
+	g_timeout_add_once(200, fu_device_list_usb_auth_approve_cb, &helper);
+	ret = fu_device_list_wait_for_replug(device_list, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_false(fu_device_has_flag(device1, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG));
+	g_assert_false(fu_device_has_flag(device2, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG));
+
+	/* physical unplug while awaiting authorization fails promptly instead of waiting for cap */
+	ret = g_file_set_contents(authorized_fn, "0\n", -1, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	fu_device_list_set_authorization_timeout(device_list, 3000);
+	helper.device_old = device2;
+	fu_device_add_flag(device2, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG);
+	g_timeout_add_once(20, fu_device_list_usb_auth_detach_cb, &helper);
+	g_timeout_add_once(120, fu_device_list_usb_auth_unplug_cb, &helper);
+	timer = g_timer_new();
+	ret = fu_device_list_wait_for_replug(device_list, &error);
+	g_assert_false(ret);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND);
+	g_assert_null(g_strstr_len(error->message, -1, "USB authorization"));
+	g_assert_cmpfloat(g_timer_elapsed(timer, NULL), <, 1.0);
+	g_clear_error(&error);
+
+	/* staying unauthorized hits the authorization timeout cap */
+	fu_device_list_remove_all(device_list);
+	fu_device_list_add(device_list, device1);
+	fu_device_list_set_authorization_timeout(device_list, 200);
+	helper.device_old = device1;
+	fu_device_add_flag(device1, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG);
+	g_timeout_add_once(10, fu_device_list_usb_auth_detach_cb, &helper);
+	ret = fu_device_list_wait_for_replug(device_list, &error);
+	g_assert_false(ret);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND);
+	g_assert_nonnull(g_strstr_len(error->message, -1, "USB authorization"));
+	g_clear_error(&error);
+}
+#endif
+
 int
 main(int argc, char **argv)
 {
@@ -694,6 +864,9 @@ main(int argc, char **argv)
 	g_test_add_func("/fwupd/device-list/remove-chain", fu_device_list_remove_chain_func);
 	g_test_add_func("/fwupd/device-list/counterpart", fu_device_list_counterpart_func);
 	g_test_add_func("/fwupd/device-list/replug-user", fu_device_list_replug_user_func);
+#ifdef HAVE_UDEV
+	g_test_add_func("/fwupd/device-list/replug-usb-auth", fu_device_list_replug_usb_auth_func);
+#endif
 	if (g_test_slow())
 		g_test_add_func("/fwupd/device-list/replug-auto", fu_device_list_replug_auto_func);
 	return g_test_run();
