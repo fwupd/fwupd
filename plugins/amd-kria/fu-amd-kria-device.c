@@ -121,7 +121,7 @@ fu_amd_kria_device_set_quirk_kv(FuDevice *device,
 	FuAmdKriaDevicePrivate *priv = GET_PRIVATE(self);
 
 	if (g_strcmp0(key, "AmdKriaEepromAddr") == 0) {
-		priv->eeprom_address = g_strdup(value);
+		g_set_str(&priv->eeprom_address, value);
 		return TRUE;
 	}
 	g_set_error_literal(error,
