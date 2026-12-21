@@ -22,7 +22,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-18 16:41+0000\n"
+"PO-Revision-Date: 2026-12-21 11:08+0000\n"
 "Last-Translator: Ettore Atalan <atalanttore@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/fwupd/fwupd/de/>\n"
 "Language: de\n"
@@ -185,11 +185,11 @@ msgid "Authentication is required to switch to the new firmware version"
 msgstr "Zum Wechsel auf die neue Firmware-Version ist eine Authentifizierung erforderlich"
 
 msgid "Restart the system to complete a firmware update"
-msgstr "Neustart des Systems, um die Aktualisierung der Firmware abzuschießen"
+msgstr "Neustart des Systems, um die Firmware-Aktualisierung abzuschließen"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to restart the system to complete a firmware update"
-msgstr "Zum Neustart des Systems, um die Aktualisierung der Firmware abzuschießen, ist eine Authentifizierung erforderlich"
+msgstr "Zum Neustart des Systems, um die Firmware-Aktualisierung abzuschießen, ist eine Authentifizierung erforderlich"
 
 msgid "Clear stored firmware update results"
 msgstr "Gespeicherte Ergebnisse von Firmware-Aktualisierungen löschen"
