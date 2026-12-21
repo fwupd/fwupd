@@ -1042,8 +1042,11 @@ fu_genesys_usbhub_device_ensure_bank_info(FuGenesysUsbhubDevice *self,
 
 	/* keep hub bank 1 fw that may needs backup to bank2 later */
 	if (self->chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3523 &&
-	    bank_num == FU_GENESYS_BANK_NUM_ONE)
+	    bank_num == FU_GENESYS_BANK_NUM_ONE) {
+		if (self->hub_bank1_data != NULL)
+			g_bytes_unref(self->hub_bank1_data);
 		self->hub_bank1_data = g_steal_pointer(&blob);
+	}
 
 	/* success */
 	return TRUE;
@@ -1085,6 +1088,13 @@ fu_genesys_usbhub_device_ensure_public_key(FuGenesysUsbhubDevice *self,
 		g_prefix_error_literal(error, "error getting public-key from device: ");
 		return FALSE;
 	}
+
+	/* clear any public-key from a previous setup */
+	g_clear_pointer(&self->st_rsa_pubkey, fu_struct_genesys_fw_rsa_public_key_text_unref);
+	g_clear_pointer(&self->st_ecdsa_pubkey, fu_struct_genesys_fw_ecdsa_public_key_unref);
+	g_clear_pointer(&self->st_codesign_ecdsa, fu_struct_genesys_fw_codesign_info_ecdsa_unref);
+	g_clear_pointer(&self->st_codesign, g_byte_array_unref);
+	g_clear_pointer(&self->st_public_key, g_byte_array_unref);
 
 	/* validate and parse public-key */
 	if (fu_device_has_private_flag(FU_DEVICE(self), FU_GENESYS_USBHUB_FLAG_HAS_HW_CODESIGN)) {
