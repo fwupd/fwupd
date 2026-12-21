@@ -2074,6 +2074,7 @@ fu_cli_device_wait(FuCli *self, gchar **values, GError **error)
 	g_autoptr(GSource) source = g_timeout_source_new_seconds(30);
 	g_autoptr(GTimer) timer = g_timer_new();
 	FuCliWaitHelper helper = {.self = self, .value = values[0]};
+	gulong device_added_id;
 
 	/* one argument required */
 	if (g_strv_length(values) != 1) {
@@ -2100,13 +2101,17 @@ fu_cli_device_wait(FuCli *self, gchar **values, GError **error)
 
 	/* wait for device to show up */
 	fu_console_set_progress(priv->console, FWUPD_STATUS_IDLE, 0);
-	g_signal_connect(FWUPD_CLIENT(priv->client),
-			 "device-added",
-			 G_CALLBACK(fu_cli_device_wait_added_cb),
-			 &helper);
+	device_added_id = g_signal_connect(FWUPD_CLIENT(priv->client),
+					   "device-added",
+					   G_CALLBACK(fu_cli_device_wait_added_cb),
+					   &helper);
 	g_source_set_callback(source, fu_cli_device_wait_timeout_cb, self, NULL);
 	g_source_attach(source, priv->main_ctx);
 	fu_cli_loop_run(self);
+
+	/* the helper is on the stack, and the timeout must not quit a later loop */
+	g_signal_handler_disconnect(priv->client, device_added_id);
+	g_source_destroy(source);
 
 	/* timed out */
 	if (helper.device == NULL) {
