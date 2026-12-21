@@ -1648,7 +1648,7 @@ fu_nordic_hid_cfg_channel_set_quirk_kv(FuDevice *device,
 					    "can be only 'B0' in quirk");
 			return FALSE;
 		}
-		self->bl_name = g_strdup(value);
+		g_set_str(&self->bl_name, value);
 		return TRUE;
 	}
 
@@ -1660,7 +1660,7 @@ fu_nordic_hid_cfg_channel_set_quirk_kv(FuDevice *device,
 					    "can be only 'default' in quirk");
 			return FALSE;
 		}
-		self->generation = g_strdup(value);
+		g_set_str(&self->generation, value);
 		return TRUE;
 	}
 
