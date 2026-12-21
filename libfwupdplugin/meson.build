@@ -15,6 +15,7 @@ fwupdplugin_structs = [
   'fu-device.rs', # fuzzing
   'fu-dfu-firmware.rs', # fuzzing
   'fu-dpaux.rs', # fuzzing
+  'fu-drm-device.rs', # fuzzing
   'fu-dump.rs', # fuzzing
   'fu-edid.rs', # fuzzing
   'fu-efi.rs', # fuzzing
