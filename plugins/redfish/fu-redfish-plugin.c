@@ -333,12 +333,10 @@ fu_redfish_plugin_autoconnect_network_device(FuRedfishPlugin *self, GError **err
 		    fu_redfish_smbios_get_host_ip_addr(self->smbios) != NULL) {
 			const gchar *host_ip_addr =
 			    fu_redfish_smbios_get_host_ip_addr(self->smbios);
-			g_autofree gchar *address = NULL;
 			g_autoptr(GError) error_local = NULL;
 
 			/* the platform sets the host address, but no saved connection gave it */
-			address = fu_redfish_network_device_get_address(device, NULL);
-			if (g_strcmp0(address, host_ip_addr) != 0 &&
+			if (!fu_redfish_network_device_has_address(device, host_ip_addr) &&
 			    !fu_redfish_network_device_connect_static(
 				device,
 				host_ip_addr,
