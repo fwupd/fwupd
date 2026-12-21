@@ -237,7 +237,7 @@ fu_lenovo_accessory_hid_dual_device_write_signature(FuLenovoAccessoryHidDualDevi
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "signature size %" G_GSIZE_FORMAT " is out of range",
+			    "signature size %zu is out of range",
 			    sigsz);
 		return FALSE;
 	}
