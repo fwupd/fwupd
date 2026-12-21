@@ -760,11 +760,7 @@ fu_mm_device_make_serial_raw(FuMmDevice *self, GError **error)
 	if (tcgetattr(fd, &tio) != 0) {
 		g_set_error(error,
 			    FWUPD_ERROR,
-#ifdef HAVE_ERRNO_H
 			    g_io_error_from_errno(errno),
-#else
-			    G_IO_ERROR_FAILED, /* nocheck:blocked */
-#endif
 			    "could not get termios attributes: %s",
 			    fwupd_strerror(errno));
 		return FALSE;
@@ -775,11 +771,7 @@ fu_mm_device_make_serial_raw(FuMmDevice *self, GError **error)
 	if (tcsetattr(fd, TCSANOW, &tio) != 0) {
 		g_set_error(error,
 			    FWUPD_ERROR,
-#ifdef HAVE_ERRNO_H
 			    g_io_error_from_errno(errno),
-#else
-			    G_IO_ERROR_FAILED, /* nocheck:blocked */
-#endif
 			    "could not set termios attributes: %s",
 			    fwupd_strerror(errno));
 		return FALSE;

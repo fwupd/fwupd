@@ -8,11 +8,9 @@
 
 #include "config.h"
 
+#include <errno.h>
 #include <fcntl.h>
 #include <string.h>
-#ifdef HAVE_ERRNO_H
-#include <errno.h>
-#endif
 #ifdef HAVE_IOCTL_H
 #include <sys/ioctl.h>
 #endif
@@ -1214,7 +1212,6 @@ fu_udev_device_ioctl(FuUdevDevice *self,
 	if (rc != NULL)
 		*rc = rc_tmp;
 	if (rc_tmp < 0) {
-#ifdef HAVE_ERRNO_H
 		if (errno == EPERM) {
 			g_set_error_literal(error,
 					    FWUPD_ERROR,
@@ -1249,12 +1246,6 @@ fu_udev_device_ioctl(FuUdevDevice *self,
 			    "ioctl error: %s [%i]",
 			    fwupd_strerror(errno),
 			    errno);
-#else
-		g_set_error_literal(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_INTERNAL,
-				    "unspecified ioctl error");
-#endif
 		return FALSE;
 	}
 
@@ -1330,11 +1321,7 @@ fu_udev_device_pread(FuUdevDevice *self, goffset port, guint8 *buf, gsize bufsz,
 	if (pread(fu_io_channel_unix_get_fd(priv->io_channel), buf, bufsz, port) != (gssize)bufsz) {
 		g_set_error(error,
 			    G_IO_ERROR, /* nocheck:error */
-#ifdef HAVE_ERRNO_H
 			    g_io_error_from_errno(errno),
-#else
-			    G_IO_ERROR_FAILED, /* nocheck:error */
-#endif
 			    "failed to read from port 0x%04x: %s",
 			    (guint)port,
 			    fwupd_strerror(errno));
@@ -1475,11 +1462,7 @@ fu_udev_device_pwrite(FuUdevDevice *self,
 	    (gssize)bufsz) {
 		g_set_error(error,
 			    G_IO_ERROR, /* nocheck:error */
-#ifdef HAVE_ERRNO_H
 			    g_io_error_from_errno(errno),
-#else
-			    G_IO_ERROR_FAILED, /* nocheck:blocked */
-#endif
 			    "failed to write to port %04x: %s",
 			    (guint)port,
 			    fwupd_strerror(errno));
