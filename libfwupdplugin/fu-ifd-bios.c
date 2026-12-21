@@ -46,9 +46,9 @@ fu_ifd_bios_parse(FuFirmware *firmware,
 
 		/* FV */
 		if (!fu_firmware_parse_stream(firmware_tmp, stream, offset, flags, &error_local)) {
-			g_debug("failed to read volume @0x%x of 0x%x: %s",
-				(guint)offset,
-				(guint)streamsz,
+			g_debug("failed to read volume @0x%zx of 0x%zx: %s",
+				offset,
+				streamsz,
 				error_local->message);
 			if (!fu_size_checked_inc(&offset, 4 * FU_KB, error)) {
 				g_prefix_error_literal(error, "BIOS volume scan offset overflow: ");
@@ -60,9 +60,9 @@ fu_ifd_bios_parse(FuFirmware *firmware,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "EFI_VOLUME @0x%x too small (0x%x bytes)",
-				    (guint)offset,
-				    (guint)fu_firmware_get_size(firmware_tmp));
+				    "EFI_VOLUME @0x%zx too small (0x%zx bytes)",
+				    offset,
+				    fu_firmware_get_size(firmware_tmp));
 			return FALSE;
 		}
 		fu_firmware_set_offset(firmware_tmp, offset);

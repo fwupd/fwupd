@@ -70,8 +70,8 @@ fu_ti_tps6598x_device_usbep_read_raw(FuTiTps6598xDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "got 0x%x but requested 0x%x",
-			    (guint)actual_length,
+			    "got 0x%zx but requested 0x%x",
+			    actual_length,
 			    buf->len);
 		return NULL;
 	}
@@ -155,9 +155,9 @@ fu_ti_tps6598x_device_usbep_write(FuTiTps6598xDevice *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "wrote 0x%x but expected 0x%x",
-				    (guint)actual_length,
-				    (guint)fu_chunk_get_data_sz(chk));
+				    "wrote 0x%zx but expected 0x%zx",
+				    actual_length,
+				    fu_chunk_get_data_sz(chk));
 			return FALSE;
 		}
 	}

@@ -1298,9 +1298,9 @@ fu_udev_device_pread(FuUdevDevice *self, goffset port, guint8 *buf, gsize bufsz,
 				FU_CONTEXT_FLAG_SAVE_EVENTS)) {
 		event_id = g_strdup_printf("Pread:"
 					   "Port=0x%x,"
-					   "Length=0x%x",
+					   "Length=0x%zx",
 					   (guint)port,
-					   (guint)bufsz);
+					   bufsz);
 	}
 
 	/* emulated */
@@ -1437,10 +1437,10 @@ fu_udev_device_pwrite(FuUdevDevice *self,
 		event_id = g_strdup_printf("Pwrite:"
 					   "Port=0x%x,"
 					   "Data=%s,"
-					   "Length=0x%x",
+					   "Length=0x%zx",
 					   (guint)port,
 					   data_base64,
-					   (guint)bufsz);
+					   bufsz);
 	}
 
 	/* emulated */
@@ -1545,11 +1545,11 @@ fu_udev_device_read(FuUdevDevice *self,
 		if (!fu_device_has_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_EMULATED) ||
 		    fu_device_check_fwupd_version(FU_DEVICE(self), "2.1.2") ||
 		    fu_device_get_created(FU_DEVICE(self)) == 0x68FB9C17) {
-			event_id = g_strdup_printf("Read:Length=0x%x,Offset=0x%x",
-						   (guint)bufsz,
+			event_id = g_strdup_printf("Read:Length=0x%zx,Offset=0x%x",
+						   bufsz,
 						   (guint)priv->emulated_offset);
 		} else {
-			event_id = g_strdup_printf("Read:Length=0x%x", (guint)bufsz);
+			event_id = g_strdup_printf("Read:Length=0x%zx", bufsz);
 		}
 	}
 
@@ -1712,7 +1712,7 @@ fu_udev_device_write(FuUdevDevice *self,
 	    fu_context_has_flag(fu_device_get_context(FU_DEVICE(self)),
 				FU_CONTEXT_FLAG_SAVE_EVENTS)) {
 		g_autofree gchar *data_base64 = fu_base64_encode(buf, bufsz);
-		event_id = g_strdup_printf("Write:Data=%s,Length=0x%x", data_base64, (guint)bufsz);
+		event_id = g_strdup_printf("Write:Data=%s,Length=0x%zx", data_base64, bufsz);
 	}
 
 	/* emulated */

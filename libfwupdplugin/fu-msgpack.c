@@ -33,7 +33,7 @@ fu_msgpack_parse(GByteArray *buf, GError **error)
 		g_autoptr(FuMsgpackItem) item = NULL;
 		item = fu_msgpack_item_parse(buf, &offset, error);
 		if (item == NULL) {
-			g_prefix_error(error, "offset 0x%x: ", (guint)offset);
+			g_prefix_error(error, "offset 0x%zx: ", offset);
 			return NULL;
 		}
 		g_ptr_array_add(items, g_steal_pointer(&item));

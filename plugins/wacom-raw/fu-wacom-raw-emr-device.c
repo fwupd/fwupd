@@ -183,17 +183,17 @@ fu_wacom_raw_emr_device_write_block(FuWacomRawEmrDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "data size 0x%x too large for packet",
-			    (guint)datasz);
+			    "data size 0x%zx too large for packet",
+			    datasz);
 		return FALSE;
 	}
 	if (datasz != blocksz) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "block size 0x%x != 0x%x untested",
-			    (guint)datasz,
-			    (guint)blocksz);
+			    "block size 0x%zx != 0x%zx untested",
+			    datasz,
+			    blocksz);
 		return FALSE;
 	}
 

@@ -280,9 +280,9 @@ fu_pefile_firmware_parse_certificate(FuPefileFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid WIN_CERTIFICATE payload size 0x%x for PKCS#7 size 0x%x",
-			    (guint)length,
-			    (guint)dersz);
+			    "invalid WIN_CERTIFICATE payload size 0x%zx for PKCS#7 size 0x%zx",
+			    length,
+			    dersz);
 		return FALSE;
 	}
 	for (gsize i = dersz; i < length; i++) {
@@ -336,8 +336,8 @@ fu_pefile_firmware_parse_win_certificate_efi_guid(FuPefileFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid WIN_CERTIFICATE_UEFI_GUID length 0x%x",
-			    (guint)length);
+			    "invalid WIN_CERTIFICATE_UEFI_GUID length 0x%zx",
+			    length);
 		return FALSE;
 	}
 	st_guid = fu_struct_pe_win_certificate_uefi_guid_parse_stream(stream, offset, error);
@@ -427,8 +427,8 @@ fu_pefile_firmware_parse_certificates(FuPefileFirmware *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "invalid WIN_CERTIFICATE length 0x%x",
-				    (guint)length);
+				    "invalid WIN_CERTIFICATE length 0x%zx",
+				    length);
 			return FALSE;
 		}
 		if (!fu_pefile_firmware_parse_win_certificate(self,
@@ -549,9 +549,9 @@ fu_pefile_firmware_parse(FuFirmware *firmware,
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_INVALID_DATA,
-					    "header size too small: 0x%x < 0x%x",
-					    (guint)size_of_headers,
-					    (guint)debug_table_offset);
+					    "header size too small: 0x%zx < 0x%zx",
+					    size_of_headers,
+					    debug_table_offset);
 				return FALSE;
 			}
 
@@ -637,9 +637,9 @@ fu_pefile_firmware_parse(FuFirmware *firmware,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "section extends beyond file boundary: 0x%x > 0x%x",
-				    (guint)offset_end,
-				    (guint)streamsz);
+				    "section extends beyond file boundary: 0x%zx > 0x%zx",
+				    offset_end,
+				    streamsz);
 			return FALSE;
 		}
 
@@ -652,10 +652,10 @@ fu_pefile_firmware_parse(FuFirmware *firmware,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "certificate table extends beyond file: 0x%x + 0x%x > 0x%x",
-				    (guint)offset_end,
+				    "certificate table extends beyond file: 0x%zx + 0x%x > 0x%zx",
+				    offset_end,
 				    cert_table_sz,
-				    (guint)streamsz);
+				    streamsz);
 			return FALSE;
 		}
 		fu_pefile_firmware_add_region(regions,

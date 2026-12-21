@@ -302,8 +302,8 @@ fu_genesys_usbhub_device_read_flash(FuGenesysUsbhubDevice *self,
 			GENESYS_USBHUB_USB_TIMEOUT,
 			error)) {
 			g_prefix_error(error,
-				       "error reading flash at 0x%04x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "error reading flash at 0x%04zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		if (progress != NULL)
@@ -368,8 +368,8 @@ fu_genesys_usbhub_device_compare_flash_blank(FuGenesysUsbhubDevice *self,
 			GENESYS_USBHUB_USB_TIMEOUT,
 			error)) {
 			g_prefix_error(error,
-				       "error reading flash at 0x%04x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "error reading flash at 0x%04zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		if (!fu_memcmp_safe(read_buf->data,
@@ -381,8 +381,8 @@ fu_genesys_usbhub_device_compare_flash_blank(FuGenesysUsbhubDevice *self,
 				    fu_chunk_get_data_sz(chk),
 				    error)) {
 			g_prefix_error(error,
-				       "compare flash blank at 0x%04x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "compare flash blank at 0x%04zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);
@@ -433,8 +433,8 @@ fu_genesys_usbhub_device_compare_flash_data(FuGenesysUsbhubDevice *self,
 			GENESYS_USBHUB_USB_TIMEOUT,
 			error)) {
 			g_prefix_error(error,
-				       "error reading flash at 0x%04x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "error reading flash at 0x%04zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		if (!fu_memcmp_safe(read_buf->data,
@@ -446,8 +446,8 @@ fu_genesys_usbhub_device_compare_flash_data(FuGenesysUsbhubDevice *self,
 				    fu_chunk_get_data_sz(chk),
 				    error)) {
 			g_prefix_error(error,
-				       "compare flash data failed at 0x%04x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "compare flash data failed at 0x%04zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);
@@ -2729,9 +2729,9 @@ fu_genesys_usbhub_device_write_flash(FuGenesysUsbhubDevice *self,
 			GENESYS_USBHUB_USB_TIMEOUT,
 			error)) {
 			g_prefix_error(error,
-				       "error writing flash at 0x%02x%04x: ",
+				       "error writing flash at 0x%02x%04zx: ",
 				       fu_chunk_get_page(chk),
-				       (guint)fu_chunk_get_address(chk));
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 
@@ -2808,8 +2808,8 @@ fu_genesys_usbhub_device_backup_hub_bank1_to_bank2(FuGenesysUsbhubDevice *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOTHING_TO_DO,
-				    "hub firmware too large, got 0x%x, expected <= 0x%x",
-				    (guint)code_size,
+				    "hub firmware too large, got 0x%zx, expected <= 0x%x",
+				    code_size,
 				    codesign_offset);
 			return FALSE;
 		}
@@ -2922,8 +2922,8 @@ fu_genesys_usbhub_device_update_firmware(FuGenesysUsbhubDevice *self,
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_SIGNATURE_INVALID,
-					    "mismatch codesign length, got 0x%x, expected = 0x%x",
-					    (guint)bufsz,
+					    "mismatch codesign length, got 0x%zx, expected = 0x%x",
+					    bufsz,
 					    (guint)FU_STRUCT_GENESYS_FW_CODESIGN_INFO_ECDSA_SIZE);
 				return FALSE;
 			}

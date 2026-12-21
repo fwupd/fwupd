@@ -335,7 +335,7 @@ fu_elan_kbd_device_cmd_read_rom(FuElanKbdDevice *self,
 		return NULL;
 	for (gsize offset = 0; offset < len; offset += FU_ELAN_KBD_DEVICE_EP_DATA_SIZE) {
 		if (!fu_elan_kbd_device_read_data(self, data, len, offset, error)) {
-			g_prefix_error(error, "failed at 0x%x: ", (guint)offset);
+			g_prefix_error(error, "failed at 0x%zx: ", offset);
 			return NULL;
 		}
 		fu_progress_step_done(progress);
@@ -379,7 +379,7 @@ fu_elan_kbd_device_cmd_read_option(FuElanKbdDevice *self, FuProgress *progress, 
 		return NULL;
 	for (gsize offset = 0; offset < len; offset += FU_ELAN_KBD_DEVICE_EP_DATA_SIZE) {
 		if (!fu_elan_kbd_device_read_data(self, data, len, offset, error)) {
-			g_prefix_error(error, "failed at 0x%x: ", (guint)offset);
+			g_prefix_error(error, "failed at 0x%zx: ", offset);
 			return NULL;
 		}
 		fu_progress_step_done(progress);
@@ -572,7 +572,7 @@ fu_elan_kbd_device_cmd_write_rom(FuElanKbdDevice *self,
 		return FALSE;
 	for (gsize offset = 0; offset < bufsz; offset += FU_ELAN_KBD_DEVICE_EP_DATA_SIZE) {
 		if (!fu_elan_kbd_device_write_data(self, data, bufsz, offset, error)) {
-			g_prefix_error(error, "failed at 0x%x: ", (guint)offset);
+			g_prefix_error(error, "failed at 0x%zx: ", offset);
 			return FALSE;
 		}
 		fu_progress_step_done(progress);

@@ -86,8 +86,8 @@ fu_efi_volume_parse_nvram_evsa(FuEfiVolume *self,
 						  G_TYPE_INVALID);
 		if (img == NULL) {
 			if (!g_error_matches(error_local, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA)) {
-				g_debug("ignoring EFI NVRAM @0x%x: %s",
-					(guint)offset,
+				g_debug("ignoring EFI NVRAM @0x%zx: %s",
+					offset,
 					error_local->message);
 			}
 			if (!fu_size_checked_inc(&offset, 4 * FU_KB, error)) {
@@ -186,9 +186,9 @@ fu_efi_volume_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "volume length larger than max size: 0x%x > 0x%x",
+			    "volume length larger than max size: 0x%x > 0x%zx",
 			    (guint)fv_length,
-			    (guint)fu_firmware_get_size_max(firmware));
+			    fu_firmware_get_size_max(firmware));
 		return FALSE;
 	}
 	attrs = fu_struct_efi_volume_get_attrs(st_hdr);
@@ -418,9 +418,9 @@ fu_efi_volume_write(FuFirmware *firmware, GError **error)
 
 	/* we want a minimum size of volume */
 	if (fu_firmware_get_size(firmware) > fv_length) {
-		g_debug("padding FV from 0x%x to 0x%x",
+		g_debug("padding FV from 0x%x to 0x%zx",
 			(guint)fv_length,
-			(guint)fu_firmware_get_size(firmware));
+			fu_firmware_get_size(firmware));
 		fv_length = fu_firmware_get_size(firmware);
 	}
 

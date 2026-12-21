@@ -58,7 +58,7 @@ fu_dpaux_device_test_add_dpcd(FuDpauxDevice *device, goffset offset, const guint
 	g_autofree gchar *event_id = NULL;
 	g_autoptr(FuDeviceEvent) ev = NULL;
 
-	event_id = g_strdup_printf("Read:Length=0x%x,Offset=0x%x", (guint)bufsz, (guint)offset);
+	event_id = g_strdup_printf("Read:Length=0x%zx,Offset=0x%x", bufsz, (guint)offset);
 	ev = fu_device_event_new(event_id);
 	fu_device_event_set_data(ev, "Data", buf, bufsz);
 	fu_device_add_event(FU_DEVICE(device), ev);

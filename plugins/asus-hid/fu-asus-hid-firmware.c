@@ -68,8 +68,8 @@ fu_asus_hid_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "image is 0x%x bytes, too small to hold a trailer",
-			    (guint)streamsz);
+			    "image is 0x%zx bytes, too small to hold a trailer",
+			    streamsz);
 		return FALSE;
 	}
 	st_trailer =
@@ -82,10 +82,10 @@ fu_asus_hid_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "trailer region 0x%x..0x%x is not within the 0x%x byte image",
+			    "trailer region 0x%x..0x%x is not within the 0x%zx byte image",
 			    region_start,
 			    region_end,
-			    (guint)streamsz);
+			    streamsz);
 		return FALSE;
 	}
 

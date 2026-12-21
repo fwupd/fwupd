@@ -65,15 +65,15 @@ fu_wch_ch347_device_write(FuWchCh347Device *self,
 					 &actual_length,
 					 FU_WCH_CH347_USB_TIMEOUT,
 					 error)) {
-		g_prefix_error(error, "failed to write 0x%x bytes: ", (guint)bufsz);
+		g_prefix_error(error, "failed to write 0x%zx bytes: ", bufsz);
 		return FALSE;
 	}
 	if (st->buf->len != actual_length) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "only wrote 0x%x of 0x%x",
-			    (guint)actual_length,
+			    "only wrote 0x%zx of 0x%x",
+			    actual_length,
 			    st->buf->len);
 		return FALSE;
 	}
@@ -106,7 +106,7 @@ fu_wch_ch347_device_read(FuWchCh347Device *self,
 					 &actual_length,
 					 FU_WCH_CH347_USB_TIMEOUT,
 					 error)) {
-		g_prefix_error(error, "failed to read 0x%x bytes: ", (guint)bufsz);
+		g_prefix_error(error, "failed to read 0x%zx bytes: ", bufsz);
 		return FALSE;
 	}
 	fu_dump_raw(G_LOG_DOMAIN, "read", st->buf->data, actual_length);
@@ -130,9 +130,9 @@ fu_wch_ch347_device_read(FuWchCh347Device *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "size invalid, got 0x%04x, expected 0x%04x",
+			    "size invalid, got 0x%04x, expected 0x%04zx",
 			    size_rsp,
-			    (guint)bufsz);
+			    bufsz);
 		return FALSE;
 	}
 

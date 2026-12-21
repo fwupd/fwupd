@@ -313,28 +313,29 @@ fu_memchk_read(gsize bufsz, gsize offset, gsize n, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_READ,
-			    "attempted to read 0x%02x bytes from buffer of 0x%02x",
-			    (guint)n,
-			    (guint)bufsz);
+			    "attempted to read 0x%02zx bytes from buffer of 0x%02zx",
+			    n,
+			    bufsz);
 		return FALSE;
 	}
 	if (fu_size_checked_add(offset, n) == G_MAXSIZE) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_READ,
-			    "offset 0x%02x + 0x%02x overflowed",
-			    (guint)offset,
-			    (guint)n);
+			    "offset 0x%02zx + 0x%02zx overflowed",
+			    offset,
+			    n);
 		return FALSE;
 	}
 	if (offset > bufsz || n + offset > bufsz) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_READ,
-			    "attempted to read 0x%02x bytes at offset 0x%02x from buffer of 0x%02x",
-			    (guint)n,
-			    (guint)offset,
-			    (guint)bufsz);
+		g_set_error(
+		    error,
+		    FWUPD_ERROR,
+		    FWUPD_ERROR_READ,
+		    "attempted to read 0x%02zx bytes at offset 0x%02zx from buffer of 0x%02zx",
+		    n,
+		    offset,
+		    bufsz);
 		return FALSE;
 	}
 	return TRUE;
@@ -366,28 +367,29 @@ fu_memchk_write(gsize bufsz, gsize offset, gsize n, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_WRITE,
-			    "attempted to write 0x%02x bytes to buffer of 0x%02x",
-			    (guint)n,
-			    (guint)bufsz);
+			    "attempted to write 0x%02zx bytes to buffer of 0x%02zx",
+			    n,
+			    bufsz);
 		return FALSE;
 	}
 	if (fu_size_checked_add(offset, n) == G_MAXSIZE) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_WRITE,
-			    "offset 0x%02x + 0x%02x overflowed",
-			    (guint)offset,
-			    (guint)n);
+			    "offset 0x%02zx + 0x%02zx overflowed",
+			    offset,
+			    n);
 		return FALSE;
 	}
 	if (offset > bufsz || n + offset > bufsz) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_WRITE,
-			    "attempted to write 0x%02x bytes at offset 0x%02x to buffer of 0x%02x",
-			    (guint)n,
-			    (guint)offset,
-			    (guint)bufsz);
+		g_set_error(
+		    error,
+		    FWUPD_ERROR,
+		    FWUPD_ERROR_WRITE,
+		    "attempted to write 0x%02zx bytes at offset 0x%02zx to buffer of 0x%02zx",
+		    n,
+		    offset,
+		    bufsz);
 		return FALSE;
 	}
 	return TRUE;
@@ -479,9 +481,9 @@ fu_memmem_safe(const guint8 *haystack,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_FOUND,
-			    "needle of 0x%02x bytes is larger than haystack of 0x%02x bytes",
-			    (guint)needle_sz,
-			    (guint)haystack_sz);
+			    "needle of 0x%02zx bytes is larger than haystack of 0x%02zx bytes",
+			    needle_sz,
+			    haystack_sz);
 		return FALSE;
 	}
 
@@ -507,9 +509,9 @@ fu_memmem_safe(const guint8 *haystack,
 	g_set_error(error,
 		    FWUPD_ERROR,
 		    FWUPD_ERROR_NOT_FOUND,
-		    "needle of 0x%02x bytes was not found in haystack of 0x%02x bytes",
-		    (guint)needle_sz,
-		    (guint)haystack_sz);
+		    "needle of 0x%02zx bytes was not found in haystack of 0x%02zx bytes",
+		    needle_sz,
+		    haystack_sz);
 	return FALSE;
 }
 
@@ -975,9 +977,9 @@ fu_memread_string_safe(const guint8 *buf, gsize bufsz, gsize offset, GError **er
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "string offset 0x%x exceeds buffer size 0x%x",
-			    (guint)offset,
-			    (guint)bufsz);
+			    "string offset 0x%zx exceeds buffer size 0x%zx",
+			    offset,
+			    bufsz);
 		return NULL;
 	}
 

@@ -571,9 +571,9 @@ fu_elantp_hid_mcu_device_write_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "invalid IAP start 0x%x for firmware size 0x%x",
+			    "invalid IAP start 0x%x for firmware size 0x%zx",
 			    iap_addr,
-			    (guint)fu_firmware_get_size(firmware));
+			    fu_firmware_get_size(firmware));
 		return FALSE;
 	}
 	stream_offset = fu_partial_input_stream_new(stream,

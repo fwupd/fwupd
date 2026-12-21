@@ -194,8 +194,8 @@ fu_mtd_ifd_device_prepare_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "size is 0x%x and expected <= 0x%x",
-			    (guint)fu_firmware_get_size(img),
+			    "size is 0x%zx and expected <= 0x%x",
+			    fu_firmware_get_size(img),
 			    (guint)fu_firmware_get_size(FU_FIRMWARE(self->img)));
 		return NULL;
 	}

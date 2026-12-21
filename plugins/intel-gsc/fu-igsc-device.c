@@ -643,9 +643,9 @@ fu_igsc_device_write_chunks(FuIgscDevice *self,
 						fu_chunk_get_data_sz(chk),
 						error)) {
 			g_prefix_error(error,
-				       "failed on chunk %u (@0x%x): ",
+				       "failed on chunk %u (@0x%zx): ",
 				       i,
-				       (guint)fu_chunk_get_address(chk));
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);

@@ -54,7 +54,7 @@ fu_dump_full(const gchar *log_domain,
 	if (flags & FU_DUMP_FLAG_SHOW_ADDRESSES) {
 		g_string_append(str, "       │ ");
 		for (gsize i = 0; i < columns; i++) {
-			g_string_append_printf(str, "%02x ", (guint)i);
+			g_string_append_printf(str, "%02zx ", i);
 			if (flags & FU_DUMP_FLAG_SHOW_ASCII)
 				g_string_append(str, "    ");
 		}
@@ -83,7 +83,7 @@ fu_dump_full(const gchar *log_domain,
 		if (i > 0 && i != len - 1 && (i + 1) % columns == 0) {
 			g_string_append(str, "\n");
 			if (flags & FU_DUMP_FLAG_SHOW_ADDRESSES)
-				g_string_append_printf(str, "0x%04x │ ", (guint)i + 1);
+				g_string_append_printf(str, "0x%04zx │ ", i + 1);
 		}
 	}
 	g_log(log_domain, G_LOG_LEVEL_DEBUG, "%s", str->str);

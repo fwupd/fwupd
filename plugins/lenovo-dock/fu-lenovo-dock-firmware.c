@@ -128,9 +128,9 @@ fu_lenovo_dock_firmware_parse_image(FuLenovoDockFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "max size 0x%x > 0x%x",
+			    "max size 0x%x > 0x%zx",
 			    max_size,
-			    (guint)fu_firmware_get_size_max(img));
+			    fu_firmware_get_size_max(img));
 		return FALSE;
 	}
 	target_size = fu_struct_lenovo_dock_usage_item_get_target_size(st_item);

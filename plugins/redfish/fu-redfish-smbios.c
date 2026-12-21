@@ -321,9 +321,9 @@ fu_redfish_smbios_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "size of table 0x%x does not match binary 0x%x",
+			    "size of table 0x%x does not match binary 0x%zx",
 			    fu_struct_redfish_smbios_type42_get_length(st),
-			    (guint)streamsz);
+			    streamsz);
 		return FALSE;
 	}
 

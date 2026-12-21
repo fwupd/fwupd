@@ -249,9 +249,9 @@ fu_mm_dfota_device_upload_stream(FuMmDfotaDevice *self, FuInputStream *stream, G
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "firmware size mismatch - expected 0x%x, but was 0x%x",
-			    (guint)size,
-			    (guint)size_parsed);
+			    "firmware size mismatch - expected 0x%zx, but was 0x%zx",
+			    size,
+			    size_parsed);
 		return FALSE;
 	}
 	if (checksum != checksum_parsed) {

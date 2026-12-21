@@ -51,7 +51,7 @@ fu_bytes_set_contents(const gchar *filename, GBytes *bytes, GError **error)
 			return FALSE;
 	}
 	data = g_bytes_get_data(bytes, &size);
-	g_debug("writing %s with 0x%x bytes", filename, (guint)size);
+	g_debug("writing %s with 0x%zx bytes", filename, size);
 	return g_file_set_contents(filename, data, size, error);
 }
 
@@ -137,9 +137,9 @@ fu_bytes_get_contents(const gchar *filename, GError **error)
 			return NULL;
 		}
 		g_debug("failed to read as mapped file, "
-			"so reading %s of size 0x%x: %s",
+			"so reading %s of size 0x%zx: %s",
 			filename,
-			(guint)len,
+			len,
 			error_local != NULL ? error_local->message : "zero size");
 		return g_bytes_new_take(data, len);
 	}
@@ -176,7 +176,7 @@ fu_bytes_align(GBytes *bytes, gsize blksz, gchar padval)
 		guint8 *data_align = g_malloc(sz_align);
 		memcpy(data_align, data, sz); /* nocheck:blocked */
 		memset(data_align + sz, padval, sz_align - sz);
-		g_debug("aligning 0x%x bytes to 0x%x", (guint)sz, (guint)sz_align);
+		g_debug("aligning 0x%zx bytes to 0x%zx", sz, sz_align);
 		return g_bytes_new_take(data_align, sz_align);
 	}
 
@@ -294,11 +294,11 @@ fu_bytes_new_offset(GBytes *bytes, gsize offset, gsize length, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "cannot create bytes @0x%02x for 0x%02x "
-			    "as buffer only 0x%04x bytes in size",
-			    (guint)offset,
-			    (guint)length,
-			    (guint)g_bytes_get_size(bytes));
+			    "cannot create bytes @0x%02zx for 0x%02zx "
+			    "as buffer only 0x%04zx bytes in size",
+			    offset,
+			    length,
+			    g_bytes_get_size(bytes));
 		return NULL;
 	}
 	return g_bytes_new_from_bytes(bytes, offset, length);

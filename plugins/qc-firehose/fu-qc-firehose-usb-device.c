@@ -143,9 +143,9 @@ fu_qc_firehose_usb_device_write(FuQcFirehoseUsbDevice *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "only wrote 0x%x of 0x%x bytes",
-				    (guint)actual_len,
-				    (guint)fu_chunk_get_data_sz(chk));
+				    "only wrote 0x%zx of 0x%zx bytes",
+				    actual_len,
+				    fu_chunk_get_data_sz(chk));
 			return FALSE;
 		}
 	}

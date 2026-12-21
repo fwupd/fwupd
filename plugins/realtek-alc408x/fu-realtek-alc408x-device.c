@@ -79,9 +79,9 @@ fu_realtek_alc408x_device_read(FuRealtekAlc408xDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "only read 0x%x of 0x%x bytes",
-			    (guint)actual_length,
-			    (guint)bufsz);
+			    "only read 0x%zx of 0x%zx bytes",
+			    actual_length,
+			    bufsz);
 		return FALSE;
 	}
 	return TRUE;
@@ -122,9 +122,9 @@ fu_realtek_alc408x_device_write(FuRealtekAlc408xDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "only wrote 0x%x of 0x%x bytes",
-			    (guint)actual_length,
-			    (guint)bufsz);
+			    "only wrote 0x%zx of 0x%zx bytes",
+			    actual_length,
+			    bufsz);
 		return FALSE;
 	}
 	return TRUE;
@@ -555,8 +555,8 @@ fu_realtek_alc408x_device_verify_chunks(FuRealtekAlc408xDevice *self,
 				    fu_chunk_get_data_sz(chk),
 				    error)) {
 			g_prefix_error(error,
-				       "failed to verify flash at 0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to verify flash at 0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);

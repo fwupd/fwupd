@@ -843,9 +843,8 @@ fu_lenovo_dock_device_write_image(FuLenovoDockDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "component too large for storage: 0x%x > 0x%x",
-			    (guint)fu_firmware_get_size(img) -
-				FU_LENOVO_DOCK_FIRMWARE_SIGNATURE_SIZE,
+			    "component too large for storage: 0x%zx > 0x%x",
+			    fu_firmware_get_size(img) - FU_LENOVO_DOCK_FIRMWARE_SIGNATURE_SIZE,
 			    storage_size);
 		return FALSE;
 	}

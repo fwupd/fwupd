@@ -183,9 +183,9 @@ fu_synaptics_rmi_firmware_parse_v10(FuSynapticsRmiFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "image offset invalid, got 0x%x, size 0x%x",
+			    "image offset invalid, got 0x%x, size 0x%zx",
 			    (guint)offset,
-			    (guint)bufsz);
+			    bufsz);
 		return FALSE;
 	}
 	cntrs_len = fu_struct_rmi_container_descriptor_get_content_length(st_dsc) / 4;
@@ -234,19 +234,19 @@ fu_synaptics_rmi_firmware_parse_v10(FuSynapticsRmiFirmware *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
-				    "length invalid, length 0x%x, size 0x%x",
+				    "length invalid, length 0x%x, size 0x%zx",
 				    (guint)length,
-				    (guint)bufsz);
+				    bufsz);
 			return FALSE;
 		}
 		if (content_addr > bufsz - length) {
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
-				    "address invalid, got 0x%x (length 0x%x), size 0x%x",
+				    "address invalid, got 0x%x (length 0x%x), size 0x%zx",
 				    (guint)content_addr,
 				    (guint)length,
-				    (guint)bufsz);
+				    bufsz);
 			return FALSE;
 		}
 		switch (container_id) {

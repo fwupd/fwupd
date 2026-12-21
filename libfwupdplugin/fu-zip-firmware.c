@@ -43,8 +43,8 @@ fu_zip_firmware_parse_extra(FuInputStream *stream, gsize offset, gsize extra_siz
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "too much ZipExtraHdr data: 0x%x > 0x%x",
-				    (guint)i,
+				    "too much ZipExtraHdr data: 0x%zx > 0x%x",
+				    i,
 				    (guint)FU_ZIP_FIRMWARE_EXTRA_MAX);
 			return FALSE;
 		}
@@ -241,8 +241,8 @@ fu_zip_firmware_parse_lfh(FuZipFirmware *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "invalid decompression, got 0x%x bytes but expected 0x%x",
-				    (guint)g_bytes_get_size(blob_raw),
+				    "invalid decompression, got 0x%zx bytes but expected 0x%x",
+				    g_bytes_get_size(blob_raw),
 				    (guint)uncompressed_size);
 			return NULL;
 		}
@@ -311,7 +311,7 @@ fu_zip_firmware_parse(FuFirmware *firmware,
 		g_prefix_error_literal(error, "failed to find zip EOCD signature: ");
 		return FALSE;
 	}
-	g_debug("found ZIP EOCD magic @0x%x", (guint)offset);
+	g_debug("found ZIP EOCD magic @0x%zx", offset);
 	st_eocd = fu_struct_zip_eocd_parse_stream(stream, offset, error);
 	if (st_eocd == NULL)
 		return FALSE;

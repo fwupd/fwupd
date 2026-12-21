@@ -714,7 +714,7 @@ fu_cfi_device_write_page(FuCfiDevice *self, FuChunk *page, FuProgress *progress,
 	fu_byte_array_append_uint8(buf, cmd);
 	fu_byte_array_append_uint24(buf, fu_chunk_get_address(page), G_BIG_ENDIAN);
 	g_byte_array_append(buf, fu_chunk_get_data(page), fu_chunk_get_data_sz(page));
-	g_debug("writing page at 0x%x", (guint)fu_chunk_get_address(page));
+	g_debug("writing page at 0x%zx", fu_chunk_get_address(page));
 	if (!fu_cfi_device_send_command(self, buf->data, buf->len, NULL, 0, progress, error))
 		return FALSE;
 	if (!fu_device_locker_close(cslocker, error))

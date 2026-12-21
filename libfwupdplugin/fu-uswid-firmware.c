@@ -214,9 +214,9 @@ fu_uswid_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "inflated size 0x%x larger than allowed 0x%x",
+			    "inflated size 0x%x larger than allowed 0x%zx",
 			    payloadsz,
-			    (guint)payloadsz_max);
+			    payloadsz_max);
 		return FALSE;
 	}
 	for (gsize offset_tmp = 0; offset_tmp < payloadsz;) {

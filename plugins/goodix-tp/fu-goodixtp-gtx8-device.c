@@ -127,8 +127,8 @@ fu_goodixtp_gtx8_device_hid_write(FuGoodixtpGtx8Device *self,
 						       fu_chunk_get_data_sz(chk) + 10,
 						       error)) {
 			g_prefix_error(error,
-				       "failed write data to addr=0x%x, len=%d: ",
-				       (guint)fu_chunk_get_address(chk),
+				       "failed write data to addr=0x%zx, len=%d: ",
+				       fu_chunk_get_address(chk),
 				       (gint)fu_chunk_get_data_sz(chk));
 			return FALSE;
 		}
@@ -385,9 +385,9 @@ fu_goodixtp_gtx8_device_load_sub_firmware_cb(FuDevice *device, gpointer user_dat
 					       sizeof(buf_align4k),
 					       error)) {
 		g_prefix_error(error,
-			       "failed to load fw bufsz=0x%x, addr=0x%x: ",
+			       "failed to load fw bufsz=0x%x, addr=0x%zx: ",
 			       (guint)sizeof(buf_align4k),
-			       (guint)fu_chunk_get_address(chk));
+			       fu_chunk_get_address(chk));
 		return FALSE;
 	}
 
@@ -433,8 +433,8 @@ fu_goodixtp_gtx8_device_update_process(FuGoodixtpGtx8Device *self, FuChunk *chk,
 				  chk,
 				  error)) {
 		g_prefix_error(error,
-			       "load sub firmware failed, addr=0x%04x: ",
-			       (guint)fu_chunk_get_address(chk));
+			       "load sub firmware failed, addr=0x%04zx: ",
+			       fu_chunk_get_address(chk));
 		return FALSE;
 	}
 	return TRUE;

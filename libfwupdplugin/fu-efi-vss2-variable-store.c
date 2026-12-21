@@ -58,9 +58,9 @@ fu_efi_vss2_variable_store_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "VSS store larger than max size: 0x%x > 0x%x",
+			    "VSS store larger than max size: 0x%x > 0x%zx",
 			    (guint)fu_struct_efi_vss2_variable_store_header_get_size(st),
-			    (guint)fu_firmware_get_size_max(firmware));
+			    fu_firmware_get_size_max(firmware));
 		return FALSE;
 	}
 
@@ -74,7 +74,7 @@ fu_efi_vss2_variable_store_parse(FuFirmware *firmware,
 		g_autoptr(FuFirmware) img = fu_efi_vss_auth_variable_new();
 
 		if (!fu_firmware_parse_stream(img, stream, offset, flags, error)) {
-			g_prefix_error(error, "offset @0x%x: ", (guint)offset);
+			g_prefix_error(error, "offset @0x%zx: ", offset);
 			return FALSE;
 		}
 		if (fu_firmware_has_flag(img, FU_FIRMWARE_FLAG_IS_LAST_IMAGE))

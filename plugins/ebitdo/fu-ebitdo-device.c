@@ -145,8 +145,8 @@ fu_ebitdo_device_receive(FuEbitdoDevice *self, guint8 *out, gsize out_len, GErro
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_INVALID_DATA,
-					    "payload too small, expected 0x%x got 0x%x",
-					    (guint)out_len,
+					    "payload too small, expected 0x%zx got 0x%x",
+					    out_len,
 					    fu_struct_ebitdo_pkt_get_payload_len(st_hdr));
 				return FALSE;
 			}
@@ -195,8 +195,8 @@ fu_ebitdo_device_receive(FuEbitdoDevice *self, guint8 *out, gsize out_len, GErro
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_INVALID_DATA,
-					    "outbuf size wrong, expected 0x%x got 0x%i",
-					    (guint)out_len,
+					    "outbuf size wrong, expected 0x%zx got 0x%i",
+					    out_len,
 					    fu_struct_ebitdo_pkt_get_cmd_len(st_hdr));
 				return FALSE;
 			}
@@ -527,10 +527,10 @@ fu_ebitdo_device_write_image(FuEbitdoDevice *self,
 		chk = fu_chunk_array_index(chunks, i, error);
 		if (chk == NULL)
 			return FALSE;
-		g_debug("writing %u bytes to 0x%04x of 0x%04x",
+		g_debug("writing %u bytes to 0x%04zx of 0x%04zx",
 			(guint)fu_chunk_get_data_sz(chk),
-			(guint)fu_chunk_get_address(chk),
-			(guint)fu_chunk_get_data_sz(chk));
+			fu_chunk_get_address(chk),
+			fu_chunk_get_data_sz(chk));
 		if (!fu_ebitdo_device_send(self,
 					   FU_EBITDO_PKT_TYPE_USER_CMD,
 					   FU_EBITDO_PKT_CMD_UPDATE_FIRMWARE_DATA,
@@ -539,14 +539,14 @@ fu_ebitdo_device_write_image(FuEbitdoDevice *self,
 					   fu_chunk_get_data_sz(chk),
 					   error)) {
 			g_prefix_error(error,
-				       "failed to write firmware @0x%04x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to write firmware @0x%04zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		if (!fu_ebitdo_device_receive(self, NULL, 0, error)) {
 			g_prefix_error(error,
-				       "failed to get ACK for write firmware @0x%04x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to get ACK for write firmware @0x%04zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_set_percentage_full(fu_progress_get_child(progress),

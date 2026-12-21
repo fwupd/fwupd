@@ -122,8 +122,8 @@ fu_kinetic_dp_puma_firmware_parse_app_fw(FuKineticDpPumaFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "firmware payload size (0x%x) is not valid",
-			    (guint)streamsz);
+			    "firmware payload size (0x%zx) is not valid",
+			    streamsz);
 		return FALSE;
 	}
 

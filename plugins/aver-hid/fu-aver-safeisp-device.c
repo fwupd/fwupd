@@ -316,8 +316,8 @@ fu_aver_safeisp_device_write_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "cx3 file size is invalid: 0x%x",
-			    (guint)cx3_fw_size);
+			    "cx3 file size is invalid: 0x%zx",
+			    cx3_fw_size);
 		return FALSE;
 	}
 	/* calculate CX3 firmware checksum */
@@ -329,8 +329,8 @@ fu_aver_safeisp_device_write_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "m12 file size is invalid: 0x%x",
-			    (guint)m12_fw_size);
+			    "m12 file size is invalid: 0x%zx",
+			    m12_fw_size);
 		return FALSE;
 	}
 	/* calculate M12 firmware checksum */

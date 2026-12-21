@@ -638,9 +638,9 @@ fu_hpi_cfu_device_untransmitted_data(GByteArray *payload_data,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "position 0x%x > payload header length 0x%x",
-			    (guint)fill_from_position,
-			    (guint)payload_header_length);
+			    "position 0x%zx > payload header length 0x%zx",
+			    fill_from_position,
+			    payload_header_length);
 		return FALSE;
 	}
 	remaining_byte_count = payload_header_length - fill_from_position;
@@ -739,9 +739,9 @@ fu_hpi_cfu_device_send_append_untransmitted(FuHpiCfuDevice *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "payload data too small, got 0x%x and needed 0x%x",
+				    "payload data too small, got 0x%x and needed 0x%zx",
 				    payload_data->len,
-				    (guint)fill_from_position);
+				    fill_from_position);
 			return FALSE;
 		}
 		remaining_byte_count = payload_header_length - fill_from_position;

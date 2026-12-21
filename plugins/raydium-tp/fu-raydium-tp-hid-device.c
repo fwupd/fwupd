@@ -1275,8 +1275,8 @@ fu_raydium_tp_hid_device_write_descimage(FuRaydiumTpHidDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "firmware image size invalid: 0x%x",
-			    (guint)img_length);
+			    "firmware image size invalid: 0x%zx",
+			    img_length);
 		return FALSE;
 	}
 

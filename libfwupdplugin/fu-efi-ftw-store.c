@@ -71,10 +71,10 @@ fu_efi_ftw_store_parse(FuFirmware *firmware,
 		    error,
 		    FWUPD_ERROR,
 		    FWUPD_ERROR_INTERNAL,
-		    "FTW store larger than max size: 0x%x > 0x%x",
+		    "FTW store larger than max size: 0x%x > 0x%zx",
 		    (guint)fu_struct_efi_fault_tolerant_working_block_header64_get_write_queue_size(
 			st),
-		    (guint)fu_firmware_get_size_max(firmware));
+		    fu_firmware_get_size_max(firmware));
 		return FALSE;
 	}
 

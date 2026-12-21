@@ -306,9 +306,9 @@ fu_bnr_dp_device_read_data(FuBnrDpDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "misaligned offset/size: 0x%x/0x%x",
-			    (guint)offset,
-			    (guint)size);
+			    "misaligned offset/size: 0x%zx/0x%zx",
+			    offset,
+			    size);
 		return NULL;
 	}
 
@@ -321,9 +321,9 @@ fu_bnr_dp_device_read_data(FuBnrDpDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "start/end exceed valid range: 0x%x/0x%x",
-			    (guint)start,
-			    (guint)end);
+			    "start/end exceed valid range: 0x%zx/0x%zx",
+			    start,
+			    end);
 		return NULL;
 	}
 
@@ -387,9 +387,9 @@ fu_bnr_dp_device_write_data(FuBnrDpDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "misaligned offset/size: 0x%x/0x%x",
-			    (guint)offset,
-			    (guint)bufsz);
+			    "misaligned offset/size: 0x%zx/0x%zx",
+			    offset,
+			    bufsz);
 		return FALSE;
 	}
 
@@ -402,9 +402,9 @@ fu_bnr_dp_device_write_data(FuBnrDpDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "start/end exceed valid range: 0x%x/0x%x",
-			    (guint)start,
-			    (guint)end);
+			    "start/end exceed valid range: 0x%zx/0x%zx",
+			    start,
+			    end);
 		return FALSE;
 	}
 
@@ -435,10 +435,7 @@ fu_bnr_dp_device_write_data(FuBnrDpDevice *self,
 						    &buf[cur_offset],
 						    FU_BNR_DP_DEVICE_DATA_CHUNK_SIZE,
 						    error)) {
-			g_prefix_error(error,
-				       "failed @0x%x (idx: 0x%zx): ",
-				       (guint)cur_offset,
-				       idx);
+			g_prefix_error(error, "failed @0x%zx (idx: 0x%zx): ", cur_offset, idx);
 			return FALSE;
 		}
 

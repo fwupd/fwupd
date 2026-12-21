@@ -59,9 +59,9 @@ fu_goodixtp_gtx8_firmware_parse(FuGoodixtpFirmware *self,
 	buf = g_bytes_get_data(fw, &bufsz);
 
 	if ((gsize)firmware_size + 6 != bufsz) {
-		g_debug("check file len unequal 0x%x != 0x%x, this bin may contain config",
+		g_debug("check file len unequal 0x%x != 0x%zx, this bin may contain config",
 			(guint)firmware_size + 6,
-			(guint)bufsz);
+			bufsz);
 		has_config = TRUE;
 	}
 

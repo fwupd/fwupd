@@ -140,10 +140,10 @@ fu_fit_firmware_verify_checksum(FuFitFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "%s invalid hash value size, got 0x%x, expected 0x%x",
+			    "%s invalid hash value size, got 0x%zx, expected 0x%zx",
 			    fu_firmware_get_id(img),
-			    (guint)g_bytes_get_size(value),
-			    (guint)digest_len);
+			    g_bytes_get_size(value),
+			    digest_len);
 		return FALSE;
 	}
 	g_checksum_update(checksum,
@@ -263,8 +263,8 @@ fu_fit_firmware_verify_image(FuFitFirmware *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "external data is truncated, got 0x%x bytes but expected 0x%x",
-				    (guint)g_bytes_get_size(blob),
+				    "external data is truncated, got 0x%zx bytes but expected 0x%x",
+				    g_bytes_get_size(blob),
 				    data_size);
 			return FALSE;
 		}

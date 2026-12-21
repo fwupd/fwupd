@@ -106,9 +106,7 @@ fu_efi_parse_sections(FuFirmware *firmware,
 					      0x0,
 					      flags | FU_FIRMWARE_PARSE_FLAG_NO_SEARCH,
 					      error)) {
-			g_prefix_error(error,
-				       "failed to parse section of size 0x%x: ",
-				       (guint)streamsz);
+			g_prefix_error(error, "failed to parse section of size 0x%zx: ", streamsz);
 			return FALSE;
 		}
 

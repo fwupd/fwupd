@@ -1461,7 +1461,7 @@ fu_usb_device_control_transfer(FuUsbDevice *self,
 					   "Value=0x%04x,"
 					   "Idx=0x%04x,"
 					   "Data=%s,"
-					   "Length=0x%x",
+					   "Length=0x%zx",
 					   direction,
 					   request_type,
 					   recipient,
@@ -1469,7 +1469,7 @@ fu_usb_device_control_transfer(FuUsbDevice *self,
 					   value,
 					   idx,
 					   data_base64,
-					   (guint)length);
+					   length);
 	}
 
 	/* emulated */
@@ -1585,10 +1585,10 @@ fu_usb_device_bulk_transfer(FuUsbDevice *self,
 		event_id = g_strdup_printf("BulkTransfer:"
 					   "Endpoint=0x%02x,"
 					   "Data=%s,"
-					   "Length=0x%x",
+					   "Length=0x%zx",
 					   endpoint,
 					   data_base64,
-					   (guint)length);
+					   length);
 	}
 
 	/* emulated */
@@ -1686,10 +1686,10 @@ fu_usb_device_interrupt_transfer(FuUsbDevice *self,
 		event_id = g_strdup_printf("InterruptTransfer:"
 					   "Endpoint=0x%02x,"
 					   "Data=%s,"
-					   "Length=0x%x",
+					   "Length=0x%zx",
 					   endpoint,
 					   data_base64,
-					   (guint)length);
+					   length);
 	}
 
 	/* emulated */
@@ -2191,10 +2191,10 @@ fu_usb_device_get_string_descriptor_bytes_full(FuUsbDevice *self,
 	    fu_context_has_flag(fu_device_get_context(FU_DEVICE(self)),
 				FU_CONTEXT_FLAG_SAVE_EVENTS)) {
 		event_id = g_strdup_printf(
-		    "GetStringDescriptorBytes:DescIndex=0x%02x,Langid=0x%04x,Length=0x%x",
+		    "GetStringDescriptorBytes:DescIndex=0x%02x,Langid=0x%04x,Length=0x%zx",
 		    desc_index,
 		    langid,
-		    (guint)length);
+		    length);
 	}
 
 	/* emulated */
@@ -2671,8 +2671,8 @@ fu_usb_device_ensure_hid_descriptor(FuUsbDevice *self,
 
 	/* get HID descriptor */
 	buf = g_malloc0(bufsz);
-	g_debug("get 0x%x bytes of HID descriptor on iface 0x%x",
-		(guint)bufsz,
+	g_debug("get 0x%zx bytes of HID descriptor on iface 0x%x",
+		bufsz,
 		fu_usb_hid_descriptor_get_iface_number(hid_descriptor));
 	if (!fu_usb_device_control_transfer(self,
 					    FU_USB_DIRECTION_DEVICE_TO_HOST,
@@ -2694,10 +2694,10 @@ fu_usb_device_ensure_hid_descriptor(FuUsbDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_FOUND,
-			    "invalid data on HID interface 0x%x, got 0x%x and expected 0x%x",
+			    "invalid data on HID interface 0x%x, got 0x%zx and expected 0x%zx",
 			    fu_usb_hid_descriptor_get_iface_number(hid_descriptor),
-			    (guint)actual_length,
-			    (guint)bufsz);
+			    actual_length,
+			    bufsz);
 		return FALSE;
 	}
 

@@ -130,8 +130,8 @@ fu_sunwinon_hid_firmware_parse(FuFirmware *firmware,
 		    error,
 		    FWUPD_ERROR,
 		    FWUPD_ERROR_INVALID_FILE,
-		    "firmware size mismatch, got 0x%x but expected %x",
-		    (guint)streamsz,
+		    "firmware size mismatch, got 0x%zx but expected %x",
+		    streamsz,
 		    (guint)(self->bin_size + FU_STRUCT_SUNWINON_DFU_IMAGE_INFO_SIZE + tail_size));
 		return FALSE;
 	}

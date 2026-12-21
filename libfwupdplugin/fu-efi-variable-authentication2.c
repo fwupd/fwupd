@@ -143,8 +143,8 @@ fu_efi_variable_authentication2_add_content_info_prefix(GByteArray *buf, GError 
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "ASN.1 SEQUENCE length 0x%x exceeds buffer size 0x%x",
-			    (guint)signed_data_sz,
+			    "ASN.1 SEQUENCE length 0x%zx exceeds buffer size 0x%x",
+			    signed_data_sz,
 			    buf->len);
 		return FALSE;
 	}

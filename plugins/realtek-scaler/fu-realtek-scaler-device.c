@@ -375,9 +375,7 @@ fu_realtek_scaler_device_write_chunk(FuRealtekScalerDevice *self, FuChunk *chk, 
 	/* poll-then-write handshake for each data block: wait until the
 	 * device is ready for the next packet, then send it */
 	if (!fu_realtek_scaler_device_poll_status(self, error)) {
-		g_prefix_error(error,
-			       "failed to write @0x%04x: ",
-			       (guint)fu_chunk_get_address(chk));
+		g_prefix_error(error, "failed to write @0x%04zx: ", fu_chunk_get_address(chk));
 		return FALSE;
 	}
 	if (!fu_realtek_scaler_device_write(self,
@@ -386,9 +384,7 @@ fu_realtek_scaler_device_write_chunk(FuRealtekScalerDevice *self, FuChunk *chk, 
 					    fu_chunk_get_data(chk),
 					    fu_chunk_get_data_sz(chk),
 					    error)) {
-		g_prefix_error(error,
-			       "failed to write @0x%04x: ",
-			       (guint)fu_chunk_get_address(chk));
+		g_prefix_error(error, "failed to write @0x%04zx: ", fu_chunk_get_address(chk));
 		return FALSE;
 	}
 

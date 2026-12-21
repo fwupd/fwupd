@@ -263,7 +263,7 @@ fu_fastboot_device_download(FuFastbootDevice *self,
 {
 	FuFastbootDevicePrivate *priv = GET_PRIVATE(self);
 	gsize sz = g_bytes_get_size(fw);
-	g_autofree gchar *tmp = g_strdup_printf("download:%08x", (guint)sz);
+	g_autofree gchar *tmp = g_strdup_printf("download:%08zx", sz);
 	g_autoptr(FuChunkArray) chunks = NULL;
 
 	/* tell the client the size of data to expect */

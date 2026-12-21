@@ -145,10 +145,10 @@ fu_partial_input_stream_new(FuInputStream *stream, gsize offset, gsize size, GEr
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "base stream was 0x%x bytes in size "
-				    "and tried to create partial stream @0x%x",
-				    (guint)base_sz,
-				    (guint)offset);
+				    "base stream was 0x%zx bytes in size "
+				    "and tried to create partial stream @0x%zx",
+				    base_sz,
+				    offset);
 			return NULL;
 		}
 		size = base_sz - offset;
@@ -157,11 +157,11 @@ fu_partial_input_stream_new(FuInputStream *stream, gsize offset, gsize size, GEr
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "base stream was 0x%x bytes in size, and tried to create "
-				    "partial stream @0x%x of 0x%x bytes",
-				    (guint)base_sz,
-				    (guint)offset,
-				    (guint)size);
+				    "base stream was 0x%zx bytes in size, and tried to create "
+				    "partial stream @0x%zx of 0x%zx bytes",
+				    base_sz,
+				    offset,
+				    size);
 			return NULL;
 		}
 	}

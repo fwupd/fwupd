@@ -578,10 +578,10 @@ fu_hughski_colorhug_device_verify_blocks(FuHughskiColorhugDevice *self,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_WRITE,
 				    "failed to verify firmware for chunk %u, "
-				    "address 0x%0x, length 0x%0x",
+				    "address 0x%0zx, length 0x%0zx",
 				    i,
-				    (guint)fu_chunk_get_address(chk),
-				    (guint)fu_chunk_get_data_sz(chk));
+				    fu_chunk_get_address(chk),
+				    fu_chunk_get_data_sz(chk));
 			return FALSE;
 		}
 

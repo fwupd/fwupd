@@ -210,7 +210,7 @@ fu_engine_plugin_firmware_gtype(GHashTable *gtype_map, GType gtype)
 	/* write */
 	blob = fu_firmware_write(firmware, NULL);
 	if (blob != NULL && g_bytes_get_size(blob) > 0)
-		g_debug("saved 0x%x bytes", (guint)g_bytes_get_size(blob));
+		g_debug("saved 0x%zx bytes", g_bytes_get_size(blob));
 
 	/* export -> build */
 	if (!g_strv_contains(noxml, g_type_name(gtype))) {

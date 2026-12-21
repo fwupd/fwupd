@@ -127,9 +127,9 @@ fu_chunk_array_index(FuChunkArray *self, guint idx, GError **error)
 		    fu_input_stream_read_bytes(self->stream, offset, chunksz, NULL, error);
 		if (blob_chk == NULL) {
 			g_prefix_error(error,
-				       "failed to get stream at 0x%x for 0x%x: ",
-				       (guint)offset,
-				       (guint)chunksz);
+				       "failed to get stream at 0x%zx for 0x%zx: ",
+				       offset,
+				       chunksz);
 			return NULL;
 		}
 		chk = fu_chunk_bytes_new(blob_chk);

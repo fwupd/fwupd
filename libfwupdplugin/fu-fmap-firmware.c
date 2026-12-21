@@ -131,9 +131,9 @@ fu_fmap_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "file size incorrect, expected 0x%04x got 0x%04x",
+			    "file size incorrect, expected 0x%04x got 0x%04zx",
 			    fu_struct_fmap_get_size(st_hdr),
-			    (guint)streamsz);
+			    streamsz);
 		return FALSE;
 	}
 	nareas = fu_struct_fmap_get_nareas(st_hdr);
@@ -170,7 +170,7 @@ fu_fmap_firmware_parse(FuFirmware *firmware,
 		if (st_area == NULL)
 			return FALSE;
 		if (!fu_size_checked_inc(&offset, st_area->buf->len, error)) {
-			g_prefix_error(error, "FMAP area 0x%x offset overflow: ", (guint)i);
+			g_prefix_error(error, "FMAP area 0x%zx offset overflow: ", i);
 			return FALSE;
 		}
 		area_size = fu_struct_fmap_area_get_size(st_area);

@@ -118,8 +118,8 @@ fu_goodixtp_brlb_device_hid_write(FuGoodixtpBrlbDevice *self,
 						       fu_chunk_get_data_sz(chk) + 12,
 						       error)) {
 			g_prefix_error(error,
-				       "failed write data to addr=0x%x, len=%d: ",
-				       (guint)fu_chunk_get_address(chk),
+				       "failed write data to addr=0x%zx, len=%d: ",
+				       fu_chunk_get_address(chk),
 				       (gint)fu_chunk_get_data_sz(chk));
 			return FALSE;
 		}
@@ -368,8 +368,8 @@ fu_goodixtp_brlb_device_update_process(FuGoodixtpBrlbDevice *self, FuChunk *chk,
 				  chk,
 				  error)) {
 		g_prefix_error(error,
-			       "load sub firmware failed, addr:0x%04x: ",
-			       (guint)fu_chunk_get_address(chk));
+			       "load sub firmware failed, addr:0x%04zx: ",
+			       fu_chunk_get_address(chk));
 		return FALSE;
 	}
 	return TRUE;

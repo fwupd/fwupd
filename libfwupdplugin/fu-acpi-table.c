@@ -244,8 +244,8 @@ fu_acpi_table_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "table length not valid: got 0x%x but expected 0x%x",
-			    (guint)streamsz,
+			    "table length not valid: got 0x%zx but expected 0x%x",
+			    streamsz,
 			    (guint)length);
 		return FALSE;
 	}

@@ -93,10 +93,10 @@ fu_usb_device_ds20_apply_to_device(FuUsbDeviceDs20 *self, FuUsbDevice *device, G
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "expected 0x%x bytes from vendor code 0x%02x, but got 0x%x",
-			    (guint)total_length,
+			    "expected 0x%zx bytes from vendor code 0x%02x, but got 0x%zx",
+			    total_length,
 			    vendor_code,
-			    (guint)actual_length);
+			    actual_length);
 		return FALSE;
 	}
 

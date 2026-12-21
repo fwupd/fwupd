@@ -108,8 +108,8 @@ fu_genesys_hubhid_device_command_read(FuGenesysHubhidDevice *self,
 						  FU_HID_DEVICE_FLAG_RETRY_FAILURE,
 					      error)) {
 			g_prefix_error(error,
-				       "error getting report at 0x%04x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "error getting report at 0x%04zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		if (!fu_memcpy_safe(fu_chunk_get_data_out(chk),
@@ -121,8 +121,8 @@ fu_genesys_hubhid_device_command_read(FuGenesysHubhidDevice *self,
 				    fu_chunk_get_data_sz(chk),
 				    error)) {
 			g_prefix_error(error,
-				       "error getting report data at 0x%04x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "error getting report data at 0x%04zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		if (progress != NULL)
@@ -226,8 +226,8 @@ fu_genesys_hubhid_device_command_write(FuGenesysHubhidDevice *self,
 					    fu_chunk_get_data_sz(chk),
 					    error)) {
 				g_prefix_error(error,
-					       "error setting report data at 0x%04x: ",
-					       (guint)fu_chunk_get_address(chk));
+					       "error setting report data at 0x%04zx: ",
+					       fu_chunk_get_address(chk));
 				return FALSE;
 			}
 			if (!fu_hid_device_set_report(hid_device,
@@ -239,8 +239,8 @@ fu_genesys_hubhid_device_command_write(FuGenesysHubhidDevice *self,
 							  FU_HID_DEVICE_FLAG_RETRY_FAILURE,
 						      error)) {
 				g_prefix_error(error,
-					       "error setting report at 0x%04x: ",
-					       (guint)fu_chunk_get_address(chk));
+					       "error setting report at 0x%04zx: ",
+					       fu_chunk_get_address(chk));
 				return FALSE;
 			}
 			if (progress != NULL)

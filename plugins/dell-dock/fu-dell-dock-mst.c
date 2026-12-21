@@ -592,9 +592,9 @@ fu_dell_dock_mst_write_flash_bank(FuDellDockMst *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "payload 0x%x is bigger than data 0x%x",
+			    "payload 0x%x is bigger than data 0x%zx",
 			    end,
-			    (guint)length);
+			    length);
 		return FALSE;
 	}
 

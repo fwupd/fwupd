@@ -199,8 +199,8 @@ fu_efi_signature_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "SignatureSize invalid: 0x%x",
-			    (guint)size);
+			    "SignatureSize invalid: 0x%zx",
+			    size);
 		return FALSE;
 	}
 

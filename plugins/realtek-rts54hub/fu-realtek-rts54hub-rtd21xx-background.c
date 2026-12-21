@@ -305,8 +305,8 @@ fu_realtek_rts54hub_rtd21xx_background_write_firmware(FuDevice *device,
 			fu_chunk_get_data_sz(chk),
 			error)) {
 			g_prefix_error(error,
-				       "failed to write @0x%04x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to write @0x%04zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 

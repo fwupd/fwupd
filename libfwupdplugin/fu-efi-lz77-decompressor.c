@@ -577,9 +577,9 @@ fu_efi_lz77_decompressor_internal(FuEfiLz77DecompressHelper *helper,
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_INVALID_DATA,
-					    "dictionary offset 0x%x too large for position 0x%x",
+					    "dictionary offset 0x%x too large for position 0x%zx",
 					    tmp,
-					    (guint)dst_offset);
+					    dst_offset);
 				return FALSE;
 			}
 			data_offset = dst_offset - tmp - 1;

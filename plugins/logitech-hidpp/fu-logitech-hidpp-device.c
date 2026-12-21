@@ -1849,8 +1849,8 @@ fu_logitech_hidpp_device_write_firmware_dfu_img(FuLogitechHidppDevice *self,
 								 fu_chunk_get_data_sz(chk),
 								 error)) {
 			g_prefix_error(error,
-				       "failed to write @0x%04x for entity 0x%x: ",
-				       (guint)fu_chunk_get_address(chk),
+				       "failed to write @0x%04zx for entity 0x%x: ",
+				       fu_chunk_get_address(chk),
 				       fw_entity);
 			return FALSE;
 		}

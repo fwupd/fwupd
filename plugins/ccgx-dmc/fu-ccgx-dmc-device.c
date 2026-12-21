@@ -447,8 +447,8 @@ fu_ccgx_dmc_device_write_firmware_record(FuCcgxDmcDevice *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "row size 0x%x too large",
-				    (guint)row_size);
+				    "row size 0x%zx too large",
+				    row_size);
 			return FALSE;
 		}
 		if (!fu_ccgx_dmc_device_send_row_data(self, row_buffer, (guint16)row_size, error))

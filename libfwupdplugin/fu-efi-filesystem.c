@@ -52,9 +52,7 @@ fu_efi_filesystem_parse(FuFirmware *firmware,
 			}
 		}
 		if (is_freespace) {
-			g_debug("ignoring free space @0x%x of 0x%x",
-				(guint)offset,
-				(guint)streamsz);
+			g_debug("ignoring free space @0x%zx of 0x%zx", offset, streamsz);
 			break;
 		}
 		stream_tmp = fu_partial_input_stream_new(stream, offset, streamsz - offset, error);
@@ -67,7 +65,7 @@ fu_efi_filesystem_parse(FuFirmware *firmware,
 					      0x0,
 					      flags | FU_FIRMWARE_PARSE_FLAG_NO_SEARCH,
 					      error)) {
-			g_prefix_error(error, "failed to parse EFI file at 0x%x: ", (guint)offset);
+			g_prefix_error(error, "failed to parse EFI file at 0x%zx: ", offset);
 			return FALSE;
 		}
 		if (fu_firmware_get_size(img) == 0) {

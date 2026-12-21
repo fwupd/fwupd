@@ -228,8 +228,8 @@ fu_dfu_firmware_parse_footer(FuDfuFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "file too small for DFU footer: 0x%x < 0x%x",
-			    (guint)bufsz,
+			    "file too small for DFU footer: 0x%zx < 0x%x",
+			    bufsz,
 			    (guint)FU_STRUCT_DFU_FTR_SIZE);
 		return FALSE;
 	}
@@ -271,9 +271,9 @@ fu_dfu_firmware_parse_footer(FuDfuFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "reported footer size 0x%04x larger than file 0x%04x",
+			    "reported footer size 0x%04x larger than file 0x%04zx",
 			    (guint)priv->footer_len,
-			    (guint)bufsz);
+			    bufsz);
 		return FALSE;
 	}
 	if (priv->footer_len < FU_STRUCT_DFU_FTR_SIZE) {
