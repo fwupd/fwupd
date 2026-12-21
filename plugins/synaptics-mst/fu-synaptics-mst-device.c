@@ -1867,7 +1867,7 @@ fu_synaptics_mst_device_set_quirk_kv(FuDevice *device,
 {
 	FuSynapticsMstDevice *self = FU_SYNAPTICS_MST_DEVICE(device);
 	if (g_strcmp0(key, "SynapticsMstDeviceKind") == 0) {
-		self->device_kind = g_strdup(value);
+		g_set_str(&self->device_kind, value);
 		return TRUE;
 	}
 	g_set_error_literal(error,
