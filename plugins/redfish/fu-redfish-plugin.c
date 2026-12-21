@@ -416,6 +416,12 @@ fu_redfish_plugin_ipmi_create_user(FuPlugin *plugin, GError **error)
 		g_autofree gchar *username =
 		    fu_ipmi_device_get_user_password(device, i, &error_slot);
 		if (username == NULL) {
+			/* the BMC has stopped answering, and every remaining slot would
+			 * have to time out before the scan gave up */
+			if (g_error_matches(error_slot, FWUPD_ERROR, FWUPD_ERROR_TIMED_OUT)) {
+				g_propagate_error(error, g_steal_pointer(&error_slot));
+				return FALSE;
+			}
 			/* a slot that could not be read may still be in use */
 			if (!g_error_matches(error_slot, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND)) {
 				g_debug("ignoring KCS slot %u: %s", i, error_slot->message);
