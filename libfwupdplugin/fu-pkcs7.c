@@ -14,7 +14,8 @@
 
 #include "fu-common.h"
 #include "fu-input-stream.h"
-#include "fu-pkcs7.h"
+#include "fu-mem.h"
+#include "fu-pkcs7-private.h"
 #include "fu-x509-certificate.h"
 
 #ifdef HAVE_GNUTLS
@@ -37,6 +38,53 @@ struct _FuPkcs7 {
 };
 
 G_DEFINE_TYPE(FuPkcs7, fu_pkcs7, FU_TYPE_FIRMWARE)
+
+/* Read just the DER SEQUENCE header and return the declared size including the header. */
+gboolean
+fu_pkcs7_get_sequence_size(GByteArray *buf, gsize *header_size, gsize *size, GError **error)
+{
+	guint8 tag = 0;
+	guint8 len0 = 0;
+	gsize hdrsz = 0;
+	gsize contentsz = 0;
+
+	if (!fu_memread_uint8_safe(buf->data, buf->len, hdrsz++, &tag, error))
+		return FALSE;
+	if (tag != 0x30) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "not ASN.1 SEQUENCE, got 0x%x",
+			    tag);
+		return FALSE;
+	}
+	if (!fu_memread_uint8_safe(buf->data, buf->len, hdrsz++, &len0, error))
+		return FALSE;
+	if ((len0 & 0x80) == 0) {
+		contentsz = len0;
+	} else {
+		guint nbytes = len0 & 0x7F;
+		if (nbytes == 0 || nbytes > sizeof(guint32)) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_DATA,
+				    "unsupported ASN.1 length 0x%x",
+				    len0);
+			return FALSE;
+		}
+		for (guint i = 0; i < nbytes; i++) {
+			guint8 tmp = 0;
+			if (!fu_memread_uint8_safe(buf->data, buf->len, hdrsz++, &tmp, error))
+				return FALSE;
+			contentsz = (contentsz << 8) | tmp;
+		}
+	}
+
+	if (header_size != NULL)
+		*header_size = hdrsz;
+	*size = hdrsz;
+	return fu_size_checked_inc(size, contentsz, error);
+}
 
 #ifdef HAVE_GNUTLS
 static gboolean

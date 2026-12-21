@@ -20,7 +20,7 @@
 #include "fu-partial-input-stream.h"
 #include "fu-pefile-firmware.h"
 #include "fu-pefile-struct.h"
-#include "fu-pkcs7.h"
+#include "fu-pkcs7-private.h"
 #include "fu-sbatlevel-section.h"
 #include "fu-string.h"
 #include "fu-x509-certificate.h"
@@ -261,11 +261,43 @@ fu_pefile_firmware_parse_certificate(FuPefileFirmware *self,
 				     GError **error)
 {
 	FuPefileFirmwarePrivate *priv = GET_PRIVATE(self);
+	gsize dersz = 0;
+	g_autoptr(GByteArray) hdr = NULL;
 	g_autoptr(FuInputStream) partial_stream = NULL;
 	g_autoptr(FuPkcs7) pkcs7 = fu_pkcs7_new();
 	g_autoptr(GPtrArray) imgs = NULL;
 
-	partial_stream = fu_partial_input_stream_new(stream, offset, length, error);
+	/* dwLength can include the zero padding to the next quadword. The DER itself
+	 * can end in zero, so use the outer SEQUENCE to find where padding starts. */
+	hdr = fu_input_stream_read_byte_array(stream,
+					      offset,
+					      MIN(length, FU_PKCS7_SEQUENCE_HEADER_SIZE_MAX),
+					      NULL,
+					      error);
+	if (hdr == NULL || !fu_pkcs7_get_sequence_size(hdr, NULL, &dersz, error))
+		return FALSE;
+	if (length != dersz && length != fu_common_align_up(dersz, FU_FIRMWARE_ALIGNMENT_8)) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "invalid WIN_CERTIFICATE payload size 0x%x for PKCS#7 size 0x%x",
+			    (guint)length,
+			    (guint)dersz);
+		return FALSE;
+	}
+	for (gsize i = dersz; i < length; i++) {
+		guint8 tmp = 0;
+		if (!fu_input_stream_read_u8(stream, offset + i, &tmp, error))
+			return FALSE;
+		if (tmp != 0x00) {
+			g_set_error_literal(error,
+					    FWUPD_ERROR,
+					    FWUPD_ERROR_INVALID_DATA,
+					    "nonzero WIN_CERTIFICATE padding");
+			return FALSE;
+		}
+	}
+	partial_stream = fu_partial_input_stream_new(stream, offset, dersz, error);
 	if (partial_stream == NULL)
 		return FALSE;
 	if (!fu_firmware_parse_stream(FU_FIRMWARE(pkcs7), partial_stream, 0x0, flags, error))
@@ -741,7 +773,7 @@ fu_pefile_firmware_write_certificates(FuPefileFirmware *self, GError **error)
 	fu_struct_pe_win_certificate_set_length(st, st->buf->len + buf->len);
 	fu_byte_array_append_array(st->buf, buf);
 
-	/* dwLength does not include the padding */
+	/* leave the alignment padding outside dwLength */
 	fu_byte_array_set_size(st->buf, fu_common_align_up(st->buf->len, 3), 0x0);
 	return g_steal_pointer(&st->buf);
 }
