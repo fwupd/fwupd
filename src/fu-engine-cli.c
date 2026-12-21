@@ -1916,6 +1916,16 @@ fu_engine_cli_firmware_extract_image(FuEngineCli *self,
 	if (!fu_path_verify_safe(fn, error))
 		return FALSE;
 
+	/* do not write through an existing directory or symlink in the current directory */
+	if (g_strstr_len(fn, -1, G_DIR_SEPARATOR_S) != NULL) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "image filename %s cannot contain a directory",
+			    fn);
+		return FALSE;
+	}
+
 	/* TRANSLATORS: decompressing images from a container firmware */
 	fu_console_print(console, "%s : %s", _("Writing file:"), fn);
 	return fu_bytes_set_contents(fn, blob, error);
