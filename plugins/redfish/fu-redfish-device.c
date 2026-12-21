@@ -404,6 +404,7 @@ fu_redfish_device_set_version_lenovo(FuRedfishDevice *self, const gchar *version
 				    "build letter invalid");
 		return FALSE;
 	}
+	g_free(priv->build);
 	priv->build = g_strndup(out_build + 2, 1);
 	fu_device_set_version(FU_DEVICE(self), out_version);
 	fu_device_set_version_format(FU_DEVICE(self), fu_version_guess_format(out_version));
