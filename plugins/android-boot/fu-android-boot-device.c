@@ -55,7 +55,7 @@ fu_android_boot_device_probe(FuDevice *device, GError **error)
 		return FALSE;
 
 	/* extract boot slot if available */
-	self->boot_slot = g_strdup(g_hash_table_lookup(cmdline, "androidboot.slot_suffix"));
+	g_set_str(&self->boot_slot, g_hash_table_lookup(cmdline, "androidboot.slot_suffix"));
 
 	/* set max firmware size, required to avoid writing firmware bigger than partition */
 	prop_size = fu_udev_device_read_sysfs(FU_UDEV_DEVICE(device),
