@@ -64,9 +64,9 @@ fu_tpm_eventlog_calc_checksums(FuTpmEventlog *self, guint8 pcr, GError **error)
 		if (item_pcr != pcr)
 			continue;
 
-		/* if TXT is enabled then the first event for PCR0 should be a StartupLocality */
+		/* if TXT is enabled then a StartupLocality is logged before PCR0 is extended */
 		if (item_kind == FU_TPM_EVENTLOG_ITEM_KIND_NO_ACTION && item_pcr == 0 &&
-		    item_blob != NULL && i == 0) {
+		    item_blob != NULL && cnt_sha1 == 0 && cnt_sha256 == 0 && cnt_sha384 == 0) {
 			g_autoptr(FuStructTpmEfiStartupLocalityEvent) st_loc = NULL;
 			st_loc = fu_struct_tpm_efi_startup_locality_event_parse_bytes(item_blob,
 										      0x0,
