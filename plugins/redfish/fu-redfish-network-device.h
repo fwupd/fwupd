@@ -26,6 +26,8 @@ fu_redfish_network_device_get_state(FuRedfishNetworkDevice *self,
 gchar *
 fu_redfish_network_device_get_address(FuRedfishNetworkDevice *self, GError **error);
 gboolean
+fu_redfish_network_device_has_address(FuRedfishNetworkDevice *self, const gchar *address);
+gboolean
 fu_redfish_network_device_connect(FuRedfishNetworkDevice *self, GError **error);
 gboolean
 fu_redfish_network_device_connect_static(FuRedfishNetworkDevice *self,

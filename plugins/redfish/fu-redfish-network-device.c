@@ -192,17 +192,14 @@ fu_redfish_network_device_connect_static(FuRedfishNetworkDevice *self,
 	return FALSE;
 }
 
-gchar *
-fu_redfish_network_device_get_address(FuRedfishNetworkDevice *self, GError **error)
+static GPtrArray *
+fu_redfish_network_device_get_addresses(FuRedfishNetworkDevice *self, GError **error)
 {
-	g_autofree gchar *address = NULL;
 	g_autoptr(GDBusProxy) proxy = NULL;
 	g_autoptr(GDBusProxy) proxy2 = NULL;
+	g_autoptr(GPtrArray) addresses = g_ptr_array_new_with_free_func(g_free);
 	g_autoptr(GVariant) addr_data = NULL;
 	g_autoptr(GVariant) ip4_config = NULL;
-
-	g_return_val_if_fail(FU_IS_REDFISH_NETWORK_DEVICE(self), NULL);
-	g_return_val_if_fail(error == NULL || *error == NULL, NULL);
 
 	/* connect to device */
 	proxy = g_dbus_proxy_new_for_bus_sync(G_BUS_TYPE_SYSTEM,
@@ -236,11 +233,15 @@ fu_redfish_network_device_get_address(FuRedfishNetworkDevice *self, GError **err
 
 	addr_data = g_dbus_proxy_get_cached_property(proxy2, "AddressData");
 	if (addr_data != NULL) {
-		g_autoptr(GVariant) addr_data0 = g_variant_get_child_value(addr_data, 0);
-		g_autoptr(GVariantDict) dict = g_variant_dict_new(addr_data0);
-		g_variant_dict_lookup(dict, "address", "s", &address);
+		for (gsize i = 0; i < g_variant_n_children(addr_data); i++) {
+			g_autofree gchar *address = NULL;
+			g_autoptr(GVariant) addr_datan = g_variant_get_child_value(addr_data, i);
+			g_autoptr(GVariantDict) dict = g_variant_dict_new(addr_datan);
+			if (g_variant_dict_lookup(dict, "address", "s", &address))
+				g_ptr_array_add(addresses, g_steal_pointer(&address));
+		}
 	}
-	if (address == NULL) {
+	if (addresses->len == 0) {
 		g_set_error_literal(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_FOUND,
@@ -249,7 +250,43 @@ fu_redfish_network_device_get_address(FuRedfishNetworkDevice *self, GError **err
 	}
 
 	/* success */
-	return g_steal_pointer(&address);
+	return g_steal_pointer(&addresses);
+}
+
+gchar *
+fu_redfish_network_device_get_address(FuRedfishNetworkDevice *self, GError **error)
+{
+	g_autoptr(GPtrArray) addresses = NULL;
+
+	g_return_val_if_fail(FU_IS_REDFISH_NETWORK_DEVICE(self), NULL);
+	g_return_val_if_fail(error == NULL || *error == NULL, NULL);
+
+	addresses = fu_redfish_network_device_get_addresses(self, error);
+	if (addresses == NULL)
+		return NULL;
+
+	/* success */
+	return g_strdup(g_ptr_array_index(addresses, 0));
+}
+
+gboolean
+fu_redfish_network_device_has_address(FuRedfishNetworkDevice *self, const gchar *address)
+{
+	g_autoptr(GPtrArray) addresses = NULL;
+
+	g_return_val_if_fail(FU_IS_REDFISH_NETWORK_DEVICE(self), FALSE);
+	g_return_val_if_fail(address != NULL, FALSE);
+
+	addresses = fu_redfish_network_device_get_addresses(self, NULL);
+	if (addresses == NULL)
+		return FALSE;
+	for (guint i = 0; i < addresses->len; i++) {
+		if (g_strcmp0(g_ptr_array_index(addresses, i), address) == 0)
+			return TRUE;
+	}
+
+	/* not assigned */
+	return FALSE;
 }
 
 FuRedfishNetworkDevice *
