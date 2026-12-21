@@ -24,6 +24,13 @@
  * See also: #FuUdevDevice
  */
 
+/* timeout in ms for writing the connector status, as the kernel may reprobe the connector */
+#define FU_DRM_DEVICE_CONNECTOR_STATUS_TIMEOUT 5000
+
+/* the display server has to notice and turn off the output */
+#define FU_DRM_DEVICE_DPMS_OFF_RETRY	100
+#define FU_DRM_DEVICE_DPMS_OFF_INTERVAL 100 /* ms */
+
 typedef struct {
 	gchar *connector_id;
 	gboolean enabled;
@@ -206,6 +213,80 @@ fu_drm_device_set_edid(FuDrmDevice *self, FuEdid *edid)
 	FuDrmDevicePrivate *priv = GET_PRIVATE(self);
 	g_return_if_fail(FU_IS_DRM_DEVICE(self));
 	g_set_object(&priv->edid, edid);
+}
+
+static gboolean
+fu_drm_device_dpms_is_off_cb(FuDevice *device, gpointer user_data, GError **error)
+{
+	g_autofree gchar *dpms = NULL;
+
+	dpms = fu_udev_device_read_sysfs(FU_UDEV_DEVICE(device),
+					 "dpms",
+					 FU_UDEV_DEVICE_ATTR_READ_TIMEOUT_DEFAULT,
+					 error);
+	if (dpms == NULL)
+		return FALSE;
+	if (g_strcmp0(dpms, "Off") != 0) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_BUSY,
+			    "display output is still %s",
+			    dpms);
+		return FALSE;
+	}
+	return TRUE;
+}
+
+/**
+ * fu_drm_device_set_connector_status:
+ * @self: a #FuDrmDevice
+ * @status: a #FuDrmConnectorStatus, e.g. %FU_DRM_CONNECTOR_STATUS_OFF
+ * @error: (nullable): optional return location for an error
+ *
+ * Forces the DRM connector status, overriding what the hardware reports.
+ *
+ * Using %FU_DRM_CONNECTOR_STATUS_OFF pretends the panel has been unplugged so that whatever is
+ * using the display stops the output, and this function then waits for the output to be off.
+ * Use %FU_DRM_CONNECTOR_STATUS_DETECT to go back to using the real connector state, which also
+ * turns the output back on.
+ *
+ * NOTE: the daemon has to be able to write to the connector in `/sys/devices`.
+ *
+ * Returns: %TRUE for success
+ **/
+gboolean
+fu_drm_device_set_connector_status(FuDrmDevice *self, FuDrmConnectorStatus status, GError **error)
+{
+	const gchar *status_str = fu_drm_connector_status_to_string(status);
+
+	g_return_val_if_fail(FU_IS_DRM_DEVICE(self), FALSE);
+	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	if (status_str == NULL) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_DATA,
+			    "invalid connector status 0x%x",
+			    (guint)status);
+		return FALSE;
+	}
+	if (!fu_udev_device_write_sysfs(FU_UDEV_DEVICE(self),
+					"status",
+					status_str,
+					FU_DRM_DEVICE_CONNECTOR_STATUS_TIMEOUT,
+					error)) {
+		g_prefix_error(error, "failed to set connector status to %s: ", status_str);
+		return FALSE;
+	}
+	if (status == FU_DRM_CONNECTOR_STATUS_OFF) {
+		return fu_device_retry_full(FU_DEVICE(self),
+					    fu_drm_device_dpms_is_off_cb,
+					    FU_DRM_DEVICE_DPMS_OFF_RETRY,
+					    FU_DRM_DEVICE_DPMS_OFF_INTERVAL,
+					    NULL,
+					    error);
+	}
+	return TRUE;
 }
 
 static gboolean
