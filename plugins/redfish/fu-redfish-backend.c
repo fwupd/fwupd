@@ -866,6 +866,13 @@ fu_redfish_backend_get_username(FuRedfishBackend *self)
 	return self->username;
 }
 
+const gchar *
+fu_redfish_backend_get_password(FuRedfishBackend *self)
+{
+	g_return_val_if_fail(FU_IS_REDFISH_BACKEND(self), NULL);
+	return self->password;
+}
+
 void
 fu_redfish_backend_set_password(FuRedfishBackend *self, const gchar *password)
 {

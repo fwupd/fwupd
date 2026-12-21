@@ -30,6 +30,8 @@ const gchar *
 fu_redfish_backend_get_username(FuRedfishBackend *self);
 void
 fu_redfish_backend_set_password(FuRedfishBackend *self, const gchar *password);
+const gchar *
+fu_redfish_backend_get_password(FuRedfishBackend *self);
 gboolean
 fu_redfish_backend_has_bearer_token(FuRedfishBackend *self);
 const gchar *

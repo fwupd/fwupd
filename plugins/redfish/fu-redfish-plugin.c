@@ -540,7 +540,8 @@ fu_redfish_plugin_ensure_ipmi_user(FuPlugin *plugin,
 	}
 
 	/* we got neither a type 42 entry or config value, lets try IPMI */
-	if (fu_redfish_backend_get_username(self->backend) == NULL || credentials_invalid) {
+	if (fu_redfish_backend_get_username(self->backend) == NULL ||
+	    fu_redfish_backend_get_password(self->backend) == NULL || credentials_invalid) {
 		if (!fu_context_has_hwid_flag(fu_plugin_get_context(plugin), "ipmi-create-user")) {
 			g_set_error_literal(error,
 					    FWUPD_ERROR,
