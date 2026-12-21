@@ -717,7 +717,10 @@ fu_device_list_clear_wait_for_replug(FuDeviceList *self, FuDeviceItem *item)
 	g_autofree gchar *str = NULL;
 
 	/* clear timeout if scheduled */
-	g_clear_pointer(&item->remove_source, g_source_destroy);
+	if (item->remove_source != NULL) {
+		g_source_destroy(item->remove_source);
+		g_clear_pointer(&item->remove_source, g_source_unref);
+	}
 
 	/* remove flag on both old and new devices */
 	if (fu_device_has_flag(item->device, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG)) {
@@ -1113,8 +1116,10 @@ fu_device_list_get_by_id(FuDeviceList *self, const gchar *device_id, GError **er
 static void
 fu_device_list_item_free(FuDeviceItem *item)
 {
-	if (item->remove_source != NULL)
+	if (item->remove_source != NULL) {
 		g_source_destroy(item->remove_source);
+		g_clear_pointer(&item->remove_source, g_source_unref);
+	}
 	if (item->device_old != NULL)
 		g_object_unref(item->device_old);
 	fu_device_list_item_set_device(item, NULL);
