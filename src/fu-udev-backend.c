@@ -24,9 +24,10 @@
 struct _FuUdevBackend {
 	FuBackend parent_instance;
 	gint netlink_fd;
-	GHashTable *map_paths;	    /* of str:None */
-	GHashTable *coldplug_cache; /* of str:FuUdevBackendColdplugCacheItem */
-	GPtrArray *dpaux_devices;   /* of FuDpauxDevice */
+	GHashTable *map_paths;		/* of str:None */
+	GHashTable *coldplug_cache;	/* of str:FuUdevBackendColdplugCacheItem */
+	GHashTable *unauthorized_paths; /* of str:None */
+	GPtrArray *dpaux_devices;	/* of FuDpauxDevice */
 	GSource *dpaux_devices_rescan_source;
 };
 
@@ -207,6 +208,64 @@ fu_udev_backend_get_gtype_for_subsystem_devtype(const gchar *subsystem, const gc
 	return FU_TYPE_UDEV_DEVICE;
 }
 
+static gboolean
+fu_udev_backend_usb_device_is_authorized(const gchar *sysfs_path)
+{
+	g_autofree gchar *fn = NULL;
+	g_autofree gchar *buf = NULL;
+
+	if (sysfs_path == NULL)
+		return TRUE;
+
+	fn = g_build_filename(sysfs_path, "authorized", NULL);
+	if (!g_file_get_contents(fn, &buf, NULL, NULL))
+		return TRUE;
+	return g_strcmp0(g_strstrip(buf), "0") != 0;
+}
+
+static gboolean
+fu_udev_backend_match_unauthorized_path(FuUdevBackend *self, FuDevice *device)
+{
+	const gchar *backend_id;
+	GHashTableIter iter;
+	gpointer key;
+
+	if (device == NULL)
+		return FALSE;
+	backend_id = fu_device_get_backend_id(device);
+	if (backend_id == NULL)
+		return FALSE;
+	if (g_hash_table_contains(self->unauthorized_paths, backend_id))
+		return TRUE;
+	g_hash_table_iter_init(&iter, self->unauthorized_paths);
+	while (g_hash_table_iter_next(&iter, &key, NULL)) {
+		const gchar *unauth_path = (const gchar *)key;
+		if (g_str_has_prefix(backend_id, unauth_path) &&
+		    backend_id[strlen(unauth_path)] == '/')
+			return TRUE;
+	}
+	return FALSE;
+}
+
+gboolean
+fu_udev_backend_is_device_unauthorized(FuUdevBackend *self, FuDevice *device)
+{
+	g_return_val_if_fail(FU_IS_UDEV_BACKEND(self), FALSE);
+	g_return_val_if_fail(FU_IS_DEVICE(device), FALSE);
+
+	if (g_hash_table_size(self->unauthorized_paths) == 0)
+		return FALSE;
+
+	for (FuDevice *cur = device; cur != NULL; cur = fu_device_get_parent_internal(cur)) {
+		if (fu_udev_backend_match_unauthorized_path(self, cur))
+			return TRUE;
+		if (fu_udev_backend_match_unauthorized_path(self,
+							    fu_device_get_proxy_internal(cur)))
+			return TRUE;
+	}
+	return FALSE;
+}
+
 static FuDevice *
 fu_udev_backend_create_device_for_donor(FuBackend *backend, FuDevice *donor, GError **error)
 {
@@ -233,6 +292,19 @@ fu_udev_backend_create_device_for_donor(FuBackend *backend, FuDevice *donor, GEr
 	gtype = fu_udev_backend_get_gtype_for_subsystem_devtype(
 	    fu_udev_device_get_subsystem(FU_UDEV_DEVICE(donor)),
 	    fu_udev_device_get_devtype(FU_UDEV_DEVICE(donor)));
+	if (gtype == FU_TYPE_USB_DEVICE && !fu_device_has_flag(donor, FWUPD_DEVICE_FLAG_EMULATED)) {
+		const gchar *sysfs_path = fu_udev_device_get_sysfs_path(FU_UDEV_DEVICE(donor));
+		if (sysfs_path != NULL && !fu_udev_backend_usb_device_is_authorized(sysfs_path)) {
+			g_info("deferring unauthorized USB device %s", sysfs_path);
+			g_hash_table_add(self->unauthorized_paths, g_strdup(sysfs_path));
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOT_SUPPORTED,
+				    "USB device %s is not authorized",
+				    sysfs_path);
+			return NULL;
+		}
+	}
 	if (gtype == FU_TYPE_UDEV_DEVICE) {
 		device = g_object_ref(donor);
 	} else {
@@ -501,22 +573,64 @@ fu_udev_backend_strsplit_nul(GBytes *blob, GError **error)
 	return g_steal_pointer(&values);
 }
 
-typedef enum {
-	FU_UDEV_BACKEND_EVENT_SOURCE_UDEV,
-	FU_UDEV_BACKEND_EVENT_SOURCE_KERNEL,
-} FuUdevBackendEventSource;
-
 static gboolean
+fu_udev_backend_promote_usb_device(FuUdevBackend *self,
+				   const gchar *sysfs_path,
+				   FuUdevBackendEventSource source,
+				   GError **error)
+{
+	g_autoptr(FuUdevDevice) device_actual = NULL;
+
+	/* already added */
+	if (fu_backend_lookup_by_id(FU_BACKEND(self), sysfs_path) != NULL) {
+		g_hash_table_remove(self->unauthorized_paths, sysfs_path);
+		return TRUE;
+	}
+
+	/* still unauthorized */
+	if (!fu_udev_backend_usb_device_is_authorized(sysfs_path))
+		return TRUE;
+
+	g_hash_table_remove(self->unauthorized_paths, sysfs_path);
+	g_hash_table_remove(self->coldplug_cache, sysfs_path);
+
+	device_actual = fu_udev_backend_create_device(self, sysfs_path, NULL, error);
+	if (device_actual == NULL)
+		return FALSE;
+	if (!FU_IS_USB_DEVICE(device_actual))
+		return TRUE;
+	if (source == FU_UDEV_BACKEND_EVENT_SOURCE_KERNEL) {
+		if (!fu_device_retry_full(FU_DEVICE(device_actual),
+					  fu_udev_backend_devnode_wait_cb,
+					  200, /* retries */
+					  10,  /* ms */
+					  NULL,
+					  error))
+			return FALSE;
+	}
+	g_info("adding newly authorized USB device %s", sysfs_path);
+	fu_udev_backend_device_add_from_device(self, device_actual);
+	return TRUE;
+}
+
+gboolean
 fu_udev_backend_parse_uevent(FuUdevBackend *self,
 			     GBytes *blob,
 			     FuUdevBackendEventSource source,
 			     GError **error)
 {
-	FuContext *ctx = fu_backend_get_context(FU_BACKEND(self));
+	FuContext *ctx;
 	FuUdevAction action = FU_UDEV_ACTION_UNKNOWN;
 	const gchar *sysfsdir;
 	g_autoptr(GPtrArray) kvstrs = NULL;
-	g_autoptr(FuUdevDevice) device_donor = fu_udev_device_new(ctx, NULL);
+	g_autoptr(FuUdevDevice) device_donor = NULL;
+
+	g_return_val_if_fail(FU_IS_UDEV_BACKEND(self), FALSE);
+	g_return_val_if_fail(blob != NULL, FALSE);
+	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+
+	ctx = fu_backend_get_context(FU_BACKEND(self));
+	device_donor = fu_udev_device_new(ctx, NULL);
 
 	/* find sysfs */
 	sysfsdir = fu_context_get_path(ctx, FU_PATH_KIND_SYSFSDIR, error);
@@ -615,13 +729,42 @@ fu_udev_backend_parse_uevent(FuUdevBackend *self,
 	/* something got removed */
 	if (action == FU_UDEV_ACTION_REMOVE) {
 		const gchar *backend_id = fu_device_get_backend_id(FU_DEVICE(device_donor));
+		g_hash_table_remove(self->unauthorized_paths, backend_id);
 		fu_udev_backend_remove_device(self, backend_id);
 		return TRUE;
 	}
 
 	/* now create the actual device from the donor */
 	if (action == FU_UDEV_ACTION_ADD) {
+		const gchar *backend_id = fu_device_get_backend_id(FU_DEVICE(device_donor));
+		const gchar *subsystem = fu_udev_device_get_subsystem(device_donor);
+		const gchar *devtype = fu_udev_device_get_devtype(device_donor);
 		g_autoptr(FuUdevDevice) device_actual = NULL;
+
+		if (g_strcmp0(subsystem, "usb") == 0 && g_strcmp0(devtype, "usb_device") == 0) {
+			if (!fu_udev_backend_usb_device_is_authorized(backend_id)) {
+				g_info("deferring unauthorized USB device %s", backend_id);
+				g_hash_table_add(self->unauthorized_paths, g_strdup(backend_id));
+				return TRUE;
+			}
+			g_hash_table_remove(self->unauthorized_paths, backend_id);
+		} else if (g_strcmp0(subsystem, "usb") == 0 &&
+			   g_strcmp0(devtype, "usb_interface") == 0) {
+			/* usb_authorize_device() configures interfaces without a usb_device add */
+			g_autofree gchar *parent_sysfs = g_path_get_dirname(backend_id);
+			if (g_hash_table_contains(self->unauthorized_paths, parent_sysfs)) {
+				g_autoptr(GError) error_parent = NULL;
+				if (!fu_udev_backend_promote_usb_device(self,
+									parent_sysfs,
+									source,
+									&error_parent)) {
+					g_debug("failed to promote authorized USB device %s: %s",
+						parent_sysfs,
+						error_parent->message);
+				}
+			}
+		}
+
 		device_actual =
 		    FU_UDEV_DEVICE(fu_udev_backend_create_device_for_donor(FU_BACKEND(self),
 									   FU_DEVICE(device_donor),
@@ -1069,6 +1212,7 @@ fu_udev_backend_finalize(GObject *object)
 		g_close(self->netlink_fd, NULL);
 	g_hash_table_unref(self->map_paths);
 	g_hash_table_unref(self->coldplug_cache);
+	g_hash_table_unref(self->unauthorized_paths);
 	g_ptr_array_unref(self->dpaux_devices);
 	G_OBJECT_CLASS(fu_udev_backend_parent_class)->finalize(object);
 }
@@ -1088,6 +1232,7 @@ fu_udev_backend_init(FuUdevBackend *self)
 			 G_CALLBACK(fu_udev_backend_notify_flags_cb),
 			 self);
 	self->map_paths = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
+	self->unauthorized_paths = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
 	self->coldplug_cache =
 	    g_hash_table_new_full(g_str_hash,
 				  g_str_equal,

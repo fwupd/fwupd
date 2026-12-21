@@ -209,6 +209,190 @@ fu_udev_backend_device_child_func(void)
 	g_assert_null(child);
 }
 
+static void
+fu_udev_backend_sysfs_write_bytes(FuTemporaryDirectory *tmpdir,
+				  const gchar *path,
+				  const guint8 *data,
+				  gsize datasz)
+{
+	gboolean ret;
+	g_autofree gchar *fn = fu_temporary_directory_build(tmpdir, path, NULL);
+	g_autoptr(GError) error = NULL;
+
+	ret = g_file_set_contents(fn, (const gchar *)data, (gssize)datasz, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+}
+
+static void
+fu_udev_backend_usb_auth_added_cb(FuBackend *backend, FuDevice *device, gpointer user_data)
+{
+	guint *usb_added = (guint *)user_data;
+	if (FU_IS_USB_DEVICE(device))
+		(*usb_added)++;
+}
+
+static void
+fu_udev_backend_usb_authorized_func(void)
+{
+	gboolean ret;
+	guint usb_added = 0;
+	FuDevice *usb_dev;
+	/* clang-format off */
+	const guint8 descriptors[] = {
+	    0x12, 0x01, 0x00, 0x02, 0x00, 0x00, 0x00, 0x40, 0x38, 0x10, 0x38, 0x18,
+	    0xb4, 0x01, 0x00, 0x00, 0x00, 0x01,
+	    0x09, 0x02, 0x12, 0x00, 0x01, 0x01, 0x00, 0x80, 0x32,
+	    0x09, 0x04, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00,
+	};
+	/* clang-format on */
+	const gchar uevent_usb_add[] =
+	    "ACTION=add\0DEVPATH=/devices/usb1/1-1\0SUBSYSTEM=usb\0DEVTYPE=usb_device\0"
+	    "BUSNUM=001\0DEVNUM=016\0";
+	const gchar uevent_intf0_add[] =
+	    "ACTION=add\0DEVPATH=/devices/usb1/1-1/1-1:1.0\0SUBSYSTEM=usb\0DEVTYPE=usb_interface\0";
+	const gchar uevent_intf1_add[] =
+	    "ACTION=add\0DEVPATH=/devices/usb1/1-1/1-1:1.1\0SUBSYSTEM=usb\0DEVTYPE=usb_interface\0";
+	const gchar uevent_usb_remove[] =
+	    "ACTION=remove\0DEVPATH=/devices/usb1/1-1\0SUBSYSTEM=usb\0DEVTYPE=usb_device\0";
+	g_autofree gchar *sysfs_usb = NULL;
+	g_autofree gchar *sysfs_hidraw = NULL;
+	g_autoptr(FuBackend) backend = NULL;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuDevice) dev_usb = fu_device_new(ctx);
+	g_autoptr(FuDevice) dev_hidraw = fu_device_new(ctx);
+	g_autoptr(FuDevice) dev_emulated = NULL;
+	g_autoptr(FuUdevDevice) donor_emulated = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(GBytes) blob_usb_add =
+	    g_bytes_new_static(uevent_usb_add, sizeof(uevent_usb_add) - 1);
+	g_autoptr(GBytes) blob_intf0_add =
+	    g_bytes_new_static(uevent_intf0_add, sizeof(uevent_intf0_add) - 1);
+	g_autoptr(GBytes) blob_intf1_add =
+	    g_bytes_new_static(uevent_intf1_add, sizeof(uevent_intf1_add) - 1);
+	g_autoptr(GBytes) blob_usb_remove =
+	    g_bytes_new_static(uevent_usb_remove, sizeof(uevent_usb_remove) - 1);
+	g_autoptr(GError) error = NULL;
+
+	tmpdir = fu_temporary_directory_new("udev-backend-usb-auth", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+
+	fu_context_set_path(ctx, FU_PATH_KIND_SYSFSDIR, fu_temporary_directory_get_path(tmpdir));
+	fu_context_add_udev_subsystem(ctx, "usb", NULL);
+
+	/* build fake sysfs USB device initially unauthorized */
+	fu_udev_backend_sysfs_mkdir(tmpdir, "bus/usb/devices");
+	fu_udev_backend_sysfs_mkdir(tmpdir, "devices/usb1/1-1/1-1:1.0");
+	fu_udev_backend_sysfs_mkdir(tmpdir, "devices/usb1/1-1/1-1:1.1");
+	fu_udev_backend_sysfs_symlink(tmpdir, "bus/usb/devices/1-1", "../../../devices/usb1/1-1");
+	fu_udev_backend_sysfs_symlink(tmpdir, "devices/usb1/1-1/subsystem", "../../bus/usb");
+	fu_udev_backend_sysfs_write(tmpdir,
+				    "devices/usb1/1-1/uevent",
+				    "DEVTYPE=usb_device\nBUSNUM=001\nDEVNUM=016\n");
+	fu_udev_backend_sysfs_write_bytes(tmpdir,
+					  "devices/usb1/1-1/descriptors",
+					  descriptors,
+					  sizeof(descriptors));
+	fu_udev_backend_sysfs_write(tmpdir, "devices/usb1/1-1/authorized", "0\n");
+	fu_udev_backend_sysfs_symlink(tmpdir,
+				      "devices/usb1/1-1/1-1:1.0/subsystem",
+				      "../../../bus/usb");
+	fu_udev_backend_sysfs_write(tmpdir,
+				    "devices/usb1/1-1/1-1:1.0/uevent",
+				    "DEVTYPE=usb_interface\n");
+	fu_udev_backend_sysfs_symlink(tmpdir,
+				      "devices/usb1/1-1/1-1:1.1/subsystem",
+				      "../../../bus/usb");
+	fu_udev_backend_sysfs_write(tmpdir,
+				    "devices/usb1/1-1/1-1:1.1/uevent",
+				    "DEVTYPE=usb_interface\n");
+
+	sysfs_usb = fu_temporary_directory_build(tmpdir, "devices/usb1/1-1", NULL);
+	sysfs_hidraw =
+	    fu_temporary_directory_build(tmpdir, "devices/usb1/1-1/1-1:1.0/hidraw/hidraw0", NULL);
+	fu_device_set_backend_id(dev_usb, sysfs_usb);
+	fu_device_set_backend_id(dev_hidraw, sysfs_hidraw);
+
+	backend = fu_udev_backend_new(ctx);
+	g_signal_connect(backend,
+			 "device-added",
+			 G_CALLBACK(fu_udev_backend_usb_auth_added_cb),
+			 &usb_added);
+
+	/* coldplug defers unauthorized usb_device and caches error while !DONE_COLDPLUG */
+	ret = fu_backend_coldplug(backend, progress, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpuint(usb_added, ==, 0);
+	g_assert_null(fu_backend_lookup_by_id(backend, sysfs_usb));
+	g_assert_true(fu_udev_backend_is_device_unauthorized(FU_UDEV_BACKEND(backend), dev_usb));
+	g_assert_true(fu_udev_backend_is_device_unauthorized(FU_UDEV_BACKEND(backend), dev_hidraw));
+
+	/* authorization before DONE_COLDPLUG evicts coldplug_cache and promotes parent once */
+	fu_udev_backend_sysfs_write(tmpdir, "devices/usb1/1-1/authorized", "1\n");
+	ret = fu_udev_backend_parse_uevent(FU_UDEV_BACKEND(backend),
+					   blob_intf0_add,
+					   FU_UDEV_BACKEND_EVENT_SOURCE_UDEV,
+					   &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpuint(usb_added, ==, 1);
+	usb_dev = fu_backend_lookup_by_id(backend, sysfs_usb);
+	g_assert_nonnull(usb_dev);
+	g_assert_true(FU_IS_USB_DEVICE(usb_dev));
+	g_assert_cmpuint(fu_device_get_vid(usb_dev), ==, 0x1038);
+	g_assert_cmpuint(fu_device_get_pid(usb_dev), ==, 0x1838);
+	g_assert_false(fu_udev_backend_is_device_unauthorized(FU_UDEV_BACKEND(backend), dev_usb));
+
+	/* second usb_interface add does not duplicate the usb_device */
+	fu_backend_add_flag(backend, FU_BACKEND_FLAG_DONE_COLDPLUG);
+	ret = fu_udev_backend_parse_uevent(FU_UDEV_BACKEND(backend),
+					   blob_intf1_add,
+					   FU_UDEV_BACKEND_EVENT_SOURCE_UDEV,
+					   &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpuint(usb_added, ==, 1);
+
+	/* hotplug add while unauthorized is deferred and unplug clears tracking */
+	fu_udev_backend_sysfs_write(tmpdir, "devices/usb1/1-1/authorized", "0\n");
+	ret = fu_udev_backend_parse_uevent(FU_UDEV_BACKEND(backend),
+					   blob_usb_remove,
+					   FU_UDEV_BACKEND_EVENT_SOURCE_UDEV,
+					   &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_udev_backend_parse_uevent(FU_UDEV_BACKEND(backend),
+					   blob_usb_add,
+					   FU_UDEV_BACKEND_EVENT_SOURCE_UDEV,
+					   &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpuint(usb_added, ==, 1);
+	g_assert_true(fu_udev_backend_is_device_unauthorized(FU_UDEV_BACKEND(backend), dev_usb));
+	ret = fu_udev_backend_parse_uevent(FU_UDEV_BACKEND(backend),
+					   blob_usb_remove,
+					   FU_UDEV_BACKEND_EVENT_SOURCE_UDEV,
+					   &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_false(fu_udev_backend_is_device_unauthorized(FU_UDEV_BACKEND(backend), dev_usb));
+
+	/* emulated USB device ignores host sysfs authorized=0 */
+	donor_emulated = fu_udev_device_new(ctx, sysfs_usb);
+	fu_device_add_flag(FU_DEVICE(donor_emulated), FWUPD_DEVICE_FLAG_EMULATED);
+	fu_udev_device_set_subsystem(donor_emulated, "usb");
+	fu_udev_device_set_devtype(donor_emulated, "usb_device");
+	dev_emulated =
+	    fu_backend_create_device_for_donor(backend, FU_DEVICE(donor_emulated), &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(dev_emulated);
+	g_assert_true(FU_IS_USB_DEVICE(dev_emulated));
+	g_assert_false(fu_udev_backend_is_device_unauthorized(FU_UDEV_BACKEND(backend), dev_usb));
+}
+
 int
 main(int argc, char **argv)
 {
@@ -224,5 +408,6 @@ main(int argc, char **argv)
 			fu_udev_backend_strsplit_nul_invalid_func);
 	g_test_add_func("/fwupd/udev-backend/devname", fu_udev_backend_devname_func);
 	g_test_add_func("/fwupd/udev-backend/device-child", fu_udev_backend_device_child_func);
+	g_test_add_func("/fwupd/udev-backend/usb-authorized", fu_udev_backend_usb_authorized_func);
 	return g_test_run();
 }
