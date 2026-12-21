@@ -269,7 +269,7 @@ fu_wacom_usb_device_ensure_checksums(FuWacomUsbDevice *self, GError **error)
 
 	/* parse */
 	updater_version = fu_memread_uint32(buf + 1, G_LITTLE_ENDIAN);
-	g_info("updater-version: %" G_GUINT32_FORMAT, updater_version);
+	g_info("updater-version: %u", updater_version);
 
 	/* get block checksums */
 	g_array_set_size(self->checksums, 0);

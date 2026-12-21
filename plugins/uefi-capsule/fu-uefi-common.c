@@ -164,7 +164,7 @@ fu_uefi_get_framebuffer_size(FuPathStore *pstore, guint32 *width, guint32 *heigh
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
 			    "EFI framebuffer has invalid size "
-			    "%" G_GUINT32_FORMAT "x%" G_GUINT32_FORMAT,
+			    "%ux%u",
 			    width_tmp,
 			    height_tmp);
 		return FALSE;

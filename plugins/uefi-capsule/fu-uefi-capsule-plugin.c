@@ -518,9 +518,7 @@ fu_uefi_capsule_plugin_update_splash(FuPlugin *plugin, FuDevice *device, GError 
 				    "BGRT is not supported");
 		return FALSE;
 	}
-	g_debug("framebuffer size %" G_GUINT32_FORMAT " x%" G_GUINT32_FORMAT,
-		self->screen_width,
-		self->screen_height);
+	g_debug("framebuffer size %u x %u", self->screen_width, self->screen_height);
 
 	/* find the 'best sized' pre-generated image */
 	for (guint i = 0; i < G_N_ELEMENTS(sizes); i++) {
@@ -576,15 +574,13 @@ fu_uefi_capsule_plugin_write_firmware(FuPlugin *plugin,
 	/* test the flash counter */
 	flashes_left = fu_device_get_flashes_left(device);
 	if (flashes_left > 0) {
-		g_debug("%s has %" G_GUINT32_FORMAT " flashes left",
-			fu_device_get_name(device),
-			flashes_left);
+		g_debug("%s has %u flashes left", fu_device_get_name(device), flashes_left);
 		if ((flags & FWUPD_INSTALL_FLAG_FORCE) == 0 && flashes_left <= 2) {
 			g_set_error(
 			    error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "%s only has %" G_GUINT32_FORMAT " flashes left -- "
+			    "%s only has %u flashes left -- "
 			    "see https://github.com/fwupd/fwupd/wiki/Dell-TPM:-flashes-left for "
 			    "more information.",
 			    fu_device_get_name(device),
