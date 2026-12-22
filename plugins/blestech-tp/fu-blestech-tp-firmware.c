@@ -44,13 +44,9 @@ fu_blestech_tp_firmware_parse(FuFirmware *firmware,
 			      GError **error)
 {
 	FuBlestechTpFirmware *self = FU_BLESTECH_TP_FIRMWARE(firmware);
-	guint16 bin_ver = 0;
+	guint8 bin_ver = 0;
 
-	if (!fu_input_stream_read_u16(stream,
-				      FU_BLESTECH_TP_FIRMWARE_ADDR_BIN_VER,
-				      &bin_ver,
-				      G_BIG_ENDIAN,
-				      error))
+	if (!fu_input_stream_read_u8(stream, FU_BLESTECH_TP_FIRMWARE_ADDR_BIN_VER, &bin_ver, error))
 		return FALSE;
 	fu_firmware_set_version_raw(FU_FIRMWARE(self), bin_ver);
 
