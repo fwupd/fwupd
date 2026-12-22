@@ -26,6 +26,13 @@ Flags = verify-project,proxy-required,dual-image,auto-parent-children,build-pare
 GenesysUsbhubHidProxyId = USB\VID_17EF&PID_4C42
 RemoveDelay = 40000
 
+# Lenovo Legion 27UM-20 USB2.0 Hub (GL3523-OV2S6)
+[USB\VID_17EF&PID_120C]
+Plugin = genesys
+Flags = verify-project,proxy-required,dual-image
+GenesysUsbhubHidProxyId = USB\VID_17EF&PID_4C41
+RemoveDelay = 40000
+
 # Brand Products
 
 # Google Servo Dock
