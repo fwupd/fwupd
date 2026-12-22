@@ -199,6 +199,76 @@ fu_genesys_usbhub_firmware_verify_checksum_func(void)
 	g_clear_error(&error);
 }
 
+static void
+fu_genesys_usbhub_device_dual_bank_version_func(void)
+{
+	const struct {
+		FuGenesysIspModel model;
+		FuGenesysUsbhubBankState other_state;
+		guint16 other_ver;
+		guint16 target_ver;
+		gboolean expect_ok;
+	} cases[] = {
+	    /* GL3523-PLUS: older than valid other bank refused; newer or same allowed */
+	    {FU_GENESYS_ISP_MODEL_HUB_GL3523_PLUS,
+	     FU_GENESYS_USBHUB_BANK_STATE_VALID,
+	     0x6301,
+	     0x6300,
+	     FALSE},
+	    {FU_GENESYS_ISP_MODEL_HUB_GL3523_PLUS,
+	     FU_GENESYS_USBHUB_BANK_STATE_VALID,
+	     0x6301,
+	     0x6302,
+	     TRUE},
+	    {FU_GENESYS_ISP_MODEL_HUB_GL3523_PLUS,
+	     FU_GENESYS_USBHUB_BANK_STATE_VALID,
+	     0x6301,
+	     0x6301,
+	     TRUE},
+	    /* GL3525 retains higher-version bank refusal */
+	    {FU_GENESYS_ISP_MODEL_HUB_GL3525,
+	     FU_GENESYS_USBHUB_BANK_STATE_VALID,
+	     0x8624,
+	     0x8617,
+	     FALSE},
+	    /* legacy GL3523 (iRevision < 60) boots bank1-first and is unaffected */
+	    {FU_GENESYS_ISP_MODEL_HUB_GL3523,
+	     FU_GENESYS_USBHUB_BANK_STATE_VALID,
+	     0x8716,
+	     0x8710,
+	     TRUE},
+	    /* non-VALID other bank never blocks an update */
+	    {FU_GENESYS_ISP_MODEL_HUB_GL3523_PLUS,
+	     FU_GENESYS_USBHUB_BANK_STATE_INVALID,
+	     0x6301,
+	     0x6300,
+	     TRUE},
+	    {FU_GENESYS_ISP_MODEL_HUB_GL3523_PLUS,
+	     FU_GENESYS_USBHUB_BANK_STATE_UNKNOWN,
+	     0x6301,
+	     0x6300,
+	     TRUE},
+	};
+
+	for (gsize i = 0; i < G_N_ELEMENTS(cases); i++) {
+		gboolean ret;
+		g_autoptr(GError) error = NULL;
+
+		ret = fu_genesys_usbhub_device_check_dual_bank_version(cases[i].model,
+								       cases[i].other_state,
+								       cases[i].other_ver,
+								       cases[i].target_ver,
+								       &error);
+		if (cases[i].expect_ok) {
+			g_assert_no_error(error);
+			g_assert_true(ret);
+		} else {
+			g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+			g_assert_false(ret);
+		}
+	}
+}
+
 int
 main(int argc, char **argv)
 {
@@ -216,5 +286,7 @@ main(int argc, char **argv)
 			fu_genesys_usbhub_device_strict_project_check_func);
 	g_test_add_func("/genesys/usbhub-device/strict-noproject-check",
 			fu_genesys_usbhub_device_strict_noproject_check_func);
+	g_test_add_func("/genesys/usbhub-device/dual-bank-version",
+			fu_genesys_usbhub_device_dual_bank_version_func);
 	return g_test_run();
 }

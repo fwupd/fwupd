@@ -20,3 +20,10 @@ G_DECLARE_FINAL_TYPE(FuGenesysUsbhubDevice,
 		     FuUsbDevice)
 
 #define FU_GENESYS_USBHUB_FLAG_VERIFY_PROJECT "verify-project"
+
+gboolean
+fu_genesys_usbhub_device_check_dual_bank_version(FuGenesysIspModel model,
+						 FuGenesysUsbhubBankState other_bank_state,
+						 guint16 other_bank_version,
+						 guint16 target_version,
+						 GError **error);
