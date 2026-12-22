@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-20 09:01+0000\n"
+"PO-Revision-Date: 2026-12-22 12:59+0000\n"
 "Last-Translator: Yaron Shahrabani <yaron@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/fwupd/fwupd/he/>\n"
 "Language: he\n"
@@ -851,19 +851,19 @@ msgstr "סוף החיים"
 
 #. TRANSLATORS: device flag label: firmware is cryptographically signed
 msgid "Signed payload"
-msgstr ""
+msgstr "מטען חתום"
 
 #. TRANSLATORS: device flag label: firmware is not signed
 msgid "Unsigned payload"
-msgstr ""
+msgstr "מטען לא חתום"
 
 #. TRANSLATORS: device flag label: the device is emulated
 msgid "Emulated device"
-msgstr ""
+msgstr "התקן מדומה"
 
 #. TRANSLATORS: fallback name shown when a device has no name
 msgid "Unnamed device"
-msgstr ""
+msgstr "התקן ללא שם"
 
 #. TRANSLATORS: device field label: lowest allowed version
 #. TRANSLATORS: smallest version number installable on device
@@ -900,7 +900,7 @@ msgstr "משך התקנה"
 
 #. TRANSLATORS: device field label: remaining firmware writes
 msgid "Flashes Left"
-msgstr ""
+msgstr "צריבות שנותרו"
 
 #. TRANSLATORS: device field label: last update error
 #. TRANSLATORS: error message from last update attempt
@@ -910,7 +910,7 @@ msgstr "שגיאת עדכון"
 #. TRANSLATORS: heading for the list of device checksums
 #. TRANSLATORS: heading for the list of release checksums
 msgid "Checksums"
-msgstr ""
+msgstr "סיכומי ביקורת"
 
 #. TRANSLATORS: heading for the list of device GUIDs
 msgid "GUIDs"
