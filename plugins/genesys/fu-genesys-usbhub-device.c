@@ -2473,6 +2473,37 @@ fu_genesys_usbhub_device_adjust_fw_addr(FuGenesysUsbhubDevice *self,
 	return TRUE;
 }
 
+gboolean
+fu_genesys_usbhub_device_check_dual_bank_version(FuGenesysIspModel model,
+						 FuGenesysUsbhubBankState other_bank_state,
+						 guint16 other_bank_version,
+						 guint16 target_version,
+						 GError **error)
+{
+	/* GL3525 and GL3523-PLUS (iRevision >= 60) always boot the higher-version valid bank,
+	 * so refuse writing an older image when the other bank holds a valid newer version */
+	if (model != FU_GENESYS_ISP_MODEL_HUB_GL3525 &&
+	    model != FU_GENESYS_ISP_MODEL_HUB_GL3523_PLUS)
+		return TRUE;
+	if (other_bank_state != FU_GENESYS_USBHUB_BANK_STATE_VALID)
+		return TRUE;
+	if (target_version < other_bank_version) {
+		g_autofree gchar *target_str =
+		    fu_version_from_uint16_hex(target_version, FWUPD_VERSION_FORMAT_PAIR);
+		g_autofree gchar *other_str =
+		    fu_version_from_uint16_hex(other_bank_version, FWUPD_VERSION_FORMAT_PAIR);
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "firmware %s is older than %s in the other bank and this hub "
+			    "always boots the higher-version bank",
+			    target_str,
+			    other_str);
+		return FALSE;
+	}
+	return TRUE;
+}
+
 static gboolean
 fu_genesys_usbhub_device_check_firmware(FuDevice *device,
 					FuFirmware *firmware,
@@ -2564,10 +2595,7 @@ fu_genesys_usbhub_device_check_firmware(FuDevice *device,
 	if (!fu_genesys_usbhub_device_adjust_fw_addr(self, firmware, error))
 		return FALSE;
 
-	/* GL3525 always boots the higher-version valid bank, so refuse writing an older
-	 * image when the other bank holds a valid newer version */
-	if (self->chip.model == FU_GENESYS_ISP_MODEL_HUB_GL3525 &&
-	    fu_device_has_flag(device, FWUPD_DEVICE_FLAG_DUAL_IMAGE)) {
+	if (fu_device_has_flag(device, FWUPD_DEVICE_FLAG_DUAL_IMAGE)) {
 		FuGenesysBankInfo *bank_info_hub;
 		FuGenesysBank *other_bank;
 		FuGenesysBankNum other_bank_num;
@@ -2586,22 +2614,12 @@ fu_genesys_usbhub_device_check_firmware(FuDevice *device,
 							       error);
 		if (other_bank == NULL)
 			return FALSE;
-		if (other_bank->state == FU_GENESYS_USBHUB_BANK_STATE_VALID &&
-		    target_version < other_bank->version) {
-			g_autofree gchar *target_str =
-			    fu_version_from_uint16_hex(target_version, FWUPD_VERSION_FORMAT_PAIR);
-			g_autofree gchar *other_str =
-			    fu_version_from_uint16_hex(other_bank->version,
-						       FWUPD_VERSION_FORMAT_PAIR);
-			g_set_error(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "firmware %s is older than %s in the other bank and GL3525 "
-				    "always boots the higher-version bank",
-				    target_str,
-				    other_str);
+		if (!fu_genesys_usbhub_device_check_dual_bank_version(self->chip.model,
+								      other_bank->state,
+								      other_bank->version,
+								      target_version,
+								      error))
 			return FALSE;
-		}
 	}
 
 	/* success */
