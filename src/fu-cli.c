@@ -1147,6 +1147,7 @@ fu_cli_build_device_tree(FuCli *self, FuCliNode *root, GPtrArray *devs, FwupdDev
 {
 	for (guint i = 0; i < devs->len; i++) {
 		FwupdDevice *dev_tmp = g_ptr_array_index(devs, i);
+		FwupdDevice *parent = fwupd_device_get_parent(dev_tmp);
 		if (!fu_cli_device_match_flags(self, dev_tmp))
 			continue;
 		if (!fu_cli_device_match_protocol(self, dev_tmp))
@@ -1154,7 +1155,10 @@ fu_cli_build_device_tree(FuCli *self, FuCliNode *root, GPtrArray *devs, FwupdDev
 		if (!fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_SHOW_ALL) &&
 		    !fu_cli_is_interesting_device(devs, dev_tmp))
 			continue;
-		if (fwupd_device_get_parent(dev_tmp) == dev) {
+		/* show at the top level if the parent was filtered out */
+		if (parent != NULL && !g_ptr_array_find(devs, parent, NULL))
+			parent = NULL;
+		if (parent == dev) {
 			FuCliNode *child = g_node_append_data(root, g_object_ref(dev_tmp));
 			fu_cli_build_device_tree(self, child, devs, dev_tmp);
 		}
