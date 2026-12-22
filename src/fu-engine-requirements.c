@@ -93,8 +93,6 @@ fu_engine_requirements_require_vercmp_part(const gchar *compare,
 		ret = rc >= 0;
 	} else if (g_strcmp0(compare, "glob") == 0) {
 		return fu_engine_requirements_glob_match(version_req, version, error);
-	} else if (g_strcmp0(compare, "regex") == 0) {
-		return fu_engine_requirements_regex_match(version_req, version, error);
 	} else {
 		g_set_error(error,
 			    FWUPD_ERROR,
@@ -187,6 +185,10 @@ fu_engine_requirements_require_vercmp(XbNode *req,
 				    "version requirement too long");
 		return FALSE;
 	}
+
+	/* a regex can use `|` itself, e.g. `1.2.3|1.2.4`, so match the whole pattern */
+	if (g_strcmp0(compare, "regex") == 0)
+		return fu_engine_requirements_regex_match(version_req, version, error);
 
 	/* parse globbed version, e.g. `1.9.*=1.9.7|1.8.*=1.8.23|2.0.15`, or just `2.0.5` */
 	split = g_strsplit(version_req, "|", 0);

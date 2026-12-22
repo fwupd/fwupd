@@ -303,6 +303,62 @@ fu_engine_requirements_vercmp_glob_fallback_func(void)
 }
 
 static void
+fu_engine_requirements_vercmp_regex_func(void)
+{
+	gboolean ret;
+	g_autoptr(XbNode) component = NULL;
+	g_autoptr(XbSilo) silo = NULL;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuDevice) device = fu_device_new(ctx);
+	g_autoptr(FuEngine) engine = fu_engine_new(ctx);
+	g_autoptr(FuEngineRequest) request = fu_engine_request_new(NULL);
+	g_autoptr(FuRelease) release = fu_release_new();
+	g_autoptr(GError) error = NULL;
+	const gchar *xml =
+	    "<component>"
+	    "  <requires>"
+	    "    <firmware compare=\"regex\" version=\"1.2.3|1.2.4\"/>"
+	    "  </requires>"
+	    "  <provides>"
+	    "    <firmware type=\"flashed\">12345678-1234-1234-1234-123456789012</firmware>"
+	    "  </provides>"
+	    "  <releases>"
+	    "    <release version=\"1.2.6\"/>"
+	    "  </releases>"
+	    "</component>";
+
+	/* set up a dummy device */
+	fu_device_set_version_format(device, FWUPD_VERSION_FORMAT_TRIPLET);
+	fu_device_set_version(device, "1.2.4");
+	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_UPDATABLE);
+	fu_device_add_instance_id(device, "12345678-1234-1234-1234-123456789012");
+
+	/* make the component require one thing */
+	silo = xb_silo_new_from_xml(xml, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(silo);
+	component = xb_silo_query_first(silo, "component", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(component);
+
+	/* check the last alternative passes */
+	fu_release_set_device(release, device);
+	fu_release_set_request(release, request);
+	ret = fu_release_load(release, NULL, component, NULL, FWUPD_INSTALL_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	ret = fu_engine_requirements_check(engine, release, FWUPD_INSTALL_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* check a version that is not listed fails */
+	fu_device_set_version(device, "1.2.5");
+	ret = fu_engine_requirements_check(engine, release, FWUPD_INSTALL_FLAG_NONE, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE);
+	g_assert_false(ret);
+}
+
+static void
 fu_engine_requirements_not_hardware_func(void)
 {
 	gboolean ret;
@@ -1527,5 +1583,7 @@ main(int argc, char **argv)
 			fu_engine_requirements_vercmp_glob_func);
 	g_test_add_func("/fwupd/engine/requirements/vercmp-glob-fallback",
 			fu_engine_requirements_vercmp_glob_fallback_func);
+	g_test_add_func("/fwupd/engine/requirements/vercmp-regex",
+			fu_engine_requirements_vercmp_regex_func);
 	return g_test_run();
 }
