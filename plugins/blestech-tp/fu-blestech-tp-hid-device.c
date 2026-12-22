@@ -453,7 +453,7 @@ fu_blestech_tp_hid_device_set_progress(FuDevice *device, FuProgress *progress)
 static gchar *
 fu_blestech_tp_hid_device_convert_version(FuDevice *device, guint64 version_raw)
 {
-	return fu_version_from_uint16(version_raw, fu_device_get_version_format(device));
+	return g_strdup_printf("%02" G_GUINT64_FORMAT, version_raw);
 }
 
 static gboolean
@@ -464,7 +464,8 @@ fu_blestech_tp_hid_device_setup(FuDevice *device, GError **error)
 
 	if (!fu_blestech_tp_hid_device_get_version(self, &version_raw, error))
 		return FALSE;
-	fu_device_set_version_raw(device, version_raw);
+	/* high byte is fwver, low byte is argver */
+	fu_device_set_version_raw(device, version_raw >> 8);
 
 	/* success */
 	return TRUE;
@@ -482,7 +483,7 @@ fu_blestech_tp_hid_device_init(FuBlestechTpHidDevice *self)
 	fu_device_add_icon(FU_DEVICE(self), FU_DEVICE_ICON_INPUT_TOUCHPAD);
 	fu_device_add_protocol(FU_DEVICE(self), "com.blestech.tp");
 	fu_device_set_vendor(FU_DEVICE(self), "Blestech");
-	fu_device_set_version_format(FU_DEVICE(self), FWUPD_VERSION_FORMAT_BCD);
+	fu_device_set_version_format(FU_DEVICE(self), FWUPD_VERSION_FORMAT_NUMBER);
 	fu_udev_device_add_open_flag(FU_UDEV_DEVICE(self), FU_IO_CHANNEL_OPEN_FLAG_READ);
 	fu_udev_device_add_open_flag(FU_UDEV_DEVICE(self), FU_IO_CHANNEL_OPEN_FLAG_WRITE);
 	fu_udev_device_add_open_flag(FU_UDEV_DEVICE(self), FU_IO_CHANNEL_OPEN_FLAG_NONBLOCK);

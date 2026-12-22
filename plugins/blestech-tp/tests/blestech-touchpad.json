@@ -3,11 +3,11 @@
   "interactive": false,
   "steps": [
     {
-      "url": "4a11eacf8b5b87c4a84f4e6d06f90ade1cd9b95d72ae73177ba78143d4869f37-BL7953-3v3-2.1-lvfs.cab",
+      "url": "359e92d0cba74622212efc35513057453bbbf9c55724515a387423fcd5735ff5-BL7953-3v3-02.cab",
       "emulation-url": "b3a235cf994024e827dd6ae61dcecdc1010189640bc9a4af9c38164cd624b865-bl7953-quicki2c-3v3-2.1.zip",
       "components": [
         {
-          "version": "2.2",
+          "version": "02",
           "guids": [
             "b0dd29c2-c0e9-5d31-983a-fb9c64c22af3"
           ]
