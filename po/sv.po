@@ -20,7 +20,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-18 16:42+0000\n"
+"PO-Revision-Date: 2026-12-22 23:13+0000\n"
 "Last-Translator: Anders Jonsson <haaninjo@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/fwupd/fwupd/sv/>\n"
 "Language: sv\n"
@@ -141,7 +141,7 @@ msgid "Authentication is required to downgrade the firmware on a removable devic
 msgstr "Autentisering krävs för att nedgradera den fasta programvaran för en flyttbar enhet"
 
 msgid "Install device firmware without metadata"
-msgstr "Installera fast programvara utan metadata"
+msgstr "Installera fast programvara utan metadata för enhet"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware without metadata"
@@ -1660,7 +1660,7 @@ msgstr "Kan tagga för emulering"
 
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
-msgstr "Programmerarmål"
+msgstr "Programmeringsmål"
 
 #. TRANSLATORS: the screen might go black, but will come back without user action
 msgid "Displays may flicker or turn off during the update"
@@ -3129,7 +3129,7 @@ msgstr "FILNAMN ENHETS-ID [VERSION]"
 
 #. TRANSLATORS: command description
 msgid "Write a raw firmware blob on a device"
-msgstr "Skriv en rå fast programvaru-blob på en enhet"
+msgstr "Skriv en rå fast programvaru-binär på en enhet"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3670,7 +3670,7 @@ msgstr "FILNAMN [ENHETS-ID|GUID]"
 
 #. TRANSLATORS: command description
 msgid "Read a firmware blob from a device"
-msgstr "Läs en fast programvaru-blob från en enhet"
+msgstr "Läs en fast programvaru-binär från en enhet"
 
 #. TRANSLATORS: command description
 msgid "Read a firmware from a device"
@@ -3682,7 +3682,7 @@ msgstr "FILNAMN AVSTÅND DATA [FAST-PROGRAMVARUTYP]"
 
 #. TRANSLATORS: command description
 msgid "Patch a firmware blob at a known offset"
-msgstr "Patcha en fast programvaru-blob på ett känt avstånd"
+msgstr "Patcha en fast programvaru-binär på ett känt avstånd"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME-SRC FILENAME-DST [FIRMWARE-TYPE-SRC] [FIRMWARE-TYPE-DST]"
@@ -3714,7 +3714,7 @@ msgstr "Exportera en fast programvarufilstruktur till JSON"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
-msgstr "Extrahera en fast programvaru-blob till avbilder"
+msgstr "Extrahera en fast programvaru-binär till avbilder"
 
 #. TRANSLATORS: command description
 msgid "List the available firmware types"
@@ -3746,7 +3746,7 @@ msgstr "ARKIV FAST_PROGRAMVARA METAINFO [FAST_PROGRAMVARA] [METAINFO] [JCAT-FIL]
 
 #. TRANSLATORS: command description
 msgid "Build a cabinet archive from a firmware blob and XML metadata"
-msgstr "Bygg ett kabinettarkiv från en fast programvaru-blob och XML-metadata"
+msgstr "Bygg ett kabinettarkiv från en fast programvaru-binär och XML-metadata"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgctxt "command-argument"
