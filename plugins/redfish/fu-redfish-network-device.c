@@ -106,6 +106,51 @@ fu_redfish_network_device_connect(FuRedfishNetworkDevice *self, GError **error)
 	return FALSE;
 }
 
+static void
+fu_redfish_network_device_add_connection_section(GVariantBuilder *conn)
+{
+	GVariantBuilder section;
+
+	g_variant_builder_init(&section, G_VARIANT_TYPE("a{sv}"));
+	g_variant_builder_add(&section,
+			      "{sv}",
+			      "id",
+			      g_variant_new_string("Redfish Host Interface"));
+	g_variant_builder_add(&section, "{sv}", "type", g_variant_new_string("802-3-ethernet"));
+	g_variant_builder_add(&section, "{sv}", "autoconnect", g_variant_new_boolean(FALSE));
+	g_variant_builder_add(conn, "{sa{sv}}", "connection", &section);
+}
+
+static void
+fu_redfish_network_device_add_ipv4_section(GVariantBuilder *conn,
+					   const gchar *address,
+					   guint8 prefix)
+{
+	GVariantBuilder section;
+	GVariantBuilder addrs;
+	GVariantBuilder addr;
+
+	g_variant_builder_init(&addr, G_VARIANT_TYPE("a{sv}"));
+	g_variant_builder_add(&addr, "{sv}", "address", g_variant_new_string(address));
+	g_variant_builder_add(&addr, "{sv}", "prefix", g_variant_new_uint32(prefix));
+	g_variant_builder_init(&addrs, G_VARIANT_TYPE("aa{sv}"));
+	g_variant_builder_add(&addrs, "a{sv}", &addr);
+	g_variant_builder_init(&section, G_VARIANT_TYPE("a{sv}"));
+	g_variant_builder_add(&section, "{sv}", "method", g_variant_new_string("manual"));
+	g_variant_builder_add(&section, "{sv}", "address-data", g_variant_builder_end(&addrs));
+	g_variant_builder_add(conn, "{sa{sv}}", "ipv4", &section);
+}
+
+static void
+fu_redfish_network_device_add_ipv6_section(GVariantBuilder *conn)
+{
+	GVariantBuilder section;
+
+	g_variant_builder_init(&section, G_VARIANT_TYPE("a{sv}"));
+	g_variant_builder_add(&section, "{sv}", "method", g_variant_new_string("ignore"));
+	g_variant_builder_add(conn, "{sa{sv}}", "ipv6", &section);
+}
+
 gboolean
 fu_redfish_network_device_connect_static(FuRedfishNetworkDevice *self,
 					 const gchar *address,
@@ -113,9 +158,6 @@ fu_redfish_network_device_connect_static(FuRedfishNetworkDevice *self,
 					 GError **error)
 {
 	GVariantBuilder conn;
-	GVariantBuilder section;
-	GVariantBuilder addrs;
-	GVariantBuilder addr;
 	GVariantBuilder opts;
 	g_autoptr(GDBusProxy) proxy = NULL;
 	g_autoptr(GTimer) timer = g_timer_new();
@@ -139,26 +181,9 @@ fu_redfish_network_device_connect_static(FuRedfishNetworkDevice *self,
 	/* a connection that exists only until it is deactivated, with the address the platform
 	 * asks for, as no saved connection gives the device one */
 	g_variant_builder_init(&conn, G_VARIANT_TYPE("a{sa{sv}}"));
-	g_variant_builder_init(&section, G_VARIANT_TYPE("a{sv}"));
-	g_variant_builder_add(&section,
-			      "{sv}",
-			      "id",
-			      g_variant_new_string("Redfish Host Interface"));
-	g_variant_builder_add(&section, "{sv}", "type", g_variant_new_string("802-3-ethernet"));
-	g_variant_builder_add(&section, "{sv}", "autoconnect", g_variant_new_boolean(FALSE));
-	g_variant_builder_add(&conn, "{sa{sv}}", "connection", &section);
-	g_variant_builder_init(&addr, G_VARIANT_TYPE("a{sv}"));
-	g_variant_builder_add(&addr, "{sv}", "address", g_variant_new_string(address));
-	g_variant_builder_add(&addr, "{sv}", "prefix", g_variant_new_uint32(prefix));
-	g_variant_builder_init(&addrs, G_VARIANT_TYPE("aa{sv}"));
-	g_variant_builder_add_value(&addrs, g_variant_builder_end(&addr));
-	g_variant_builder_init(&section, G_VARIANT_TYPE("a{sv}"));
-	g_variant_builder_add(&section, "{sv}", "method", g_variant_new_string("manual"));
-	g_variant_builder_add(&section, "{sv}", "address-data", g_variant_builder_end(&addrs));
-	g_variant_builder_add(&conn, "{sa{sv}}", "ipv4", &section);
-	g_variant_builder_init(&section, G_VARIANT_TYPE("a{sv}"));
-	g_variant_builder_add(&section, "{sv}", "method", g_variant_new_string("ignore"));
-	g_variant_builder_add(&conn, "{sa{sv}}", "ipv6", &section);
+	fu_redfish_network_device_add_connection_section(&conn);
+	fu_redfish_network_device_add_ipv4_section(&conn, address, prefix);
+	fu_redfish_network_device_add_ipv6_section(&conn);
 	g_variant_builder_init(&opts, G_VARIANT_TYPE("a{sv}"));
 	g_variant_builder_add(&opts, "{sv}", "persist", g_variant_new_string("volatile"));
 	success = g_dbus_proxy_call_sync(

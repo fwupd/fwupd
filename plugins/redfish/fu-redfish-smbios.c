@@ -98,6 +98,22 @@ fu_redfish_smbios_set_ip_addr(FuRedfishSmbios *self, const gchar *ip_addr)
 }
 
 static void
+fu_redfish_smbios_set_host_ip_addr(FuRedfishSmbios *self, const gchar *host_ip_addr)
+{
+	g_set_str(&self->host_ip_addr, host_ip_addr);
+}
+
+static void
+fu_redfish_smbios_set_host_ip_mask(FuRedfishSmbios *self, const guint8 *mask)
+{
+	self->host_ip_prefix = 0;
+	for (guint i = 0; i < 4; i++) {
+		for (guint8 b = mask[i]; b != 0; b >>= 1)
+			self->host_ip_prefix += b & 1;
+	}
+}
+
+static void
 fu_redfish_smbios_set_port(FuRedfishSmbios *self, guint16 port)
 {
 	self->port = port;
@@ -267,15 +283,12 @@ fu_redfish_smbios_parse_over_ip(FuRedfishSmbios *self,
 		FU_REDFISH_IP_ASSIGNMENT_TYPE_STATIC &&
 	    fu_struct_redfish_protocol_over_ip_get_host_ip_address_format(st) ==
 		FU_REDFISH_IP_ADDRESS_FORMAT_V4) {
-		const guint8 *mask = fu_struct_redfish_protocol_over_ip_get_host_ip_mask(st, NULL);
-		g_free(self->host_ip_addr);
-		self->host_ip_addr = fu_redfish_common_buffer_to_ipv4(
+		g_autofree gchar *host_ip_addr = fu_redfish_common_buffer_to_ipv4(
 		    fu_struct_redfish_protocol_over_ip_get_host_ip_address(st, NULL));
-		self->host_ip_prefix = 0;
-		for (guint i = 0; i < 4; i++) {
-			for (guint8 b = mask[i]; b != 0; b >>= 1)
-				self->host_ip_prefix += b & 1;
-		}
+		fu_redfish_smbios_set_host_ip_addr(self, host_ip_addr);
+		fu_redfish_smbios_set_host_ip_mask(
+		    self,
+		    fu_struct_redfish_protocol_over_ip_get_host_ip_mask(st, NULL));
 	}
 	fu_redfish_smbios_set_port(self,
 				   fu_struct_redfish_protocol_over_ip_get_service_ip_port(st));
