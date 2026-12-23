@@ -28,4 +28,14 @@ G_BEGIN_DECLS
 #endif
 #endif
 
+/* opt a variable out of -ftrivial-auto-var-init; only use this when profiling shows it is
+ * required, and the variable is always written before it is read */
+#ifndef G_GNUC_UNINITIALIZED
+#if __has_attribute(uninitialized)
+#define G_GNUC_UNINITIALIZED __attribute__((uninitialized))
+#else
+#define G_GNUC_UNINITIALIZED
+#endif
+#endif
+
 G_END_DECLS
