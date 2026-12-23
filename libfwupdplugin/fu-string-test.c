@@ -222,6 +222,10 @@ fu_strtoull_func(void)
 	g_assert_false(ret);
 	ret = fu_strtoull("119", &val, 120, 123, FU_INTEGER_BASE_AUTO, NULL);
 	g_assert_false(ret);
+	ret = fu_strtoull("-2", &val, 0, G_MAXUINT64, FU_INTEGER_BASE_AUTO, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA);
+	g_assert_false(ret);
+	g_clear_error(&error);
 }
 
 static void
