@@ -14,8 +14,7 @@
 #include "fu-sunwinon-hid-firmware.h"
 #include "fu-sunwinon-hid-struct.h"
 
-#define FU_SUNWINON_HID_DEVICE_REBOOT_WAIT_TIME 30000 /* ms */
-#define FU_SUNWINON_HID_DEVICE_REPLUG_WAIT_TIME 30000 /* ms */
+#define FU_SUNWINON_HID_DEVICE_REPLUG_WAIT_TIME 60000 /* ms */
 #define FU_SUNWINON_HID_DEVICE_RECV_RETRY_COUNT 50
 
 struct _FuSunwinonHidDevice {
@@ -644,7 +643,6 @@ fu_sunwinon_hid_device_setup(FuDevice *device, GError **error)
 		return FALSE;
 
 	g_debug("wait for service ready");
-	fu_device_sleep(device, FU_SUNWINON_HID_DEVICE_REBOOT_WAIT_TIME);
 	if (!fu_sunwinon_hid_device_dfu_fw_info_ensure(self, error))
 		return FALSE;
 
