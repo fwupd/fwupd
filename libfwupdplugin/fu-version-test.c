@@ -45,6 +45,15 @@ fu_version_verify_format_func(void)
 }
 
 static void
+fu_version_hex_bcd_func(void)
+{
+	g_autofree gchar *ver16 = fu_version_from_uint16_hex(0x0110, FWUPD_VERSION_FORMAT_BCD);
+	g_autofree gchar *ver32 = fu_version_from_uint32_hex(0x01020310, FWUPD_VERSION_FORMAT_BCD);
+	g_assert_cmpstr(ver16, ==, "1.10");
+	g_assert_cmpstr(ver32, ==, "1.2.3.10");
+}
+
+static void
 fu_version_semver_func(void)
 {
 	struct {
@@ -276,6 +285,7 @@ main(int argc, char **argv)
 	g_test_add_func("/fwupd/version", fu_version_func);
 	g_test_add_func("/fwupd/version/guess-format", fu_version_guess_format_func);
 	g_test_add_func("/fwupd/version/verify-format", fu_version_verify_format_func);
+	g_test_add_func("/fwupd/version/hex-bcd", fu_version_hex_bcd_func);
 	g_test_add_func("/fwupd/version/semver", fu_version_semver_func);
 	g_test_add_func("/fwupd/version/vercmp", fu_version_vercmp_func);
 	return g_test_run();
