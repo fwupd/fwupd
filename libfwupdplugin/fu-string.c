@@ -78,6 +78,13 @@ fu_strtoull(const gchar *str,
 				    "no digits to parse");
 		return FALSE;
 	}
+	if (memchr(str, '-', (gsize)(endptr - str)) != NULL) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_DATA,
+				    "cannot parse negative value");
+		return FALSE;
+	}
 	if ((gsize)(endptr - str) != strlen(str) && *endptr != '\n') {
 		g_set_error_literal(error,
 				    FWUPD_ERROR,
