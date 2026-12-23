@@ -875,15 +875,10 @@ fu_dfu_target_upload_element_dfu(FuDfuTarget *self,
 
 		/* keep a sum of all the chunks */
 		chunk_size = (guint32)g_bytes_get_size(chunk_tmp);
-		if (chunk_size > G_MAXSIZE - total_size) {
-			g_set_error(error,
-				    FWUPD_ERROR,
-				    FWUPD_ERROR_INVALID_FILE,
-				    "overflow at chunk #%04x",
-				    idx);
+		if (!fu_size_checked_inc(&total_size, chunk_size, error)) {
+			g_prefix_error(error, "overflow at chunk #%04x: ", idx);
 			return NULL;
 		}
-		total_size += chunk_size;
 		if (total_size > maximum_size)
 			break;
 

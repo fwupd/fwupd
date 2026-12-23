@@ -30,13 +30,6 @@ fu_dfu_utils_bytes_join_array(GPtrArray *chunks, GError **error)
 	for (guint i = 0; i < chunks->len; i++) {
 		GBytes *chunk_tmp = g_ptr_array_index(chunks, i);
 		gsize chunk_size = g_bytes_get_size(chunk_tmp);
-		if (chunk_size > G_MAXSIZE - total_size) {
-			g_set_error_literal(error,
-					    FWUPD_ERROR,
-					    FWUPD_ERROR_NOT_SUPPORTED,
-					    "buffer too large");
-			return NULL;
-		}
 		if (!fu_size_checked_inc(&total_size, chunk_size, error))
 			return NULL;
 	}
