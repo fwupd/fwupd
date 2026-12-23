@@ -274,6 +274,15 @@ fu_strtoll_func(void)
 	g_assert_false(ret);
 	ret = fu_strtoll("-124", &val, -123, 123, FU_INTEGER_BASE_AUTO, NULL);
 	g_assert_false(ret);
+	ret = fu_strtoll("-9223372036854775809",
+			 &val,
+			 G_MININT64,
+			 G_MAXINT64,
+			 FU_INTEGER_BASE_AUTO,
+			 &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA);
+	g_assert_false(ret);
+	g_clear_error(&error);
 }
 
 static gboolean
