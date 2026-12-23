@@ -190,7 +190,7 @@ fu_strtoll(const gchar *str,
 	}
 
 	/* overflow check */
-	if (value_tmp == G_MAXINT64) {
+	if (value_tmp == G_MAXINT64 || value_tmp == G_MININT64) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
