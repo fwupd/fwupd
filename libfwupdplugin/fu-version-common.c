@@ -230,7 +230,7 @@ fu_version_from_uint32_hex(guint32 val, FwupdVersionFormat kind)
 	}
 
 	if (kind == FWUPD_VERSION_FORMAT_BCD) {
-		return g_strdup_printf("%x.%x.%x.%x",
+		return g_strdup_printf("%u.%u.%u.%u",
 				       FU_COMMON_VERSION_DECODE_BCD(val >> 24),
 				       FU_COMMON_VERSION_DECODE_BCD(val >> 16),
 				       FU_COMMON_VERSION_DECODE_BCD(val >> 8),
@@ -344,7 +344,7 @@ fu_version_from_uint16_hex(guint16 val, FwupdVersionFormat kind)
 	if (kind == FWUPD_VERSION_FORMAT_PAIR)
 		return g_strdup_printf("%x.%x", (guint)(val >> 8) & 0xff, (guint)val & 0xff);
 	if (kind == FWUPD_VERSION_FORMAT_BCD) {
-		return g_strdup_printf("%x.%x",
+		return g_strdup_printf("%u.%u",
 				       (guint)FU_COMMON_VERSION_DECODE_BCD(val >> 8),
 				       (guint)FU_COMMON_VERSION_DECODE_BCD(val));
 	}
