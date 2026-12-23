@@ -149,15 +149,16 @@ fu_chunk_array_ensure_offsets(FuChunkArray *self)
 	gsize offset = 0;
 	while (offset < self->total_size) {
 		gsize chunksz = 0;
+		gsize offset_new = 0;
 		fu_chunk_array_calculate_chunk_for_offset(self, offset, NULL, NULL, &chunksz);
 		g_array_append_val(self->offsets, offset);
-		if (chunksz > G_MAXSIZE - offset) {
+		if (!g_size_checked_add(&offset_new, offset, chunksz)) {
 			g_critical("offset overflow at offset %zu with chunk size %zu",
 				   offset,
 				   chunksz);
 			return;
 		}
-		offset += chunksz;
+		offset = offset_new;
 	}
 }
 

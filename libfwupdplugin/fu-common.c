@@ -428,12 +428,9 @@ fu_common_align_up(gsize value, guint8 alignment)
 		return value;
 
 	/* increment up to the next alignment value */
-	value_new = value + mask;
-	value_new &= ~(mask - 1);
-
-	/* overflow */
-	if (value_new < value)
+	if (!g_size_checked_add(&value_new, value, mask))
 		return G_MAXSIZE;
+	value_new &= ~(mask - 1);
 
 	/* success */
 	return value_new;
