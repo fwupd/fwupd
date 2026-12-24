@@ -10,6 +10,7 @@ RUN set -euxo pipefail; \
     sed -i 's|Types: deb|Types: deb deb-src|' /etc/apt/sources.list.d/{{DISTRO}}.sources; \
 {% if CROSSARCH %}
     dpkg --add-architecture {{CROSSARCH}}; \
+    printf 'Package: binutils-*-linux-gnu:{{CROSSARCH}} cpp-*-linux-gnu:{{CROSSARCH}} gcc-*-linux-gnu:{{CROSSARCH}} g++-*-linux-gnu:{{CROSSARCH}}\nPin: release *\nPin-Priority: -1\n' >/etc/apt/preferences.d/no-foreign-toolchain; \
 {% endif %}
     apt-get update -qq; \
     apt-get dist-upgrade -qq; \
