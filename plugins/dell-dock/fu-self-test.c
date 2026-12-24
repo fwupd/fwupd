@@ -11,6 +11,36 @@
 #include "fu-context-private.h"
 #include "fu-dell-dock-common.h"
 #include "fu-dell-dock-hub.h"
+#include "fu-dell-dock-struct.h"
+
+static void
+fu_dell_dock_ec_needs_tbt_func(void)
+{
+	const guint16 tbt_modules[] = {
+	    FU_DELL_DOCK_MODULE_TYPE_W45_TBT,
+	    FU_DELL_DOCK_MODULE_TYPE_W130_TBT,
+	};
+	const guint16 other_modules[] = {
+	    FU_DELL_DOCK_MODULE_TYPE_W45_GENERIC,
+	    FU_DELL_DOCK_MODULE_TYPE_W130_DP,
+	    FU_DELL_DOCK_MODULE_TYPE_W130_USB4,
+	    0xffff,
+	};
+
+	for (guint i = 0; i < G_N_ELEMENTS(tbt_modules); i++) {
+		g_assert_true(fu_dell_dock_ec_module_needs_tbt(tbt_modules[i], 0));
+		g_assert_true(fu_dell_dock_ec_module_needs_tbt(tbt_modules[i], 2));
+#if defined(_WIN32) || defined(__APPLE__)
+		g_assert_true(fu_dell_dock_ec_module_needs_tbt(tbt_modules[i], 1));
+#else
+		g_assert_false(fu_dell_dock_ec_module_needs_tbt(tbt_modules[i], 1));
+#endif
+	}
+	for (guint i = 0; i < G_N_ELEMENTS(other_modules); i++) {
+		g_assert_false(fu_dell_dock_ec_module_needs_tbt(other_modules[i], 0));
+		g_assert_false(fu_dell_dock_ec_module_needs_tbt(other_modules[i], 1));
+	}
+}
 
 static void
 fu_dell_dock_hub_instance_func(void)
@@ -44,6 +74,7 @@ int
 main(int argc, char **argv)
 {
 	g_test_init(&argc, &argv, NULL);
+	g_test_add_func("/dell-dock/ec/needs-tbt", fu_dell_dock_ec_needs_tbt_func);
 	g_test_add_func("/dell-dock/hub/instance", fu_dell_dock_hub_instance_func);
 	return g_test_run();
 }

@@ -26,6 +26,8 @@ fu_dell_dock_ec_new(FuDevice *proxy);
 const gchar *
 fu_dell_dock_ec_get_module_type(FuDellDockEc *self);
 gboolean
+fu_dell_dock_ec_module_needs_tbt(guint16 module_type, guint16 port0_dock_status);
+gboolean
 fu_dell_dock_ec_needs_tbt(FuDellDockEc *self);
 gboolean
 fu_dell_dock_ec_tbt_passive(FuDellDockEc *self);

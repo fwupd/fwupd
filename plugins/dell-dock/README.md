@@ -19,7 +19,9 @@ This plugin is used to perform the update on the USB hubs as well as the Dell
 Embedded controller.  The USB hubs are updated directly over a USB HID endpoint
 while the embedded controller is updated using an I2C over HID interface.
 
-The fwupd thunderbolt plugin is used for updating the Titan Ridge controller.
+The Titan Ridge controller is updated over I2C by this plugin when the dock is
+connected over USB, and also when connected over Thunderbolt on Windows or
+macOS. On Linux, the fwupd thunderbolt plugin handles Thunderbolt connections.
 
 The MST controller is updated through either the DP Aux interface
 (SynapticsMST plugin) or I2C over HID interface provided by this plugin.

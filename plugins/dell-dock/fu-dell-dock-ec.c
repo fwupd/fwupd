@@ -140,20 +140,29 @@ fu_dell_dock_ec_get_module_type(FuDellDockEc *self)
 }
 
 gboolean
-fu_dell_dock_ec_needs_tbt(FuDellDockEc *self)
+fu_dell_dock_ec_module_needs_tbt(guint16 module_type, guint16 port0_dock_status)
 {
-	gboolean port0_tbt_mode =
-	    fu_struct_dell_dock_data_get_port0_dock_status(self->st_data) & TBT_MODE_MASK;
+	gboolean port0_tbt_mode = port0_dock_status & TBT_MODE_MASK;
 
 	/* check for TBT module type */
-	if (fu_struct_dell_dock_data_get_module_type(self->st_data) !=
-		FU_DELL_DOCK_MODULE_TYPE_W130_TBT &&
-	    fu_struct_dell_dock_data_get_module_type(self->st_data) !=
-		FU_DELL_DOCK_MODULE_TYPE_W45_TBT)
+	if (module_type != FU_DELL_DOCK_MODULE_TYPE_W130_TBT &&
+	    module_type != FU_DELL_DOCK_MODULE_TYPE_W45_TBT)
 		return FALSE;
 	g_info("found thunderbolt dock, port mode: %d", port0_tbt_mode);
 
+#if defined(_WIN32) || defined(__APPLE__)
+	return TRUE;
+#else
 	return !port0_tbt_mode;
+#endif
+}
+
+gboolean
+fu_dell_dock_ec_needs_tbt(FuDellDockEc *self)
+{
+	return fu_dell_dock_ec_module_needs_tbt(
+	    fu_struct_dell_dock_data_get_module_type(self->st_data),
+	    fu_struct_dell_dock_data_get_port0_dock_status(self->st_data));
 }
 
 gboolean
