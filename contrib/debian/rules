@@ -16,6 +16,7 @@ endif
 export LC_ALL := C.UTF-8
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 export DEB_LDFLAGS_MAINT_STRIP=-Wl,-Bsymbolic-functions
+export DH_GIR_EXCLUDE=.gir
 
 #GPGME needs this for proper building on 32 bit archs
 ifeq ($(DEB_HOST_ARCH_BITS),32)
@@ -59,7 +60,9 @@ ifneq ($(QUBES_OPTION),)
 	CONFARGS += -Dqubes=true
 endif
 
-ifneq ($(filter nodoc,$(DEB_BUILD_PROFILES)),)
+ifneq ($(filter %-doc,$(built_binaries)),)
+	CONFARGS += -Ddocs=enabled
+else
 	CONFARGS += -Ddocs=disabled
 endif
 
@@ -112,6 +115,12 @@ endif
 override_dh_install:
 	find debian/tmp/usr -type f -name "*a" -print | xargs rm -f
 	sed -i 's,wheel,sudo,' debian/tmp/usr/share/polkit-1/rules.d/org.freedesktop.fwupd.rules
+	# Move .gir files from /usr/share/gir-1.0 to multiarch path
+	for f in debian/tmp/usr/share/gir-1.0/*.gir; do \
+	  [ -f "$$f" ] || continue; \
+	  mkdir -p "debian/tmp/usr/lib/${DEB_HOST_MULTIARCH}/gir-1.0"; \
+	  mv -- "$$f" "debian/tmp/usr/lib/${DEB_HOST_MULTIARCH}/gir-1.0/"; \
+	done
 	dh_install
 	dh_install -pfwupd $$(pkg-config --variable=systemdsystemunitdir systemd | sed s,^/,,)
 	#install MSR conf if needed (depending on distro)
