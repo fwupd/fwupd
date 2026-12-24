@@ -807,6 +807,16 @@ impl Archive {
                     )));
                 }
 
+                // Nothing is compressed, so the two sizes must agree. Otherwise
+                // files would be cut from the wrong place in the folder.
+                if matches!(folder_header.compression_type, CFCompressionType::None)
+                    && sz_compressed != sz_uncompressed
+                {
+                    return Err(CabError::Format(format!(
+                        "uncompressed block has {sz_compressed} bytes, but declares {sz_uncompressed}"
+                    )));
+                }
+
                 total_uncompressed_size =
                     total_uncompressed_size.saturating_add(sz_uncompressed as u64);
                 if total_uncompressed_size > MAX_ARCHIVE_UNCOMP {
@@ -1248,6 +1258,29 @@ mod tests {
         let mut archive = make_archive(&cab, ParserFlags::empty());
         assert_eq!(*archive.files()[0].name(), "empty.txt");
         assert_eq!(read_file(&mut archive, 0), [] as [u8; 0]);
+    }
+
+    #[test]
+    fn parse_uncompressed_rejects_mismatched_block_size() {
+        let name = "a.bin";
+        let content = b"0123456789";
+        let off_uncomp =
+            (CFHEADER_SIZE + CFFOLDER_SIZE + CFFILE_SIZE) as usize + name.len() + 1 + 6;
+        for declared in [9u16, 11] {
+            let mut cab = build_uncompressed_cab(name, content);
+            assert_eq!(cab[off_uncomp..off_uncomp + 2], 10u16.to_le_bytes());
+            cab[off_uncomp..off_uncomp + 2].copy_from_slice(&declared.to_le_bytes());
+            // the file itself is within the folder either way
+            let off_file = (CFHEADER_SIZE + CFFOLDER_SIZE) as usize;
+            cab[off_file..off_file + 4].copy_from_slice(&5u32.to_le_bytes());
+
+            let src = Cursor::new(cab).into_stream();
+            let err = Archive::new(src, 0, ParserFlags::empty()).unwrap_err();
+            assert!(
+                matches!(&err, CabError::Format(msg) if msg.contains("uncompressed block")),
+                "unexpected error: {err:?}"
+            );
+        }
     }
 
     #[test]
