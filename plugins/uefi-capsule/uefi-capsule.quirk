@@ -92,6 +92,10 @@ Flags = modify-bootorder
 [93f84748-c854-5d6b-b78a-13c2361e0758]
 Flags = modify-bootorder
 
+# HP Laptop 15s-eq2xxx (887A)
+[e9d8671a-355c-4934-a05d-5451eccce229]
+VersionFormat = bcd
+
 # Lenovo ThinkPad X1 Yoga 4th
 [1138930e-8df1-5ae0-b946-7b0d9c9b4a79]
 Flags = no-coalesce
