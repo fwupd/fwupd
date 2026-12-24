@@ -33,6 +33,9 @@
 /* delay time before a ddc read or write */
 #define FU_MEDIATEK_SCALER_CHUNK_SENT_DELAY_MS 1
 
+/* delay time between sending the firmware size and reading back the ack */
+#define FU_MEDIATEK_SCALER_PREPARE_UPDATE_DELAY_MS 1000
+
 /* interval in ms between the poll to check device status */
 #define FU_MEDIATEK_SCALER_DEVICE_POLL_INTERVAL 1000
 
@@ -471,7 +474,7 @@ fu_mediatek_scaler_device_prepare_update_cb(FuDevice *device, gpointer user_data
 		return FALSE;
 
 	/* extra delay time needed */
-	fu_device_sleep(FU_DEVICE(self), 100);
+	fu_device_sleep(FU_DEVICE(self), FU_MEDIATEK_SCALER_PREPARE_UPDATE_DELAY_MS);
 
 	/* device accepted the file length for data transition */
 	if (!fu_mediatek_scaler_device_get_data_ack_size(self, &acksz, error))
