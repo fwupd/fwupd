@@ -62,6 +62,8 @@ cp -a contrib/debian .
     --template ./debian/control.in -o ./debian/control
 # these dh sequences are Debian-only; gir.pm is shipped by gobject-introspection
 sed -i -E '/^[[:space:]]*dh-sequence-(cruft|gir),?$/d' ./debian/control
+# PPA builds vendor Rust crates into the orig tarball instead of using Debian crate packages
+sed -i -E '/^[[:space:]]*(dh-cargo|librust-)[^,]*,?$/d' ./debian/control
 EDITOR=/bin/true dch --create --package fwupd -v "$VERSION" -D "$CODENAME" \
     "Automated build of ${UPSTREAM}"
 

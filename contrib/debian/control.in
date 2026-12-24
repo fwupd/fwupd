@@ -24,6 +24,8 @@ Section: libs
 Architecture: linux-any
 Depends: ${misc:Depends},
          ${shlibs:Depends}
+Built-Using: ${cargo:Built-Using}
+Static-Built-Using: ${cargo:Static-Built-Using}
 Multi-Arch: same
 Description: Firmware update daemon library
  fwupd is a daemon to allow session software to update device firmware.
@@ -45,6 +47,8 @@ Depends: ${misc:Depends},
          python3-textual,
          shared-mime-info,
          systemd-sysusers
+Built-Using: ${cargo:Built-Using}
+Static-Built-Using: ${cargo:Static-Built-Using}
 Recommends: bolt,
 	    default-dbus-system-bus | dbus-system-bus,
 	    ${recommends:secureboot-db},

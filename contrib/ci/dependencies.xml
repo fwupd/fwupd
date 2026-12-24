@@ -1147,6 +1147,39 @@
       <package />
     </distro>
   </dependency>
+  <dependency id="dh-cargo">
+    <distro id="debian">
+      <control>
+        <version>(>= 33)</version>
+      </control>
+      <package />
+    </distro>
+  </dependency>
+  <dependency id="librust-libc-0.2+default-dev">
+    <distro id="debian">
+      <control />
+      <build-target mode="multi-arch" />
+      <package />
+    </distro>
+  </dependency>
+  <dependency id="librust-zerocopy-0.8+derive-dev">
+    <distro id="debian">
+      <control>
+        <version>(>= 0.8.26)</version>
+      </control>
+      <build-target mode="multi-arch" />
+      <package />
+    </distro>
+  </dependency>
+  <dependency id="librust-zerocopy-0.8+std-dev">
+    <distro id="debian">
+      <control>
+        <version>(>= 0.8.26)</version>
+      </control>
+      <build-target mode="multi-arch" />
+      <package />
+    </distro>
+  </dependency>
   <dependency id="libstd-rust-dev">
     <distro id="debian">
       <control>
