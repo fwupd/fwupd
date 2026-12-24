@@ -485,6 +485,12 @@ fu_usb_device_open_internal(FuUsbDevice *self, GError **error)
 }
 
 static gboolean
+fu_usb_device_open_internal_cb(FuDevice *device, GError **error)
+{
+	return fu_usb_device_open_internal(FU_USB_DEVICE(device), error);
+}
+
+static gboolean
 fu_usb_device_close_internal(FuUsbDevice *self, GError **error)
 {
 	FuUsbDevicePrivate *priv = GET_PRIVATE(self);
@@ -497,6 +503,12 @@ fu_usb_device_close_internal(FuUsbDevice *self, GError **error)
 
 	g_clear_pointer(&priv->handle, libusb_close);
 	return TRUE;
+}
+
+static gboolean
+fu_usb_device_close_internal_cb(FuDevice *device, GError **error)
+{
+	return fu_usb_device_close_internal(FU_USB_DEVICE(device), error);
 }
 
 static gboolean
@@ -842,6 +854,7 @@ fu_usb_device_close(FuDevice *device, GError **error)
 static gboolean
 fu_usb_device_probe_bos_descriptor(FuUsbDevice *self, FuUsbBosDescriptor *bos, GError **error)
 {
+	FuUsbDevicePrivate *priv = GET_PRIVATE(self);
 	g_autofree gchar *str = NULL;
 	g_autoptr(FuFirmware) ds20 = NULL;
 	g_autoptr(FuInputStream) stream = NULL;
@@ -871,12 +884,14 @@ fu_usb_device_probe_bos_descriptor(FuUsbDevice *self, FuUsbBosDescriptor *bos, G
 		return TRUE;
 
 	/* set the quirks onto the device */
-	usb_locker = fu_device_locker_new_full(FU_DEVICE(self),
-					       fu_usb_device_open,
-					       fu_usb_device_close,
-					       error);
-	if (usb_locker == NULL)
-		return FALSE;
+	if (priv->handle == NULL) {
+		usb_locker = fu_device_locker_new_full(FU_DEVICE(self),
+						       fu_usb_device_open,
+						       fu_usb_device_close,
+						       error);
+		if (usb_locker == NULL)
+			return FALSE;
+	}
 	if (!fu_usb_device_ds20_apply_to_device(FU_USB_DEVICE_DS20(ds20), self, error)) {
 		g_prefix_error_literal(error, "failed to apply DS20 data: ");
 		return FALSE;
@@ -1006,9 +1021,14 @@ fu_usb_device_ensure_bos_descriptors(FuUsbDevice *self, GError **error)
 				    fu_usb_device_get_spec(self));
 			return FALSE;
 		}
-		usb_locker = fu_device_locker_new(FU_DEVICE(self), error);
-		if (usb_locker == NULL)
-			return FALSE;
+		if (priv->handle == NULL) {
+			usb_locker = fu_device_locker_new_full(FU_DEVICE(self),
+							       fu_usb_device_open_internal_cb,
+							       fu_usb_device_close_internal_cb,
+							       error);
+			if (usb_locker == NULL)
+				return FALSE;
+		}
 		if (priv->handle == NULL) {
 			fu_usb_device_not_open_error(self, error);
 			return FALSE;
@@ -1032,8 +1052,10 @@ fu_usb_device_ensure_bos_descriptors(FuUsbDevice *self, GError **error)
 			    sizeof(struct libusb_bos_dev_capability_descriptor),
 			    0x0,
 			    error);
-			if (st_hdr == NULL)
+			if (st_hdr == NULL) {
+				libusb_free_bos_descriptor(bos);
 				return FALSE;
+			}
 			bos_descriptor = fu_usb_bos_descriptor_new(st_hdr);
 			if (bos_descriptor == NULL)
 				continue;
