@@ -10,6 +10,10 @@ GType = FuElantpHidDevice
 Plugin = elantp
 GType = FuElantpHidDevice
 
+[HIDRAW\VEN_04F3&DEV_30FD]
+Plugin = elantp
+GType = FuElantpHidDevice
+
 [HIDRAW\VEN_04F3&DEV_323B]
 Plugin = elantp
 GType = FuElantpHidDevice
