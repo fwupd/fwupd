@@ -1149,6 +1149,9 @@
   </dependency>
   <dependency id="libstd-rust-dev">
     <distro id="debian">
+      <control>
+        <version>(>= 1.75)</version>
+      </control>
       <build-target mode="multi-arch" />
       <package />
     </distro>
