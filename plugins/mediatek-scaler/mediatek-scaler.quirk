@@ -1,6 +1,6 @@
 [DRM\VEN_DEL&DEV_4340]
 Plugin = mediatek_scaler
-Flags = bank2-only
+Flags = bank2-only,display-off-for-reset,internal
 
 [DRM\VEN_DEL&DEV_7430]
 Plugin = mediatek_scaler
@@ -8,15 +8,20 @@ Flags = display-off-for-reset,internal
 
 [DRM\VEN_DEL&DEV_9410]
 Plugin = mediatek_scaler
+Flags = display-off-for-reset,internal
 
 [DRM\VEN_DEL&DEV_9411]
 Plugin = mediatek_scaler
+Flags = display-off-for-reset,internal
 
 [DRM\VEN_DEL&DEV_4446]
 Plugin = mediatek_scaler
+Flags = display-off-for-reset,internal
 
 [DRM\VEN_DEL&DEV_4447]
 Plugin = mediatek_scaler
+Flags = display-off-for-reset,internal
 
 [DRM\VEN_DEL&DEV_44F0]
 Plugin = mediatek_scaler
+Flags = display-off-for-reset,internal
