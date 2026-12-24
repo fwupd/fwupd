@@ -9,14 +9,13 @@ ifneq ($(wildcard debian/changelog),)
 include /usr/share/dpkg/pkg-info.mk
 endif
 
+ifneq ($(wildcard debian/control),)
+built_binaries := $(shell dh_listpackages)
+endif
+
 export LC_ALL := C.UTF-8
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 export DEB_LDFLAGS_MAINT_STRIP=-Wl,-Bsymbolic-functions
-
-# vendored crates are used when building source packages for offline builders
-ifneq ($(wildcard vendor),)
-export CARGO_NET_OFFLINE = true
-endif
 
 #GPGME needs this for proper building on 32 bit archs
 ifeq ($(DEB_HOST_ARCH_BITS),32)
@@ -32,6 +31,23 @@ ifneq ($(CI),)
 	DEB_BUILD_MAINT_OPTIONS += reproducible=-fixfilepath
 else
 	CONFARGS += -Dsupported_build=enabled
+endif
+
+include /usr/share/dpkg/buildflags.mk
+
+# vendored crates are used when building source packages for offline builders;
+# otherwise use Debian's system crate registry when installed
+ifeq ($(filter vendor-crates,$(MAKECMDGOALS)),)
+ifneq ($(wildcard vendor),)
+export CARGO_NET_OFFLINE = true
+else ifneq ($(wildcard /usr/share/cargo/registry),)
+USE_SYSTEM_CRATES = 1
+export CARGO_HOME = $(CURDIR)/debian/cargo_home
+export CARGO_NET_OFFLINE = true
+export DEB_CARGO_CRATE = fwupd_$(DEB_VERSION_UPSTREAM)
+export DEB_HOST_RUST_TYPE DEB_HOST_GNU_TYPE
+export CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+endif
 endif
 
 ifneq ($(DEB_BUILD_ARCH),$(DEB_HOST_ARCH))
@@ -73,12 +89,23 @@ override_dh_clean:
 override_dh_auto_clean:
 	rm -fr obj-*
 	rm -fr debian/build
-	rm -fr debian/rust-cross.ini
+	rm -fr debian/cargo_home debian/cargo_registry debian/rust-cross.ini
+	if [ -f debian/Cargo.lock.orig ]; then \
+		mv debian/Cargo.lock.orig Cargo.lock; \
+	fi
 
 override_dh_auto_configure:
 ifneq ($(DEB_BUILD_ARCH),$(DEB_HOST_ARCH))
 	printf '[binaries]\nrust = ['\''rustc'\'', '\''--target'\'', '\''$(DEB_HOST_RUST_TYPE)'\'']\n[properties]\nrust_target = '\''$(DEB_HOST_RUST_TYPE)'\''\n' \
 		>$(CURDIR)/debian/rust-cross.ini
+endif
+ifdef USE_SYSTEM_CRATES
+	/usr/share/cargo/bin/cargo prepare-debian debian/cargo_registry --link-from-system
+	if [ -f Cargo.lock ] && [ ! -f debian/Cargo.lock.orig ]; then \
+		cp Cargo.lock debian/Cargo.lock.orig; \
+	fi
+	rm -f Cargo.lock
+	cargo generate-lockfile --offline
 endif
 	dh_auto_configure -- $(CONFARGS)
 
@@ -132,7 +159,20 @@ override_dh_python3:
 	dh_python3 -pfwupd-tests /usr/share/installed-tests/fwupd
 	dh_python3 -pfwupd-tests /usr/libexec/installed-tests/fwupd
 
+CARGO_TARGET_BASE = $(if $(CARGO_TARGET_DIR),$(if $(filter /%,$(CARGO_TARGET_DIR)),$(CARGO_TARGET_DIR),$(CURDIR)/obj-$(DEB_HOST_GNU_TYPE)/$(CARGO_TARGET_DIR)),$(CURDIR)/obj-$(DEB_HOST_GNU_TYPE)/rust-target)
+CARGO_TARGET_DIR_REL = $(CARGO_TARGET_BASE)/$(if $(filter $(DEB_BUILD_ARCH),$(DEB_HOST_ARCH)),release,$(DEB_HOST_RUST_TYPE)/release)
+
 override_dh_gencontrol:
+ifdef USE_SYSTEM_CRATES
+ifneq ($(filter libfwupd3,$(built_binaries)),)
+	CARGO_BUILT_USING_TARGET_DIR=$(CARGO_TARGET_DIR_REL) \
+		/usr/share/cargo/bin/dh-cargo-built-using libfwupd3
+endif
+ifneq ($(filter fwupd,$(built_binaries)),)
+	CARGO_BUILT_USING_TARGET_DIR=$(CARGO_TARGET_DIR_REL) \
+		/usr/share/cargo/bin/dh-cargo-built-using fwupd
+endif
+endif
 	if dpkg-vendor --derives-from ubuntu; then \
 		dh_gencontrol -- -Vrecommends:secureboot-db="secureboot-db,"; \
 	else \
