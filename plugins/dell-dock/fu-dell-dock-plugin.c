@@ -81,7 +81,7 @@ fu_dell_dock_plugin_probe(FuPlugin *plugin, FuDevice *proxy, GError **error)
 	if (!fu_dell_dock_plugin_create_node(plugin, FU_DEVICE(status_device), error))
 		return FALSE;
 
-	/* create TBT endpoint if Thunderbolt SKU and Thunderbolt link inactive */
+	/* create TBT endpoint if needed for the Thunderbolt SKU and link mode */
 	if (fu_dell_dock_ec_needs_tbt(ec_device)) {
 		g_autoptr(FuDellDockTbt) tbt_device = fu_dell_dock_tbt_new(proxy);
 		fu_device_add_instance_id(FU_DEVICE(tbt_device), DELL_DOCK_TBT_INSTANCE_ID);
