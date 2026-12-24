@@ -22,7 +22,7 @@
 #include "fu-linear-firmware.h"
 #include "fu-mem.h"
 #include "fu-string.h"
-#include "fu-usb-bos-descriptor-private.h"
+#include "fu-usb-bos-descriptor.h"
 #include "fu-usb-config-descriptor-private.h"
 #include "fu-usb-device-fw-ds20.h"
 #include "fu-usb-device-ms-ds20.h"
@@ -1043,23 +1043,24 @@ fu_usb_device_ensure_bos_descriptors(FuUsbDevice *self, GError **error)
 		num_device_caps = bos->bNumDeviceCaps;
 #endif
 		for (guint i = 0; i < num_device_caps; i++) {
-			FuUsbBosDescriptor *bos_descriptor = NULL;
-			g_autoptr(FuUsbBosHdr) st_hdr = NULL;
+			struct libusb_bos_dev_capability_descriptor *dev_cap =
+			    bos->dev_capability[i];
+			g_autoptr(FuUsbBosDescriptor) bos_descriptor =
+			    g_object_new(FU_TYPE_USB_BOS_DESCRIPTOR, NULL);
+			g_autoptr(GBytes) blob = NULL;
 
-			/* i hate this: libusb doesn't give us the size of the buffer... */
-			st_hdr = fu_usb_bos_hdr_parse(
-			    (const guint8 *)bos->dev_capability[i],
-			    sizeof(struct libusb_bos_dev_capability_descriptor),
-			    0x0,
-			    error);
-			if (st_hdr == NULL) {
+			if (dev_cap == NULL)
+				continue;
+			blob = g_bytes_new((const guint8 *)dev_cap, dev_cap->bLength);
+			if (!fu_firmware_parse_bytes(FU_FIRMWARE(bos_descriptor),
+						     blob,
+						     0x0,
+						     FU_FIRMWARE_PARSE_FLAG_NONE,
+						     error)) {
 				libusb_free_bos_descriptor(bos);
 				return FALSE;
 			}
-			bos_descriptor = fu_usb_bos_descriptor_new(st_hdr);
-			if (bos_descriptor == NULL)
-				continue;
-			g_ptr_array_add(priv->bos_descriptors, bos_descriptor);
+			g_ptr_array_add(priv->bos_descriptors, g_steal_pointer(&bos_descriptor));
 		}
 		libusb_free_bos_descriptor(bos);
 	} else {
