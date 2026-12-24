@@ -1,0 +1,4 @@
+usr/bin/fwupdtui
+usr/share/bash-completion/completions/fwupdtui
+usr/share/fish/vendor_completions.d/fwupdtui.fish
+usr/share/man/man1/fwupdtui.1

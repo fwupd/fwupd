@@ -40,11 +40,8 @@ Package: fwupd
 Architecture: linux-any
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-         gir1.2-fwupd-2.0 (= ${binary:Version}),
          libfwupd3 (= ${binary:Version}),
          ${python3:Depends},
-         python3-gi,
-         python3-textual,
          shared-mime-info,
          systemd-sysusers
 Built-Using: ${cargo:Built-Using}
@@ -54,9 +51,13 @@ Recommends: bolt,
 	    ${recommends:secureboot-db},
 	    udisks2,
 	    fwupd-signed,
+	    fwupd-tui,
 	    jq
 Suggests: 7zip,
+	  gir1.2-fwupd-2.0,
+	  gir1.2-glib-2.0,
 	  python3-dbus,
+	  python3-gi,
 	  python3-jinja2
 Provides: fwupdate
 Conflicts: fwupdate-amd64-signed,
@@ -79,6 +80,29 @@ Description: Firmware update daemon
  Firmware updates are supported for a variety of technologies.
  See <https://github.com/fwupd/fwupd> for details
 
+Package: fwupd-tui
+Architecture: linux-any
+Multi-Arch: foreign
+Depends: ${misc:Depends},
+         ${python3:Depends},
+         fwupd (= ${binary:Version}),
+         gir1.2-fwupd-2.0 (= ${binary:Version}),
+         gir1.2-glib-2.0,
+         python3-gi,
+         python3-rich,
+         python3-textual (>= 0.50)
+Breaks: fwupd (<< ${binary:Version})
+Replaces: fwupd (<< ${binary:Version})
+Description: Firmware update daemon terminal user interface
+ fwupd is a daemon to allow session software to update device firmware.
+ You can either use a GUI software manager like GNOME Software to view and
+ apply updates, the command-line tool or the system D-Bus interface directly.
+ Firmware updates are supported for a variety of technologies.
+ See <https://github.com/fwupd/fwupd> for details
+ .
+ This package provides fwupdtui, an interactive terminal user interface for
+ viewing and changing firmware settings.
+
 Package: fwupd-tests
 Architecture: linux-any
 Depends: ${misc:Depends},
@@ -87,6 +111,7 @@ Depends: ${misc:Depends},
          ca-certificates,
          default-dbus-system-bus | dbus-system-bus,
          fwupd,
+         gir1.2-fwupd-2.0 (= ${binary:Version}),
          gnome-desktop-testing,
          ieee-data,
          polkitd | policykit-1,

@@ -1,7 +1,9 @@
-usr/bin/*
+usr/bin/fwupdmgr
+usr/bin/fwupdtool
 etc/*
-usr/share/bash-completion
-usr/share/fish/vendor_completions.d
+usr/share/bash-completion/completions/fwupdmgr
+usr/share/bash-completion/completions/fwupdtool
+usr/share/fish/vendor_completions.d/fwupdmgr.fish
 usr/share/fwupd/*.*
 usr/share/fwupd/metainfo/*
 usr/share/fwupd/remotes.d/vendor/*
@@ -12,7 +14,10 @@ usr/share/locale
 usr/share/metainfo/*
 usr/libexec/fwupd/*
 usr/lib/sysusers.d/*
-usr/share/man/*
+usr/share/man/man1/fwupdmgr.1
+usr/share/man/man1/fwupdtool.1
+usr/share/man/man5/*
+usr/share/man/man8/*
 data/fwupd.conf etc/fwupd
 debian/fwupd.pkla /var/lib/polkit-1/localauthority/10-vendor.d
 usr/lib/*/fwupd-*/*.so
