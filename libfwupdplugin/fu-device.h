@@ -623,6 +623,13 @@ fu_device_new(FuContext *ctx);
 #define FU_DEVICE_PRIVATE_FLAG_STRICT_EMULATION_ORDER "strict-emulation-order"
 
 /**
+ * FU_DEVICE_PRIVATE_FLAG_IN_PROBE:
+ *
+ * The device `->probe()` vfunc is currently running.
+ */
+#define FU_DEVICE_PRIVATE_FLAG_IN_PROBE "in-probe"
+
+/**
  * FU_DEVICE_PRIVATE_FLAG_DONE_PROBE:
  *
  * The device `->probe()` vfunc has completed successfully.

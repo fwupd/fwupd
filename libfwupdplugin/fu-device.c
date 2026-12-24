@@ -155,6 +155,7 @@ enum {
 	QUARK_IS_FAKE,
 	QUARK_PARENT_NAME_PREFIX,
 	QUARK_STRICT_EMULATION_ORDER,
+	QUARK_IN_PROBE,
 	QUARK_DONE_PROBE,
 	QUARK_DONE_SETUP,
 	QUARK_LAST,
@@ -6334,6 +6335,15 @@ fu_device_probe(FuDevice *self, GError **error)
 	if (fu_device_has_private_flag_quark(self, quarks[QUARK_DONE_PROBE]))
 		return TRUE;
 
+	/* prevent infinite recursion if ->probe() calls fu_device_open() or fu_device_probe() */
+	if (fu_device_has_private_flag_quark(self, quarks[QUARK_IN_PROBE])) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INTERNAL,
+				    "recursive probe detected");
+		return FALSE;
+	}
+
 	/* device self-assigned */
 	if (fu_device_has_private_flag_quark(self, quarks[QUARK_NO_PROBE])) {
 		g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED, "not probing");
@@ -6342,7 +6352,11 @@ fu_device_probe(FuDevice *self, GError **error)
 
 	/* subclassed */
 	if (device_class->probe != NULL) {
-		if (!device_class->probe(self, error))
+		gboolean ret;
+		fu_device_add_private_flag_quark(self, quarks[QUARK_IN_PROBE]);
+		ret = device_class->probe(self, error);
+		fu_device_remove_private_flag_quark(self, quarks[QUARK_IN_PROBE]);
+		if (!ret)
 			return FALSE;
 	}
 
@@ -7094,7 +7108,8 @@ fu_device_incorporate(FuDevice *self, FuDevice *donor, FuDeviceIncorporateFlags 
 				GQuark flag_quark =
 				    g_array_index(priv_donor->private_flags, GQuark, i);
 				/* internal state, not something to inherit */
-				if (flag_quark == quarks[QUARK_DONE_PROBE] ||
+				if (flag_quark == quarks[QUARK_IN_PROBE] ||
+				    flag_quark == quarks[QUARK_DONE_PROBE] ||
 				    flag_quark == quarks[QUARK_DONE_SETUP])
 					continue;
 				if (fu_device_find_private_flag_quark(FU_DEVICE_GET_CLASS(self),
@@ -8692,6 +8707,7 @@ fu_device_class_init(FuDeviceClass *klass)
 	    FU_DEVICE_PRIVATE_FLAG_IS_FAKE,
 	    FU_DEVICE_PRIVATE_FLAG_PARENT_NAME_PREFIX,
 	    FU_DEVICE_PRIVATE_FLAG_STRICT_EMULATION_ORDER,
+	    FU_DEVICE_PRIVATE_FLAG_IN_PROBE,
 	    FU_DEVICE_PRIVATE_FLAG_DONE_PROBE,
 	    FU_DEVICE_PRIVATE_FLAG_DONE_SETUP,
 	};
