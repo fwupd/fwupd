@@ -64,6 +64,14 @@ cp -a contrib/debian .
 sed -i -E '/^[[:space:]]*dh-sequence-(cruft|gir),?$/d' ./debian/control
 # PPA builds vendor Rust crates into the orig tarball instead of using Debian crate packages
 sed -i -E '/^[[:space:]]*(dh-cargo|librust-)[^,]*,?$/d' ./debian/control
+# Ubuntu 24.04 (noble) ships python3-textual 0.1.13 (< 0.50), so fwupdtui cannot be built
+if [ "$CODENAME" = "noble" ]; then
+    sed -i -E '/^[[:space:]]*python3-textual[^,]*,?$/d' ./debian/control
+    sed -i -E '/^[[:space:]]*fwupd-tui,?$/d' ./debian/control
+    awk 'BEGIN { RS="" } $0 !~ /^Package: fwupd-tui\n/ { if (n++) print ""; print }' ./debian/control >./debian/control.tmp
+    mv ./debian/control.tmp ./debian/control
+    rm -f ./debian/fwupd-tui.install
+fi
 EDITOR=/bin/true dch --create --package fwupd -v "$VERSION" -D "$CODENAME" \
     "Automated build of ${UPSTREAM}"
 

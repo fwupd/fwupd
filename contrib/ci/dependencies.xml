@@ -1550,7 +1550,9 @@
   </dependency>
   <dependency id="python3-textual">
     <distro id="debian">
-      <control />
+      <control>
+        <version>(>= 0.50)</version>
+      </control>
       <build-target mode="native" />
     </distro>
     <distro id="arch">
@@ -1560,13 +1562,17 @@
       <package name="python3-textual" />
     </distro>
     <distro id="ubuntu">
-      <control />
+      <control>
+        <version>(>= 0.50)</version>
+      </control>
       <package />
     </distro>
   </dependency>
   <dependency id="python3-pytest">
     <distro id="debian">
-      <control />
+      <control>
+        <profile>!nocheck</profile>
+      </control>
       <build-target mode="native" />
     </distro>
     <distro id="arch">
@@ -1576,7 +1582,9 @@
       <package name="python3-pytest" />
     </distro>
     <distro id="ubuntu">
-      <control />
+      <control>
+        <profile>!nocheck</profile>
+      </control>
       <package />
     </distro>
   </dependency>
