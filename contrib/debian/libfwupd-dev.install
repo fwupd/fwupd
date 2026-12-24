@@ -2,4 +2,4 @@ usr/include/fwupd-*/fwupd.h
 usr/include/fwupd-*/libfwupd
 usr/lib/*/libfwupd.so
 usr/lib/*/pkgconfig/fwupd.pc
-usr/share/gir-1.0/Fwupd-*.gir
+usr/lib/*/gir-1.0/Fwupd-*.gir
