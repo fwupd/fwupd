@@ -46,3 +46,19 @@ Plugin = elan_ts
 # HP Gaston (FWID: 0x5071)
 [HIDRAW\VEN_04F3&DEV_48D2]
 Plugin = elan_ts
+
+# HP Noosa (FWID: 0x51E0)
+[HIDRAW\VEN_04F3&DEV_498E]
+Plugin = elan_ts
+
+# HP Noosa (FWID: 0x51E1)
+[HIDRAW\VEN_04F3&DEV_498F]
+Plugin = elan_ts
+
+# HP Noosa (FWID: 0x51E2)
+[HIDRAW\VEN_04F3&DEV_4990]
+Plugin = elan_ts
+
+# HP Noosa (FWID: 0x51E3)
+[HIDRAW\VEN_04F3&DEV_4991]
+Plugin = elan_ts
