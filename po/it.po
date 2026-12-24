@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-15 15:57+0000\n"
+"PO-Revision-Date: 2026-12-24 23:50+0000\n"
 "Last-Translator: Pierfrancesco Passerini <passero@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/fwupd/fwupd/it/>\n"
 "Language: it\n"
@@ -877,7 +877,7 @@ msgstr "Versione bootloader"
 #. TRANSLATORS: release field label: firmware vendor
 #. TRANSLATORS: manufacturer of hardware
 msgid "Vendor"
-msgstr "Fornitore"
+msgstr "Produttore"
 
 #. TRANSLATORS: device field label: firmware branch
 #. TRANSLATORS: release field label: firmware branch
@@ -1063,7 +1063,7 @@ msgstr "LVFS è stato abilitato e i suoi metadati sono stati aggiornati"
 #. TRANSLATORS: fallback security results: passed ("OK") or unknown
 #. TRANSLATORS: Suffix: the HSI result
 msgid "OK"
-msgstr "Fatto"
+msgstr "OK"
 
 #. TRANSLATORS: error message when security attributes cannot be read
 #, python-brace-format
@@ -1661,7 +1661,7 @@ msgstr "Scrivibile tramite programmatore"
 
 #. TRANSLATORS: the screen might go black, but will come back without user action
 msgid "Displays may flicker or turn off during the update"
-msgstr ""
+msgstr "Gli schermi potrebbero sfarfallare o disattivarsi durante l'aggiornamento"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -2271,7 +2271,7 @@ msgstr "HP SureStart è abilitato"
 
 #. TRANSLATORS: HSI event title
 msgid "AMD microcode signature vulnerability fixed"
-msgstr "Corretta vulnerabilità della firma del microcodice AMD"
+msgstr "Corretta vulnerabilità della firma del microcode AMD"
 
 #. TRANSLATORS: %1 refers to some kind of security test, e.g. "SPI BIOS region".
 #. %2 refers to a result value, e.g. "Invalid"
@@ -2415,11 +2415,11 @@ msgstr "%s deve rimanere collegato all'alimentazione esterna durante l'aggiornam
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Displays May Turn Off"
-msgstr ""
+msgstr "Gli schermi potrebbero disattivarsi"
 
 #. TRANSLATORS: a black screen might look like the machine has crashed
 msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
-msgstr ""
+msgstr "Uno o più schermi potrebbero sfarfallare o disattivarsi durante l'aggiornamento. Attendere il completamento dell'operazione e non spegnere il computer."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
@@ -2442,7 +2442,7 @@ msgstr "Rilevata cifratura del disco"
 #. TRANSLATORS: %1 is the firmware vendor, %2 is the device vendor name
 #, c-format
 msgid "The firmware from %s is not supplied by %s, the hardware vendor."
-msgstr "Il firmware su %s non è fornito da %s, il fornitore dell'hardware."
+msgstr "Il firmware fornito da %s non proviene da %s, il produttore dell'hardware."
 
 #. TRANSLATORS: %1 is the device vendor name
 #, c-format
@@ -2481,7 +2481,7 @@ msgstr "Dispositivi con precedenti aggiornamenti riusciti:"
 
 #. TRANSLATORS: explain why we want to upload
 msgid "Uploading firmware reports helps hardware vendors to quickly identify failing and successful updates on real devices."
-msgstr "Inviare resoconti sul firmware aiuta gli sviluppatori a identificare velocemente aggiornamenti eseguiti con successo o non riusciti su dispositivi reali."
+msgstr "L'invio dei report sui firmware aiuta i produttori di hardware a individuare rapidamente gli aggiornamenti riusciti e quelli non riusciti sui dispositivi reali."
 
 #. TRANSLATORS: ask the user to upload
 msgid "Review and upload report now?"
@@ -3049,7 +3049,7 @@ msgstr "Inserire il proprio indirizzo email per il repository remoto '%s'"
 #. TRANSLATORS: token refers to a password thing; %1 is a URL
 #, c-format
 msgid "To get a new token please go to %s and click 'Generate Token'"
-msgstr "Per ottenere un nuovo token visitare %s e fare clic su 'Generate Token'"
+msgstr "Per ottenere un nuovo token visitare %s e fare clic su 'Genera Token'"
 
 #. TRANSLATORS: remote refers to a website
 #. distributing fw, %1 is a name e.g. 'lvfs'
@@ -3334,9 +3334,8 @@ msgid "Wait for a device to appear"
 msgstr "Attende la connessione di un dispositivo"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Asks the daemon to quit"
-msgstr "Chiede al demone di uscire"
+msgstr "Termina il demone"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[SETTING1] [SETTING2] [--no-authenticate]"
@@ -3579,9 +3578,8 @@ msgid "The EFI boot entry was not in hive format, falling back"
 msgstr "La voce di avvio EFI non era in formato hive, uso modalità alternativa"
 
 #. TRANSLATORS: the boot entry was in a legacy format
-#, fuzzy
 msgid "The EFI boot entry is not in hive format, and shim may not be new enough to read it."
-msgstr "La voce di avvio EFI non è in formato hive e shim potrebbe non essere abbastanza recente per leggerla."
+msgstr "La voce di avvio EFI non è in formato hive e potrebbe risultare illeggibile per una versione datata di shim."
 
 #. TRANSLATORS: ask the user if it's okay to convert,
 #. * "it" being the data contained in the EFI boot entry
@@ -3628,7 +3626,7 @@ msgstr "Prefisso per i file di importazione e di output"
 
 #. TRANSLATORS: command description
 msgid "Dump SMBIOS data from a file"
-msgstr "Scarica i dati SMBIOS da un file"
+msgstr "Estrae i dati SMBIOS da un file"
 
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
@@ -3656,7 +3654,7 @@ msgstr "SOTTOSISTEMA DRIVER [ID-DISPOSITIVO|GUID]"
 
 #. TRANSLATORS: command description
 msgid "Bind new kernel driver"
-msgstr "Vincola in nuovo driver kernel"
+msgstr "Vincola un nuovo driver del kernel"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "HWIDS-FILE"
@@ -3664,7 +3662,7 @@ msgstr "FILE-HWIDS"
 
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
-msgstr "Salva una file che consente di generare ID hardware"
+msgstr "Salva un file che consente di generare ID hardware"
 
 #. TRANSLATORS: command description
 msgid "Load a file that allows generation of hardware IDs"
@@ -3701,7 +3699,7 @@ msgstr "Legge un firmware da un dispositivo"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME OFFSET DATA [FIRMWARE-TYPE]"
-msgstr "FILENAME OFFSET DATA [TIPO-FIRMWARE]"
+msgstr "NOMEFILE OFFSET DATI [TIPO-FIRMWARE]"
 
 #. TRANSLATORS: command description
 msgid "Patch a firmware blob at a known offset"
@@ -3722,7 +3720,7 @@ msgstr "JSON-BUILDER FILE-DESTINAZIONE"
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
-msgstr "Compila una file firmware"
+msgstr "Crea un file firmware"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME [FIRMWARE-TYPE]"
@@ -3976,7 +3974,7 @@ msgstr "Verifica una firma da un file JCat"
 
 #. TRANSLATORS: CLI description
 msgid "This tool allows an administrator to use the fwupd plugins without being installed on the host system."
-msgstr "Questo strumento consente a un amministratore di utilizzare i plugin fwupd senza che siano installati sul sistema host."
+msgstr "Questo strumento consente a un amministratore di utilizzare i plugin fwupd senza che sia installato sul sistema host."
 
 #. TRANSLATORS: this is shown in the MOTD
 #, fuzzy, c-format
@@ -4251,7 +4249,7 @@ msgstr "Avvio verificato coreboot"
 
 #. TRANSLATORS: Title: if the part has been fused
 msgid "Fused platform"
-msgstr "Piattaforma saldata"
+msgstr "Piattaforma bloccata (eFuse)"
 
 #. TRANSLATORS: Title: if we are emulating a different host
 msgid "Emulated host"
@@ -4464,7 +4462,7 @@ msgstr "Avvio verificato coreboot"
 
 #. TRANSLATORS: Title: if the part has been fused
 msgid "Fused Platform"
-msgstr "Piattaforma saldata"
+msgstr "Piattaforma bloccata (eFuse)"
 
 #. TRANSLATORS: Title: if firmware enforces rollback protection
 msgid "BIOS Rollback Protection"
@@ -4694,7 +4692,7 @@ msgstr "HP SureStart è una funzionalità di sicurezza del firmware che protegge
 
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
-msgstr "La verifica AMD Microcode Signature garantisce che il microcodice della CPU sia autentico e non sia stato manomesso."
+msgstr "La verifica AMD Microcode Signature garantisce che il microcode della CPU sia autentico e non sia stato manomesso."
 
 #, python-brace-format
 #~ msgid "{prefix}: {error}"
