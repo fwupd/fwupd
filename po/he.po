@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-22 12:59+0000\n"
+"PO-Revision-Date: 2026-12-24 19:10+0000\n"
 "Last-Translator: Yaron Shahrabani <yaron@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/fwupd/fwupd/he/>\n"
 "Language: he\n"
@@ -954,15 +954,15 @@ msgstr ""
 
 #. TRANSLATORS: action label for reinstalling the current release
 msgid "Reinstall"
-msgstr ""
+msgstr "התקנה מחדש"
 
 #. TRANSLATORS: fallback title shown when a release has no name
 msgid "Firmware"
-msgstr ""
+msgstr "קושחה"
 
 #. TRANSLATORS: release field label: the action to perform
 msgid "Action"
-msgstr ""
+msgstr "פעולה"
 
 #. TRANSLATORS: release field label: short summary
 #. TRANSLATORS: one line summary of device
@@ -971,7 +971,7 @@ msgstr "תקציר"
 
 #. TRANSLATORS: release field label: source remote
 msgid "Remote"
-msgstr ""
+msgstr "מרוחק"
 
 #. TRANSLATORS: release field label: download size
 #. TRANSLATORS: file size of the download
@@ -985,19 +985,19 @@ msgstr "הודעת עדכון"
 
 #. TRANSLATORS: heading for the list of known release issues
 msgid "Issues"
-msgstr ""
+msgstr "סוגיות"
 
 #. TRANSLATORS: warning shown before updating an encrypted device
 msgid "Suspend full-disk encryption protection before continuing."
-msgstr ""
+msgstr "השהיית הגנת הצפנת כונן מלא לפני שממשיכים."
 
 #. TRANSLATORS: warning that the update changes firmware branch
 msgid "This release switches to an alternate firmware branch."
-msgstr ""
+msgstr "המהדורה הזאת מחליף לענף קושחה חלופי."
 
 #. TRANSLATORS: warning that the firmware is community-built
 msgid "This firmware was built by the community."
-msgstr ""
+msgstr "הקושחה הזאת נבנתה על ידי הקהילה."
 
 #. TRANSLATORS: confirmation dialog text before installing a release
 #, python-brace-format
@@ -1006,11 +1006,11 @@ msgstr ""
 
 #. TRANSLATORS: status message while firmware is being installed
 msgid "Installing firmware"
-msgstr ""
+msgstr "קושחה מותקנת"
 
 #. TRANSLATORS: status message after firmware is installed
 msgid "Firmware installation completed"
-msgstr ""
+msgstr "התקנת הקושחה הושלמה"
 
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
@@ -1019,19 +1019,19 @@ msgstr ""
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
-msgstr ""
+msgstr "אבחון קובץ הקושחה נכשל"
 
 #. TRANSLATORS: status message when a firmware file has no releases
 msgid "The firmware archive contains no installable releases"
-msgstr ""
+msgstr "ארכיון הקושחה לא מכיל מהדורות שאפשר להתקין"
 
 #. TRANSLATORS: placeholder for an unknown firmware version
 msgid "unknown"
-msgstr ""
+msgstr "לא ידוע"
 
 #. TRANSLATORS: fallback name for firmware from a local file
 msgid "firmware"
-msgstr ""
+msgstr "קושחה"
 
 #. TRANSLATORS: confirmation dialog text before installing a local file
 #, python-brace-format
@@ -1040,27 +1040,27 @@ msgstr ""
 
 #. TRANSLATORS: status message after a local file is installed
 msgid "Local firmware installation completed"
-msgstr ""
+msgstr "התקנת הקושחה המקומית הושלמה"
 
 #. TRANSLATORS: dialog title and button for installing firmware
 msgid "Install Firmware"
-msgstr ""
+msgstr "התקנת קושחה"
 
 #. TRANSLATORS: status message while firmware metadata is refreshed
 msgid "Refreshing metadata"
-msgstr ""
+msgstr "נתוני העל מתעדכנים"
 
 #. TRANSLATORS: status message after firmware metadata is refreshed
 msgid "Firmware metadata refreshed"
-msgstr ""
+msgstr "נתוני העל של הקושחה מתעדכנים"
 
 #. TRANSLATORS: status message while enabling the LVFS remote
 msgid "Enabling LVFS"
-msgstr ""
+msgstr "LVFS מופעל"
 
 #. TRANSLATORS: status message after the LVFS remote is enabled
 msgid "LVFS was enabled and its metadata refreshed"
-msgstr ""
+msgstr "LVFS הופעל ונתוני העל שלו התעדכנו"
 
 #. TRANSLATORS: fallback security results: passed ("OK") or unknown
 #. TRANSLATORS: Suffix: the HSI result
@@ -1070,7 +1070,7 @@ msgstr "אישור"
 #. TRANSLATORS: error message when security attributes cannot be read
 #, python-brace-format
 msgid "Failed to load security attributes: {error}"
-msgstr ""
+msgstr "טעינת תכונות האבטחה נכשלה: {error}"
 
 #. TRANSLATORS: tree group label for runtime security attributes
 #. TRANSLATORS:  this is the HSI suffix
@@ -1079,57 +1079,57 @@ msgstr "סיומת סביבת הרצה"
 
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Unknown attribute"
-msgstr ""
+msgstr "תכונה לא ידועה"
 
 #. TRANSLATORS: shown when the host security ID cannot be determined
 msgid "Unavailable"
-msgstr ""
+msgstr "לא זמין"
 
 #. TRANSLATORS: field label for the host security ID (HSI)
 msgid "Host Security ID"
-msgstr ""
+msgstr "מזהה אבטחת מארח"
 
 #. TRANSLATORS: status message showing the number of attributes
 #, python-brace-format
 msgid "{count} security attributes"
-msgstr ""
+msgstr "{count} תכונות אבטחה"
 
 #. TRANSLATORS: heading for the list of recent security events
 msgid "Recent Security Events"
-msgstr ""
+msgstr "אירועי אבטחה אחרונים"
 
 #. TRANSLATORS: fallback name for a security event with no name
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
-msgstr ""
+msgstr "תכונת אבטחה"
 
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
-msgstr ""
+msgstr "התקן לא ידוע"
 
 #. TRANSLATORS: heading for the list of per-device security issues
 msgid "Device Security Issues"
-msgstr ""
+msgstr "סוגיות אבטחה בהתקן"
 
 #. TRANSLATORS: shown when there are no recent security events
 msgid "No recent security events"
-msgstr ""
+msgstr "אין אירועי אבטחה אחרונים"
 
 #. TRANSLATORS: field label for a security attribute's result
 msgid "Result"
-msgstr ""
+msgstr "תוצאה"
 
 #. TRANSLATORS: security attribute field label: HSI level
 msgid "Level"
-msgstr ""
+msgstr "רמה"
 
 #. TRANSLATORS: security attribute field label: providing plugin
 msgid "Plugin"
-msgstr ""
+msgstr "תוסף"
 
 #. TRANSLATORS: security attribute field label: related BIOS setting
 msgid "Firmware Setting"
-msgstr ""
+msgstr "הגדרות קושחה"
 
 #. TRANSLATORS: security attribute field label: current firmware value
 msgid "Current Firmware Value"
