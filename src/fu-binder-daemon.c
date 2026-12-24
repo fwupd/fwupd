@@ -29,7 +29,9 @@
 
 struct _FuBinderDaemon {
 	FuDaemon parent_instance;
-	gint binder_fd;
+	gboolean has_caller;
+	uid_t caller_uid;
+	pid_t caller_pid;
 	FuClientList *client_list;
 };
 
@@ -53,55 +55,6 @@ fu_binder_daemon_auth_helper_free(FuBinderDaemonAuthHelper *helper)
 }
 G_DEFINE_AUTOPTR_CLEANUP_FUNC(FuBinderDaemonAuthHelper, fu_binder_daemon_auth_helper_free)
 
-typedef struct _FuBinderFdSource {
-	GSource source;
-	gpointer fd_tag;
-} FuBinderFdSource;
-
-static gboolean
-fu_binder_daemon_fd_source_check(GSource *source)
-{
-	FuBinderFdSource *binder_fd_source = (FuBinderFdSource *)source;
-	GIOCondition condition = g_source_query_unix_fd(source, binder_fd_source->fd_tag);
-	return (condition & (G_IO_IN | G_IO_ERR | G_IO_HUP)) != 0;
-}
-
-static gboolean
-fu_binder_daemon_fd_source_dispatch(GSource *source, GSourceFunc callback, gpointer user_data)
-{
-	FuBinderFdSource *binder_fd_source = (FuBinderFdSource *)source;
-	GIOCondition condition = g_source_query_unix_fd(source, binder_fd_source->fd_tag);
-	binder_status_t status;
-
-	/* the binder driver reported an error or hung up: stop polling it */
-	if (condition & (G_IO_ERR | G_IO_HUP)) {
-		g_warning("Binder fd reported %s, removing source",
-			  (condition & G_IO_HUP) ? "hangup" : "error");
-		return G_SOURCE_REMOVE;
-	}
-
-	status = ABinderProcess_handlePolledCommands();
-	if (status != STATUS_OK) {
-		g_warning("failed to handle Binder commands: %d", status);
-		return G_SOURCE_REMOVE;
-	}
-	return G_SOURCE_CONTINUE;
-}
-
-static GSource *
-fu_binder_daemon_fd_source_new(gint fd)
-{
-	static GSourceFuncs binder_fd_source_funcs = {
-	    NULL,
-	    fu_binder_daemon_fd_source_check,
-	    fu_binder_daemon_fd_source_dispatch,
-	};
-	GSource *source = g_source_new(&binder_fd_source_funcs, sizeof(FuBinderFdSource));
-	FuBinderFdSource *binder_fd_source = (FuBinderFdSource *)source;
-	binder_fd_source->fd_tag = g_source_add_unix_fd(source, fd, G_IO_IN | G_IO_ERR | G_IO_HUP);
-	return source;
-}
-
 static void
 fu_binder_daemon_progress_percentage_changed_cb(FuProgress *progress,
 						gdouble percentage,
@@ -110,11 +63,34 @@ fu_binder_daemon_progress_percentage_changed_cb(FuProgress *progress,
 	fu_daemon_set_percentage(FU_DAEMON(self), percentage);
 }
 
-static gchar *
-fu_binder_daemon_dup_sender(void)
+void
+fu_binder_daemon_push_caller(FuBinderDaemon *self, uid_t uid, pid_t pid, FuBinderCaller *prev)
 {
-	uid_t uid = AIBinder_getCallingUid();
-	pid_t pid = AIBinder_getCallingPid();
+	g_return_if_fail(FU_IS_BINDER_DAEMON(self));
+	g_return_if_fail(prev != NULL);
+	prev->has_caller = self->has_caller;
+	prev->uid = self->caller_uid;
+	prev->pid = self->caller_pid;
+	self->caller_uid = uid;
+	self->caller_pid = pid;
+	self->has_caller = TRUE;
+}
+
+void
+fu_binder_daemon_pop_caller(FuBinderDaemon *self, const FuBinderCaller *prev)
+{
+	g_return_if_fail(FU_IS_BINDER_DAEMON(self));
+	g_return_if_fail(prev != NULL);
+	self->has_caller = prev->has_caller;
+	self->caller_uid = prev->uid;
+	self->caller_pid = prev->pid;
+}
+
+static gchar *
+fu_binder_daemon_dup_sender(FuBinderDaemon *self)
+{
+	uid_t uid = self->has_caller ? self->caller_uid : AIBinder_getCallingUid();
+	pid_t pid = self->has_caller ? self->caller_pid : AIBinder_getCallingPid();
 	return g_strdup_printf("%u:%u", (guint)uid, (guint)pid);
 }
 
@@ -133,7 +109,7 @@ fu_binder_daemon_reset_idle(FuBinderDaemon *self)
 FuEngineRequest *
 fu_binder_daemon_create_request(FuBinderDaemon *self)
 {
-	g_autofree gchar *sender = fu_binder_daemon_dup_sender();
+	g_autofree gchar *sender = fu_binder_daemon_dup_sender(self);
 	g_autoptr(FuClient) client = NULL;
 	g_autoptr(FuEngineRequest) request = fu_engine_request_new(sender);
 
@@ -155,7 +131,7 @@ fu_binder_daemon_create_request(FuBinderDaemon *self)
 void
 fu_binder_daemon_set_feature_flags(FuBinderDaemon *self, FwupdFeatureFlags feature_flags)
 {
-	g_autofree gchar *sender = fu_binder_daemon_dup_sender();
+	g_autofree gchar *sender = fu_binder_daemon_dup_sender(self);
 	FuClient *client = fu_client_list_register(self->client_list, sender);
 	fu_binder_daemon_reset_idle(self);
 	fu_client_set_feature_flags(client, feature_flags);
@@ -207,14 +183,21 @@ fu_binder_daemon_authorize(FuBinderDaemon *self, const gchar *action_id, GError 
 
 	/* harmful actions, or ones that are not trusted by Jcat signatures */
 	if (fu_binder_daemon_action_id_requires_root(action_id)) {
-		uid_t calling_uid = AIBinder_getCallingUid();
-		if (calling_uid != 0) {
+		if (!self->has_caller) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_AUTH_FAILED,
+				    "%s requires root, but caller credentials are unavailable",
+				    action_id);
+			return FALSE;
+		}
+		if (self->caller_uid != 0) {
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_AUTH_FAILED,
 				    "%s requires root, but caller uid is %u",
 				    action_id,
-				    (guint)calling_uid);
+				    (guint)self->caller_uid);
 			return FALSE;
 		}
 	}
@@ -252,6 +235,13 @@ fu_binder_daemon_authorize_install_queue(FuBinderDaemonAuthHelper *helper, GErro
 			 G_CALLBACK(fu_binder_daemon_progress_status_changed_cb),
 			 helper->self);
 
+	if (fu_context_has_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS)) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_BUSY,
+				    "another firmware update is already in progress");
+		return FALSE;
+	}
 	fu_context_add_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
 	ret = fu_engine_install_releases(engine,
 					 helper->request,
@@ -288,6 +278,14 @@ fu_binder_daemon_perform_install_bridge(void *daemon_instance,
 	g_autoptr(FuInputStream) stream = NULL;
 
 	g_debug("starting install via aidl bridge for device: %s", device_id);
+
+	if (fu_context_has_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS)) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_BUSY,
+				    "another firmware update is already in progress");
+		return FALSE;
+	}
 
 	helper = g_new0(FuBinderDaemonAuthHelper, 1);
 	helper->request = fu_binder_daemon_create_request(self);
@@ -402,6 +400,14 @@ fu_binder_daemon_write_blob_bridge(void *daemon_instance,
 
 	g_debug("starting blob install via aidl bridge for device: %s", device_id);
 
+	if (fu_context_has_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS)) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_BUSY,
+				    "another firmware update is already in progress");
+		return FALSE;
+	}
+
 	/* there is no metadata to match against, so the device has to be specified */
 	if (g_strcmp0(device_id, FWUPD_DEVICE_ID_ANY) == 0) {
 		g_set_error_literal(error,
@@ -441,6 +447,13 @@ fu_binder_daemon_write_blob_bridge(void *daemon_instance,
 		return FALSE;
 	}
 
+	if (fu_context_has_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS)) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_BUSY,
+				    "another firmware update is already in progress");
+		return FALSE;
+	}
 	fu_context_add_flag(ctx, FU_CONTEXT_FLAG_UPDATE_IN_PROGRESS);
 	ret = fu_engine_write_blob_for_device_id(engine,
 						 device_id,
@@ -703,8 +716,15 @@ fu_binder_daemon_setup(FuDaemon *daemon, FuProgress *progress, GError **error)
 {
 	FuBinderDaemon *self = FU_BINDER_DAEMON(daemon);
 	FuEngine *engine = fu_daemon_get_engine(daemon);
-	binder_status_t status;
-	g_autoptr(GSource) source = NULL;
+
+	/*
+	 * Start the Binder thread pool before loading the engine so backend
+	 * callbacks (e.g. Android Bluetooth GATT) can be delivered on Binder
+	 * worker threads during coldplug and while IFwupd calls execute on the
+	 * GLib main thread.
+	 */
+	ABinderProcess_setThreadPoolMaxThreadCount(15);
+	ABinderProcess_startThreadPool();
 
 	fu_progress_set_id(progress, G_STRLOC);
 	fu_progress_set_profile(progress, g_getenv("FWUPD_VERBOSE") != NULL);
@@ -747,18 +767,6 @@ fu_binder_daemon_setup(FuDaemon *daemon, FuProgress *progress, GError **error)
 
 	if (!fu_binder_daemon_setup_aidl_service(self, error))
 		return FALSE;
-
-	status = ABinderProcess_setupPolling(&self->binder_fd);
-	if (status != STATUS_OK) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_INTERNAL,
-			    "failed to set up binder polling: %d",
-			    status);
-		return FALSE;
-	}
-	source = fu_binder_daemon_fd_source_new(self->binder_fd);
-	g_source_attach(source, NULL);
 
 	/* success */
 	return TRUE;

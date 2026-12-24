@@ -319,6 +319,10 @@ endif
 if get_option('udev_hotplug')
   conf.set('HAVE_UDEV_HOTPLUG', '1')
 endif
+android_bluetooth = host_machine.system() == 'android' and build_daemon == 'binder'
+if android_bluetooth
+  conf.set('HAVE_ANDROID_BLUETOOTH', '1')
+endif
 if build_standalone
   bluez = get_option('bluez').disable_auto_if(host_machine.system() != 'linux')
   if bluez.allowed()
@@ -557,13 +561,19 @@ else
 endif
 
 if build_daemon == 'binder'
-  ndk_arch_dir = meson.get_external_property('android_ndk_sysroot_arch')
-  ndk_sysroot_lib = '/opt/android/android-ndk-r27d/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/' + ndk_arch_dir + '/35'
   binder_ndk = cc.find_library(
     'binder_ndk',
-    dirs: ndk_sysroot_lib,
-    required: true,
+    required: false,
   )
+  if not binder_ndk.found()
+    ndk_arch_dir = meson.get_external_property('android_ndk_sysroot_arch')
+    ndk_sysroot_lib = '/opt/android/android-ndk-r27d/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/' + ndk_arch_dir + '/35'
+    binder_ndk = cc.find_library(
+      'binder_ndk',
+      dirs: ndk_sysroot_lib,
+      required: true,
+    )
+  endif
   binder_ndk_platform_incdir = subproject('android_frameworks').get_variable('binder_dirs')
 endif
 
@@ -1054,6 +1064,7 @@ summary(
 if build_daemon != 'none'
   summary(
     {
+      'android_bluetooth': android_bluetooth,
       'bluez': bluez.allowed(),
       'libusb': libusb,
       'lvfs_metadata_format': lvfs_metadata_format,
