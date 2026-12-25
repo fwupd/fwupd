@@ -15,28 +15,28 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-11-24 06:51+0000\n"
-"Last-Translator: neko0xff <neko0xff@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-25 15:00+0000\n"
+"Last-Translator: TCP <tcp@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/projects/fwupd/fwupd/zh_Hant/>\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
-msgstr "Linux 廠商韌體服務（穩定版韌體）"
+msgstr "Linux 廠商韌體服務 (穩定版韌體)"
 
 #. TRANSLATORS: do not translate the variables marked using $
 msgid "The LVFS is a free service that operates as an independent legal entity and has no connection with $OS_RELEASE:NAME$. Your distributor may not have verified any of the firmware updates for compatibility with your system or connected devices. All firmware is provided only by the original equipment manufacturer."
-msgstr "LVFS（Linux 廠商韌體服務，Linux Vendor Firmware Service）是由獨立法人運作的免費服務，而與 $OS_RELEASE:NAME$ 沒有關聯。您的系統散布商可能尚未驗證過任何韌體更新與您系統間或連接裝置上的相容性。所有本服務中的韌體僅由原始設備製造商提供。"
+msgstr "LVFS (Linux 廠商韌體服務，Linux Vendor Firmware Service) 是由獨立法人運作的免費服務，而與 $OS_RELEASE:NAME$ 沒有關聯。您的系統散布商可能尚未驗證過任何韌體更新與您系統間或連接裝置上的相容性。所有本服務中的韌體僅由原始設備製造商提供。"
 
 msgid "Enabling this functionality is done at your own risk, which means you have to contact your original equipment manufacturer regarding any problems caused by these updates. Only problems with the update process itself should be filed at $OS_RELEASE:BUG_REPORT_URL$."
 msgstr "啟用此功能必須自負風險。這代表若您遭遇到這些更新導致的任何問題，您必須向原始設備供應商聯絡並反應。只有在您遇到更新過程本身的問題時，才是向 $OS_RELEASE:BUG_REPORT_URL$ 回報。"
 
 msgid "Linux Vendor Firmware Service (testing firmware)"
-msgstr "Linux 廠商韌體服務（測試版韌體）"
+msgstr "Linux 廠商韌體服務 (測試版韌體)"
 
 msgid "This remote contains firmware which is not embargoed, but is still being tested by the hardware vendor. You should ensure you have a way to manually downgrade the firmware if the firmware update fails."
 msgstr "這個遠端站點包含未列入禁運，但仍處於硬體廠商測試階段的韌體。您應該確保自己在韌體更新失敗時有方法能夠手動降級韌體。"
@@ -48,10 +48,10 @@ msgid "Firmware Update Opt-in"
 msgstr "韌體更新自願參與方案"
 
 msgid "Wake on LAN"
-msgstr "局域網喚醒"
+msgstr "區域網路喚醒"
 
 msgid "Num Lock"
-msgstr ""
+msgstr "數字鎖定鍵"
 
 msgid "Memory Encryption"
 msgstr "記憶體加密"
@@ -164,14 +164,14 @@ msgid "Authentication is required to reset daemon configuration to defaults"
 msgstr ""
 
 msgid "Modify a device property"
-msgstr ""
+msgstr "修改裝置屬性"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify a device property"
 msgstr ""
 
 msgid "Activate the new firmware on the device"
-msgstr ""
+msgstr "在裝置上啟用新韌體"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
@@ -337,7 +337,7 @@ msgstr "檔案名稱"
 
 #. TRANSLATORS: command line option
 msgid "Override the default ESP path"
-msgstr "凌駕預設 ESP 路徑"
+msgstr "覆寫預設 ESP 路徑"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "PATH"
@@ -349,7 +349,7 @@ msgstr ""
 
 #. TRANSLATORS: description of dbxtool
 msgid "This tool allows an administrator to apply UEFI dbx updates."
-msgstr ""
+msgstr "此工具允許管理員套用 UEFI dbx 更新。"
 
 #. TRANSLATORS: program name
 msgid "UEFI dbx Utility"
@@ -429,7 +429,7 @@ msgstr "未指定動作！"
 
 #. TRANSLATORS: fallback name shown when a BIOS setting has no name
 msgid "Unnamed setting"
-msgstr ""
+msgstr "未命名的設定"
 
 #. TRANSLATORS: error shown when an invalid value is entered
 msgid "Choose one of the available values"
@@ -483,11 +483,11 @@ msgstr "繼續"
 
 #. TRANSLATORS: error shown when the entered path does not exist
 msgid "File not found"
-msgstr ""
+msgstr "檔案找不到"
 
 #. TRANSLATORS: units for displaying a file size (bytes, kilobytes, etc.)
 msgid "bytes"
-msgstr ""
+msgstr "位元組"
 
 msgid "KB"
 msgstr ""
@@ -612,12 +612,12 @@ msgstr "韌體管理"
 #. TRANSLATORS: footer label for the key that quits the application
 #. TRANSLATORS: button to quit the application
 msgid "Quit"
-msgstr ""
+msgstr "退出"
 
 #. TRANSLATORS: footer label for the key that returns to the home screen
 #. TRANSLATORS: button to return to the home screen
 msgid "Home"
-msgstr ""
+msgstr "首頁"
 
 #. TRANSLATORS: footer label for the key that focuses the search box
 msgid "Search"
@@ -637,7 +637,7 @@ msgstr "套用"
 #. TRANSLATORS: button to reload the list of devices
 #. TRANSLATORS: button to reload the security attributes
 msgid "Refresh"
-msgstr ""
+msgstr "重新整理"
 
 #. TRANSLATORS: title of the home menu
 msgid "Firmware Management"
@@ -733,7 +733,7 @@ msgstr ""
 
 #. TRANSLATORS: status message when the fwupd daemon is unavailable
 msgid "fwupd is not connected"
-msgstr ""
+msgstr "fwupd 尚未連線"
 
 #. TRANSLATORS: error message when BIOS settings cannot be read
 #, python-brace-format
@@ -814,11 +814,11 @@ msgstr "內部裝置"
 #. TRANSLATORS: device flag label: firmware can be updated
 #. TRANSLATORS: Device is updatable in this or any other mode
 msgid "Updatable"
-msgstr "可以更新"
+msgstr "可更新"
 
 #. TRANSLATORS: device flag label: needs mains power to update
 msgid "Requires AC power"
-msgstr ""
+msgstr "需要 AC 電源"
 
 #. TRANSLATORS: device flag label: available from a remote
 msgid "Supported by a remote"
@@ -831,7 +831,7 @@ msgstr "需要重新開機"
 
 #. TRANSLATORS: device flag label: a shutdown is required
 msgid "Needs shutdown"
-msgstr ""
+msgstr "需要關機"
 
 #. TRANSLATORS: device flag label: an activation step is required
 msgid "Needs activation"
@@ -843,7 +843,7 @@ msgstr ""
 
 #. TRANSLATORS: device flag label: the device can self-recover
 msgid "Supports self-recovery"
-msgstr ""
+msgstr "支援自我修復"
 
 #. TRANSLATORS: device flag label: no longer supported by the vendor
 #. TRANSLATORS: the vendor is no longer supporting the device
@@ -923,7 +923,7 @@ msgstr ""
 
 #. TRANSLATORS: heading for the list of device security issues
 msgid "Security Issues"
-msgstr ""
+msgstr "安全問題"
 
 #. TRANSLATORS: heading for the list of device flags
 #. TRANSLATORS: description of plugin state, e.g. disabled
@@ -1007,7 +1007,7 @@ msgstr ""
 
 #. TRANSLATORS: status message while firmware is being installed
 msgid "Installing firmware"
-msgstr ""
+msgstr "正在安裝韌體"
 
 #. TRANSLATORS: status message after firmware is installed
 msgid "Firmware installation completed"
@@ -1057,7 +1057,7 @@ msgstr ""
 
 #. TRANSLATORS: status message while enabling the LVFS remote
 msgid "Enabling LVFS"
-msgstr ""
+msgstr "正在啟用 LVFS"
 
 #. TRANSLATORS: status message after the LVFS remote is enabled
 msgid "LVFS was enabled and its metadata refreshed"
@@ -1084,7 +1084,7 @@ msgstr ""
 
 #. TRANSLATORS: shown when the host security ID cannot be determined
 msgid "Unavailable"
-msgstr ""
+msgstr "不可用"
 
 #. TRANSLATORS: field label for the host security ID (HSI)
 msgid "Host Security ID"
@@ -1194,7 +1194,7 @@ msgstr ""
 
 #. TRANSLATORS: status message while firmware is being activated
 msgid "Activating firmware"
-msgstr ""
+msgstr "正在啟用韌體"
 
 #. TRANSLATORS: status message after firmware is activated
 msgid "Device firmware activated"
