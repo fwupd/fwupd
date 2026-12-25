@@ -66,6 +66,14 @@ fu_mm_device_func(void)
 						FU_DEVICE_INSTANCE_FLAG_VISIBLE |
 						    FU_DEVICE_INSTANCE_FLAG_QUIRKS));
 
+	/* the firehose port uses VEN and DEV */
+	g_assert_true(fu_device_has_instance_id(FU_DEVICE(mm_device),
+						"PCI\\VEN_17CB&DEV_0308",
+						FU_DEVICE_INSTANCE_FLAG_COUNTERPART));
+	g_assert_false(fu_device_has_instance_id(FU_DEVICE(mm_device),
+						 "PCI\\VEN_17CB&DEV_0308",
+						 FU_DEVICE_INSTANCE_FLAG_VISIBLE));
+
 	/* add rev */
 	fu_device_add_private_flag(FU_DEVICE(mm_device),
 				   FU_DEVICE_PRIVATE_FLAG_ADD_INSTANCE_ID_REV);
