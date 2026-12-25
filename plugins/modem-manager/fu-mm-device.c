@@ -235,6 +235,25 @@ fu_mm_device_add_instance_id(FuMmDevice *self, const gchar *device_id, GError **
 		fu_device_add_instance_strsafe(FU_DEVICE(self), "SUBSYS", subsys);
 	}
 
+	/* ModemManager uses VID and PID even for PCI, but the firehose port has VEN and DEV */
+	if (g_strcmp0(subsys_instancestr[0], "PCI") == 0) {
+		const gchar *vid = fu_device_get_instance_str(FU_DEVICE(self), "VID");
+		const gchar *pid = fu_device_get_instance_str(FU_DEVICE(self), "PID");
+		if (vid != NULL && pid != NULL) {
+			fu_device_add_instance_str(FU_DEVICE(self), "VEN", vid);
+			fu_device_add_instance_str(FU_DEVICE(self), "DEV", pid);
+			if (!fu_device_build_instance_id_full(FU_DEVICE(self),
+							      FU_DEVICE_INSTANCE_FLAG_COUNTERPART,
+							      error,
+							      "PCI",
+							      "VEN",
+							      "DEV",
+							      NULL)) {
+				return FALSE;
+			}
+		}
+	}
+
 	/* add all possible instance IDs */
 	fu_device_build_instance_id_full(FU_DEVICE(self),
 					 FU_DEVICE_INSTANCE_FLAG_QUIRKS_USE_CACHE,
