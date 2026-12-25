@@ -401,7 +401,6 @@ fwupdplugin_headers = [
   'fu-usb-device-ds20.h',
   'fu-usb-device-fw-ds20.h',
   'fu-usb-bos-descriptor.h',
-  'fu-usb-bos-descriptor-private.h',
   'fu-usb-config-descriptor.h',
   'fu-usb-config-descriptor-private.h',
   'fu-usb-descriptor.h',

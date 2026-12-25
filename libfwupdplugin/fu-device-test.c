@@ -1408,6 +1408,75 @@ fu_device_id_display_func(void)
 	g_assert_cmpstr(id4, ==, "362301da643102b9f38477387e2193e57abaa590 [UEFI dbx]");
 }
 
+#define FU_TYPE_SELF_TEST_RECURSIVE_DEVICE (fu_self_test_recursive_device_get_type())
+G_DECLARE_FINAL_TYPE(FuSelfTestRecursiveDevice,
+		     fu_self_test_recursive_device,
+		     FU,
+		     SELF_TEST_RECURSIVE_DEVICE,
+		     FuDevice)
+
+struct _FuSelfTestRecursiveDevice {
+	FuDevice parent_instance;
+	gboolean recurse_in_probe;
+	guint probe_cnt;
+};
+
+G_DEFINE_TYPE(FuSelfTestRecursiveDevice, fu_self_test_recursive_device, FU_TYPE_DEVICE)
+
+static gboolean
+fu_self_test_recursive_device_probe(FuDevice *device, GError **error)
+{
+	FuSelfTestRecursiveDevice *self = FU_SELF_TEST_RECURSIVE_DEVICE(device);
+	g_assert_true(fu_device_has_private_flag(device, FU_DEVICE_PRIVATE_FLAG_IN_PROBE));
+	self->probe_cnt++;
+	if (self->recurse_in_probe) {
+		g_autoptr(FuDeviceLocker) locker = fu_device_locker_new(device, error);
+		if (locker == NULL)
+			return FALSE;
+	}
+	return TRUE;
+}
+
+static void
+fu_self_test_recursive_device_init(FuSelfTestRecursiveDevice *self)
+{
+}
+
+static void
+fu_self_test_recursive_device_class_init(FuSelfTestRecursiveDeviceClass *klass)
+{
+	FuDeviceClass *device_class = FU_DEVICE_CLASS(klass);
+	device_class->probe = fu_self_test_recursive_device_probe;
+}
+
+static void
+fu_device_probe_recursive_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuDevice) device = g_object_new(FU_TYPE_SELF_TEST_RECURSIVE_DEVICE, NULL);
+	FuSelfTestRecursiveDevice *self = FU_SELF_TEST_RECURSIVE_DEVICE(device);
+	g_autoptr(GError) error = NULL;
+
+	/* calling fu_device_locker_new() inside ->probe() must fail cleanly rather than recurse */
+	self->recurse_in_probe = TRUE;
+	ret = fu_device_probe(device, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INTERNAL);
+	g_assert_false(ret);
+	g_assert_cmpuint(self->probe_cnt, ==, 1);
+	g_assert_false(fu_device_has_private_flag(device, FU_DEVICE_PRIVATE_FLAG_IN_PROBE));
+	g_assert_false(fu_device_has_private_flag(device, FU_DEVICE_PRIVATE_FLAG_DONE_PROBE));
+	g_clear_error(&error);
+
+	/* probing state must be cleared after failure so a subsequent probe succeeds */
+	self->recurse_in_probe = FALSE;
+	ret = fu_device_probe(device, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpuint(self->probe_cnt, ==, 2);
+	g_assert_false(fu_device_has_private_flag(device, FU_DEVICE_PRIVATE_FLAG_IN_PROBE));
+	g_assert_true(fu_device_has_private_flag(device, FU_DEVICE_PRIVATE_FLAG_DONE_PROBE));
+}
+
 int
 main(int argc, char **argv)
 {
@@ -1451,6 +1520,7 @@ main(int argc, char **argv)
 	g_test_add_func("/fwupd/device/rescan", fu_device_rescan_func);
 	g_test_add_func("/fwupd/device/metadata", fu_device_metadata_func);
 	g_test_add_func("/fwupd/device/open-refcount", fu_device_open_refcount_func);
+	g_test_add_func("/fwupd/device/probe-recursive", fu_device_probe_recursive_func);
 	g_test_add_func("/fwupd/device/version-format", fu_device_version_format_func);
 	g_test_add_func("/fwupd/device/version-format-raw", fu_device_version_format_raw_func);
 	g_test_add_func("/fwupd/device/retry-success", fu_device_retry_success_func);
