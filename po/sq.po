@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-16 18:18+0000\n"
+"PO-Revision-Date: 2026-12-25 19:33+0000\n"
 "Last-Translator: Besnik Bleta <besnik_b@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Albanian <https://hosted.weblate.org/projects/fwupd/fwupd/sq/>\n"
 "Language: sq\n"
@@ -129,11 +129,11 @@ msgid "Authentication is required to downgrade the firmware on a removable devic
 msgstr "Që firmware-i në një pajisje të heqshme të zbritet në një version më të hershëm, duhet bërë mirëfilltësimi"
 
 msgid "Install device firmware without metadata"
-msgstr ""
+msgstr "Instalo “firmware” pajisjeje pa tejtëdhëna"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware without metadata"
-msgstr ""
+msgstr "Që të instalohet “firmware” pa tejtëdhëna, duhet bërë mirëfilltësimi"
 
 msgid "Unlock the device to allow access"
 msgstr "Shkyçni pajisjen që të lejoni hyrje"
@@ -171,11 +171,11 @@ msgid "Authentication is required to switch to the new firmware version"
 msgstr "Që të kalohet te një version i ri firmware-i, duhet bërë mirëfilltësimi"
 
 msgid "Restart the system to complete a firmware update"
-msgstr ""
+msgstr "Rinisni sistemin, që të plotësohet një përditësim firmware-i"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to restart the system to complete a firmware update"
-msgstr ""
+msgstr "Për të plotësuar një përditësim firmware-i, lypset mirëfilltësim që të riniset sistemi"
 
 msgid "Clear stored firmware update results"
 msgstr "Spastro përfundime të depozituara përditësimesh firmware-i"
@@ -743,7 +743,7 @@ msgstr "Ky sistem nuk ekspozon rregullime BIOS"
 
 #. TRANSLATORS: dialog text shown when a setting's current value cannot be read
 msgid "This setting is write-only."
-msgstr ""
+msgstr "Ky rregullim është vetëm-shkrim."
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
@@ -1080,7 +1080,7 @@ msgstr ""
 
 #. TRANSLATORS: field label for the host security ID (HSI)
 msgid "Host Security ID"
-msgstr ""
+msgstr "ID Sigurie Strehe"
 
 #. TRANSLATORS: status message showing the number of attributes
 #, python-brace-format
@@ -1122,23 +1122,23 @@ msgstr "Shtojcë"
 
 #. TRANSLATORS: security attribute field label: related BIOS setting
 msgid "Firmware Setting"
-msgstr ""
+msgstr "Rregullim Firmware-i"
 
 #. TRANSLATORS: security attribute field label: current firmware value
 msgid "Current Firmware Value"
-msgstr ""
+msgstr "Vlerë e Tanishme Firmware-i"
 
 #. TRANSLATORS: security attribute field label: desired firmware value
 msgid "Target Firmware Value"
-msgstr ""
+msgstr "Vlerë e Synuar Firmware-i"
 
 #. TRANSLATORS: security attribute field label: current kernel value
 msgid "Current Kernel Value"
-msgstr ""
+msgstr "Vlerë e Tanishme Kerneli"
 
 #. TRANSLATORS: security attribute field label: desired kernel value
 msgid "Target Kernel Value"
-msgstr ""
+msgstr "Vlerë e Synuar Kerneli"
 
 #. TRANSLATORS: security attribute field label: link to more info
 msgid "More Information"
@@ -1154,7 +1154,7 @@ msgstr "Ndryshoni formësimin e sistemit operativ"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Contact the hardware vendor"
-msgstr ""
+msgstr "Lidhuni me tregtuesin e hardware-it"
 
 #. TRANSLATORS: heading for the list of suggested actions
 msgid "Suggested Actions"
@@ -1402,7 +1402,7 @@ msgstr "Përditësim Kufje-Mikrofon %s"
 #. TRANSLATORS: a display that can detect touch input from a user
 #, c-format
 msgid "%s Touchscreen Update"
-msgstr ""
+msgstr "Përditësim Ekrani Me Prekje %s"
 
 #. TRANSLATORS: a specific part of hardware,
 #. * the first %s is the device type, e.g. 'HDMI`
@@ -1435,7 +1435,7 @@ msgstr "Lloj rregullimi"
 
 #. TRANSLATORS: value of a BIOS setting cannot be read back
 msgid "Write-only (not readable)"
-msgstr ""
+msgstr "Vetëm-shkrim (jo i lexueshëm)"
 
 #, c-format
 msgid "Run without '%s' to see"
@@ -1560,7 +1560,7 @@ msgstr "Gjendet nën mënyrën “ngarkues nisjeje”"
 
 #. TRANSLATORS: the hardware is waiting for the user to do something
 msgid "Device is waiting to be plugged back in"
-msgstr ""
+msgstr "Pajisja po pret të rifutet në prizë"
 
 #. TRANSLATORS: Device update needs to be separately activated
 msgid "Device update needs activation"
@@ -1627,7 +1627,7 @@ msgstr "Ngarkesë e Nënshkruar"
 
 #. TRANSLATORS: firmware payload is unsigned and it is possible to modify it
 msgid "Unsigned Payload"
-msgstr ""
+msgstr "Ngarkesë e Panënshkruar"
 
 #. TRANSLATORS: this device is not actually real
 msgid "Emulated"
@@ -1648,11 +1648,11 @@ msgstr ""
 
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
-msgstr ""
+msgstr "Synim programuesi"
 
 #. TRANSLATORS: the screen might go black, but will come back without user action
 msgid "Displays may flicker or turn off during the update"
-msgstr ""
+msgstr "Gjatë përditësimit, ekranet mund të kapsallitin, ose të fiken"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -2120,7 +2120,7 @@ msgstr "Përditësimi do të vazhdojë kur pajisja të jetë hequr nga priza dhe
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when the USB cable of %s has been unplugged."
-msgstr ""
+msgstr "Përditësimi do të vazhdojë kur kablloja USB e %s të jetë hequr."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device USB cable has been unplugged."
@@ -2133,7 +2133,7 @@ msgstr "Përditësimi do të vazhdojë kur kablloja USB e %s të jetë hequr dhe
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device USB cable has been plugged back in."
-msgstr ""
+msgstr "Përditësimi do të vazhdojë kur kablloja USB e pajisjes të jetë rifutur."
 
 #. TRANSLATORS: warning message
 msgid "Press unlock on the device to continue the update process."
@@ -2146,7 +2146,7 @@ msgstr "Mos e fikni kompjuterin tuaj, apo të hiqni përshtatësin e rrymës, te
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "Unplug %s and replug it to continue the update process."
-msgstr ""
+msgstr "Që të vazhdojë procesi i përditësimit, hiqeni dhe rivendoseni %s."
 
 #. TRANSLATORS: message text
 msgid "Unplug the device and replug it to continue the update process."
@@ -2403,11 +2403,11 @@ msgstr "Për të shmangur dëmtim, %s duhet të mbetet e lidhur me një burim en
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Displays May Turn Off"
-msgstr ""
+msgstr "Ekranet Mund të Fiken"
 
 #. TRANSLATORS: a black screen might look like the machine has crashed
 msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
-msgstr ""
+msgstr "Gjatë përditësimit, një ose më tepër ekrane mund të kapsallitin, ose të fiken. Prisni që të përfundojë përditësimi dhe mos e fikni kompjuterin tuaj."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
@@ -2461,11 +2461,11 @@ msgstr "Kjo paketë s’është vleftësuar, mund të mos funksionojë si duhet.
 
 #. TRANSLATORS: a list of failed updates
 msgid "Devices that were previously not updated correctly:"
-msgstr ""
+msgstr "Pajisje që s’qenë përditësuar saktë më parë:"
 
 #. TRANSLATORS: a list of successful updates
 msgid "Devices that have previously been updated successfully:"
-msgstr ""
+msgstr "Pajisje që qenë përditësuar me sukses më parë:"
 
 #. TRANSLATORS: explain why we want to upload
 msgid "Uploading firmware reports helps hardware vendors to quickly identify failing and successful updates on real devices."
@@ -2513,7 +2513,7 @@ msgstr "S’u pikas hardware me aftësi përditësimi firmware-i"
 
 #. TRANSLATORS: title: the user needs to do something, e.g. remove the device
 msgid "Action Required"
-msgstr ""
+msgstr "Lypset Veprim"
 
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
@@ -2598,7 +2598,7 @@ msgstr "%s është në pritje të aktivizimit; përdorni %s që të plotësoni p
 
 #. TRANSLATORS: where the user has uploaded success and/or failure report to the server
 msgid "Successfully uploaded report"
-msgstr ""
+msgstr "U ngarkua me sukses raport"
 
 #. TRANSLATORS: success message when user refreshes device checksums
 msgid "Successfully updated device checksums"
@@ -2782,7 +2782,7 @@ msgstr[1] "Firmware të miratuar:"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed to the device
 msgid "No device update protocols found."
-msgstr ""
+msgstr "S’u gjetën protokolle përditësimi pajisjeje."
 
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
@@ -3077,7 +3077,7 @@ msgstr "Kontrollo nëse ndonjë pajisje është në pritje të rinisjes, që të
 
 #. TRANSLATORS: command description
 msgid "Restart or shut down the system to complete the pending updates"
-msgstr ""
+msgstr "Që të plotësohen përditësimet pezull, riniseni, ose fikini sistemin"
 
 #. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
@@ -3117,7 +3117,7 @@ msgstr "EMËRKARTELE ID-PAJISJEJE [VERSION]"
 
 #. TRANSLATORS: command description
 msgid "Write a raw firmware blob on a device"
-msgstr ""
+msgstr "Shkruani një copë firmware-i në një pajisje"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3229,7 +3229,7 @@ msgstr "Merr listën e firmware-it të miratuar"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed
 msgid "Gets the list of update protocols used by devices"
-msgstr ""
+msgstr "Merr listën e protokolleve të përditësimit të përdorur nga pajisje"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3579,7 +3579,7 @@ msgstr "Shpërfill domosdoshmëri jo-kritike firmware-i"
 
 #. TRANSLATORS: command line option
 msgid "Do not search the firmware when parsing"
-msgstr ""
+msgstr "Mos kërko në firmware, kur analizohet"
 
 #. TRANSLATORS: command line option
 msgid "Manually enable specific plugins"
@@ -3589,7 +3589,7 @@ msgid "Location of public key directories used for JCat verification"
 msgstr "Vendndodhje e drejtorive të kyçeve publikë të përdorur për verifikim JCat"
 
 msgid "Prefix for import and output files"
-msgstr ""
+msgstr "Parashtesë për kartela importimi dhe output-i"
 
 #. TRANSLATORS: command description
 msgid "Dump SMBIOS data from a file"
@@ -3633,7 +3633,7 @@ msgstr "Ruani një kartelë që lejon prodhim ID-sh hardware-i"
 
 #. TRANSLATORS: command description
 msgid "Load a file that allows generation of hardware IDs"
-msgstr ""
+msgstr "Ngarkoni një kartelë që lejon prodhim ID-sh hardware-i"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3698,7 +3698,7 @@ msgstr "Analizo dhe shfaq hollësi rreth një kartele firmware-i"
 
 #. TRANSLATORS: command description
 msgid "Export a firmware file structure to JSON"
-msgstr ""
+msgstr "Eksporto strukturë kartele firmware-i si JSON"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -3755,7 +3755,7 @@ msgstr "TREGUES"
 
 #. TRANSLATORS: command description
 msgid "Set the EFI boot next"
-msgstr ""
+msgstr "Ujdisni më pas nisje EFI"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "INDEX1,INDEX2"
@@ -3981,11 +3981,11 @@ msgstr "Përshkrues BIOS SPI-je"
 
 #. TRANSLATORS: Title: MTD is the acronym for Memory Technology Device
 msgid "Locked MTD"
-msgstr ""
+msgstr "MTD e kyçur"
 
 #. TRANSLATORS: Title: TCG is the acronym for 'Trusted Computing Group'
 msgid "Hardware disk encryption"
-msgstr ""
+msgstr "Fshehtëzim disqesh hardware"
 
 #. TRANSLATORS: Title: DMA as in https://en.wikipedia.org/wiki/DMA_attack
 msgid "Pre-boot DMA protection"
@@ -4160,7 +4160,7 @@ msgstr "Mbrojtje SPI-je nga shkrimi"
 
 #. TRANSLATORS: Title: if firmware verifies the next firmware stage
 msgid "coreboot verified boot"
-msgstr ""
+msgstr "nisje coreboot e verifikuar"
 
 #. TRANSLATORS: Title: if the part has been fused
 msgid "Fused platform"
@@ -4192,11 +4192,11 @@ msgstr "Mbrojtje kujtese UEFI"
 
 #. TRANSLATORS: Title: is UEFI early-boot memory protection turned on
 msgid "UEFI NX protection"
-msgstr ""
+msgstr "Mbrojtje UEFI NX"
 
 #. TRANSLATORS: Title: is UEFI db up-to-date
 msgid "UEFI db (Microsoft UEFI)"
-msgstr ""
+msgstr "BD UEFI (Microsoft UEFI)"
 
 #. TRANSLATORS: Title: is UEFI db does not have a test key
 #. TRANSLATORS: Title: is UEFI db up-to-date
@@ -4229,7 +4229,7 @@ msgstr "Përshkrues firmware-i BIOS"
 
 #. TRANSLATORS: Title: TCG is the acronym for 'Trusted Computing Group'
 msgid "Hardware Disk Encryption"
-msgstr ""
+msgstr "Fshehtëzim Disqesh Hardware"
 
 #. TRANSLATORS: Title: DMA as in https://en.wikipedia.org/wiki/DMA_attack
 msgid "Pre-boot DMA Protection"
@@ -4364,7 +4364,7 @@ msgstr "Mbrojtje Firmware-i AMD Nga Shkrimi"
 
 #. TRANSLATORS: Title: if firmware verifies the next firmware stage
 msgid "coreboot Verified Boot"
-msgstr ""
+msgstr "Nisje coreboot e Verifikuar"
 
 #. TRANSLATORS: Title: if the part has been fused
 msgid "Fused Platform"
@@ -4392,11 +4392,11 @@ msgstr "Mbrojtje Kujtese UEFI"
 
 #. TRANSLATORS: Title: is UEFI early-boot memory protection turned on
 msgid "UEFI NX Protection"
-msgstr ""
+msgstr "Mbrojtje UEFI NX"
 
 #. TRANSLATORS: Title: can a user load malicious CPU microcode patches
 msgid "AMD Microcode Signature"
-msgstr ""
+msgstr "Nënshkrim Mikrokodi AMD"
 
 #. TRANSLATORS: longer description
 msgid "Firmware Write Protection protects device firmware memory from being tampered with."
@@ -4412,11 +4412,11 @@ msgstr "Firmware BIOS Descriptor mbron kujtesë firmware-i pajisjeje nga futje h
 
 #. TRANSLATORS: longer description
 msgid "Locked MTD prevents device firmware from being changed after the device has started."
-msgstr ""
+msgstr "MTD e kyçur parandalon ndryshim firmware-i pajisjeje pasi të jetë nisur pajisja."
 
 #. TRANSLATORS: longer description
 msgid "Hardware disk encryption means that an attacker with physical access cannot read data from removed NVMe drives."
-msgstr ""
+msgstr "Fshehtëzim disku hardware do të thotë se një agresor me hyrje fizike në pajisje s’mund të lexojë të dhëna nga disqe NVMe."
 
 #. TRANSLATORS: longer description
 msgid "Pre-boot DMA protection prevents devices from accessing system memory after being connected to the computer."
@@ -4531,7 +4531,7 @@ msgstr "Platform Secure Boot pengon ngarkim software-i të panënshkruar, kur ni
 
 #. TRANSLATORS: longer description
 msgid "coreboot verified boot prevents unsigned firmware from being loaded when the device starts."
-msgstr ""
+msgstr "nisja coreboot e verifikuar pengon ngarkim firmware-i të panënshkruar, kur niset pajisja."
 
 #. TRANSLATORS: longer description
 msgid "CPU Microcode must be updated to mitigate against various information-disclosure security issues."
@@ -4551,7 +4551,7 @@ msgstr "Sistemi UEFI mund të ujdisë atribute kujtese gjatë nisjes, të cilat 
 
 #. TRANSLATORS: longer description
 msgid "The UEFI bootloader compiled with Data Execution Prevention support."
-msgstr ""
+msgstr "Ngarkuesi i nisjeve UEFI, i përpiluar me mbulim për Parandalim Ekzekutimi të Dhënash."
 
 #. TRANSLATORS: longer description
 msgid "The UEFI db contains the list of valid certificates that can be used to authorize what EFI binaries are allowed to run."
