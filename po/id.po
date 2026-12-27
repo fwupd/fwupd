@@ -7,20 +7,21 @@
 # Andika Triwidada <andika@gmail.com>, 2021
 # Richard Hughes <hughsient@gmail.com>, 2025.
 # Arif Budiman <arifpedia@gmail.com>, 2026.
+# Arif Budiman <arifpedia@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-10-04 05:51+0000\n"
-"Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
+"PO-Revision-Date: 2026-12-27 20:42+0000\n"
+"Last-Translator: Arif Budiman <arifpedia@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/fwupd/fwupd/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
 msgstr "Layanan Firmware Vendor Linux (firmware stabil)"
@@ -133,11 +134,11 @@ msgid "Authentication is required to downgrade the firmware on a removable devic
 msgstr "Autentikasi diperlukan untuk menuruntingkatkan firmware pada perangkat lepas pasang"
 
 msgid "Install device firmware without metadata"
-msgstr ""
+msgstr "Instal firmware perangkat tanpa metadata"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware without metadata"
-msgstr ""
+msgstr "Autentikasi diperlukan untuk menginstal firmware tanpa metadata"
 
 msgid "Unlock the device to allow access"
 msgstr "Buka kunci perangkat untuk mengizinkan akses"
@@ -175,11 +176,11 @@ msgid "Authentication is required to switch to the new firmware version"
 msgstr "Autentikasi diperlukan untuk beralih ke versi firmware baru"
 
 msgid "Restart the system to complete a firmware update"
-msgstr ""
+msgstr "Mulai ulang sistem untuk menyelesaikan pembaruan firmware"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to restart the system to complete a firmware update"
-msgstr ""
+msgstr "Autentikasi diperlukan untuk memulai ulang sistem guna menyelesaikan pembaruan firmware"
 
 msgid "Clear stored firmware update results"
 msgstr "Bersihkan hasil pembaruan firmware yang tersimpan"
@@ -747,7 +748,7 @@ msgstr "Sistem ini tidak menyediakan pengaturan BIOS"
 
 #. TRANSLATORS: dialog text shown when a setting's current value cannot be read
 msgid "This setting is write-only."
-msgstr ""
+msgstr "Pengaturan ini hanya dapat ditulis (write-only)."
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
@@ -1412,7 +1413,7 @@ msgstr "Pembaruan Layar Sentuh %s"
 #. * the first %s is the device type, e.g. 'HDMI`
 #, c-format
 msgid "%s Expansion Card"
-msgstr ""
+msgstr "Kartu Ekspansi %s"
 
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
@@ -1439,7 +1440,7 @@ msgstr "Jenis pengaturan"
 
 #. TRANSLATORS: value of a BIOS setting cannot be read back
 msgid "Write-only (not readable)"
-msgstr ""
+msgstr "Hanya tulis (tidak dapat dibaca)"
 
 #, c-format
 msgid "Run without '%s' to see"
@@ -1648,11 +1649,11 @@ msgstr "Dapat menandai untuk emulasi"
 
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
-msgstr ""
+msgstr "Target programmer"
 
 #. TRANSLATORS: the screen might go black, but will come back without user action
 msgid "Displays may flicker or turn off during the update"
-msgstr ""
+msgstr "Layar mungkin berkedip atau mati selama pembaruan"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1951,7 +1952,7 @@ msgstr "Diuji oleh vendor terpercaya"
 
 #. TRANSLATORS: release came from a local file or directory
 msgid "Local"
-msgstr ""
+msgstr "Lokal"
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2400,11 +2401,11 @@ msgstr "%s harus tetap terhubung ke sumber tenaga selama pembaruan untuk menghin
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Displays May Turn Off"
-msgstr ""
+msgstr "Layar Mungkin Mati"
 
 #. TRANSLATORS: a black screen might look like the machine has crashed
 msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
-msgstr ""
+msgstr "Satu atau beberapa layar mungkin berkedip atau mati selama pembaruan. Tunggu hingga pembaruan selesai, dan jangan matikan komputer Anda."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
@@ -2458,11 +2459,11 @@ msgstr "Paket ini belum divalidasi, mungkin tidak berfungsi dengan baik."
 
 #. TRANSLATORS: a list of failed updates
 msgid "Devices that were previously not updated correctly:"
-msgstr ""
+msgstr "Perangkat yang sebelumnya tidak diperbarui dengan benar:"
 
 #. TRANSLATORS: a list of successful updates
 msgid "Devices that have previously been updated successfully:"
-msgstr ""
+msgstr "Perangkat yang sebelumnya berhasil diperbarui:"
 
 #. TRANSLATORS: explain why we want to upload
 msgid "Uploading firmware reports helps hardware vendors to quickly identify failing and successful updates on real devices."
@@ -2510,7 +2511,7 @@ msgstr "Tidak terdeteksi perangkat keras dengan kapabilitas pemutakhiran firmwar
 
 #. TRANSLATORS: title: the user needs to do something, e.g. remove the device
 msgid "Action Required"
-msgstr ""
+msgstr "Tindakan Diperlukan"
 
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
@@ -2773,7 +2774,7 @@ msgstr[0] "Firmware yang disetujui:"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed to the device
 msgid "No device update protocols found."
-msgstr ""
+msgstr "Tidak ada protokol pembaruan perangkat yang ditemukan."
 
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
@@ -3068,7 +3069,7 @@ msgstr "Periksa apakah ada perangkat yang menunggu reboot untuk menyelesaikan pe
 
 #. TRANSLATORS: command description
 msgid "Restart or shut down the system to complete the pending updates"
-msgstr ""
+msgstr "Mulai ulang atau matikan sistem untuk menyelesaikan pembaruan yang tertunda"
 
 #. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
@@ -3108,7 +3109,7 @@ msgstr "FILENAME DEVICE-ID [VERSION]"
 
 #. TRANSLATORS: command description
 msgid "Write a raw firmware blob on a device"
-msgstr ""
+msgstr "Tulis raw firmware blob ke perangkat"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3220,7 +3221,7 @@ msgstr "Dapatkan daftar firmware yang disetujui"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed
 msgid "Gets the list of update protocols used by devices"
-msgstr ""
+msgstr "Mendapatkan daftar protokol pembaruan yang digunakan oleh perangkat"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3623,7 +3624,7 @@ msgstr "Menyimpan berkas yang memungkinkan pembuatan ID perangkat keras"
 
 #. TRANSLATORS: command description
 msgid "Load a file that allows generation of hardware IDs"
-msgstr ""
+msgstr "Muat berkas yang memungkinkan pembuatan hardware ID"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3672,7 +3673,7 @@ msgstr "Mengonversi berkas firmware"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "BUILDER-JSON FILENAME-DST"
-msgstr ""
+msgstr "BUILDER-JSON FILENAME-DST"
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3688,7 +3689,7 @@ msgstr "Uraikan dan tampilkan detail tentang berkas firmware"
 
 #. TRANSLATORS: command description
 msgid "Export a firmware file structure to JSON"
-msgstr ""
+msgstr "Ekspor struktur berkas firmware ke JSON"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
