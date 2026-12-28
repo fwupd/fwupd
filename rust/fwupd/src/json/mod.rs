@@ -46,6 +46,8 @@ pub use node::{JsonNode, NodeKind};
 pub use object::JsonObject;
 pub use parser::JsonParser;
 
+use std::fmt::Write;
+
 use crate::declare_bitflags;
 
 declare_bitflags! {
@@ -81,9 +83,13 @@ fn append_quoted_string(out: &mut String, s: &str) {
     for ch in s.chars() {
         match ch {
             '\\' => out.push_str("\\\\"),
+            '\x08' => out.push_str("\\b"),
+            '\x0c' => out.push_str("\\f"),
             '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
             '\t' => out.push_str("\\t"),
             '"' => out.push_str("\\\""),
+            c if c <= '\x1f' => write!(out, "\\u{:04x}", u32::from(c)).unwrap(),
             c => out.push(c),
         }
     }

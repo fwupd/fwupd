@@ -42,6 +42,21 @@ enum Token {
     ArrayEnd,
 }
 
+/// Escape sequence being read inside a quoted string.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum EscapeState {
+    /// No escape sequence is being read.
+    None,
+    /// The next byte is the escaped character.
+    Char,
+    /// The next bytes are the four hex digits of a `\uXXXX` escape.
+    Unicode,
+    /// A high surrogate has been read; the next byte has to be a backslash.
+    LowBackslash,
+    /// The next byte has to be the `u` that starts the low surrogate.
+    LowUnicode,
+}
+
 /// Internal tokenizer state.
 struct Helper {
     flags: LoadFlags,
@@ -54,7 +69,13 @@ struct Helper {
     acc: Vec<u8>,
     max_quoted: usize,
     is_quoted: bool,
-    is_escape: bool,
+    escape: EscapeState,
+    /// Hex digits still to read of the `\uXXXX` escape named by `escape`.
+    unicode_left: u8,
+    /// Value of the hex digits read so far.
+    unicode_value: u16,
+    /// The high surrogate read first of a surrogate pair; zero when none was.
+    high_surrogate: u16,
     line_count: u32,
     newline_count: u32,
     whitespace_count: usize,
@@ -72,7 +93,10 @@ impl Helper {
             acc: Vec::with_capacity(128),
             max_quoted,
             is_quoted: false,
-            is_escape: false,
+            escape: EscapeState::None,
+            unicode_left: 0,
+            unicode_value: 0,
+            high_surrogate: 0,
             line_count: 1,
             newline_count: 0,
             whitespace_count: 0,
@@ -142,7 +166,7 @@ impl Helper {
     /// Process a single byte, potentially producing a token.
     fn process_byte(&mut self, data: u8) -> Result<(Option<Token>, bool), JsonError> {
         // Quotes
-        if !self.is_escape && data == b'"' {
+        if self.escape == EscapeState::None && data == b'"' {
             if self.is_quoted {
                 let token = self.tokenize();
                 self.is_quoted = false;
@@ -155,21 +179,8 @@ impl Helper {
         }
 
         if self.is_quoted {
-            // Escape char
-            if !self.is_escape && data == b'\\' {
-                self.is_escape = true;
-                self.newline_count = 0;
-                return Ok((None, true));
-            }
-            if self.is_escape {
-                let unescaped = unescape_char(data).ok_or_else(|| {
-                    JsonError::InvalidData(format!("invalid escape char '{}'", data as char))
-                })?;
-                self.is_escape = false;
-                self.acc.push(unescaped);
-            } else {
-                self.acc.push(data);
-            }
+            // Escape sequence or plain character
+            self.process_escape(data)?;
 
             self.newline_count = 0;
             self.whitespace_count = 0;
@@ -256,6 +267,103 @@ impl Helper {
         Ok((None, true))
     }
 
+    /// Start reading the four hex digits of a `\uXXXX` escape.
+    fn start_unicode(&mut self) {
+        self.escape = EscapeState::Unicode;
+        self.unicode_left = 4;
+        self.unicode_value = 0;
+    }
+
+    /// Process one byte of a quoted string: a plain character, or one byte of an escape sequence.
+    fn process_escape(&mut self, data: u8) -> Result<(), JsonError> {
+        match self.escape {
+            EscapeState::None => {
+                if data == b'\\' {
+                    self.escape = EscapeState::Char;
+                } else {
+                    self.acc.push(data);
+                }
+            }
+            EscapeState::Char => {
+                if data == b'u' {
+                    self.start_unicode();
+                } else {
+                    self.escape = EscapeState::None;
+                    let unescaped = unescape_char(data).ok_or_else(|| {
+                        JsonError::InvalidData(format!("invalid escape char '{}'", data as char))
+                    })?;
+                    self.acc.push(unescaped);
+                }
+            }
+            EscapeState::Unicode => {
+                let digit = hex_digit_value(data).ok_or_else(|| invalid_unicode_escape(data))?;
+                self.unicode_value = (self.unicode_value << 4) | digit;
+                self.unicode_left -= 1;
+                if self.unicode_left == 0 {
+                    self.escape = EscapeState::None;
+                    let value = std::mem::take(&mut self.unicode_value);
+                    self.push_unicode(value)?;
+                }
+            }
+            EscapeState::LowBackslash | EscapeState::LowUnicode => {
+                let expected = match self.escape {
+                    EscapeState::LowBackslash => b'\\',
+                    _ => b'u',
+                };
+                if data != expected {
+                    return Err(invalid_unicode_escape(data));
+                }
+                if self.escape == EscapeState::LowBackslash {
+                    self.escape = EscapeState::LowUnicode;
+                } else {
+                    self.start_unicode();
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// Append the UTF-8 encoding of a decoded `\uXXXX` value; a surrogate only stands in a pair.
+    fn push_unicode(&mut self, value: u16) -> Result<(), JsonError> {
+        let invalid = || {
+            JsonError::InvalidData(format!(
+                "invalid unicode escape '\\u{value:04x}', not part of a surrogate pair"
+            ))
+        };
+        // strings are handed on as C strings, so a null character cannot be in one
+        if value == 0 {
+            return Err(JsonError::InvalidData(
+                "invalid unicode escape '\\u0000': null character in a string".to_owned(),
+            ));
+        }
+        let codepoint = if self.high_surrogate == 0 {
+            match value {
+                0xD800..=0xDBFF => {
+                    // a high surrogate only stands at the start of a surrogate pair
+                    self.high_surrogate = value;
+                    self.escape = EscapeState::LowBackslash;
+                    return Ok(());
+                }
+                0xDC00..=0xDFFF => return Err(invalid()),
+                _ => u32::from(value),
+            }
+        } else {
+            if !(0xDC00..=0xDFFF).contains(&value) {
+                return Err(invalid());
+            }
+            let high = self.high_surrogate;
+            self.high_surrogate = 0;
+            0x10000 + ((u32::from(high) - 0xD800) << 10) + (u32::from(value) - 0xDC00)
+        };
+        let Some(c) = char::from_u32(codepoint) else {
+            return Err(invalid());
+        };
+        let mut buf = [0u8; 4];
+        self.acc
+            .extend_from_slice(c.encode_utf8(&mut buf).as_bytes());
+        Ok(())
+    }
+
     /// Get the next token from the stream.
     fn next_token(&mut self, reader: &mut dyn Read) -> Result<Token, JsonError> {
         loop {
@@ -291,10 +399,29 @@ fn unescape_char(data: u8) -> Option<u8> {
     match data {
         b'n' => Some(b'\n'),
         b't' => Some(b'\t'),
+        b'r' => Some(b'\r'),
+        b'b' => Some(b'\x08'),
+        b'f' => Some(b'\x0c'),
         b'\\' => Some(b'\\'),
         b'"' => Some(b'"'),
+        b'/' => Some(b'/'),
         _ => None,
     }
+}
+
+/// Convert a hex digit of a `\uXXXX` escape to its value.
+fn hex_digit_value(data: u8) -> Option<u16> {
+    match data {
+        b'0'..=b'9' => Some(u16::from(data - b'0')),
+        b'a'..=b'f' => Some(u16::from(data - b'a') + 10),
+        b'A'..=b'F' => Some(u16::from(data - b'A') + 10),
+        _ => None,
+    }
+}
+
+/// The error for a byte that does not belong to the `\uXXXX` escape being read.
+fn invalid_unicode_escape(data: u8) -> JsonError {
+    JsonError::InvalidData(format!("invalid unicode escape char '{}'", data as char))
 }
 
 /// A streaming tokenizer JSON parser resistant to malicious input.
@@ -574,17 +701,31 @@ mod parser_tests {
     fn unescape_char_valid() {
         assert_eq!(unescape_char(b'n'), Some(b'\n'));
         assert_eq!(unescape_char(b't'), Some(b'\t'));
+        assert_eq!(unescape_char(b'r'), Some(b'\r'));
+        assert_eq!(unescape_char(b'b'), Some(b'\x08'));
+        assert_eq!(unescape_char(b'f'), Some(b'\x0c'));
         assert_eq!(unescape_char(b'\\'), Some(b'\\'));
         assert_eq!(unescape_char(b'"'), Some(b'"'));
+        assert_eq!(unescape_char(b'/'), Some(b'/'));
     }
 
     #[test]
     fn unescape_char_invalid() {
         assert_eq!(unescape_char(b'p'), None);
-        assert_eq!(unescape_char(b'r'), None);
         assert_eq!(unescape_char(b'a'), None);
-        assert_eq!(unescape_char(b'/'), None);
         assert_eq!(unescape_char(b'0'), None);
+        assert_eq!(unescape_char(b'v'), None);
+        assert_eq!(unescape_char(b'x'), None);
+    }
+
+    #[test]
+    fn hex_digit_values() {
+        assert_eq!(hex_digit_value(b'0'), Some(0));
+        assert_eq!(hex_digit_value(b'9'), Some(9));
+        assert_eq!(hex_digit_value(b'a'), Some(10));
+        assert_eq!(hex_digit_value(b'F'), Some(15));
+        assert_eq!(hex_digit_value(b'g'), None);
+        assert_eq!(hex_digit_value(b' '), None);
     }
 
     fn parser_with_limits(depth: usize, items: usize, quoted: usize) -> JsonParser {
