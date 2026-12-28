@@ -939,6 +939,24 @@ The struct types currently supported are:
 - Any `enum` created in the `.rs` file with `#[repr(type)]`
 - Any `struct` previously created in the `.rs` file
 
+If a structure contains bit fields such as `u4` or `u12`, rustgen uses a 32-bit
+word by default. Specify the storage type if the word is shorter or if it also
+contains whole bytes. For example, this version occupies two bytes, not four:
+
+    #[derive(New, Parse)]
+    #[repr(u16le)]
+    struct FuStructVersion {
+        minor: u12,
+        major: u4,
+    }
+
+Use `u8`, `u16`, `u24` or `u32`, optionally with `le` (the default) or `be`.
+Every field must be an unsigned integer or an `enum`, and together they must fit
+in the word. The first field starts at the least significant bit, and the byte
+order applies to the whole word. For a structure without bit fields, rustgen only
+checks that the declared size matches the size of its members, which still need
+their own byte order.
+
 Arrays of types are also allowed, with the format `[type; multiple]`, for example:
 
 - `buf: [u8; 3] = 0x123456` for a C array of `guint8 buf[3] = {0x12, 0x34, 0x56};`

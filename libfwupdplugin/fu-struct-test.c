@@ -53,6 +53,66 @@ fu_plugin_struct_bits_func(void)
 }
 
 static void
+fu_plugin_struct_tagged_bits_func(void)
+{
+	const guint8 buf[] = {0x11, 0xA2, 0x7E, 0x91};
+	g_autoptr(FuStructSelfTestTaggedBits) st = fu_struct_self_test_tagged_bits_new();
+	g_autoptr(FuStructSelfTestTaggedBits) st2 = NULL;
+	g_autoptr(GError) error = NULL;
+
+	g_assert_cmpmem(st->buf->data, st->buf->len, buf, sizeof(buf));
+	st2 = fu_struct_self_test_tagged_bits_parse(buf, sizeof(buf), 0x0, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(st2);
+	g_assert_cmpint(fu_struct_self_test_tagged_bits_get_tag(st2), ==, 0x11);
+	g_assert_cmpint(fu_struct_self_test_tagged_bits_get_low(st2), ==, 0x2);
+	g_assert_cmpint(fu_struct_self_test_tagged_bits_get_high(st2), ==, 0xA);
+	g_assert_cmpint(fu_struct_self_test_tagged_bits_get_tail(st2), ==, 0x7E);
+	g_assert_cmpint(fu_struct_self_test_tagged_bits_get_last(st2), ==, 0x91);
+}
+
+static void
+fu_plugin_struct_nested_bits_func(void)
+{
+	const guint8 buf[] = {0x0A, 0xA2, 0x34, 0xB2, 0xDE, 0xBF, 0x12, 0x34, 0x56, 0x7E};
+	gboolean ret;
+	g_autoptr(FuStructSelfTestPacket) st = fu_struct_self_test_packet_new();
+	g_autoptr(FuStructSelfTestPacket) st2 = NULL;
+	g_autoptr(FuStructSelfTestFlags) st_flags = NULL;
+	g_autoptr(FuStructSelfTestVersion) st_version = fu_struct_self_test_version_new();
+	g_autoptr(FuStructSelfTestVersion) st_version2 = NULL;
+	g_autoptr(FuStructSelfTestCode) st_code = NULL;
+	g_autoptr(GError) error = NULL;
+
+	g_assert_cmpint(st->buf->len, ==, sizeof(buf));
+	g_assert_cmpint(FU_STRUCT_SELF_TEST_PACKET_OFFSET_TAIL, ==, 9);
+
+	/* change only the second version, masking the minor without changing the major */
+	fu_struct_self_test_version_set_minor(st_version, 0xFFDE);
+	ret = fu_struct_self_test_packet_set_versions(st, 1, st_version, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_cmpmem(st->buf->data, st->buf->len, buf, sizeof(buf));
+
+	st2 = fu_struct_self_test_packet_parse(buf, sizeof(buf) - 1, 0x0, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_READ);
+	g_assert_null(st2);
+	g_clear_error(&error);
+	st2 = fu_struct_self_test_packet_parse(buf, sizeof(buf), 0x0, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(st2);
+	st_flags = fu_struct_self_test_packet_get_flags(st2);
+	g_assert_cmpint(fu_struct_self_test_flags_get_mode(st_flags), ==, 0x2);
+	g_assert_cmpint(fu_struct_self_test_flags_get_mask(st_flags), ==, 0xA);
+	st_version2 = fu_struct_self_test_packet_get_versions(st2, 1);
+	g_assert_cmpint(fu_struct_self_test_version_get_minor(st_version2), ==, 0xFDE);
+	g_assert_cmpint(fu_struct_self_test_version_get_major(st_version2), ==, 0xB);
+	st_code = fu_struct_self_test_packet_get_code(st2);
+	g_assert_cmpint(fu_struct_self_test_code_get_middle(st_code), ==, 0x45);
+	g_assert_cmpint(fu_struct_self_test_packet_get_tail(st2), ==, 0x7E);
+}
+
+static void
 fu_plugin_struct_list_func(void)
 {
 	g_autofree gchar *str = NULL;
@@ -239,6 +299,8 @@ main(int argc, char **argv)
 	g_test_init(&argc, &argv, NULL);
 	g_test_add_func("/fwupd/struct", fu_plugin_struct_func);
 	g_test_add_func("/fwupd/struct/bits", fu_plugin_struct_bits_func);
+	g_test_add_func("/fwupd/struct/tagged-bits", fu_plugin_struct_tagged_bits_func);
+	g_test_add_func("/fwupd/struct/nested-bits", fu_plugin_struct_nested_bits_func);
 	g_test_add_func("/fwupd/struct/list", fu_plugin_struct_list_func);
 	g_test_add_func("/fwupd/struct/wrapped", fu_plugin_struct_wrapped_func);
 	return g_test_run();

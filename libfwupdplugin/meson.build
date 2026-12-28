@@ -510,6 +510,13 @@ if get_option('tests')
 
   subdir('tests')
 
+  test(
+    'fwupdplugin-rustgen-test',
+    python3,
+    args: ['-B', files('rustgen_test.py')],
+    timeout: 180,
+  )
+
   libfutest = static_library(
     'fu-test',
     sources: [

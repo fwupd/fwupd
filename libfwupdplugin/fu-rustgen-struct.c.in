@@ -134,8 +134,12 @@ void
 {
     guint32 val;
     g_return_val_if_fail(st != NULL, 0x0);
-    g_return_val_if_fail(st->buf->len >= sizeof({{item.type_glib}}), 0x0);
+    g_return_val_if_fail(st->buf->len >= {{obj.size}}, 0x0);
+{%- if obj.size == 1 %}
+    val = st->buf->data[{{item.offset}}];
+{%- else %}
     val = fu_memread_{{item.type_mem}}(st->buf->data + {{item.offset}}, {{item.endian_glib}});
+{%- endif %}
     return (val >> {{item.bits_offset}}) & {{item.bits_mask}};
 }
 {%- endif %}
@@ -255,11 +259,19 @@ void
 {
     guint32 tmp;
     g_return_if_fail(st != NULL);
-    g_return_if_fail(st->buf->len >= sizeof({{item.type_glib}}));
+    g_return_if_fail(st->buf->len >= {{obj.size}});
+{%- if obj.size == 1 %}
+    tmp = st->buf->data[{{item.offset}}];
+{%- else %}
     tmp = fu_memread_{{item.type_mem}}(st->buf->data + {{item.offset}}, {{item.endian_glib}});
-    tmp &= ~({{item.bits_mask}} << {{item.bits_offset}});
-    tmp |= (value & {{item.bits_mask}}) << {{item.bits_offset}};
+{%- endif %}
+    tmp &= ~({{item.bits_mask}}u << {{item.bits_offset}});
+    tmp |= (value & {{item.bits_mask}}u) << {{item.bits_offset}};
+{%- if obj.size == 1 %}
+    st->buf->data[{{item.offset}}] = tmp;
+{%- else %}
     fu_memwrite_{{item.type_mem}}(st->buf->data + {{item.offset}}, tmp, {{item.endian_glib}});
+{%- endif %}
 }
 
 {%- elif item.type in [Type.U16, Type.U24, Type.U32, Type.U64, Type.I8, Type.I16, Type.I32, Type.I64] %}

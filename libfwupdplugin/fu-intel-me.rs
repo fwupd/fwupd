@@ -117,7 +117,7 @@ struct FuMeiCsme11Hfsts1 {
 }
 
 /* CSME11 - Host Firmware Status register 2 */
-#[repr(C, packed)]
+#[repr(u32le)]
 struct FuMeiCsme11Hfsts2 {
     nftp_load_failure: u1,
     icc_prog_status: u2,
@@ -158,7 +158,7 @@ struct FuMeiCsme11Hfsts3 {
 }
 
 /* CSME11 - Host Firmware Status register 4 */
-#[repr(C, packed)]
+#[repr(u32le)]
 struct FuMeiCsme11Hfsts4 {
     _rsvd0: u9,
     enforcement_flow: u1,
@@ -237,7 +237,7 @@ struct FuMeiCsme18Hfsts1 {
 
 
 /* CSME18 - Host Firmware Status register 2 */
-#[repr(C, packed)]
+#[repr(u32le)]
 struct FuMeiCsme18Hfsts2 {
     nftp_load_failure: u1,
     icc_prog_status: u2,
@@ -321,7 +321,7 @@ struct FuMeiCsme18Hfsts5 {
 
 /* CSME18 - Host Firmware Status register 6 */
 #[derive(Parse)]
-#[repr(C, packed)]
+#[repr(u32le)]
 struct FuMeiCsme18Hfsts6 {
     _reserved0: u21,
     _manufacturing_lock: u1,
