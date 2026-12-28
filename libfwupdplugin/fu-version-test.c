@@ -29,7 +29,10 @@ fu_version_guess_format_func(void)
 static void
 fu_version_verify_format_func(void)
 {
+	const FwupdVersionFormat compal = FWUPD_VERSION_FORMAT_COMPAL_BIOS;
+	const gchar *invalid[] = {"", "04", ".09", "04.", "04.09.00", "04.0g", "4.a", "ff.100"};
 	gboolean ret;
+	g_autofree gchar *ver = fu_version_from_uint32(0x040a, compal);
 	g_autoptr(GError) error = NULL;
 
 	ret = fu_version_verify_format("1A", FWUPD_VERSION_FORMAT_HEX, &error);
@@ -39,9 +42,24 @@ fu_version_verify_format_func(void)
 	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA);
 	g_assert_false(ret);
 	g_clear_error(&error);
-	ret = fu_version_verify_format("12.34", FWUPD_VERSION_FORMAT_COMPAL_BIOS, &error);
+	ret = fu_version_verify_format("12.34", compal, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
+	ret = fu_version_verify_format(ver, compal, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	g_assert_true(fu_version_verify_format("FF.ff", compal, NULL));
+	g_assert_true(fu_version_verify_format("00.00", compal, NULL));
+	g_assert_true(fu_version_verify_format("4.9", compal, NULL));
+	g_assert_true(fu_version_verify_format("123.456", compal, NULL));
+	g_assert_false(fu_version_verify_format("04.gg", compal, NULL));
+	g_assert_false(fu_version_verify_format(ver, FWUPD_VERSION_FORMAT_PAIR, NULL));
+	for (guint i = 0; i < G_N_ELEMENTS(invalid); i++) {
+		ret = fu_version_verify_format(invalid[i], compal, &error);
+		g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA);
+		g_assert_false(ret);
+		g_clear_error(&error);
+	}
 }
 
 static void
@@ -211,6 +229,10 @@ fu_version_func(void)
 static void
 fu_version_vercmp_func(void)
 {
+	const FwupdVersionFormat compal = FWUPD_VERSION_FORMAT_COMPAL_BIOS;
+	g_autofree gchar *older = fu_version_from_uint32(0x0409, compal);
+	g_autofree gchar *newer = fu_version_from_uint32(0x040a, compal);
+
 	/* same */
 	g_assert_cmpint(fu_version_compare("1.2.3", "1.2.3", FWUPD_VERSION_FORMAT_UNKNOWN), ==, 0);
 	g_assert_cmpint(
@@ -231,7 +253,25 @@ fu_version_vercmp_func(void)
 	    >,
 	    0);
 
+	/* compal-bios uses two hexadecimal bytes */
+	g_assert_cmpint(fu_version_compare(newer, older, compal), ==, 1);
+	g_assert_cmpint(fu_version_compare(older, newer, compal), ==, -1);
+	g_assert_cmpint(fu_version_compare(newer, "04.0a", compal), ==, 0);
+	g_assert_cmpint(fu_version_compare(newer, "04.0A", compal), ==, 0);
+	g_assert_cmpint(fu_version_compare("ff.01", "12.34", compal), >, 0);
+	g_assert_cmpint(fu_version_compare("04.0f", "04.10", compal), <, 0);
+	g_assert_cmpint(fu_version_compare(older, "04.10", compal), <, 0);
+	g_assert_cmpint(fu_version_compare(newer, "4.9", compal), >, 0);
+	g_assert_cmpint(fu_version_compare("0.0", "00.00", compal), ==, 0);
+	g_assert_cmpint(fu_version_compare("1.9000000000000000", "1.9000000000000001", compal),
+			<,
+			0);
+	g_assert_cmpint(fu_version_compare(newer, older, FWUPD_VERSION_FORMAT_PAIR), <, 0);
+	g_assert_cmpint(fu_version_compare("1.10", "1.9", FWUPD_VERSION_FORMAT_PAIR), >, 0);
+
 	/* unequal depth */
+	g_assert_cmpint(fu_version_compare("04", newer, compal), <, 0);
+	g_assert_cmpint(fu_version_compare(newer, "04.0a.01", compal), <, 0);
 	g_assert_cmpint(fu_version_compare("1.2.3", "1.2.3.1", FWUPD_VERSION_FORMAT_UNKNOWN), <, 0);
 	g_assert_cmpint(fu_version_compare("1.2.3.1", "1.2.4", FWUPD_VERSION_FORMAT_UNKNOWN), <, 0);
 
@@ -273,6 +313,9 @@ fu_version_vercmp_func(void)
 			0);
 
 	/* invalid */
+	g_assert_cmpint(fu_version_compare(NULL, older, compal), ==, G_MAXINT);
+	g_assert_cmpint(fu_version_compare(newer, NULL, compal), ==, G_MAXINT);
+	g_assert_cmpint(fu_version_compare(NULL, NULL, compal), ==, G_MAXINT);
 	g_assert_cmpint(fu_version_compare("1", NULL, FWUPD_VERSION_FORMAT_UNKNOWN), ==, G_MAXINT);
 	g_assert_cmpint(fu_version_compare(NULL, "1", FWUPD_VERSION_FORMAT_UNKNOWN), ==, G_MAXINT);
 	g_assert_cmpint(fu_version_compare(NULL, NULL, FWUPD_VERSION_FORMAT_UNKNOWN), ==, G_MAXINT);

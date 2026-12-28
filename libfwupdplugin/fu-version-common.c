@@ -641,6 +641,20 @@ fu_version_format_convert_base(FwupdVersionFormat fmt)
 	return fmt;
 }
 
+static gboolean
+fu_version_is_compal_bios(const gchar *version)
+{
+	g_auto(GStrv) split = g_strsplit(version, ".", -1);
+
+	if (g_strv_length(split) != 2 || split[0][0] == '\0' || split[1][0] == '\0')
+		return FALSE;
+	if (strlen(split[0]) == 2 && strlen(split[1]) == 2)
+		return _g_ascii_is_xdigits(split[0]) && _g_ascii_is_xdigits(split[1]);
+
+	/* also accept the variable-width numeric pairs supported previously */
+	return _g_ascii_is_digits(split[0]) && _g_ascii_is_digits(split[1]);
+}
+
 /**
  * fu_version_verify_format:
  * @version: (not nullable): a string, e.g. `0x1234`
@@ -672,13 +686,13 @@ fu_version_verify_format(const gchar *version, FwupdVersionFormat fmt, GError **
 		if (_g_ascii_is_xdigits(version))
 			return TRUE;
 	}
+	if (fmt == FWUPD_VERSION_FORMAT_COMPAL_BIOS && fu_version_is_compal_bios(version))
+		return TRUE;
 
 	/* check the base format */
 	fmt_guess = fu_version_guess_format(version);
 	if (fmt == FWUPD_VERSION_FORMAT_BCD &&
 	    (fmt_guess == FWUPD_VERSION_FORMAT_PAIR || fmt_guess == FWUPD_VERSION_FORMAT_QUAD))
-		return TRUE;
-	if (fmt_guess == FWUPD_VERSION_FORMAT_PAIR && fmt == FWUPD_VERSION_FORMAT_COMPAL_BIOS)
 		return TRUE;
 	if (fmt_guess != fu_version_format_convert_base(fmt)) {
 		g_set_error(error,
@@ -694,7 +708,7 @@ fu_version_verify_format(const gchar *version, FwupdVersionFormat fmt, GError **
 }
 
 static gint
-fu_version_compare_safe(const gchar *version_a, const gchar *version_b)
+fu_version_compare_safe(const gchar *version_a, const gchar *version_b, FwupdVersionFormat fmt)
 {
 	guint longest_split;
 	g_auto(GStrv) split_a = NULL;
@@ -713,6 +727,7 @@ fu_version_compare_safe(const gchar *version_a, const gchar *version_b)
 	split_b = g_strsplit(version_b, ".", -1);
 	longest_split = MAX(g_strv_length(split_a), g_strv_length(split_b));
 	for (guint i = 0; i < longest_split; i++) {
+		FuIntegerBase base = FU_INTEGER_BASE_10;
 		gchar *endptr_a = NULL;
 		gchar *endptr_b = NULL;
 		gint64 ver_a;
@@ -724,9 +739,12 @@ fu_version_compare_safe(const gchar *version_a, const gchar *version_b)
 		if (split_b[i] == NULL)
 			return 1;
 
-		/* compare integers */
-		ver_a = g_ascii_strtoll(split_a[i], &endptr_a, 10); /* nocheck:blocked */
-		ver_b = g_ascii_strtoll(split_b[i], &endptr_b, 10); /* nocheck:blocked */
+		/* compare both sides in hex, keeping the decimal range for numeric pairs */
+		if (fmt == FWUPD_VERSION_FORMAT_COMPAL_BIOS &&
+		    (!_g_ascii_is_digits(split_a[i]) || !_g_ascii_is_digits(split_b[i])))
+			base = FU_INTEGER_BASE_16;
+		ver_a = g_ascii_strtoll(split_a[i], &endptr_a, base); /* nocheck:blocked */
+		ver_b = g_ascii_strtoll(split_b[i], &endptr_b, base); /* nocheck:blocked */
 		if (ver_a < ver_b)
 			return -1;
 		if (ver_a > ver_b)
@@ -768,7 +786,7 @@ fu_version_compare(const gchar *version_a, const gchar *version_b, FwupdVersionF
 		g_autofree gchar *hex_b = NULL;
 		hex_a = fu_version_parse_from_format(version_a, fmt);
 		hex_b = fu_version_parse_from_format(version_b, fmt);
-		return fu_version_compare_safe(hex_a, hex_b);
+		return fu_version_compare_safe(hex_a, hex_b, fmt);
 	}
-	return fu_version_compare_safe(version_a, version_b);
+	return fu_version_compare_safe(version_a, version_b, fmt);
 }
