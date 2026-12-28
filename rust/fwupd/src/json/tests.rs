@@ -155,6 +155,132 @@ fn parser_invalid() {
     }
 }
 
+// -- additional tests not in C suite: string escapes --
+
+/// Helper to check that an input is refused with an error that says `expected`.
+fn assert_invalid_data(parser: &JsonParser, input: &str, expected: &str) {
+    match parser.load_from_str(input, LoadFlags::empty()) {
+        Err(JsonError::InvalidData(e)) => {
+            assert!(e.contains(expected), "input: {input:?}, error: {e}");
+        }
+        other => panic!("expected InvalidData for {input:?}, got {other:?}"),
+    }
+}
+
+#[test]
+fn parser_valid_escapes() {
+    let parser = make_parser();
+    for (input, expected) in [
+        (r#""\/""#, "/"),
+        ("\"\\b\\f\\n\\r\\t\"", "\u{08}\u{0c}\n\r\t"),
+        ("\"\\u00e9\"", "é"),
+        ("\"\\u0041\\u00e9\"", "Aé"),
+        ("\"\\ud83d\\ude00\"", "\u{1f600}"),
+        ("\"\\uD83D\\uDE00\"", "\u{1f600}"),
+        // an escaped backslash before a `u` is a backslash; what follows is not read again
+        ("\"\\\\u0041\"", "\\u0041"),
+    ] {
+        let node = parser.load_from_str(input, LoadFlags::empty()).unwrap();
+        assert_eq!(node.get_string().unwrap(), Some(expected), "input: {input}");
+    }
+}
+
+#[test]
+fn parser_valid_escapes_in_object() {
+    let parser = JsonParser::builder()
+        .max_depth(nz(10))
+        .max_items(nz(10))
+        .max_quoted(nz(100))
+        .build();
+
+    // a Redfish service may escape every solidus
+    let node = parser
+        .load_from_str(r#"{"@odata.id": "\/redfish\/v1\/"}"#, LoadFlags::empty())
+        .unwrap();
+    let obj = node.get_object().unwrap().unwrap();
+    assert_eq!(
+        obj.lock().unwrap().get_string("@odata.id").unwrap(),
+        Some("/redfish/v1/")
+    );
+
+    // Python's json module writes characters outside ASCII as `\uXXXX`, in keys too
+    let node = parser
+        .load_from_str(
+            r#"{"Caf\u00e9": "Caf\u00e9 \u00ae \ud83d\ude00", "k\\u0041": 1}"#,
+            LoadFlags::empty(),
+        )
+        .unwrap();
+    let obj = node.get_object().unwrap().unwrap();
+    assert_eq!(
+        obj.lock().unwrap().get_string("Café").unwrap(),
+        Some("Café ® \u{1f600}")
+    );
+    // the key is k, a backslash, then u0041
+    assert_eq!(
+        obj.lock().unwrap().get_integer("k\\u0041").unwrap(),
+        Some(1)
+    );
+}
+
+#[test]
+fn parser_export_escapes() {
+    let parser = make_parser();
+    for (input, expected) in [
+        (r#""a\rb""#, r#""a\rb""#),
+        (r#"{"k\u001fz":"v\fy"}"#, r#"{"k\u001fz": "v\fy"}"#),
+        (r#"{"\u0008":"\u000b\u000d"}"#, r#"{"\b": "\u000b\r"}"#),
+        (
+            r#"{"q\\u0000Z":"v\\u0000Y"}"#,
+            r#"{"q\\u0000Z": "v\\u0000Y"}"#,
+        ),
+    ] {
+        let node = parser.load_from_str(input, LoadFlags::empty()).unwrap();
+        let output = node.to_json_string(ExportFlags::empty());
+        assert_eq!(output, expected, "input: {input}");
+    }
+}
+
+#[test]
+fn export_control_characters() {
+    // Rust strings can contain NUL even though the parser refuses it for C callers.
+    let mut obj = JsonObject::new();
+    obj.add_string("k\0z", "v\0\x01y");
+    let output = obj.to_json_string(ExportFlags::empty());
+    assert_eq!(output, r#"{"k\u0000z": "v\u0000\u0001y"}"#);
+}
+
+#[test]
+fn parser_refuses_null_character() {
+    let parser = make_parser();
+    // strings are handed on as C strings, so a null character cannot be in a value or in a key
+    for input in [
+        r#""\u0000""#,
+        r#""a\u0000""#,
+        r#""a\u0000b""#,        // in the middle, with text after it
+        r#"{"a": "b\u0000c"}"#, // in a value
+        r#"{"a\u0000b": "c"}"#, // in a key
+    ] {
+        assert_invalid_data(&parser, input, "null character");
+    }
+}
+
+#[test]
+fn parser_invalid_unicode_escape() {
+    let parser = make_parser();
+    for input in [
+        r#""\u""#,           // no hex digit
+        r#""\u12""#,         // too few hex digits
+        r#""\u12xz""#,       // not a hex digit
+        r#""\ud83d""#,       // a high surrogate with no low surrogate
+        r#""\udc00""#,       // a low surrogate with no high surrogate
+        r#""\ud83dx""#,      // no escape after a high surrogate
+        r#""\ud83d\n""#,     // no unicode escape after a high surrogate
+        r#""\ud83d\u0041""#, // no low surrogate after a high surrogate
+    ] {
+        assert_invalid_data(&parser, input, "invalid unicode escape");
+    }
+}
+
 // -- C test: fwupd_json_object_func --
 #[test]
 fn object_construction() {
