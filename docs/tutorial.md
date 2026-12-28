@@ -414,7 +414,7 @@ thing to do is to edit the plugin quirk file and add the device
 identifier in the format expected by the plugin together with any
 required options for it (at least a "Plugin" key to declare that this is
 the plugin to use for this device). Example:
-<https://github.com/fwupd/fwupd/blob/main/plugins/vli/vli-usbhub.quirk>
+<https://github.com/fwupd/fwupd/blob/main/plugins/vli/vli-hyper.quirk>
 
 #### If the device type is not supported
 
@@ -727,8 +727,8 @@ system and many devices can have the same physical id. For example,
 examples) . The logical id is used to disambiguate devices with the same
 physical id. Together they identify a device uniquely. There are many
 examples of this in the existing plugins, such as
-`fu_pxi_receiver_device_add_peripherals()` in
-<https://github.com/fwupd/fwupd/blob/main/plugins/pixart-rf/fu-pxi-receiver-device.c>
+`fu_pixart_rf_receiver_device_add_peripherals()` in
+<https://github.com/fwupd/fwupd/blob/main/plugins/pixart-rf/fu-pixart-rf-receiver-device.c>
 
 Besides that, each device type will have a unique instance id, which is
 a string representing the device subsystem, vendor, model and revision
