@@ -58,3 +58,45 @@ struct FuStructSelfTestList {
     basic: [u32le; 8],
     members: [FuStructSelfTestListMember; 5],
 }
+
+#[derive(New, Parse, Default)]
+#[repr(u32le)]
+struct FuStructSelfTestTaggedBits {
+    tag: u8 = 0x11,
+    low: u4 = 0x2,
+    high: u4 = 0xA,
+    tail: u8 = 0x7E,
+    last: u8 = 0x91,
+}
+
+#[derive(New, Default)]
+#[repr(u8)]
+struct FuStructSelfTestFlags {
+    mode: FuStructSelfTestLower = Two,
+    mask: u4 = 0xA,
+}
+
+#[derive(New, Default)]
+#[repr(u16le)]
+struct FuStructSelfTestVersion {
+    minor: u12 = 0x234,
+    major: u4 = 0xB,
+}
+
+#[derive(New, Default)]
+#[repr(u24be)]
+struct FuStructSelfTestCode {
+    low: u4 = 0x6,
+    middle: u8 = 0x45,
+    high: u12 = 0x123,
+}
+
+#[derive(New, Parse, Default)]
+#[repr(C, packed)]
+struct FuStructSelfTestPacket {
+    length: u8 = $struct_size,
+    flags: FuStructSelfTestFlags,
+    versions: [FuStructSelfTestVersion; 2],
+    code: FuStructSelfTestCode,
+    tail: u8 = 0x7E,
+}

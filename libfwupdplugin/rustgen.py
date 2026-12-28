@@ -253,6 +253,7 @@ class StructObj:
     def __init__(self, name: str) -> None:
         self.name: str = name
         self.items: list[StructItem] = []
+        self._bitfield_size: int = 4
         self.is_imported: bool = False
         self._exports: dict[str, Export] = {
             "Validate": Export.NONE,
@@ -287,10 +288,51 @@ class StructObj:
     def size(self) -> int:
         size: int = 0
         if self._has_bits:
-            return 4
+            return self._bitfield_size
         for item in self.items:
             size += item.size
         return size
+
+    def set_repr(self, repr_type: str | None) -> None:
+        # only an integer type specifies the storage
+        repr_type = (repr_type or "").strip()
+        if not repr_type.startswith(("u", "i")):
+            if self._has_bits and any(item.type != Type.B32 for item in self.items):
+                raise ValueError(
+                    f"{self.name} needs an integer repr to mix bit fields and whole bytes"
+                )
+            if self._has_bits and sum(item.bits_size for item in self.items) > 32:
+                raise ValueError(f"bit fields of {self.name} exceed 32 bits")
+            return
+        word = StructItem(self)
+        word.parse_type(repr_type, {}, {})
+        unsigned = (Type.U8, Type.U16, Type.U24, Type.U32)
+        if word.type not in unsigned:
+            raise ValueError(f"invalid struct repr for {self.name}: {repr_type}")
+        if not self._has_bits:
+            # the size of an empty array is counted as one element
+            for item in self.items:
+                if item.n_elements is not None and item.n_elements < 1:
+                    raise ValueError(f"invalid array length: {item.element_id}")
+            if self.size != word.size:
+                raise ValueError(f"size of {self.name} does not match {repr_type}")
+            return
+
+        # all fields, including whole bytes, share one storage word
+        if sum(item.bits_size for item in self.items) > word.bits_size:
+            raise ValueError(f"bit fields of {self.name} exceed {repr_type}")
+        if word.endian == Endian.NATIVE:
+            word.endian = Endian.LITTLE
+        for item in self.items:
+            if item.n_elements is not None or item.type not in (*unsigned, Type.B32):
+                raise ValueError(f"invalid bit field: {item.element_id}")
+            if item.endian not in (Endian.NATIVE, word.endian):
+                raise ValueError(f"conflicting endian for {item.element_id}")
+            item._bits_size = item.bits_size
+            item.type = Type.B32
+            item.offset = 0
+            item.endian = word.endian
+        self._bitfield_size = word.size
 
     @property
     def has_constant(self) -> bool:
@@ -392,7 +434,7 @@ class StructItem:
         self.constant: str | None = None
         self.padding: str | None = None
         self.endian: Endian = Endian.NATIVE
-        self.n_elements: int = 0
+        self.n_elements: int | None = None
         self._bits_size: int = 0
         self._bits_offset: int = 0
         self.offset: int = 0
@@ -415,7 +457,7 @@ class StructItem:
 
     @property
     def bits_offset(self) -> int:
-        # from 32 bit word start
+        # from the start of the storage word
         return self._bits_offset
 
     @property
@@ -457,10 +499,10 @@ class StructItem:
 
     @property
     def endian_glib(self) -> str:
-        if self.endian == Endian.LITTLE:
-            return "G_LITTLE_ENDIAN"
         if self.endian == Endian.BIG:
             return "G_BIG_ENDIAN"
+        if self.endian == Endian.LITTLE or self.type == Type.B32:
+            return "G_LITTLE_ENDIAN"
         return "G_BYTE_ORDER"
 
     def c_define(self, suffix: str):
@@ -513,7 +555,7 @@ class StructItem:
         if self.type == Type.U32:
             return "uint32"
         if self.type == Type.B32:
-            return "uint32"
+            return f"uint{self.obj.size * 8}"
         if self.type == Type.U64:
             return "uint64"
         if self.type == Type.I16:
@@ -629,8 +671,6 @@ class StructItem:
             if typestr == f"u{bits_size}":
                 self.type = Type.B32
                 self._bits_size = bits_size
-                if self.endian == Endian.NATIVE:
-                    self.endian = Endian.LITTLE
                 return
 
         # defined types
@@ -833,13 +873,14 @@ class Generator:
             if line.startswith("}"):
                 if struct_cur:
                     struct_cur.check(prefix=self.prefix)
+                    struct_cur.set_repr(repr_type)
                     for derive in derives:
                         struct_cur.add_public_export(derive)
                     for item in struct_cur.items:
                         if item.default == "$struct_size":
-                            item.default = str(offset)
+                            item.default = str(struct_cur.size)
                         if item.constant == "$struct_size":
-                            item.constant = str(offset)
+                            item.constant = str(struct_cur.size)
                 if enum_cur:
                     enum_cur.check(prefix=self.prefix)
                     for derive in derives:
