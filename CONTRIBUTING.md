@@ -19,7 +19,7 @@ your code is submitted.
 On some Linux distributions this will install all build dependencies needed
 to compile fwupd as well.
 
-A [virtualenv](https://virtualenv.pypa.io/en/latest/user_guide.html) will be created in `builddir`
+A [virtualenv](https://virtualenv.pypa.io/en/latest/) will be created in `builddir`
 and running fwupd without affecting the local system installation.
 
 To enter this virtualenv run:
