@@ -206,14 +206,14 @@ fn parser_valid_escapes_in_object() {
     // Python's json module writes characters outside ASCII as `\uXXXX`, in keys too
     let node = parser
         .load_from_str(
-            r#"{"Caf\u00e9": "Caf\u00e9 \u00ae \ud83d\ude00", "k\\u0041": 1}"#,
+            r#"{"A\u00e9": "A\u00e9 \u00ae \ud83d\ude00", "k\\u0041": 1}"#,
             LoadFlags::empty(),
         )
         .unwrap();
     let obj = node.get_object().unwrap().unwrap();
     assert_eq!(
-        obj.lock().unwrap().get_string("Café").unwrap(),
-        Some("Café ® \u{1f600}")
+        obj.lock().unwrap().get_string("Aé").unwrap(),
+        Some("Aé ® \u{1f600}")
     );
     // the key is k, a backslash, then u0041
     assert_eq!(
@@ -261,6 +261,23 @@ fn parser_refuses_null_character() {
         r#"{"a\u0000b": "c"}"#, // in a key
     ] {
         assert_invalid_data(&parser, input, "null character");
+    }
+}
+
+#[test]
+fn parser_invalid_escape_bytes() {
+    let parser = make_parser();
+    let cases: &[(&[u8], &str)] = &[
+        (b"\"\\u1\0\"", "invalid unicode escape char 0x00"),
+        (b"\"\\\0\"", "invalid escape char 0x00"),
+        (b"\"\\\x1b\"", "invalid escape char 0x1b"),
+        (b"\"\\ud800\xff\"", "invalid unicode escape char 0xff"),
+    ];
+    for &(input, expected) in cases {
+        match parser.load_from_bytes(input, LoadFlags::empty()) {
+            Err(JsonError::InvalidData(msg)) => assert_eq!(msg, expected),
+            other => panic!("expected InvalidData for {input:?}, got {other:?}"),
+        }
     }
 }
 

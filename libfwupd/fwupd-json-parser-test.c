@@ -8,6 +8,7 @@
 
 #include <gio/gio.h>
 
+#include "fwupd-error.h"
 #include "fwupd-json-node.h"
 #include "fwupd-json-object.h"
 #include "fwupd-json-parser.h"
@@ -85,11 +86,36 @@ fwupd_json_parser_invalid_func(void)
 	g_assert_null(node2);
 }
 
+static void
+fwupd_json_check_escape_error(const guint8 *data, gsize size, const gchar *expected)
+{
+	g_autoptr(FwupdJsonParser) parser = fwupd_json_parser_new();
+	g_autoptr(GBytes) blob = g_bytes_new_static(data, size);
+	g_autoptr(FwupdJsonNode) node = NULL;
+	g_autoptr(GError) error = NULL;
+
+	node = fwupd_json_parser_load_from_bytes(parser, blob, FWUPD_JSON_LOAD_FLAG_NONE, &error);
+	g_assert_null(node);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA);
+	g_assert_cmpstr(error->message, ==, expected);
+}
+
+static void
+fwupd_json_parser_invalid_escape_func(void)
+{
+	static const guint8 escape[] = {'"', '\\', 0x00, '"'};
+	static const guint8 unicode[] = {'"', '\\', 'u', '1', 0x00, '"'};
+
+	fwupd_json_check_escape_error(escape, sizeof(escape), "invalid escape char 0x00");
+	fwupd_json_check_escape_error(unicode, sizeof(unicode), "invalid unicode escape char 0x00");
+}
+
 int
 main(int argc, char **argv)
 {
 	g_test_init(&argc, &argv, NULL);
 	g_test_add_func("/fwupd/json-parser/valid", fwupd_json_parser_valid_func);
 	g_test_add_func("/fwupd/json-parser/invalid", fwupd_json_parser_invalid_func);
+	g_test_add_func("/fwupd/json-parser/invalid-escape", fwupd_json_parser_invalid_escape_func);
 	return g_test_run();
 }

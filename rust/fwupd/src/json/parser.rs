@@ -290,7 +290,7 @@ impl Helper {
                 } else {
                     self.escape = EscapeState::None;
                     let unescaped = unescape_char(data).ok_or_else(|| {
-                        JsonError::InvalidData(format!("invalid escape char '{}'", data as char))
+                        JsonError::InvalidData(format!("invalid escape char 0x{data:02x}"))
                     })?;
                     self.acc.push(unescaped);
                 }
@@ -421,7 +421,7 @@ fn hex_digit_value(data: u8) -> Option<u16> {
 
 /// The error for a byte that does not belong to the `\uXXXX` escape being read.
 fn invalid_unicode_escape(data: u8) -> JsonError {
-    JsonError::InvalidData(format!("invalid unicode escape char '{}'", data as char))
+    JsonError::InvalidData(format!("invalid unicode escape char 0x{data:02x}"))
 }
 
 /// A streaming tokenizer JSON parser resistant to malicious input.
