@@ -205,13 +205,25 @@ def main():
         os.environ.get("CARGO_TARGET_DIR") or meson_build_root / "rust-target"
     )
 
-    # When cross-compiling, pass the Rust target triple to cargo.
-    # Cargo then places artifacts under target/<triple>/<profile>/ instead
-    # of target/<profile>/, so we track that extra path component separately.
+    # Debian's /usr/share/cargo/bin/cargo wrapper activates whenever
+    # CARGO_HOME ends with /debian/cargo_home: it requires CFLAGS in
+    # os.environ and unconditionally injects --target $DEB_HOST_RUST_TYPE
+    # on build/doc/test invocations.
+    cargo_path = Path(cargo)
+    debian_cargo_wrapper = (
+        cargo_path.as_posix().endswith("/share/cargo/bin/cargo")
+        or cargo_path.resolve().as_posix().endswith("/share/cargo/bin/cargo")
+    ) and os.environ.get("CARGO_HOME", "").endswith("/debian/cargo_home")
+
+    # When cross-compiling (or using Debian's cargo wrapper), Cargo places
+    # artifacts under target/<triple>/<profile>/ instead of target/<profile>/,
+    # so we track that extra path component separately.
     meson_rust_target = args.meson_rust_target or ""
     cargo_target_args = []
     cargo_target_subdir = ""
-    if meson_rust_target:
+    if debian_cargo_wrapper:
+        cargo_target_subdir = os.environ.get("DEB_HOST_RUST_TYPE") or meson_rust_target
+    elif meson_rust_target:
         cargo_target_args = ["--target", meson_rust_target]
         cargo_target_subdir = meson_rust_target
 
@@ -244,9 +256,13 @@ def main():
     cargo_args = getattr(args, "cargo_args", [])
 
     # Unset the CFLAGS from the environment because they mess with our -sys crates
-    # ABI tests
+    # ABI tests. Debian's cargo wrapper checks that CFLAGS exists in os.environ,
+    # so clear it to empty instead of removing it when running under that wrapper.
     env = os.environ.copy()
-    env.pop("CFLAGS", None)
+    if debian_cargo_wrapper:
+        env["CFLAGS"] = ""
+    else:
+        env.pop("CFLAGS", None)
 
     # We need to pick up our own *-uninstalled.pc files
     uninstalled = meson_build_root / "meson-uninstalled"
