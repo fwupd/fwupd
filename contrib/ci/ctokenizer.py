@@ -2,7 +2,7 @@
 #
 # Copyright 2025 Richard Hughes <richard@hughsie.com>
 #
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: LGPL-2.1-or-later
 #
 # pylint: disable=missing-module-docstring,missing-class-docstring,
 # pylint: disable=missing-function-docstring,too-few-public-methods,consider-using-enumerate
