@@ -1,0 +1,13 @@
+# ILITEK TDDI touch controller (ILI79900A)
+[HIDRAW\VEN_222A&DEV_FFF1]
+Plugin = ilitek_tddi
+
+# SPI flash status register settings, from the ILITEK flash table;
+# the unlocked state still protects the 16 KiB bootloader
+# XM25LU16C
+[CFI\FLASHID_205015]
+IlitekTddiFlashLockMask = 0x427C
+IlitekTddiFlashLockValue = 0x0018
+IlitekTddiFlashUnlockMask = 0x427C
+IlitekTddiFlashUnlockValue = 0x006C
+IlitekTddiFlashOtpMask = 0x0100

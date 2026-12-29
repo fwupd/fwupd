@@ -41,6 +41,7 @@ plugins/himax-tp/ @HimaxSoftware @yamikiri
 plugins/huddly-usb/ @LarsStensen
 plugins/hughski-colorhug/ @hughsie
 plugins/ilitek-its/ @ILITEK-JoeHung
+plugins/ilitek-tddi/ @aaronye-dev
 plugins/intel-cvs/ @hughsie
 plugins/intel-gsc/ @Fscarbr
 plugins/jabra-file/ @gdpcastro
