@@ -48,6 +48,7 @@ export CARGO_NET_OFFLINE = true
 export DEB_CARGO_CRATE = fwupd_$(DEB_VERSION_UPSTREAM)
 export DEB_HOST_RUST_TYPE DEB_HOST_GNU_TYPE
 export CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+export PATH := /usr/share/cargo/bin:$(PATH)
 endif
 endif
 
@@ -99,8 +100,8 @@ override_dh_auto_clean:
 	rm -fr obj-*
 	rm -fr debian/build
 	rm -fr debian/cargo_home debian/cargo_registry debian/rust-cross.ini
-	if [ -f debian/Cargo.lock.orig ]; then \
-		mv debian/Cargo.lock.orig Cargo.lock; \
+	if [ -f debian/Cargo.lock.bak ]; then \
+		mv debian/Cargo.lock.bak Cargo.lock; \
 	fi
 
 override_dh_auto_configure:
@@ -110,8 +111,8 @@ ifneq ($(DEB_BUILD_ARCH),$(DEB_HOST_ARCH))
 endif
 ifdef USE_SYSTEM_CRATES
 	/usr/share/cargo/bin/cargo prepare-debian debian/cargo_registry --link-from-system
-	if [ -f Cargo.lock ] && [ ! -f debian/Cargo.lock.orig ]; then \
-		cp Cargo.lock debian/Cargo.lock.orig; \
+	if [ -f Cargo.lock ] && [ ! -f debian/Cargo.lock.bak ]; then \
+		cp Cargo.lock debian/Cargo.lock.bak; \
 	fi
 	rm -f Cargo.lock
 	cargo generate-lockfile --offline
@@ -172,15 +173,19 @@ override_dh_install:
 	dh_installsysusers
 
 override_dh_python3:
+ifneq ($(filter fwupd,$(built_binaries)),)
 	dh_python3 -pfwupd
+endif
 ifneq ($(filter fwupd-tui,$(built_binaries)),)
 	dh_python3 -pfwupd-tui
 endif
+ifneq ($(filter fwupd-tests,$(built_binaries)),)
 	dh_python3 -pfwupd-tests /usr/share/installed-tests/fwupd
 	dh_python3 -pfwupd-tests /usr/libexec/installed-tests/fwupd
+endif
 
 CARGO_TARGET_BASE = $(if $(CARGO_TARGET_DIR),$(if $(filter /%,$(CARGO_TARGET_DIR)),$(CARGO_TARGET_DIR),$(CURDIR)/obj-$(DEB_HOST_GNU_TYPE)/$(CARGO_TARGET_DIR)),$(CURDIR)/obj-$(DEB_HOST_GNU_TYPE)/rust-target)
-CARGO_TARGET_DIR_REL = $(CARGO_TARGET_BASE)/$(if $(filter $(DEB_BUILD_ARCH),$(DEB_HOST_ARCH)),release,$(DEB_HOST_RUST_TYPE)/release)
+CARGO_TARGET_DIR_REL = $(CARGO_TARGET_BASE)/$(DEB_HOST_RUST_TYPE)/release
 
 override_dh_gencontrol:
 ifdef USE_SYSTEM_CRATES
