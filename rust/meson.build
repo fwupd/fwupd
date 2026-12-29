@@ -9,11 +9,14 @@ glib_libdir = glib.get_variable(
   default_value: '',
 )
 if glib_libdir != ''
-  cargo_env.append(
-    'RUSTFLAGS',
-    '-L' + glib_libdir,
-    separator: ' ',
-  )
+  cargo_env.set('FWUPD_GLIB_LIBDIR', glib_libdir)
+endif
+zlib_libdir = zlib.get_variable(
+  pkgconfig: 'libdir',
+  default_value: '',
+)
+if zlib_libdir != ''
+  cargo_env.set('FWUPD_ZLIB_LIBDIR', zlib_libdir)
 endif
 if meson.is_cross_build()
   rust_target = meson.get_external_property('rust_target', '')
@@ -40,6 +43,7 @@ fwupd_rust_src = [
   join_paths(meson.project_source_root(), 'Cargo.toml'),
   join_paths(meson.project_source_root(), 'Cargo.lock'),
   'fwupd/Cargo.toml',
+  'fwupd/build.rs',
   'fwupd/src/bitflags.rs',
   'fwupd/src/cab/archive.rs',
   'fwupd/src/cab/builder.rs',
@@ -72,6 +76,7 @@ fwupd_ffi_src = [
   join_paths(meson.project_source_root(), 'Cargo.toml'),
   join_paths(meson.project_source_root(), 'Cargo.lock'),
   'fwupd-ffi/Cargo.toml',
+  'fwupd-ffi/build.rs',
   'fwupd-ffi/src/cab.rs',
   'fwupd-ffi/src/compressor.rs',
   'fwupd-ffi/src/cstream.rs',
