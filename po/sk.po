@@ -5,54 +5,55 @@
 # Translators:
 # Dušan Kazik <prescott66@gmail.com>, 2015-2017
 # Richard Hughes <hughsient@gmail.com>, 2025.
+# Používateľ linuxu <pouzivatel.linuxu@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2025-10-24 10:33+0000\n"
-"Last-Translator: Richard Hughes <hughsient@gmail.com>\n"
+"PO-Revision-Date: 2026-12-30 00:50+0000\n"
+"Last-Translator: Používateľ linuxu <pouzivatel.linuxu@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/fwupd/fwupd/sk/>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n == 1 ? 0 : n % 1 == 0 && n >= 2 && n <= 4 ? 1 : n % 1 != 0 ? 2: 3);\n"
-"X-Generator: Weblate 5.14.1-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
-msgstr ""
+msgstr "Linux Vendor Firmware Service (stabilný firmvér)"
 
 #. TRANSLATORS: do not translate the variables marked using $
 msgid "The LVFS is a free service that operates as an independent legal entity and has no connection with $OS_RELEASE:NAME$. Your distributor may not have verified any of the firmware updates for compatibility with your system or connected devices. All firmware is provided only by the original equipment manufacturer."
-msgstr ""
+msgstr "LVFS je bezplatná služba, ktorá pôsobí ako nezávislá právnická osoba a nemá žiadne spojenie s $OS RELEASE: MENO $. Je možné, že váš distribútor neoveril kompatibilitu žiadnej z aktualizácií firmvéru s vaším systémom alebo pripojenými zariadeniami. Všetok firmvér poskytuje iba výrobca originálneho zariadenia."
 
 msgid "Enabling this functionality is done at your own risk, which means you have to contact your original equipment manufacturer regarding any problems caused by these updates. Only problems with the update process itself should be filed at $OS_RELEASE:BUG_REPORT_URL$."
-msgstr ""
+msgstr "Povolenie tejto funkcie je na vaše vlastné riziko, čo znamená, že v prípade akýchkoľvek problémov spôsobených týmito aktualizáciami musíte kontaktovať svojho pôvodného výrobcu zariadeniaIba problémy súvisiace so samotným procesom aktualizácie by sa mali hlásiť na $OS RELEASE:BUG REPORT URL$."
 
 msgid "Linux Vendor Firmware Service (testing firmware)"
-msgstr ""
+msgstr "Linux Vendor Firmware Service (testovací firmvér)"
 
 msgid "This remote contains firmware which is not embargoed, but is still being tested by the hardware vendor. You should ensure you have a way to manually downgrade the firmware if the firmware update fails."
-msgstr ""
+msgstr "Tento zdroj softvéru obsahuje firmvér, na ktorý sa nevzťahuje embargo, avšak poskytovateľ hardvéru ho stále testuje. Mali by ste sa uistiť, že máte k dispozícii spôsob, ako ručne znížiť verziu firmvéru do predchádzajúcej verzie, ak by aktualizácia firmvéru zlyhala."
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "Secure Boot"
 
 msgid "Firmware Update Opt-in"
-msgstr ""
+msgstr "Súhlas s aktualizáciou firmvéru"
 
 msgid "Wake on LAN"
-msgstr ""
+msgstr "Wake on LAN"
 
 msgid "Num Lock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid "Memory Encryption"
-msgstr ""
+msgstr "Šifrovanie pamäte"
 
 msgid "Dedicated Video Memory"
-msgstr ""
+msgstr "Vyhradená grafická pamäť"
 
 msgid "Camera"
 msgstr ""
