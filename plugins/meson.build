@@ -33,6 +33,7 @@ plugins = {
   'ata': false,
   'aver-hid': false,
   'bcm57xx': false,
+  'bow-hid': true,
   'bios': false,
   'blestech-tp': false,
   'bnr-dp': false,
