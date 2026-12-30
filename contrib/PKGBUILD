@@ -14,12 +14,12 @@ depends=(
   bash
   curl
   fwupd-efi
-  gcc-libs
   glib2
   glibc
   gnutls
   gsettings-desktop-schemas
   hicolor-icon-theme
+  libgcc
   libusb
   libmbim
   libmm-glib
