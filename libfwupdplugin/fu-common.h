@@ -117,13 +117,13 @@ gchar *
 fu_base64_encode(const guint8 *buf, gsize bufsz) G_GNUC_WARN_UNUSED_RESULT;
 
 typedef struct {
-	guint value;
+	gint64 value;
 	FwupdError code;
 	const gchar *message;
 } FuErrorMapEntry;
 
 gboolean
-fu_error_map_entry_to_gerror(guint value,
+fu_error_map_entry_to_gerror(gint64 value,
 			     const FuErrorMapEntry entries[],
 			     guint n_entries,
 			     GError **error) G_GNUC_NON_NULL(2);
