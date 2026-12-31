@@ -132,6 +132,31 @@ class TestCTokenize(unittest.TestCase):
             ],
         )
         self._compare_tokens(
+            'g_debug("size 0x%" PRIx64 " bytes", sz);\n',
+            [
+                "g_debug",
+                "(",
+                '"size 0x%%u bytes"',
+                ",",
+                "sz",
+                ")",
+                ";",
+            ],
+        )
+        self._compare_tokens(
+            'g_debug("%" G_GUINT64_FORMAT, sz);\n',
+            [
+                "g_debug",
+                "(",
+                '"%"',
+                "G_GUINT64_FORMAT",
+                ",",
+                "sz",
+                ")",
+                ";",
+            ],
+        )
+        self._compare_tokens(
             "return -1;\n",
             [
                 "return",

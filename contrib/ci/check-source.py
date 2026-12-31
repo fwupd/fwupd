@@ -905,6 +905,9 @@ class Checker:
             "uint32_t": "Use guint32 instead",
             "uint16_t": "Use guint16 instead",
             "uint8_t": "Use guint8 instead",
+            "G_GINT64_FORMAT": "Use PRId64 instead",
+            "G_GINT64_MODIFIER": "Use PRId64, PRIx64 instead",
+            "G_GUINT64_FORMAT": "Use PRIu64 instead",
         }.items():
             for token in node.tokens:
                 if token.data.find(search) != -1:
