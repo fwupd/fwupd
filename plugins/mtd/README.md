@@ -100,6 +100,13 @@ using the BIOS major and minor release.
 
 Since: 2.0.18
 
+### `Flags=mtd-disable`
+
+Do not start the plugin on systems matching the HwId, for instance where reading from the MTD device
+has unwanted side effects.
+
+Since: 2027.0
+
 ## Vendor ID Security
 
 The vendor ID is set from the system vendor, for example `DMI:LENOVO`

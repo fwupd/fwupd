@@ -26,6 +26,17 @@ fu_mtd_plugin_startup(FuPlugin *plugin, FuProgress *progress, GError **error)
 			    "Not compiled with mtd support");
 	return FALSE;
 #endif
+
+	/* reading from the MTD device may have side effects on some hardware */
+	if (fu_context_has_hwid_flag(fu_plugin_get_context(plugin), "mtd-disable")) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOT_SUPPORTED,
+				    "disabled using quirk");
+		return FALSE;
+	}
+
+	/* success */
 	return TRUE;
 }
 

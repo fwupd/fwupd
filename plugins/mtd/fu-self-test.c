@@ -19,8 +19,11 @@
 #include "fu-config-private.h"
 #include "fu-context-private.h"
 #include "fu-device-private.h"
+#include "fu-hwids-private.h"
 #include "fu-mtd-device.h"
 #include "fu-mtd-ifd-device.h"
+#include "fu-mtd-plugin.h"
+#include "fu-plugin-private.h"
 #include "fu-security-attrs-private.h"
 #include "fu-udev-device-private.h"
 
@@ -716,6 +719,72 @@ fu_test_mtd_device_smbios_func(gconstpointer user_data)
 			FWUPD_VERSION_FORMAT_PAIR);
 }
 
+#ifdef HAVE_MTD_USER_H
+static gboolean
+fu_test_mtd_plugin_startup(const gchar *hwid_guid, GError **error)
+{
+	gboolean ret;
+	g_autofree gchar *quirk_fn = NULL;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_CACHE);
+	g_autoptr(FuPlugin) plugin = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(FuProgress) progress_startup = fu_progress_new(G_STRLOC);
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(GError) error_local = NULL;
+
+	/* set up quirks */
+	tmpdir = fu_temporary_directory_new("mtd-plugin", &error_local);
+	g_assert_no_error(error_local);
+	g_assert_nonnull(tmpdir);
+	quirk_fn = fu_temporary_directory_build(tmpdir, "mtd.quirk", NULL);
+	ret = g_file_set_contents(quirk_fn,
+				  "[93f84748-c854-5d6b-b78a-13c2361e0758]\n"
+				  "Flags = mtd-disable\n",
+				  -1,
+				  &error_local);
+	g_assert_no_error(error_local);
+	g_assert_true(ret);
+	fu_context_set_tmpdir(ctx, FU_PATH_KIND_DATADIR_QUIRKS, tmpdir);
+	fu_hwids_add_guid(fu_context_get_hwids(ctx), hwid_guid);
+	ret = fu_context_load(ctx, progress, FU_CONTEXT_LOAD_FLAG_HWID_CONFIG, &error_local);
+	g_assert_no_error(error_local);
+	g_assert_true(ret);
+
+	plugin = fu_plugin_new_from_gtype(fu_mtd_plugin_get_type(), ctx);
+	return fu_plugin_runner_startup(plugin, progress_startup, error);
+}
+#endif
+
+static void
+fu_test_mtd_plugin_startup_func(void)
+{
+#ifdef HAVE_MTD_USER_H
+	gboolean ret;
+	g_autoptr(GError) error = NULL;
+
+	ret = fu_test_mtd_plugin_startup("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee", &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+#else
+	g_test_skip("no mtd-user.h support");
+#endif
+}
+
+static void
+fu_test_mtd_plugin_startup_disabled_func(void)
+{
+#ifdef HAVE_MTD_USER_H
+	gboolean ret;
+	g_autoptr(GError) error = NULL;
+
+	ret = fu_test_mtd_plugin_startup("93f84748-c854-5d6b-b78a-13c2361e0758", &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+	g_assert_false(ret);
+#else
+	g_test_skip("no mtd-user.h support");
+#endif
+}
+
 int
 main(int argc, char **argv)
 {
@@ -738,6 +807,8 @@ main(int argc, char **argv)
 	g_assert_no_error(error);
 	g_assert_true(ret);
 
+	g_test_add_func("/mtd/plugin/startup", fu_test_mtd_plugin_startup_func);
+	g_test_add_func("/mtd/plugin/startup/disabled", fu_test_mtd_plugin_startup_disabled_func);
 	g_test_add_data_func("/mtd/ifd-device/probe/bios-rw",
 			     self,
 			     fu_test_mtd_ifd_device_probe_bios_rw_func);
