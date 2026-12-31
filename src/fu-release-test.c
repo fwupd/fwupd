@@ -360,12 +360,47 @@ fu_release_check_trust_metadata_func(void)
 	g_assert_true(ret);
 }
 
+static void
+fu_release_action_id_func(void)
+{
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuDevice) device = fu_device_new(ctx);
+	g_autoptr(FuRelease) release = fu_release_new();
+
+	/* nothing is signed */
+	fu_release_set_device(release, device);
+	g_assert_cmpstr(fu_release_get_action_id(release),
+			==,
+			"org.freedesktop.fwupd.update-hotplug");
+
+	/* a signed payload with unsigned metadata could be for another device, or an old version */
+	fu_release_add_flag(release, FWUPD_RELEASE_FLAG_TRUSTED_PAYLOAD);
+	g_assert_cmpstr(fu_release_get_action_id(release),
+			==,
+			"org.freedesktop.fwupd.update-hotplug");
+	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_INTERNAL);
+	g_assert_cmpstr(fu_release_get_action_id(release),
+			==,
+			"org.freedesktop.fwupd.update-internal");
+
+	/* both are signed */
+	fu_release_add_flag(release, FWUPD_RELEASE_FLAG_TRUSTED_METADATA);
+	g_assert_cmpstr(fu_release_get_action_id(release),
+			==,
+			"org.freedesktop.fwupd.update-internal-trusted");
+	fu_release_add_flag(release, FWUPD_RELEASE_FLAG_IS_DOWNGRADE);
+	g_assert_cmpstr(fu_release_get_action_id(release),
+			==,
+			"org.freedesktop.fwupd.downgrade-internal-trusted");
+}
+
 int
 main(int argc, char **argv)
 {
 	(void)g_setenv("G_TEST_SRCDIR", SRCDIR, FALSE);
 	g_test_init(&argc, &argv, NULL);
 	g_test_add_func("/fwupd/release/compare", fu_release_compare_func);
+	g_test_add_func("/fwupd/release/action-id", fu_release_action_id_func);
 	g_test_add_func("/fwupd/release/check-trust-metadata",
 			fu_release_check_trust_metadata_func);
 	g_test_add_func("/fwupd/release/uri-scheme", fu_release_uri_scheme_func);

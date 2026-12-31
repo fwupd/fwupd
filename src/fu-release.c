@@ -1362,25 +1362,29 @@ fu_release_ensure_trust_flags(FuRelease *self, XbNode *rel, GError **error)
 const gchar *
 fu_release_get_action_id(FuRelease *self)
 {
+	/* the metadata decides what device and version the payload is for */
+	gboolean trusted = fu_release_has_flag(self, FWUPD_RELEASE_FLAG_TRUSTED_PAYLOAD) &&
+			   fu_release_has_flag(self, FWUPD_RELEASE_FLAG_TRUSTED_METADATA);
+
 	/* relax authentication checks for removable devices */
 	if (self->device != NULL && !fu_device_has_flag(self->device, FWUPD_DEVICE_FLAG_INTERNAL)) {
 		if (fu_release_has_flag(self, FWUPD_RELEASE_FLAG_IS_DOWNGRADE)) {
-			if (fu_release_has_flag(self, FWUPD_RELEASE_FLAG_TRUSTED_PAYLOAD))
+			if (trusted)
 				return "org.freedesktop.fwupd.downgrade-hotplug-trusted";
 			return "org.freedesktop.fwupd.downgrade-hotplug";
 		}
-		if (fu_release_has_flag(self, FWUPD_RELEASE_FLAG_TRUSTED_PAYLOAD))
+		if (trusted)
 			return "org.freedesktop.fwupd.update-hotplug-trusted";
 		return "org.freedesktop.fwupd.update-hotplug";
 	}
 
 	/* internal device */
 	if (fu_release_has_flag(self, FWUPD_RELEASE_FLAG_IS_DOWNGRADE)) {
-		if (fu_release_has_flag(self, FWUPD_RELEASE_FLAG_TRUSTED_PAYLOAD))
+		if (trusted)
 			return "org.freedesktop.fwupd.downgrade-internal-trusted";
 		return "org.freedesktop.fwupd.downgrade-internal";
 	}
-	if (fu_release_has_flag(self, FWUPD_RELEASE_FLAG_TRUSTED_PAYLOAD))
+	if (trusted)
 		return "org.freedesktop.fwupd.update-internal-trusted";
 	return "org.freedesktop.fwupd.update-internal";
 }
