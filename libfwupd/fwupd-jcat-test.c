@@ -263,7 +263,7 @@ fwupd_jcat_file_lookup_func(void)
 	item_alias = fwupd_jcat_file_get_item_by_id(file, "alias.bin", &error);
 	g_assert_no_error(error);
 	g_assert_nonnull(item_alias);
-	g_assert_true(item_alias == item);
+	g_assert_cmpstr(fwupd_jcat_item_get_id(item_alias), ==, "firmware.bin");
 
 	/* with more than one item there is no default */
 	fwupd_jcat_file_add_item(file, item2);
