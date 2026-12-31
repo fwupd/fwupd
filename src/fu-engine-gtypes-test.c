@@ -119,7 +119,8 @@ fu_engine_plugin_device_gtype(FuContext *ctx, GType gtype, gboolean is_fake)
 		GType firmware_gtype = fu_device_get_firmware_gtype(device);
 		if (firmware_gtype != G_TYPE_INVALID) {
 			firmware = g_object_new(firmware_gtype, NULL);
-			fu_firmware_set_stream(firmware, stream, NULL);
+			if (fu_firmware_set_stream(firmware, stream, NULL))
+				g_debug("did ->set_stream()");
 		}
 	}
 	if (firmware == NULL)
