@@ -102,6 +102,7 @@ enum FuLenovoAccessoryNotifyEvent {
     BtHostMsg = 0x0D,
 }
 
+#[derive(ToString)]
 #[repr(u8)]
 enum FuLenovoAccessoryNotifyConnectStatus {
     Disconnected = 0x00,
