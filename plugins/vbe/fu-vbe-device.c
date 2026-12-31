@@ -164,10 +164,13 @@ fu_vbe_device_probe(FuDevice *device, GError **error)
 		g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED, "no FDT root");
 		return FALSE;
 	}
+	if (priv->fdt_node == NULL) {
+		g_set_error_literal(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED, "no FDT node");
+		return FALSE;
+	}
 
 	/* each method has its own node, e.g. firmware0, so use it to tell them apart */
-	if (priv->fdt_node != NULL)
-		fu_device_set_logical_id(device, fu_firmware_get_id(FU_FIRMWARE(priv->fdt_node)));
+	fu_device_set_logical_id(device, fu_firmware_get_id(FU_FIRMWARE(priv->fdt_node)));
 
 	/* get a list of compatible strings, which not all firmware provides */
 	g_clear_pointer(&priv->compatible, g_strfreev);
