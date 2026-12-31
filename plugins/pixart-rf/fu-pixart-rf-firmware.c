@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-pixart-rf-common.h"
 #include "fu-pixart-rf-firmware.h"
 
@@ -94,9 +96,9 @@ fu_pixart_rf_firmware_validate(FuFirmware *firmware,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
-				    "invalid magic, expected 0x%08X got 0x%08X",
-				    (guint32)PIXART_RF_FW_HEADER_MAGIC,
-				    (guint32)magic);
+				    "invalid magic, expected 0x%08" PRIX64 " got 0x%08" PRIX64,
+				    (guint64)PIXART_RF_FW_HEADER_MAGIC,
+				    magic);
 			return FALSE;
 		}
 		self->is_hpac = TRUE;
@@ -271,8 +273,8 @@ fu_pixart_rf_firmware_write(FuFirmware *firmware, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "cannot write invalid version number 0x%x",
-			    (guint)version_raw);
+			    "cannot write invalid version number 0x%" PRIx64,
+			    version_raw);
 		return NULL;
 	}
 	if (self->model_name != NULL) {

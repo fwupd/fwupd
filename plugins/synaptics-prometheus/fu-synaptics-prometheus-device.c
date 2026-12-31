@@ -7,6 +7,7 @@
 
 #include "config.h"
 
+#include <inttypes.h>
 #include <string.h>
 
 #include "fu-synaptics-prometheus-common.h"
@@ -152,7 +153,7 @@ fu_synaptics_prometheus_device_set_serial_number(FuSynapticsPrometheusDevice *se
 						 guint64 serial_number)
 {
 	g_autofree gchar *str = NULL;
-	str = g_strdup_printf("%" G_GUINT64_FORMAT, serial_number);
+	str = g_strdup_printf("%" PRIu64, serial_number);
 	fu_device_set_serial(FU_DEVICE(self), str);
 }
 

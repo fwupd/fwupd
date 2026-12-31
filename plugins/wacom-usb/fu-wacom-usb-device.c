@@ -6,6 +6,7 @@
 
 #include "config.h"
 
+#include <inttypes.h>
 #include <string.h>
 
 #include "fu-wacom-usb-common.h"
@@ -496,7 +497,7 @@ fu_wacom_usb_device_write_firmware(FuDevice *device,
 	img = fu_firmware_get_image_by_idx(firmware, self->firmware_index == 1 ? 1 : 0, error);
 	if (img == NULL)
 		return FALSE;
-	g_debug("using image at addr 0x%0x", (guint)fu_firmware_get_addr(img));
+	g_debug("using image at addr 0x%0" PRIx64, fu_firmware_get_addr(img));
 
 	/* get firmware parameters (page sz and transfer sz) */
 	if (!fu_wacom_usb_device_ensure_parameters(self, error))

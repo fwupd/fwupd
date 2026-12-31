@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-focal-moc-firmware.h"
 #include "fu-focal-moc-struct.h"
 
@@ -173,7 +175,7 @@ fu_focal_moc_firmware_write(FuFirmware *firmware, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "firmware version exceeds four hex digits: 0x%" G_GINT64_MODIFIER "x",
+			    "firmware version exceeds four hex digits: 0x%" PRIx64,
 			    version);
 		return NULL;
 	}
@@ -279,7 +281,7 @@ fu_focal_moc_firmware_build(FuFirmware *firmware, FwupdJsonObject *json_object, 
 static gchar *
 fu_focal_moc_firmware_convert_version(FuFirmware *firmware, guint64 version_raw)
 {
-	return g_strdup_printf("%04" G_GINT64_MODIFIER "x", version_raw);
+	return g_strdup_printf("%04" PRIx64, version_raw);
 }
 
 static void

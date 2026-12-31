@@ -7,6 +7,7 @@
 
 #include "config.h"
 
+#include <inttypes.h>
 #include <string.h>
 
 #include "fu-logitech-bulkcontroller-child.h"
@@ -900,8 +901,7 @@ fu_logitech_bulkcontroller_device_build_header(FuLogitechBulkcontrollerDevice *s
 	    fu_device_has_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_EMULATION_TAG)) {
 		fu_protobuf_add_string(pbuf, FU_LOGITECH_BULKCONTROLLER_FNUM_HEADER_TIMESTAMP, "0");
 	} else {
-		g_autofree gchar *timestamp =
-		    g_strdup_printf("%" G_GINT64_FORMAT, g_get_real_time() / 1000);
+		g_autofree gchar *timestamp = g_strdup_printf("%" PRId64, g_get_real_time() / 1000);
 		g_autofree gchar *id = g_uuid_string_random();
 		fu_protobuf_add_string(pbuf, FU_LOGITECH_BULKCONTROLLER_FNUM_HEADER_ID, id);
 		fu_protobuf_add_string(pbuf,

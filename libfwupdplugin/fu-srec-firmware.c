@@ -216,9 +216,9 @@ fu_srec_firmware_tokenize_cb(GString *token, guint token_idx, gpointer user_data
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
 			    "count incomplete at line %u, "
-			    "length %u, expected %u",
+			    "length %zu, expected %u",
 			    token_idx + 1,
-			    (guint)token->len - 4,
+			    token->len - 4,
 			    (guint)rec_count * 2);
 		return FALSE;
 	}

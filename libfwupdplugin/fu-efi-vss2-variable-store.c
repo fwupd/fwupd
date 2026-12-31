@@ -135,9 +135,9 @@ fu_efi_vss2_variable_store_write(FuFirmware *firmware, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "VSS2 store is too small, needed 0x%x but defined as 0x%x",
+			    "VSS2 store is too small, needed 0x%x but defined as 0x%zx",
 			    st->buf->len,
-			    (guint)(fu_firmware_get_size(firmware)));
+			    fu_firmware_get_size(firmware));
 		return NULL;
 	}
 

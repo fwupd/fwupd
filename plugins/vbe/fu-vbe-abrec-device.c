@@ -419,14 +419,12 @@ fu_vbe_abrec_device_check_written(FuVbeAbrecDevice *self,
 
 		if (!fu_udev_device_pread(FU_UDEV_DEVICE(self), offset + pos, buf, len, error)) {
 			g_prefix_error(error,
-				       "failed to read back the write at 0x%x: ",
-				       (guint)(offset + pos));
+				       "failed to read back the write at 0x%zx: ",
+				       offset + pos);
 			return FALSE;
 		}
 		if (!fu_memcmp_safe(buf, len, 0x0, data + pos, len, 0x0, len, error)) {
-			g_prefix_error(error,
-				       "write at 0x%x is not intact: ",
-				       (guint)(offset + pos));
+			g_prefix_error(error, "write at 0x%zx is not intact: ", offset + pos);
 			return FALSE;
 		}
 	}
@@ -551,9 +549,9 @@ fu_vbe_abrec_device_copy_slot(FuVbeAbrecDevice *self, guint32 from, guint32 to, 
 		if (!fu_udev_device_pread(FU_UDEV_DEVICE(self), from + offset, buf, len, error) ||
 		    !fu_udev_device_pwrite(FU_UDEV_DEVICE(self), to + offset, buf, len, error)) {
 			g_prefix_error(error,
-				       "failed to copy 0x%x to 0x%x: ",
-				       (guint)(from + offset),
-				       (guint)(to + offset));
+				       "failed to copy 0x%zx to 0x%zx: ",
+				       from + offset,
+				       to + offset);
 			return FALSE;
 		}
 	}
@@ -582,12 +580,12 @@ fu_vbe_abrec_device_verify_slot(FuVbeAbrecDevice *self, guint32 from, guint32 to
 					  error) ||
 		    !fu_udev_device_pread(FU_UDEV_DEVICE(self), to + offset, buf_to, len, error)) {
 			g_prefix_error(error,
-				       "failed to read back the copy at 0x%x: ",
-				       (guint)(to + offset));
+				       "failed to read back the copy at 0x%zx: ",
+				       to + offset);
 			return FALSE;
 		}
 		if (!fu_memcmp_safe(buf_to, len, 0x0, buf_from, len, 0x0, len, error)) {
-			g_prefix_error(error, "copy at 0x%x is not intact: ", (guint)(to + offset));
+			g_prefix_error(error, "copy at 0x%zx is not intact: ", to + offset);
 			return FALSE;
 		}
 	}

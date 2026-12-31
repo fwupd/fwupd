@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fwupdplugin.h"
 
 #include "fu-bnr-dp-common.h"
@@ -17,7 +19,7 @@ fu_bnr_dp_version_to_string(guint64 version)
 	guint64 major = version / 100;
 	guint64 minor = version % 100;
 
-	return g_strdup_printf("%" G_GUINT64_FORMAT ".%02" G_GUINT64_FORMAT, major, minor);
+	return g_strdup_printf("%" PRIu64 ".%02" PRIu64, major, minor);
 }
 
 /* read, convert and validate the version from `header` to an integer */

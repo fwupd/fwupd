@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-common.h"
 #include "fu-fuzzer.h"
@@ -454,8 +456,8 @@ fu_protobuf_get_boolean(FuProtobuf *self, guint8 fnum, gboolean *value, GError *
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "boolean requested, but integer value was 0x%x",
-			    (guint)value_tmp);
+			    "boolean requested, but integer value was 0x%" PRIx64,
+			    value_tmp);
 		return FALSE;
 	}
 	*value = value_tmp > 0;

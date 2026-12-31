@@ -6,6 +6,7 @@
 
 #include "config.h"
 
+#include <inttypes.h>
 #include <string.h>
 
 #include "fu-wacom-usb-device.h"
@@ -36,7 +37,7 @@ fu_wacom_usb_module_touch_write_firmware(FuDevice *device,
 	fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_WRITE, 90, NULL);
 	fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_BUSY, 10, NULL);
 
-	g_debug("using element at addr 0x%0x", (guint)fu_firmware_get_addr(firmware));
+	g_debug("using element at addr 0x%0" PRIx64, fu_firmware_get_addr(firmware));
 
 	/* build each data packet */
 	stream = fu_firmware_get_stream(firmware, error);

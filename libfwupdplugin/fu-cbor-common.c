@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-cbor-common.h"
 #include "fu-cbor-item-private.h"
@@ -51,8 +53,8 @@ fu_cbor_parse_map(FuCborParseHelper *helper,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "too many items (%u of maximum %u)",
-			    (guint)len,
+			    "too many items (%" PRIu64 " of maximum %u)",
+			    len,
 			    helper->max_items);
 		return NULL;
 	}
@@ -120,8 +122,8 @@ fu_cbor_parse_array(FuCborParseHelper *helper,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "too many items (%u of maximum %u)",
-			    (guint)len,
+			    "too many items (%" PRIu64 " of maximum %u)",
+			    len,
 			    helper->max_items);
 		return NULL;
 	}
@@ -194,8 +196,8 @@ fu_cbor_parse_string_indefinite(FuCborParseHelper *helper, guint current_depth, 
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "string too long (%u of maximum %u)",
-				    (guint)str->len,
+				    "string too long (%zu of maximum %u)",
+				    str->len,
 				    helper->max_length);
 			return NULL;
 		}
@@ -273,7 +275,7 @@ fu_cbor_parse_item(FuCborParseHelper *helper,
 	}
 
 	tag = (value8 & 0b11100000) >> 5;
-	g_debug("tag: %u [%s] @0x%x", tag, fu_cbor_tag_to_string(tag), (guint)helper->offset);
+	g_debug("tag: %u [%s] @0x%zx", tag, fu_cbor_tag_to_string(tag), helper->offset);
 
 	/* process length */
 	len_short = (guint)(value8 & 0b11111);
@@ -349,7 +351,7 @@ fu_cbor_parse_item(FuCborParseHelper *helper,
 		return NULL;
 	}
 	if (mode == FU_CBOR_MODE_DEFINITE && len != len_short)
-		g_debug("len: %" G_GUINT64_FORMAT, len);
+		g_debug("len: %" PRIu64, len);
 
 	/*
 	 * indefinite length is only valid for byte strings, text strings, arrays and maps -- for
@@ -388,8 +390,8 @@ fu_cbor_parse_item(FuCborParseHelper *helper,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "string too long (%u of maximum %u)",
-				    (guint)len,
+				    "string too long (%" PRIu64 " of maximum %u)",
+				    len,
 				    helper->max_length);
 			return NULL;
 		}
@@ -408,8 +410,8 @@ fu_cbor_parse_item(FuCborParseHelper *helper,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "bytes too long (%u of maximum %u)",
-				    (guint)len,
+				    "bytes too long (%" PRIu64 " of maximum %u)",
+				    len,
 				    helper->max_length);
 			return NULL;
 		}
@@ -442,8 +444,8 @@ fu_cbor_parse_item(FuCborParseHelper *helper,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "special value %u [%s] is not handled",
-			    (guint)len,
+			    "special value %" PRIu64 " [%s] is not handled",
+			    len,
 			    fu_cbor_special_value_to_string(len));
 		return NULL;
 	}
@@ -498,7 +500,7 @@ fu_cbor_parse(FuInputStream *stream,
 		helper.offset = *offset;
 	item = fu_cbor_parse_item(&helper, 0, FALSE, NULL, error);
 	if (item == NULL) {
-		g_prefix_error(error, "CBOR parsing failed @0x%x: ", (guint)helper.offset);
+		g_prefix_error(error, "CBOR parsing failed @0x%zx: ", helper.offset);
 		return NULL;
 	}
 	if (fu_cbor_item_get_kind(item) != FU_CBOR_ITEM_KIND_MAP &&

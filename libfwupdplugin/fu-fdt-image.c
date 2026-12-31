@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-common.h"
 #include "fu-fdt-image.h"
@@ -119,7 +121,7 @@ fu_fdt_image_export(FuFirmware *firmware, FuFirmwareExportFlags flags, FwupdJson
 			str = g_strdup_printf("0x%x", (guint)tmp);
 		} else if (g_strcmp0(format, FU_FDT_IMAGE_FORMAT_UINT64) == 0 && bufsz == 8) {
 			guint64 tmp = fu_memread_uint64(buf, G_BIG_ENDIAN);
-			str = g_strdup_printf("0x%" G_GINT64_MODIFIER "x", tmp);
+			str = g_strdup_printf("0x%" PRIx64, tmp);
 		} else if (g_strcmp0(format, FU_FDT_IMAGE_FORMAT_STR) == 0 && bufsz > 0) {
 			str = g_strndup((const gchar *)buf, bufsz);
 		} else if (g_strcmp0(format, FU_FDT_IMAGE_FORMAT_STRLIST) == 0 && bufsz > 0) {

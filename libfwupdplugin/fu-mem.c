@@ -541,8 +541,8 @@ fu_memdup_safe(const guint8 *src, gsize n, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "cannot allocate %uGB of memory",
-			    (guint)(n / 0x40000000));
+			    "cannot allocate %zuGB of memory",
+			    n / 0x40000000);
 		return NULL;
 	}
 

@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-bytes.h"
 #include "fu-common.h"
@@ -300,7 +302,7 @@ fu_fdt_firmware_parse_mem_rsvmap(FuFdtFirmware *self,
 			return FALSE;
 		address = fu_struct_fdt_reserve_entry_get_address(st_res);
 		size = fu_struct_fdt_reserve_entry_get_size(st_res);
-		g_debug("mem_rsvmap: 0x%x, 0x%x", (guint)address, (guint)size);
+		g_debug("mem_rsvmap: 0x%" PRIx64 ", 0x%" PRIx64, address, size);
 		if (address == 0x0 && size == 0x0)
 			break;
 

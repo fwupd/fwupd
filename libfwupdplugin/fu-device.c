@@ -9,6 +9,7 @@
 #include "config.h"
 
 #include <gio/gio.h>
+#include <inttypes.h>
 #include <string.h>
 
 #include "fwupd-common.h"
@@ -5820,20 +5821,20 @@ fu_device_prepare_firmware(FuDevice *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
-				    "firmware is 0x%04x bytes larger than the allowed "
-				    "maximum size of 0x%04x bytes",
-				    (guint)(fw_size - priv->size_max),
-				    (guint)priv->size_max);
+				    "firmware is 0x%04" PRIx64 " bytes larger than the allowed "
+				    "maximum size of 0x%04" PRIx64 " bytes",
+				    fw_size - priv->size_max,
+				    priv->size_max);
 			return NULL;
 		}
 		if (priv->size_min > 0 && fw_size < priv->size_min) {
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
-				    "firmware is 0x%04x bytes smaller than the allowed "
-				    "minimum size of 0x%04x bytes",
-				    (guint)(priv->size_min - fw_size),
-				    (guint)priv->size_min);
+				    "firmware is 0x%04" PRIx64 " bytes smaller than the allowed "
+				    "minimum size of 0x%04" PRIx64 " bytes",
+				    priv->size_min - fw_size,
+				    priv->size_min);
 			return NULL;
 		}
 	}

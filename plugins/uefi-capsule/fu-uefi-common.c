@@ -7,6 +7,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-uefi-capsule-device.h"
 #include "fu-uefi-common.h"
 
@@ -51,7 +53,7 @@ fu_uefi_bootmgr_get_suffix(FuPathStore *pstore, GError **error)
 	g_set_error(error,
 		    FWUPD_ERROR,
 		    FWUPD_ERROR_NOT_FOUND,
-		    "%s/fw_platform_size has unknown value %" G_GUINT64_FORMAT,
+		    "%s/fw_platform_size has unknown value %" PRIu64,
 		    sysfsefidir,
 		    firmware_bits);
 	return NULL;

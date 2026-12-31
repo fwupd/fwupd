@@ -136,8 +136,8 @@ fu_realtek_scaler_hid_device_send_hdr(FuRealtekScalerHidDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "command data stage of 0x%x bytes does not fit in a 0x%x byte packet",
-			    (guint)data_sz,
+			    "command data stage of 0x%zx bytes does not fit in a 0x%x byte packet",
+			    data_sz,
 			    (guint)FU_REALTEK_SCALER_HID_MAX_PACKET_SIZE);
 		return FALSE;
 	}
@@ -475,10 +475,7 @@ fu_realtek_scaler_hid_device_fw_update_write_data(FuRealtekScalerHidDevice *self
 			    error))
 		return FALSE;
 	if (!fu_realtek_scaler_hid_device_send(self, pkt, pkt_sz, error)) {
-		g_prefix_error(error,
-			       "failed to write 0x%x bytes at 0x%x: ",
-			       (guint)bufsz,
-			       fw_offset);
+		g_prefix_error(error, "failed to write 0x%zx bytes at 0x%x: ", bufsz, fw_offset);
 		return FALSE;
 	}
 

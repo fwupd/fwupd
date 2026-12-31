@@ -7,6 +7,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-amd-afc-acpi-table.h"
 #include "fu-amd-afc-bios-setting.h"
 #include "fu-amd-afc-common.h"
@@ -1510,7 +1512,7 @@ fu_amd_afc_state_store(FuAmdAfcState *self, guint index, const gchar *value, GEr
 				    value);
 			return FALSE;
 		}
-		encoded = g_strdup_printf("0x%" G_GINT64_MODIFIER "x", number);
+		encoded = g_strdup_printf("0x%" PRIx64, number);
 	}
 	for (guint i = 0; i < self->pendings->len; i++) {
 		FuAmdAfcPending *pending = g_ptr_array_index(self->pendings, i);

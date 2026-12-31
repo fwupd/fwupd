@@ -11,6 +11,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-amd-pmc-device.h"
 struct _FuAmdPmcDevice {
 	FuUdevDevice parent_instance;
@@ -53,8 +55,7 @@ fu_amd_pmc_device_probe(FuDevice *device, GError **error)
 		return FALSE;
 
 	fu_device_set_version(device, version);
-	summary = g_strdup_printf("Microcontroller used within CPU/APU program %" G_GUINT64_FORMAT,
-				  program);
+	summary = g_strdup_printf("Microcontroller used within CPU/APU program %" PRIu64, program);
 	fu_device_set_summary(device, summary);
 	fu_device_add_instance_id(device, fu_device_get_backend_id(device));
 

@@ -620,9 +620,9 @@ fu_cros_ec_usb_device_transfer_section(FuCrosEcUsbDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "image (0x%zx bytes) and section (0x%x bytes) sizes do not match",
+			    "image (0x%zx bytes) and section (0x%zx bytes) sizes do not match",
 			    data_len,
-			    (guint)section->size);
+			    section->size);
 		return FALSE;
 	}
 

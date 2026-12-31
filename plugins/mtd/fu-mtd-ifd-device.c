@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-ifd-struct.h"
 #include "fu-mtd-ifd-device.h"
 
@@ -179,9 +181,9 @@ fu_mtd_ifd_device_prepare_firmware(FuDevice *device,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
-				    "offset specified as 0x%x and expected 0x%x",
-				    (guint)fu_firmware_get_addr(img),
-				    (guint)fu_firmware_get_addr(FU_FIRMWARE(self->img)));
+				    "offset specified as 0x%" PRIx64 " and expected 0x%" PRIx64,
+				    fu_firmware_get_addr(img),
+				    fu_firmware_get_addr(FU_FIRMWARE(self->img)));
 			return NULL;
 		}
 	} else {
@@ -194,9 +196,9 @@ fu_mtd_ifd_device_prepare_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "size is 0x%zx and expected <= 0x%x",
+			    "size is 0x%zx and expected <= 0x%zx",
 			    fu_firmware_get_size(img),
-			    (guint)fu_firmware_get_size(FU_FIRMWARE(self->img)));
+			    fu_firmware_get_size(FU_FIRMWARE(self->img)));
 		return NULL;
 	}
 

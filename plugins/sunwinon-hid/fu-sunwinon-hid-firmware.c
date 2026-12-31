@@ -126,13 +126,12 @@ fu_sunwinon_hid_firmware_parse(FuFirmware *firmware,
 
 	/* check if the fw is correctly packed */
 	if (streamsz != self->bin_size + FU_STRUCT_SUNWINON_DFU_IMAGE_INFO_SIZE + tail_size) {
-		g_set_error(
-		    error,
-		    FWUPD_ERROR,
-		    FWUPD_ERROR_INVALID_FILE,
-		    "firmware size mismatch, got 0x%zx but expected %x",
-		    streamsz,
-		    (guint)(self->bin_size + FU_STRUCT_SUNWINON_DFU_IMAGE_INFO_SIZE + tail_size));
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_FILE,
+			    "firmware size mismatch, got 0x%zx but expected 0x%zx",
+			    streamsz,
+			    self->bin_size + FU_STRUCT_SUNWINON_DFU_IMAGE_INFO_SIZE + tail_size);
 		return FALSE;
 	}
 

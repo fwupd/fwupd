@@ -7,6 +7,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-pixart-tp-device.h"
 #include "fu-pixart-tp-firmware.h"
 #include "fu-pixart-tp-haptic-device.h"
@@ -1427,7 +1429,7 @@ fu_pixart_tp_device_write_firmware(FuDevice *device,
 				    "no internal/valid TP sections to write");
 		return FALSE;
 	}
-	g_debug("total TP update bytes=%" G_GUINT64_FORMAT, total_update_bytes);
+	g_debug("total TP update bytes=%" PRIu64, total_update_bytes);
 
 	/* erase old firmware */
 	if (!fu_pixart_tp_device_firmware_clear(self, FU_PIXART_TP_FIRMWARE(firmware), error))

@@ -15,6 +15,7 @@
 
 #include "config.h"
 
+#include <inttypes.h>
 #include <string.h>
 
 #include "fu-dell-dock-common.h"
@@ -509,7 +510,7 @@ fu_dell_dock_ec_get_dock_data(FuDellDockEc *self, GError **error)
 	service_tag = fu_struct_dell_dock_data_get_service_tag(self->st_data);
 	if (service_tag != NULL) {
 		g_autofree gchar *bundled_serial =
-		    g_strdup_printf("%s/%08" G_GUINT64_FORMAT,
+		    g_strdup_printf("%s/%08" PRIu64,
 				    service_tag,
 				    fu_struct_dell_dock_data_get_module_serial(self->st_data));
 		fu_device_set_serial(FU_DEVICE(self), bundled_serial);

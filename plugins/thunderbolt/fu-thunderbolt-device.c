@@ -9,6 +9,7 @@
 
 #include <errno.h>
 #include <fcntl.h>
+#include <inttypes.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -231,7 +232,7 @@ fu_thunderbolt_device_attach(FuDevice *device, FuProgress *progress, GError **er
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "update failed (status %" G_GINT64_MODIFIER "x)",
+			    "update failed (status %" PRIx64 ")",
 			    status);
 		return FALSE;
 	}

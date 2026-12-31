@@ -127,9 +127,9 @@ fu_goodixtp_gtx8_device_hid_write(FuGoodixtpGtx8Device *self,
 						       fu_chunk_get_data_sz(chk) + 10,
 						       error)) {
 			g_prefix_error(error,
-				       "failed write data to addr=0x%zx, len=%d: ",
+				       "failed write data to addr=0x%zx, len=%zu: ",
 				       fu_chunk_get_address(chk),
-				       (gint)fu_chunk_get_data_sz(chk));
+				       fu_chunk_get_data_sz(chk));
 			return FALSE;
 		}
 	}

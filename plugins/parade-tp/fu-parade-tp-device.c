@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-parade-tp-common.h"
 #include "fu-parade-tp-device.h"
 #include "fu-parade-tp-firmware.h"
@@ -63,8 +65,8 @@ fu_parade_tp_device_pip_send(FuParadeTpDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "PIP command too large: 0x%x bytes",
-			    (guint)totalsz);
+			    "PIP command too large: 0x%zx bytes",
+			    totalsz);
 		return FALSE;
 	}
 
@@ -875,8 +877,8 @@ fu_parade_tp_device_write_file_chunks(FuParadeTpDevice *self,
 							fu_chunk_get_data_sz(chk),
 							error)) {
 			g_prefix_error(error,
-				       "failed to write at offset 0x%x: ",
-				       (guint)fu_chunk_get_address(chk));
+				       "failed to write at offset 0x%zx: ",
+				       fu_chunk_get_address(chk));
 			return FALSE;
 		}
 		fu_progress_step_done(progress);
@@ -1228,9 +1230,7 @@ fu_parade_tp_device_write_image(FuParadeTpDevice *self,
 	stream = fu_firmware_get_stream(img, error);
 	if (stream == NULL)
 		return FALSE;
-	g_info("writing %s to file ID %u",
-	       fu_firmware_get_id(img),
-	       (guint)fu_firmware_get_idx(img));
+	g_info("writing %s to file ID %" PRIu64, fu_firmware_get_id(img), fu_firmware_get_idx(img));
 	if (!fu_parade_tp_device_write_file(self,
 					    (FuParadeTpFileId)fu_firmware_get_idx(img),
 					    stream,

@@ -534,7 +534,7 @@ fwupd_codec_string_append_int(GString *str, guint idt, const gchar *key, guint64
 	/* ignore */
 	if (value == 0)
 		return;
-	tmp = g_strdup_printf("%" G_GUINT64_FORMAT, value);
+	tmp = g_strdup_printf("%" PRIu64, value);
 	fwupd_codec_string_append(str, idt, key, tmp);
 }
 
@@ -609,7 +609,7 @@ fwupd_codec_string_append_time(GString *str, guint idt, const gchar *key, guint6
 
 	date = g_date_time_new_from_unix_utc((gint64)value);
 	if (date == NULL) {
-		g_warning("timestamp %" G_GUINT64_FORMAT " is out of range", value);
+		g_warning("timestamp %" PRIu64 " is out of range", value);
 		return;
 	}
 	tmp = g_date_time_format(date, "%F %T");

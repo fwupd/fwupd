@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-chunk-array.h"
 #include "fu-input-stream.h"
@@ -107,7 +109,7 @@ fu_strtoull(const gchar *str,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "value %" G_GUINT64_FORMAT " was below minimum %" G_GUINT64_FORMAT,
+			    "value %" PRIu64 " was below minimum %" PRIu64,
 			    value_tmp,
 			    min);
 		return FALSE;
@@ -116,7 +118,7 @@ fu_strtoull(const gchar *str,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "value %" G_GUINT64_FORMAT " was above maximum %" G_GUINT64_FORMAT,
+			    "value %" PRIu64 " was above maximum %" PRIu64,
 			    value_tmp,
 			    max);
 		return FALSE;
@@ -211,7 +213,7 @@ fu_strtoll(const gchar *str,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "value %" G_GINT64_FORMAT " was below minimum %" G_GINT64_FORMAT,
+			    "value %" PRId64 " was below minimum %" PRId64,
 			    value_tmp,
 			    min);
 		return FALSE;
@@ -220,7 +222,7 @@ fu_strtoll(const gchar *str,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "value %" G_GINT64_FORMAT " was above maximum %" G_GINT64_FORMAT,
+			    "value %" PRId64 " was above maximum %" PRId64,
 			    value_tmp,
 			    max);
 		return FALSE;

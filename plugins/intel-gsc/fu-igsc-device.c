@@ -750,8 +750,8 @@ fu_igsc_device_write_blob(FuIgscDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "mei device max msg length invalid: 0x%x",
-			    (guint)fu_mei_device_get_max_msg_length(FU_MEI_DEVICE(self)));
+			    "mei device max msg length invalid: 0x%zx",
+			    fu_mei_device_get_max_msg_length(FU_MEI_DEVICE(self)));
 		return FALSE;
 	}
 	payloadsz =

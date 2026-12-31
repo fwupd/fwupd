@@ -7,6 +7,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-vli-pd-device.h"
 #include "fu-vli-pd-firmware.h"
 #include "fu-vli-pd-parade-device.h"
@@ -441,9 +443,9 @@ fu_vli_pd_device_check_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware too large, got 0x%zx, expected <= 0x%x",
+			    "firmware too large, got 0x%zx, expected <= 0x%" PRIx64,
 			    fu_firmware_get_size(firmware),
-			    (guint)fu_device_get_firmware_size_max(device));
+			    fu_device_get_firmware_size_max(device));
 		return FALSE;
 	}
 

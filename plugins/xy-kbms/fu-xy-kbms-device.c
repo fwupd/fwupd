@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-xy-kbms-common.h"
 #include "fu-xy-kbms-config.h"
 #include "fu-xy-kbms-device.h"
@@ -433,11 +435,11 @@ fu_xy_kbms_device_ensure_version(FuXyKbmsDevice *self, GError **error)
 	    fu_strtoull(split[2], &year, 2000, 2099, FU_INTEGER_BASE_10, NULL)) {
 		for (guint i = 0; i < G_N_ELEMENTS(months); i++) {
 			if (g_strcmp0(split[0], months[i]) == 0) {
-				g_autofree gchar *version = g_strdup_printf(
-				    "%" G_GUINT64_FORMAT ".%02u.%02" G_GUINT64_FORMAT,
-				    year,
-				    i + 1,
-				    day);
+				g_autofree gchar *version =
+				    g_strdup_printf("%" PRIu64 ".%02u.%02" PRIu64,
+						    year,
+						    i + 1,
+						    day);
 				fu_device_set_version(FU_DEVICE(self), version);
 				return TRUE;
 			}

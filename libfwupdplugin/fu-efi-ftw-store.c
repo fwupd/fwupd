@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-common.h"
 #include "fu-efi-ftw-store.h"
@@ -71,9 +73,8 @@ fu_efi_ftw_store_parse(FuFirmware *firmware,
 		    error,
 		    FWUPD_ERROR,
 		    FWUPD_ERROR_INTERNAL,
-		    "FTW store larger than max size: 0x%x > 0x%zx",
-		    (guint)fu_struct_efi_fault_tolerant_working_block_header64_get_write_queue_size(
-			st),
+		    "FTW store larger than max size: 0x%" PRIx64 " > 0x%zx",
+		    fu_struct_efi_fault_tolerant_working_block_header64_get_write_queue_size(st),
 		    fu_firmware_get_size_max(firmware));
 		return FALSE;
 	}

@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-qc-firehose-impl-common.h"
 #include "fu-qc-firehose-impl.h"
 
@@ -284,7 +286,7 @@ fu_qc_firehose_impl_read_xml_cb(FuQcFirehoseImpl *self,
 				    "failed to parse MaxPayloadSizeToTargetInBytes: ");
 				return FALSE;
 			}
-			g_debug("max payload size now 0x%x", (guint)helper->max_payload_size);
+			g_debug("max payload size now 0x%" PRIx64, helper->max_payload_size);
 		}
 	}
 
@@ -381,7 +383,7 @@ fu_qc_firehose_impl_send_configure(FuQcFirehoseImpl *self,
 	g_autoptr(GError) error_local = NULL;
 
 	/* <data><configure MemoryName="nand"... /></data> */
-	max_payload_size_str = g_strdup_printf("%" G_GUINT64_FORMAT, helper->max_payload_size);
+	max_payload_size_str = g_strdup_printf("%" PRIu64, helper->max_payload_size);
 	xb_builder_node_insert_text(bn,
 				    "configure",
 				    NULL,
@@ -644,8 +646,8 @@ fu_qc_firehose_impl_program(FuQcFirehoseImpl *self,
 			num_sectors++;
 
 		/* we also have to modify what we sent the device... */
-		g_debug("fixing num_sectors to 0x%x", (guint)num_sectors);
-		num_sectors_str = g_strdup_printf("%u", (guint)num_sectors);
+		g_debug("fixing num_sectors to 0x%" PRIx64, num_sectors);
+		num_sectors_str = g_strdup_printf("%" PRIu64, num_sectors);
 		xb_builder_node_set_attr(bc, "num_partition_sectors", num_sectors_str);
 	}
 

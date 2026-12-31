@@ -8,6 +8,7 @@
 
 #include "config.h"
 
+#include <inttypes.h>
 #include <string.h>
 
 #include "fwupd-enums.h"
@@ -39,10 +40,10 @@ fu_version_from_uint64(guint64 val, FwupdVersionFormat kind)
 {
 	if (kind == FWUPD_VERSION_FORMAT_QUAD) {
 		/* AABB.CCDD.EEFF.GGHH */
-		return g_strdup_printf("%" G_GUINT64_FORMAT "."
-				       "%" G_GUINT64_FORMAT "."
-				       "%" G_GUINT64_FORMAT "."
-				       "%" G_GUINT64_FORMAT "",
+		return g_strdup_printf("%" PRIu64 "."
+				       "%" PRIu64 "."
+				       "%" PRIu64 "."
+				       "%" PRIu64,
 				       (val >> 48) & 0xffff,
 				       (val >> 32) & 0xffff,
 				       (val >> 16) & 0xffff,
@@ -50,7 +51,7 @@ fu_version_from_uint64(guint64 val, FwupdVersionFormat kind)
 	}
 	if (kind == FWUPD_VERSION_FORMAT_PAIR) {
 		/* AABBCCDD.EEFFGGHH */
-		return g_strdup_printf("%" G_GUINT64_FORMAT ".%" G_GUINT64_FORMAT "",
+		return g_strdup_printf("%" PRIu64 ".%" PRIu64,
 				       (val >> 32) & 0xffffffff,
 				       val & 0xffffffff);
 	}
@@ -62,7 +63,7 @@ fu_version_from_uint64(guint64 val, FwupdVersionFormat kind)
 	}
 	if (kind == FWUPD_VERSION_FORMAT_NUMBER || kind == FWUPD_VERSION_FORMAT_PLAIN) {
 		/* AABBCCDD */
-		return g_strdup_printf("%" G_GUINT64_FORMAT, val);
+		return g_strdup_printf("%" PRIu64, val);
 	}
 	if (kind == FWUPD_VERSION_FORMAT_HEX) {
 		/* 0xAABBCCDDEEFFGGHH */
@@ -70,7 +71,7 @@ fu_version_from_uint64(guint64 val, FwupdVersionFormat kind)
 				       (guint32)(val >> 32),
 				       (guint32)(val & 0xffffffff));
 	}
-	g_critical("failed to convert version format %s: %" G_GUINT64_FORMAT "",
+	g_critical("failed to convert version format %s: %" PRIu64,
 		   fwupd_version_format_to_string(kind),
 		   val);
 	return NULL;

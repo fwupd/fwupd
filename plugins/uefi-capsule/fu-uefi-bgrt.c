@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-bitmap-image.h"
 #include "fu-uefi-bgrt.h"
 #include "fu-uefi-common.h"
@@ -53,7 +55,7 @@ fu_uefi_bgrt_setup(FuUefiBgrt *self, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "BGRT type was %" G_GUINT64_FORMAT,
+			    "BGRT type was %" PRIu64,
 			    type);
 		return FALSE;
 	}
@@ -63,7 +65,7 @@ fu_uefi_bgrt_setup(FuUefiBgrt *self, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "BGRT version was %" G_GUINT64_FORMAT,
+			    "BGRT version was %" PRIu64,
 			    version);
 		return FALSE;
 	}

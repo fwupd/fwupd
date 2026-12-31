@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-common.h"
 #include "fu-crc.h"
@@ -927,9 +929,9 @@ fu_pldm_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "package header size 0x%x does not match parsed size 0x%x",
+			    "package header size 0x%x does not match parsed size 0x%zx",
 			    header_size,
-			    (guint)(offset + trailer_size));
+			    offset + trailer_size);
 		return FALSE;
 	}
 
@@ -954,7 +956,7 @@ fu_pldm_firmware_build(FuFirmware *firmware, FwupdJsonObject *json_object, GErro
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "unsupported format_revision: %" G_GINT64_FORMAT,
+			    "unsupported format_revision: %" PRId64,
 			    tmp);
 		return FALSE;
 	}
@@ -980,8 +982,8 @@ fu_pldm_firmware_check_version(const gchar *version,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "version string too long: %u bytes",
-			    (guint)*length);
+			    "version string too long: %zu bytes",
+			    *length);
 		return FALSE;
 	}
 	if (!g_str_is_ascii(version)) {
@@ -1162,8 +1164,7 @@ fu_pldm_firmware_write(FuFirmware *firmware, GError **error)
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "component identifier 0x%" G_GINT64_MODIFIER
-				    "x exceeds maximum",
+				    "component identifier 0x%" PRIx64 " exceeds maximum",
 				    fu_firmware_get_idx(img));
 			return NULL;
 		}

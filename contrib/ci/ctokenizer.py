@@ -258,7 +258,10 @@ class Tokenizer:
     def dump_acc(self, hint: TokenHint | None = None) -> None:
         stripped = self._acc.strip()
         if stripped:
-            if fnmatch(stripped, "G_G*_FORMAT"):
+            # the 64 bit GLib macros are not merged so that check-source can block them
+            if fnmatch(stripped, "PRI[diuxX]64") or (
+                fnmatch(stripped, "G_G*_FORMAT") and "INT64" not in stripped
+            ):
                 stripped = '"%u"'
             self._add_token(Token(stripped, linecnt=self._linecnt, hint=hint))
         self._acc = ""

@@ -8,6 +8,8 @@
 
 #include <fwupdplugin.h>
 
+#include <inttypes.h>
+
 #include "fu-parade-tp-common.h"
 #include "fu-parade-tp-firmware.h"
 #include "fu-parade-tp-image.h"
@@ -252,8 +254,8 @@ fu_parade_tp_firmware_write_image(FuParadeTpImage *img,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid file ID 0x%x",
-			    (guint)file_id);
+			    "invalid file ID 0x%" PRIx64,
+			    file_id);
 		return FALSE;
 	}
 	fu_struct_parade_tp_multibin_entry_set_ttpid(st_entry, fu_parade_tp_image_get_ttpid(img));
@@ -315,9 +317,10 @@ fu_parade_tp_firmware_write(FuFirmware *firmware, GError **error)
 				g_set_error(error,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_INVALID_DATA,
-					    "image %u: file ID %u is already used for TTPID 0x%04x",
+					    "image %u: file ID %" PRIu64
+					    " is already used for TTPID 0x%04x",
 					    i,
-					    (guint)fu_firmware_get_idx(img),
+					    fu_firmware_get_idx(img),
 					    ttpid);
 				return NULL;
 			}
@@ -352,9 +355,9 @@ fu_parade_tp_firmware_write(FuFirmware *firmware, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "container is 0x%x bytes, limit is 0x%x",
-			    (guint)totalsz,
-			    (guint)fu_firmware_get_size_max(firmware));
+			    "container is 0x%zx bytes, limit is 0x%zx",
+			    totalsz,
+			    fu_firmware_get_size_max(firmware));
 		return NULL;
 	}
 

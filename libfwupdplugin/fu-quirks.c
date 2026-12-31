@@ -9,6 +9,7 @@
 #include "config.h"
 
 #include <gio/gio.h>
+#include <inttypes.h>
 #include <string.h>
 
 #ifdef HAVE_SQLITE
@@ -952,7 +953,7 @@ fu_quirks_db_load(FuQuirks *self, GError **error)
 		if (info == NULL)
 			return FALSE;
 		mtime = g_file_info_get_attribute_uint64(info, G_FILE_ATTRIBUTE_TIME_MODIFIED);
-		g_string_append_printf(fn_mtimes, ",%s:%" G_GUINT64_FORMAT, item->fn, mtime);
+		g_string_append_printf(fn_mtimes, ",%s:%" PRIu64, item->fn, mtime);
 	}
 
 	/* check if the mtimes match */

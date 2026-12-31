@@ -7,6 +7,7 @@
 
 #include "config.h"
 
+#include <inttypes.h>
 #include <string.h>
 
 #include "fu-uefi-capsule-device.h"
@@ -301,9 +302,7 @@ gchar *
 fu_uefi_capsule_device_build_varname(FuUefiCapsuleDevice *self)
 {
 	FuUefiCapsuleDevicePrivate *priv = GET_PRIVATE(self);
-	return g_strdup_printf("fwupd-%s-%" G_GUINT64_FORMAT,
-			       priv->fw_class,
-			       priv->fmp_hardware_instance);
+	return g_strdup_printf("fwupd-%s-%" PRIu64, priv->fw_class, priv->fmp_hardware_instance);
 }
 
 FuUefiUpdateInfo *

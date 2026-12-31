@@ -143,9 +143,7 @@ fu_bytes_get_contents(const gchar *filename, GError **error)
 			error_local != NULL ? error_local->message : "zero size");
 		return g_bytes_new_take(data, len);
 	}
-	g_debug("mapped file %s of size 0x%x",
-		filename,
-		(guint)g_mapped_file_get_length(mapped_file));
+	g_debug("mapped file %s of size 0x%zx", filename, g_mapped_file_get_length(mapped_file));
 	return g_mapped_file_get_bytes(mapped_file);
 }
 
