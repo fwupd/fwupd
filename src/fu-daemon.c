@@ -397,6 +397,62 @@ fu_daemon_input_stream_from_filename_hint(FuDaemon *self, const gchar *filename,
 	return NULL;
 }
 
+#ifdef HAVE_GIO_UNIX
+/**
+ * fu_daemon_input_stream_from_unix_fd: (skip)
+ * @self: a #FuDaemon
+ * @fd: a UNIX file descriptor sent by the client, which is always closed
+ * @error: (nullable): optional return location for an error
+ *
+ * Creates a stream that the client cannot modify. A file descriptor that is not sealed is copied,
+ * up to the value of `ArchiveSizeMax`.
+ *
+ * Returns: (transfer full): a #FuInputStream, or %NULL on error
+ **/
+FuInputStream *
+fu_daemon_input_stream_from_unix_fd(FuDaemon *self, gint fd, GError **error)
+{
+	FuDaemonPrivate *priv = GET_PRIVATE(self);
+	FuContext *ctx = fu_engine_get_context(priv->engine);
+	gsize size_max;
+	g_autofree gchar *size_max_str = NULL;
+	g_autoptr(FwupdUnixInputStream) stream = NULL;
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GError) error_local = NULL;
+
+	g_return_val_if_fail(FU_IS_DAEMON(self), NULL);
+	g_return_val_if_fail(error == NULL || *error == NULL, NULL);
+
+	/* get details about the file (will close the fd when done) */
+	stream = fwupd_unix_input_stream_new(fd, TRUE, error);
+	if (stream == NULL)
+		return NULL;
+	if (fwupd_unix_input_stream_require_seal(stream, &error_local))
+		return FWUPD_INPUT_STREAM(g_steal_pointer(&stream));
+	g_debug("fd not sealed, falling back to copy: %s", error_local->message);
+
+	/* the client might not be authenticated yet, and can still append to the file */
+	size_max = MIN(fu_context_get_config_u64(ctx, "ArchiveSizeMax"), G_MAXUINT32 - 1);
+	if (size_max == 0)
+		size_max = G_MAXUINT32 - 1;
+	blob = fu_input_stream_read_bytes(FWUPD_INPUT_STREAM(stream), 0, size_max + 1, NULL, error);
+	if (blob == NULL)
+		return NULL;
+	if (g_bytes_get_size(blob) > size_max) {
+		size_max_str = g_format_size(size_max);
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_FILE,
+			    "file is too large (limit %s)",
+			    size_max_str);
+		return NULL;
+	}
+
+	/* success */
+	return FWUPD_INPUT_STREAM(fwupd_memory_input_stream_new_from_bytes(blob));
+}
+#endif
+
 static void
 fu_daemon_add_json(FwupdCodec *codec, FwupdJsonObject *json_obj, FwupdCodecFlags flags)
 {
