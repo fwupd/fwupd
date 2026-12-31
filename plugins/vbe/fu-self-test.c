@@ -2190,6 +2190,23 @@ fu_vbe_simple_device_storage_func(void)
 	g_assert_false(ret);
 }
 
+static void
+fu_vbe_simple_device_invalid_skip_offset_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuDevice) dev = NULL;
+	g_autoptr(GBytes) blob = g_bytes_new_static("\x01\x02", 2);
+	g_autoptr(GError) error = NULL;
+
+	/* the property is optional, but has to be a uint32 if set */
+	dev = fu_vbe_simple_test_device_new(ctx, "mmc1");
+	fu_fdt_image_set_attr(fu_vbe_device_get_fdt_node(FU_VBE_DEVICE(dev)), "skip-offset", blob);
+	ret = fu_device_probe(dev, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA);
+	g_assert_false(ret);
+}
+
 int
 main(int argc, char **argv)
 {
@@ -2213,6 +2230,8 @@ main(int argc, char **argv)
 	g_test_add_func("/vbe/coldplug/invalid-compatible",
 			fu_vbe_plugin_coldplug_invalid_compatible_func);
 	g_test_add_func("/vbe/simple/probe-storage", fu_vbe_simple_device_probe_storage_func);
+	g_test_add_func("/vbe/simple/invalid-skip-offset",
+			fu_vbe_simple_device_invalid_skip_offset_func);
 	g_test_add_func("/vbe/simple/prepare", fu_vbe_simple_device_prepare_func);
 	g_test_add_func("/vbe/simple/storage", fu_vbe_simple_device_storage_func);
 	g_test_add_func("/vbe/simple/external", fu_vbe_simple_device_external_func);
