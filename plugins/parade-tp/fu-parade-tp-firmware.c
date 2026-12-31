@@ -352,9 +352,9 @@ fu_parade_tp_firmware_write(FuFirmware *firmware, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "container is 0x%x bytes, limit is 0x%x",
-			    (guint)totalsz,
-			    (guint)fu_firmware_get_size_max(firmware));
+			    "container is 0x%zx bytes, limit is 0x%zx",
+			    totalsz,
+			    fu_firmware_get_size_max(firmware));
 		return NULL;
 	}
 

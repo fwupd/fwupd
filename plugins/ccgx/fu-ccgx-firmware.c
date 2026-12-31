@@ -111,9 +111,9 @@ fu_ccgx_firmware_add_record(FuCcgxFirmware *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "invalid record, expected %u chars, got %u",
+			    "invalid record, expected %u chars, got %zu",
 			    (guint)(buflen * 2) + 12,
-			    (guint)token->len);
+			    token->len);
 		return FALSE;
 	}
 

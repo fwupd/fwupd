@@ -927,9 +927,9 @@ fu_pldm_firmware_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "package header size 0x%x does not match parsed size 0x%x",
+			    "package header size 0x%x does not match parsed size 0x%zx",
 			    header_size,
-			    (guint)(offset + trailer_size));
+			    offset + trailer_size);
 		return FALSE;
 	}
 
@@ -980,8 +980,8 @@ fu_pldm_firmware_check_version(const gchar *version,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "version string too long: %u bytes",
-			    (guint)*length);
+			    "version string too long: %zu bytes",
+			    *length);
 		return FALSE;
 	}
 	if (!g_str_is_ascii(version)) {

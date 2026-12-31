@@ -194,8 +194,8 @@ fu_cbor_parse_string_indefinite(FuCborParseHelper *helper, guint current_depth, 
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "string too long (%u of maximum %u)",
-				    (guint)str->len,
+				    "string too long (%zu of maximum %u)",
+				    str->len,
 				    helper->max_length);
 			return NULL;
 		}
@@ -273,7 +273,7 @@ fu_cbor_parse_item(FuCborParseHelper *helper,
 	}
 
 	tag = (value8 & 0b11100000) >> 5;
-	g_debug("tag: %u [%s] @0x%x", tag, fu_cbor_tag_to_string(tag), (guint)helper->offset);
+	g_debug("tag: %u [%s] @0x%zx", tag, fu_cbor_tag_to_string(tag), helper->offset);
 
 	/* process length */
 	len_short = (guint)(value8 & 0b11111);
@@ -498,7 +498,7 @@ fu_cbor_parse(FuInputStream *stream,
 		helper.offset = *offset;
 	item = fu_cbor_parse_item(&helper, 0, FALSE, NULL, error);
 	if (item == NULL) {
-		g_prefix_error(error, "CBOR parsing failed @0x%x: ", (guint)helper.offset);
+		g_prefix_error(error, "CBOR parsing failed @0x%zx: ", helper.offset);
 		return NULL;
 	}
 	if (fu_cbor_item_get_kind(item) != FU_CBOR_ITEM_KIND_MAP &&

@@ -671,11 +671,11 @@ fu_pefile_firmware_parse(FuFirmware *firmware,
 
 		if (r->size == 0)
 			continue;
-		g_debug("authenticode region %s: 0x%04x -> 0x%04x [0x%04x]",
+		g_debug("authenticode region %s: 0x%04zx -> 0x%04zx [0x%04zx]",
 			r->name,
-			(guint)r->offset,
-			(guint)(r->offset + r->size),
-			(guint)r->size);
+			r->offset,
+			r->offset + r->size,
+			r->size);
 		partial_stream = fu_partial_input_stream_new(stream, r->offset, r->size, error);
 		if (partial_stream == NULL) {
 			g_prefix_error_literal(error, "failed to cut Authenticode region: ");

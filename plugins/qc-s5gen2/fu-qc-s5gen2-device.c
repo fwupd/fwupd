@@ -70,8 +70,8 @@ fu_qc_s5gen2_device_msg_in(FuQcS5gen2Device *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "read 0x%x bytes, buffer is 0x%zx",
-			    (guint)*read_len,
+			    "read 0x%zx bytes, buffer is 0x%zx",
+			    *read_len,
 			    bufsz);
 		return FALSE;
 	}

@@ -604,7 +604,7 @@ fu_firmware_get_bytes_with_patches(FuFirmware *self, GError **error)
 				    0x0, /* src */
 				    g_bytes_get_size(ptch->blob),
 				    error)) {
-			g_prefix_error(error, "failed to apply patch @0x%x: ", (guint)ptch->offset);
+			g_prefix_error(error, "failed to apply patch @0x%zx: ", ptch->offset);
 			return NULL;
 		}
 	}

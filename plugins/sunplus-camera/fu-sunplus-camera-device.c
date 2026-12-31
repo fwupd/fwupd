@@ -413,9 +413,7 @@ fu_sunplus_camera_device_verify_block(FuSunplusCameraDevice *self,
 			    0x0,
 			    fu_chunk_get_data_sz(chk),
 			    error)) {
-		g_prefix_error(error,
-			       "verify mismatch at 0x%04x: ",
-			       (guint)(fu_chunk_get_address(chk)));
+		g_prefix_error(error, "verify mismatch at 0x%04zx: ", fu_chunk_get_address(chk));
 		return FALSE;
 	}
 
