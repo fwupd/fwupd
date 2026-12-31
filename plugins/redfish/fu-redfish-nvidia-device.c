@@ -628,7 +628,9 @@ fu_redfish_nvidia_device_write_firmware(FuDevice *device,
 	FuRedfishNvidiaDevice *self = FU_REDFISH_NVIDIA_DEVICE(device);
 	FuRedfishBackend *backend;
 	CURL *curl;
+	CURLcode rc;
 	curl_mimepart *part;
+	gchar **location_ptr;
 	g_autofree gchar *location = NULL;
 	g_autoptr(FuRedfishRequest) request = NULL;
 	g_autoptr(FwupdJsonArray) json_targets = fwupd_json_array_new();
@@ -676,12 +678,25 @@ fu_redfish_nvidia_device_write_firmware(FuDevice *device,
 	(void)curl_mime_filename(part, "firmware.bin");
 	(void)curl_mime_data(part, g_bytes_get_data(fw, NULL), g_bytes_get_size(fw));
 
-	(void)curl_easy_setopt(curl, CURLOPT_MIMEPOST, mime);
-	(void)curl_easy_setopt(curl,
-			       CURLOPT_HEADERFUNCTION,
-			       fu_redfish_nvidia_device_location_header_cb);
-	(void)curl_easy_setopt(curl, CURLOPT_HEADERDATA, &location);
-	(void)curl_easy_setopt(curl, CURLOPT_TIMEOUT, (glong)600);
+	location_ptr = &location;
+	rc = curl_easy_setopt(curl, CURLOPT_MIMEPOST, mime);
+	if (rc == CURLE_OK) {
+		rc = curl_easy_setopt(curl,
+				      CURLOPT_HEADERFUNCTION,
+				      fu_redfish_nvidia_device_location_header_cb);
+	}
+	if (rc == CURLE_OK)
+		rc = curl_easy_setopt(curl, CURLOPT_HEADERDATA, location_ptr);
+	if (rc == CURLE_OK)
+		rc = curl_easy_setopt(curl, CURLOPT_TIMEOUT, (glong)600);
+	if (rc != CURLE_OK) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INTERNAL,
+			    "failed to set up firmware upload: %s",
+			    curl_easy_strerror(rc));
+		return FALSE;
+	}
 
 	fu_progress_set_status(progress, FWUPD_STATUS_DEVICE_WRITE);
 	if (!fu_redfish_request_perform(request,

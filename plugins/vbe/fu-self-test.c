@@ -2190,6 +2190,57 @@ fu_vbe_simple_device_storage_func(void)
 	g_assert_false(ret);
 }
 
+static void
+fu_vbe_simple_device_invalid_skip_offset_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuDevice) dev = NULL;
+	g_autoptr(GBytes) blob = g_bytes_new_static("\x01\x02", 2);
+	g_autoptr(GError) error = NULL;
+
+	/* the property is optional, but has to be a uint32 if set */
+	dev = fu_vbe_simple_test_device_new(ctx, "mmc1");
+	fu_fdt_image_set_attr(fu_vbe_device_get_fdt_node(FU_VBE_DEVICE(dev)), "skip-offset", blob);
+	ret = fu_device_probe(dev, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA);
+	g_assert_false(ret);
+}
+
+static void
+fu_vbe_simple_device_invalid_store_offset_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
+	g_autoptr(FuDevice) dev = NULL;
+	g_autoptr(FuFirmware) firmware = NULL;
+	g_autoptr(FuInputStream) stream = NULL;
+	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(GBytes) blob = g_bytes_new_static("\x01\x02", 2);
+	g_autoptr(GBytes) fit_blob = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GPtrArray) imgs = NULL;
+
+	dev = fu_vbe_simple_test_device_new(ctx, "mmc1");
+	ret = fu_device_probe(dev, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+	fit_blob = fu_vbe_simple_test_fit_new();
+	stream = FWUPD_INPUT_STREAM(fwupd_memory_input_stream_new_from_bytes(fit_blob));
+	firmware =
+	    fu_device_prepare_firmware(dev, stream, progress, FU_FIRMWARE_PARSE_FLAG_NONE, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(firmware);
+
+	/* the property is optional, but has to be a uint32 if set */
+	imgs = fu_firmware_get_images(firmware);
+	g_assert_cmpint(imgs->len, ==, 1);
+	fu_fdt_image_set_attr(FU_FDT_IMAGE(g_ptr_array_index(imgs, 0)), "store-offset", blob);
+	ret = fu_device_write_firmware(dev, firmware, progress, FWUPD_INSTALL_FLAG_NONE, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_DATA);
+	g_assert_false(ret);
+}
+
 int
 main(int argc, char **argv)
 {
@@ -2213,6 +2264,10 @@ main(int argc, char **argv)
 	g_test_add_func("/vbe/coldplug/invalid-compatible",
 			fu_vbe_plugin_coldplug_invalid_compatible_func);
 	g_test_add_func("/vbe/simple/probe-storage", fu_vbe_simple_device_probe_storage_func);
+	g_test_add_func("/vbe/simple/invalid-skip-offset",
+			fu_vbe_simple_device_invalid_skip_offset_func);
+	g_test_add_func("/vbe/simple/invalid-store-offset",
+			fu_vbe_simple_device_invalid_store_offset_func);
 	g_test_add_func("/vbe/simple/prepare", fu_vbe_simple_device_prepare_func);
 	g_test_add_func("/vbe/simple/storage", fu_vbe_simple_device_storage_func);
 	g_test_add_func("/vbe/simple/external", fu_vbe_simple_device_external_func);

@@ -175,7 +175,15 @@ fu_redfish_request_perform_internal(FuRedfishRequest *self,
 		const gchar *header = g_ptr_array_index(headers, i);
 		hs = curl_slist_append(hs, header);
 	}
-	(void)curl_easy_setopt(self->curl, CURLOPT_HTTPHEADER, hs);
+	res = curl_easy_setopt(self->curl, CURLOPT_HTTPHEADER, hs);
+	if (res != CURLE_OK) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INTERNAL,
+			    "failed to set HTTP headers: %s",
+			    curl_easy_strerror(res));
+		return FALSE;
+	}
 
 	/* do request */
 	if (self->path_prefix != NULL) {

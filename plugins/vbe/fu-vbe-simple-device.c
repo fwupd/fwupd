@@ -41,6 +41,7 @@ fu_vbe_simple_device_probe(FuDevice *device, GError **error)
 {
 	FuVbeSimpleDevice *self = FU_VBE_SIMPLE_DEVICE(device);
 	FuFdtImage *fdt_node;
+	g_autoptr(GError) error_local = NULL;
 
 	g_return_val_if_fail(FU_IS_VBE_DEVICE(self), FALSE);
 
@@ -66,7 +67,12 @@ fu_vbe_simple_device_probe(FuDevice *device, GError **error)
 	}
 
 	/* an optional skip offset to skip everything, which could be useful for testing */
-	fu_fdt_image_get_attr_u32(fdt_node, "skip-offset", &self->skip_offset, NULL);
+	if (!fu_fdt_image_get_attr_u32(fdt_node, "skip-offset", &self->skip_offset, &error_local)) {
+		if (!g_error_matches(error_local, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND)) {
+			g_propagate_error(error, g_steal_pointer(&error_local));
+			return FALSE;
+		}
+	}
 	if (self->skip_offset > self->area_size) {
 		g_set_error(error,
 			    FWUPD_ERROR,
@@ -200,13 +206,21 @@ fu_vbe_simple_device_write_firmware_img(FuVbeSimpleDevice *self,
 	gsize seek_to;
 	guint32 store_offset = 0;
 	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GError) error_local = NULL;
 
 	/* get data, which may be outside the FIT */
 	blob = fu_firmware_get_bytes(FU_FIRMWARE(img), error);
 	if (blob == NULL)
 		return FALSE;
 	buf = g_bytes_get_data(blob, &bufsz);
-	fu_fdt_image_get_attr_u32(img, "store-offset", &store_offset, NULL);
+
+	/* optional, defaulting to the start of the area */
+	if (!fu_fdt_image_get_attr_u32(img, "store-offset", &store_offset, &error_local)) {
+		if (!g_error_matches(error_local, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND)) {
+			g_propagate_error(error, g_steal_pointer(&error_local));
+			return FALSE;
+		}
+	}
 
 	/* sanity check */
 	if (store_offset + bufsz > self->area_size) {

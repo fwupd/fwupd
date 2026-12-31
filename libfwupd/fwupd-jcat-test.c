@@ -249,13 +249,17 @@ fwupd_jcat_item_target_func(void)
 static void
 fwupd_jcat_file_lookup_func(void)
 {
+	g_autoptr(FwupdJcatBlob) blob = fwupd_jcat_blob_new_utf8(FWUPD_JCAT_BLOB_KIND_GPG, "BEGIN");
 	g_autoptr(FwupdJcatFile) file = fwupd_jcat_file_new();
 	g_autoptr(FwupdJcatItem) item = fwupd_jcat_item_new("firmware.bin");
 	g_autoptr(FwupdJcatItem) item2 = fwupd_jcat_item_new("other.bin");
 	g_autoptr(FwupdJcatItem) item_alias = NULL;
 	g_autoptr(FwupdJcatItem) item_default = NULL;
 	g_autoptr(GError) error = NULL;
+	g_autoptr(GPtrArray) alias_ids = NULL;
+	g_autoptr(GPtrArray) blobs = NULL;
 
+	fwupd_jcat_item_add_blob(item, blob);
 	fwupd_jcat_item_add_alias_id(item, "alias.bin");
 	fwupd_jcat_file_add_item(file, item);
 
@@ -263,7 +267,13 @@ fwupd_jcat_file_lookup_func(void)
 	item_alias = fwupd_jcat_file_get_item_by_id(file, "alias.bin", &error);
 	g_assert_no_error(error);
 	g_assert_nonnull(item_alias);
-	g_assert_true(item_alias == item);
+	g_assert_cmpstr(fwupd_jcat_item_get_id(item_alias), ==, "firmware.bin");
+	alias_ids = fwupd_jcat_item_get_alias_ids(item_alias);
+	g_assert_cmpint(alias_ids->len, ==, 1);
+	g_assert_cmpstr(g_ptr_array_index(alias_ids, 0), ==, "alias.bin");
+	blobs = fwupd_jcat_item_get_blobs(item_alias);
+	g_assert_cmpint(blobs->len, ==, 1);
+	g_assert_true(g_ptr_array_index(blobs, 0) == blob);
 
 	/* with more than one item there is no default */
 	fwupd_jcat_file_add_item(file, item2);
