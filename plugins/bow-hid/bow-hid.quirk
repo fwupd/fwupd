@@ -1,7 +1,3 @@
 # B.O.W Trackpad Keyboard (HID vendor interface MI_03)
 [USB\VID_38DD&PID_0201]
 Plugin = bow_hid
-GType = FuBowHidDevice
-Name = B.O.W Trackpad Keyboard (HID)
-Vendor = Shenzhen Hangshi
-VendorId = USB:0x38DD

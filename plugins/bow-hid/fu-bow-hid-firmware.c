@@ -7,7 +7,6 @@
 #include "config.h"
 
 #include "fu-bow-hid-firmware.h"
-#include "fu-mem.h"
 
 #define BOW_HID_MAGIC        0x57524249U /* "IBRW" */
 #define BOW_HID_INFO_VERSION 11
@@ -55,38 +54,31 @@ fu_bow_hid_firmware_parse(FuFirmware *firmware,
 			  GError **error)
 {
 	FuBowHidFirmware *self = FU_BOW_HID_FIRMWARE(firmware);
+	guint32 magic = 0;
+	guint32 page_size = 0;
+	guint32 info_size = 0;
+	guint8 version = 0;
+	guint8 transform = 0;
+	guint8 region_count = 0;
 	gsize streamsz = 0;
-	g_autoptr(GBytes) bytes = NULL;
-	const guint8 *buf;
-	guint32 magic = 0, page_size = 0, info_size = 0;
-	guint8 version, transform, region_count;
 	guint64 prev_end = 0;
 	gboolean have_prev = FALSE;
+	gboolean have_region = FALSE;
 
 	if (!fu_input_stream_size(stream, &streamsz, error))
 		return FALSE;
-	if (streamsz < BOW_HID_INFO_SIZE || streamsz > BOW_HID_MAX_SIZE) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_INVALID_FILE,
-			    "invalid image size 0x%zx (want 0x%04x..0x%x)",
-			    streamsz,
-			    (guint)BOW_HID_INFO_SIZE,
-			    (guint)BOW_HID_MAX_SIZE);
+	if (!fu_input_stream_read_u32(stream, 0x00, &magic, G_LITTLE_ENDIAN, error))
 		return FALSE;
-	}
-	bytes = fu_input_stream_read_bytes(stream, 0x0, streamsz, NULL, error);
-	if (bytes == NULL)
+	if (!fu_input_stream_read_u8(stream, 0x04, &version, error))
 		return FALSE;
-	buf = g_bytes_get_data(bytes, NULL);
-
-	if (!fu_memread_uint32_safe(buf, streamsz, 0x00, &magic, G_LITTLE_ENDIAN, error) ||
-	    !fu_memread_uint32_safe(buf, streamsz, 0x08, &page_size, G_LITTLE_ENDIAN, error) ||
-	    !fu_memread_uint32_safe(buf, streamsz, 0x0C, &info_size, G_LITTLE_ENDIAN, error))
+	if (!fu_input_stream_read_u8(stream, 0x05, &transform, error))
 		return FALSE;
-	version = buf[0x04];
-	transform = buf[0x05];
-	region_count = buf[0x07];
+	if (!fu_input_stream_read_u8(stream, 0x07, &region_count, error))
+		return FALSE;
+	if (!fu_input_stream_read_u32(stream, 0x08, &page_size, G_LITTLE_ENDIAN, error))
+		return FALSE;
+	if (!fu_input_stream_read_u32(stream, 0x0C, &info_size, G_LITTLE_ENDIAN, error))
+		return FALSE;
 	if (magic != BOW_HID_MAGIC || version != BOW_HID_INFO_VERSION ||
 	    transform != BOW_HID_TRANSFORM || page_size != BOW_HID_PAGE_SIZE ||
 	    info_size != BOW_HID_INFO_SIZE) {
@@ -113,16 +105,48 @@ fu_bow_hid_firmware_parse(FuFirmware *firmware,
 	for (guint i = 0; i < BOW_HID_REGION_COUNT; i++) {
 		FuBowHidRegion *region = &self->regions[i];
 		gsize base = (i == 0) ? BOW_HID_KB_OFF : BOW_HID_TP_OFF;
+		guint8 present = 0;
+
 		if (base + BOW_HID_REGION_SIZE > streamsz)
 			continue;
-		region->present = buf[base + 0x00] != 0;
+		if (!fu_input_stream_read_u8(stream, base + 0x00, &present, error))
+			return FALSE;
+		region->present = present != 0;
 		if (!region->present)
 			continue;
-		if (!fu_memread_uint16_safe(buf, streamsz, base + 0x12, &region->version, G_LITTLE_ENDIAN, error) ||
-		    !fu_memread_uint32_safe(buf, streamsz, base + 0x14, &region->plain_len, G_LITTLE_ENDIAN, error) ||
-		    !fu_memread_uint32_safe(buf, streamsz, base + 0x18, &region->stored_len, G_LITTLE_ENDIAN, error) ||
-		    !fu_memread_uint32_safe(buf, streamsz, base + 0x1C, &region->offset, G_LITTLE_ENDIAN, error))
+		have_region = TRUE;
+		if (!fu_input_stream_read_u16(stream,
+					      base + 0x12,
+					      &region->version,
+					      G_LITTLE_ENDIAN,
+					      error))
 			return FALSE;
+		if (!fu_input_stream_read_u32(stream,
+					      base + 0x14,
+					      &region->plain_len,
+					      G_LITTLE_ENDIAN,
+					      error))
+			return FALSE;
+		if (!fu_input_stream_read_u32(stream,
+					      base + 0x18,
+					      &region->stored_len,
+					      G_LITTLE_ENDIAN,
+					      error))
+			return FALSE;
+		if (!fu_input_stream_read_u32(stream,
+					      base + 0x1C,
+					      &region->offset,
+					      G_LITTLE_ENDIAN,
+					      error))
+			return FALSE;
+		if (region->offset < BOW_HID_INFO_SIZE) {
+			g_set_error(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_FILE,
+				    "region %u overlaps information page",
+				    i);
+			return FALSE;
+		}
 		if (region->offset % BOW_HID_PAGE_SIZE != 0 ||
 		    region->stored_len % BOW_HID_PAGE_SIZE != 0 ||
 		    region->stored_len == 0 ||
@@ -155,8 +179,14 @@ fu_bow_hid_firmware_parse(FuFirmware *firmware,
 		have_prev = TRUE;
 	}
 
-	/* keep the original unmodified blob for write_firmware() */
-	fu_firmware_set_bytes(firmware, g_steal_pointer(&bytes));
+	/* reject images with no present region before IAP_UNLOCK erases BK */
+	if (!have_region) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_INVALID_FILE,
+				    "no present firmware regions");
+		return FALSE;
+	}
 	return TRUE;
 }
 
@@ -171,4 +201,5 @@ fu_bow_hid_firmware_class_init(FuBowHidFirmwareClass *klass)
 {
 	FuFirmwareClass *firmware_class = FU_FIRMWARE_CLASS(klass);
 	firmware_class->parse = fu_bow_hid_firmware_parse;
+	fu_firmware_set_size_max(firmware_class, BOW_HID_MAX_SIZE);
 }
