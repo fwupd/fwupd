@@ -580,6 +580,12 @@ fu_console_estimate_ready(FuConsole *self, gdouble percentage)
 	if (!_fu_status_is_predictable(self->status))
 		return FALSE;
 
+	/* no progress yet, so any later estimate is an improvement */
+	if (percentage <= 0.0) {
+		self->last_estimate = G_MAXDOUBLE;
+		return FALSE;
+	}
+
 	old = self->last_estimate;
 	elapsed = g_timer_elapsed(self->time_elapsed, NULL);
 	self->last_estimate = elapsed / percentage * (100.0 - percentage);
