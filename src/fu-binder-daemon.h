@@ -23,6 +23,16 @@ fu_binder_daemon_create_request(FuBinderDaemon *self);
 void
 fu_binder_daemon_set_feature_flags(FuBinderDaemon *self, FwupdFeatureFlags feature_flags);
 
+typedef struct {
+	gboolean has_caller;
+	uid_t uid;
+	pid_t pid;
+} FuBinderCaller;
+
+void
+fu_binder_daemon_push_caller(FuBinderDaemon *self, uid_t uid, pid_t pid, FuBinderCaller *prev);
+void
+fu_binder_daemon_pop_caller(FuBinderDaemon *self, const FuBinderCaller *prev);
 void
 fu_binder_daemon_reset_idle(FuBinderDaemon *self);
 gboolean
