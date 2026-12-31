@@ -629,6 +629,7 @@ fu_redfish_nvidia_device_write_firmware(FuDevice *device,
 	FuRedfishBackend *backend;
 	CURL *curl;
 	curl_mimepart *part;
+	gchar **location_ptr;
 	g_autofree gchar *location = NULL;
 	g_autoptr(FuRedfishRequest) request = NULL;
 	g_autoptr(FwupdJsonArray) json_targets = fwupd_json_array_new();
@@ -680,7 +681,8 @@ fu_redfish_nvidia_device_write_firmware(FuDevice *device,
 	(void)curl_easy_setopt(curl,
 			       CURLOPT_HEADERFUNCTION,
 			       fu_redfish_nvidia_device_location_header_cb);
-	(void)curl_easy_setopt(curl, CURLOPT_HEADERDATA, &location);
+	location_ptr = &location;
+	(void)curl_easy_setopt(curl, CURLOPT_HEADERDATA, location_ptr);
 	(void)curl_easy_setopt(curl, CURLOPT_TIMEOUT, (glong)600);
 
 	fu_progress_set_status(progress, FWUPD_STATUS_DEVICE_WRITE);
