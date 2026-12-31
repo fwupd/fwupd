@@ -1616,6 +1616,15 @@ fu_engine_downgrade_func(void)
 	    "        <checksum filename=\"firmware.bin\" target=\"content\" "
 	    "type=\"md5\">deadbeefdeadbeefdeadbeefdeadbeef</checksum>"
 	    "      </release>"
+	    "      <release version=\"1.2.1\" date=\"2017-08-15\">"
+	    "        <size type=\"installed\">123</size>"
+	    "        <size type=\"download\">456</size>"
+	    "        <location>https://test.org/foo.cab</location>"
+	    "        <checksum filename=\"foo.cab\" target=\"container\" "
+	    "type=\"md5\">deadbeefdeadbeefdeadbeefdead5555</checksum>"
+	    "        <checksum filename=\"firmware.bin\" target=\"content\" "
+	    "type=\"md5\">deadbeefdeadbeefdeadbeefdeadbeef</checksum>"
+	    "      </release>"
 	    "    </releases>"
 	    "  </component>"
 	    "</components>",
@@ -1666,7 +1675,7 @@ fu_engine_downgrade_func(void)
 	releases = fu_engine_get_releases(engine, request, fu_device_get_id(device), &error);
 	g_assert_no_error(error);
 	g_assert_nonnull(releases);
-	g_assert_cmpint(releases->len, ==, 4);
+	g_assert_cmpint(releases->len, ==, 5);
 
 	/* no upgrades, as no firmware is approved */
 	releases_up = fu_engine_get_upgrades(engine, request, fu_device_get_id(device), &error);
@@ -1693,7 +1702,7 @@ fu_engine_downgrade_func(void)
 	rel = FWUPD_RELEASE(g_ptr_array_index(releases_up, 1));
 	g_assert_cmpstr(fwupd_release_get_version(rel), ==, "1.2.4");
 
-	/* downgrades */
+	/* downgrades, where 1.2.1 is not approved */
 	releases_dg = fu_engine_get_downgrades(engine, request, fu_device_get_id(device), &error);
 	g_assert_no_error(error);
 	g_assert_nonnull(releases_dg);
