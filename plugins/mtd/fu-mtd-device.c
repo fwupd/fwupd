@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #ifdef HAVE_MTD_USER_H
 #include <mtd/mtd-user.h>
 #endif
@@ -669,14 +671,14 @@ fu_mtd_device_setup(FuDevice *device, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "offset of metadata (0x%x) greater than image size (0x%zx)",
-			    (guint)priv->metadata_offset,
+			    "offset of metadata 0x%" PRIx64 " greater than image size 0x%zx",
+			    priv->metadata_offset,
 			    firmware_size_max);
 		return FALSE;
 	}
 	if (priv->metadata_size > firmware_size_max - priv->metadata_offset) {
 		priv->metadata_size = firmware_size_max - priv->metadata_offset;
-		g_debug("truncating metadata size to 0x%x", (guint)priv->metadata_size);
+		g_debug("truncating metadata size to 0x%" PRIx64, priv->metadata_size);
 	}
 
 	/* nothing to do */
@@ -1156,9 +1158,7 @@ fu_mtd_device_write_image(FuMtdDevice *self, FuFirmware *img, FuProgress *progre
 	img_stream = fu_firmware_get_stream(img, error);
 	if (img_stream == NULL)
 		return FALSE;
-	g_debug("writing image %s @0x%x",
-		fu_firmware_get_id(img),
-		(guint)fu_firmware_get_addr(img));
+	g_debug("writing image %s @0x%" PRIx64, fu_firmware_get_id(img), fu_firmware_get_addr(img));
 	return fu_mtd_device_write_stream(self,
 					  img_stream,
 					  fu_firmware_get_addr(img),
@@ -1197,10 +1197,11 @@ fu_mtd_device_fmap_prepare_firmware(FuMtdDevice *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
-				    "FMAP region %s moved, device @0x%x and firmware @0x%x",
+				    "FMAP region %s moved, device @0x%" PRIx64
+				    " and firmware @0x%" PRIx64,
 				    fmap_region,
-				    (guint)fu_firmware_get_offset(img_device),
-				    (guint)fu_firmware_get_offset(img_firmware));
+				    fu_firmware_get_offset(img_device),
+				    fu_firmware_get_offset(img_firmware));
 			return NULL;
 		}
 		if (fu_firmware_get_size(img_device) != fu_firmware_get_size(img_firmware)) {
@@ -1262,9 +1263,9 @@ fu_mtd_device_write_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware too large, got 0x%zx, expected <= 0x%x",
+			    "firmware too large, got 0x%zx, expected <= 0x%" PRIx64,
 			    streamsz,
-			    (guint)fu_device_get_firmware_size_max(device));
+			    fu_device_get_firmware_size_max(device));
 		return FALSE;
 	}
 

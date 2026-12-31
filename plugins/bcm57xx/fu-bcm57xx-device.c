@@ -9,6 +9,7 @@
 
 #include <errno.h>
 #include <glib/gstdio.h>
+#include <inttypes.h>
 #include <string.h>
 #ifdef HAVE_ETHTOOL_H
 #include <linux/ethtool.h>
@@ -115,8 +116,8 @@ fu_bcm57xx_device_nvram_write(FuBcm57xxDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "tried to read outside of EEPROM size [0x%x]",
-			    (guint)fu_device_get_firmware_size_max(FU_DEVICE(self)));
+			    "tried to read outside of EEPROM size [0x%" PRIx64 "]",
+			    fu_device_get_firmware_size_max(FU_DEVICE(self)));
 		return FALSE;
 	}
 
@@ -172,8 +173,8 @@ fu_bcm57xx_device_nvram_read(FuBcm57xxDevice *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "tried to read outside of EEPROM size [0x%x]",
-			    (guint)fu_device_get_firmware_size_max(FU_DEVICE(self)));
+			    "tried to read outside of EEPROM size [0x%" PRIx64 "]",
+			    fu_device_get_firmware_size_max(FU_DEVICE(self)));
 		return FALSE;
 	}
 
@@ -250,9 +251,9 @@ fu_bcm57xx_device_nvram_check(FuBcm57xxDevice *self, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "EEPROM size invalid, got 0x%x, expected 0x%x",
+			    "EEPROM size invalid, got 0x%x, expected 0x%" PRIx64,
 			    drvinfo.eedump_len,
-			    (guint)fu_device_get_firmware_size_max(FU_DEVICE(self)));
+			    fu_device_get_firmware_size_max(FU_DEVICE(self)));
 		return FALSE;
 	}
 

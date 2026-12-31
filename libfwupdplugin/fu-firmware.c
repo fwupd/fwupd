@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-bytes.h"
 #include "fu-chunk-private.h"
@@ -1773,9 +1775,9 @@ fu_firmware_write_chunk(FuFirmware *self, guint64 address, guint64 chunk_sz_max,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "requested address 0x%x less than base address 0x%x",
-			    (guint)address,
-			    (guint)priv->addr);
+			    "requested address 0x%" PRIx64 " less than base address 0x%" PRIx64,
+			    address,
+			    priv->addr);
 		return NULL;
 	}
 
@@ -1785,8 +1787,8 @@ fu_firmware_write_chunk(FuFirmware *self, guint64 address, guint64 chunk_sz_max,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_FOUND,
-			    "offset 0x%x larger than data size 0x%zx",
-			    (guint)offset,
+			    "offset 0x%" PRIx64 " larger than data size 0x%zx",
+			    offset,
 			    g_bytes_get_size(priv->bytes));
 		return NULL;
 	}

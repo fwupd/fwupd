@@ -9,6 +9,7 @@
 #include "config.h"
 
 #include <fcntl.h>
+#include <inttypes.h>
 
 #ifdef HAVE_GIO_UNIX
 #include <gio/gunixinputstream.h>
@@ -2732,14 +2733,14 @@ fu_engine_install_releases(FuEngine *self,
 		FuRelease *release = g_ptr_array_index(releases, i);
 		FuDevice *device = fu_release_get_device(release);
 		const gchar *logical_id = fu_device_get_logical_id(device);
-		g_info("composite update %u: %s %s->%s (%s, order:%i: priority:%u)",
+		g_info("composite update %u: %s %s->%s (%s, order:%i: priority:%" PRIu64 ")",
 		       i + 1,
 		       fu_device_get_id(device),
 		       fu_device_get_version(device),
 		       fu_release_get_version(release),
 		       logical_id != NULL ? logical_id : "n/a",
 		       fu_device_get_order(device),
-		       (guint)fu_release_get_priority(release));
+		       fu_release_get_priority(release));
 		g_ptr_array_add(devices, g_object_ref(device));
 	}
 	fu_engine_set_emulator_phase(self, FU_ENGINE_EMULATOR_PHASE_COMPOSITE_PREPARE);

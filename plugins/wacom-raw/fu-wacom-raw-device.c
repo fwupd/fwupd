@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-wacom-raw-common.h"
 #include "fu-wacom-raw-device.h"
 
@@ -190,15 +192,15 @@ fu_wacom_raw_device_write_firmware(FuDevice *device,
 	g_autoptr(FuChunkArray) chunks = NULL;
 
 	/* use the correct image from the firmware */
-	g_debug("using element at addr 0x%0x", (guint)fu_firmware_get_addr(firmware));
+	g_debug("using element at addr 0x%0" PRIx64, fu_firmware_get_addr(firmware));
 
 	/* check start address and size */
 	if (fu_firmware_get_addr(firmware) != priv->flash_base_addr) {
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "base addr invalid: 0x%05x",
-			    (guint)fu_firmware_get_addr(firmware));
+			    "base addr invalid: 0x%05" PRIx64,
+			    fu_firmware_get_addr(firmware));
 		return FALSE;
 	}
 	fw = fu_firmware_get_bytes(firmware, error);

@@ -36,6 +36,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-dfu-common.h"
 #include "fu-dfu-device.h"
 #include "fu-dfu-target-avr.h"
@@ -1205,8 +1207,8 @@ fu_dfu_device_download(FuDfuDevice *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "alt setting too large: 0x%x",
-				    (guint)fu_firmware_get_idx(image));
+				    "alt setting too large: 0x%" PRIx64,
+				    fu_firmware_get_idx(image));
 			return FALSE;
 		}
 		alt = fu_firmware_get_idx(image);

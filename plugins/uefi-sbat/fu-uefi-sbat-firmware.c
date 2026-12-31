@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-uefi-sbat-firmware.h"
 
 struct _FuUefiSbatFirmware {
@@ -48,7 +50,7 @@ fu_uefi_sbat_firmware_parse(FuFirmware *firmware,
 		}
 
 		/* parse generation */
-		g_ptr_array_add(debug, g_strdup_printf("%s:%u", name, (guint)component_version));
+		g_ptr_array_add(debug, g_strdup_printf("%s:%" PRIu64, name, component_version));
 		if (g_strcmp0(name, "sbat") == 0) {
 			semver_index = 0;
 		} else if (g_strstr_len(name, -1, ".") == NULL) {
@@ -104,21 +106,22 @@ fu_uefi_sbat_firmware_check_compatible(FuFirmware *firmware,
 				fu_firmware_get_filename(other));
 			continue;
 		}
-		g_debug("%s has SBAT entry %s v%u, revocation has v%u",
+		g_debug("%s has SBAT entry %s v%" PRIu64 ", revocation has v%" PRIu64,
 			fu_firmware_get_filename(other),
 			fu_firmware_get_id(revocation_entry),
-			(guint)fu_firmware_get_version_raw(esp_entry),
-			(guint)fu_firmware_get_version_raw(revocation_entry));
+			fu_firmware_get_version_raw(esp_entry),
+			fu_firmware_get_version_raw(revocation_entry));
 		if (fu_firmware_get_version_raw(revocation_entry) >
 		    fu_firmware_get_version_raw(esp_entry)) {
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_SIGNATURE_INVALID,
-				    "ESP file %s has SBAT entry %s v%u, but revocation has v%u",
+				    "ESP file %s has SBAT entry %s v%" PRIu64
+				    ", but revocation has v%" PRIu64,
 				    fu_firmware_get_filename(other),
 				    fu_firmware_get_id(revocation_entry),
-				    (guint)fu_firmware_get_version_raw(esp_entry),
-				    (guint)fu_firmware_get_version_raw(revocation_entry));
+				    fu_firmware_get_version_raw(esp_entry),
+				    fu_firmware_get_version_raw(revocation_entry));
 			return FALSE;
 		}
 	}

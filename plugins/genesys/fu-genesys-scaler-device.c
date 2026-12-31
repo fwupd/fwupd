@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-genesys-common.h"
 #include "fu-genesys-scaler-device.h"
 #include "fu-genesys-scaler-firmware.h"
@@ -1659,9 +1661,9 @@ fu_genesys_scaler_device_setup(FuDevice *device, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "CFI device too small, got 0x%x, expected >= 0x%x",
-			    (guint)size,
-			    (guint)size_min);
+			    "CFI device too small, got 0x%" PRIx64 ", expected >= 0x%" PRIx64,
+			    size,
+			    size_min);
 		return FALSE;
 	}
 
@@ -1750,9 +1752,9 @@ fu_genesys_scaler_device_check_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware too large, got 0x%zx, expected <= 0x%x",
+			    "firmware too large, got 0x%zx, expected <= 0x%" PRIx64,
 			    g_bytes_get_size(blob_payload),
-			    (guint)fu_device_get_firmware_size_max(device));
+			    fu_device_get_firmware_size_max(device));
 		return FALSE;
 	}
 

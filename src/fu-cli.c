@@ -9,6 +9,7 @@
 #include "config.h"
 
 #include <glib/gi18n.h>
+#include <inttypes.h>
 #ifdef HAVE_GIO_UNIX
 #include <glib-unix.h>
 #endif
@@ -3123,9 +3124,9 @@ fu_cli_check_oldest_remote(FuCli *self, guint64 *age_oldest, GError **error)
 		checked = TRUE;
 		if (!fwupd_remote_needs_refresh(remote))
 			continue;
-		g_debug("%s is age %u",
+		g_debug("%s is age %" PRIu64,
 			fwupd_remote_get_id(remote),
-			(guint)fwupd_remote_get_age(remote));
+			fwupd_remote_get_age(remote));
 		if (fwupd_remote_get_age(remote) > *age_oldest)
 			*age_oldest = fwupd_remote_get_age(remote);
 	}
@@ -3172,9 +3173,9 @@ fu_cli_download_metadata(FuCli *self, GError **error)
 		}
 		if (!fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_FORCE) &&
 		    !fwupd_remote_needs_refresh(remote)) {
-			g_debug("skipping as remote %s age is %us",
+			g_debug("skipping as remote %s age is %" PRIu64 "s",
 				fwupd_remote_get_id(remote),
-				(guint)fwupd_remote_get_age(remote));
+				fwupd_remote_get_age(remote));
 			continue;
 		}
 		if (!fu_cli_has_arg_flag(self, FU_CLI_ARG_FLAG_AS_JSON))

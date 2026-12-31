@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-msgpack-item-private.h"
 #include "fu-msgpack.h"
 
@@ -115,8 +117,8 @@ fu_msgpack_map_lookup(GPtrArray *items, guint idx, const gchar *key, GError **er
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "map %u with index %u of %u would be invalid",
-			    (guint)map_size,
+			    "map %" PRIu64 " with index %u of %u would be invalid",
+			    map_size,
 			    idx,
 			    items->len);
 		return NULL;

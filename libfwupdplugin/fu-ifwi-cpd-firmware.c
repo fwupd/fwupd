@@ -9,6 +9,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-common.h"
 #include "fu-ifwi-cpd-firmware.h"
@@ -308,8 +310,8 @@ fu_ifwi_cpd_firmware_write(FuFirmware *firmware, GError **error)
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "image 0x%x must have an ID",
-				    (guint)fu_firmware_get_idx(img));
+				    "image 0x%" PRIx64 " must have an ID",
+				    fu_firmware_get_idx(img));
 			return NULL;
 		}
 		if (!fu_struct_ifwi_cpd_entry_set_name(st_ent, fu_firmware_get_id(img), error))

@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-cbor-common.h"
 #include "fu-cbor-item-private.h"
@@ -51,8 +53,8 @@ fu_cbor_parse_map(FuCborParseHelper *helper,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "too many items (%u of maximum %u)",
-			    (guint)len,
+			    "too many items (%" PRIu64 " of maximum %u)",
+			    len,
 			    helper->max_items);
 		return NULL;
 	}
@@ -120,8 +122,8 @@ fu_cbor_parse_array(FuCborParseHelper *helper,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "too many items (%u of maximum %u)",
-			    (guint)len,
+			    "too many items (%" PRIu64 " of maximum %u)",
+			    len,
 			    helper->max_items);
 		return NULL;
 	}
@@ -388,8 +390,8 @@ fu_cbor_parse_item(FuCborParseHelper *helper,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "string too long (%u of maximum %u)",
-				    (guint)len,
+				    "string too long (%" PRIu64 " of maximum %u)",
+				    len,
 				    helper->max_length);
 			return NULL;
 		}
@@ -408,8 +410,8 @@ fu_cbor_parse_item(FuCborParseHelper *helper,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "bytes too long (%u of maximum %u)",
-				    (guint)len,
+				    "bytes too long (%" PRIu64 " of maximum %u)",
+				    len,
 				    helper->max_length);
 			return NULL;
 		}
@@ -442,8 +444,8 @@ fu_cbor_parse_item(FuCborParseHelper *helper,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "special value %u [%s] is not handled",
-			    (guint)len,
+			    "special value %" PRIu64 " [%s] is not handled",
+			    len,
 			    fu_cbor_special_value_to_string(len));
 		return NULL;
 	}

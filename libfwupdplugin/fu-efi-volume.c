@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-bytes.h"
 #include "fu-chunk-array.h"
@@ -186,8 +188,8 @@ fu_efi_volume_parse(FuFirmware *firmware,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INTERNAL,
-			    "volume length larger than max size: 0x%x > 0x%zx",
-			    (guint)fv_length,
+			    "volume length larger than max size: 0x%" PRIx64 " > 0x%zx",
+			    fv_length,
 			    fu_firmware_get_size_max(firmware));
 		return FALSE;
 	}
@@ -418,8 +420,8 @@ fu_efi_volume_write(FuFirmware *firmware, GError **error)
 
 	/* we want a minimum size of volume */
 	if (fu_firmware_get_size(firmware) > fv_length) {
-		g_debug("padding FV from 0x%x to 0x%zx",
-			(guint)fv_length,
+		g_debug("padding FV from 0x%" PRIx64 " to 0x%zx",
+			fv_length,
 			fu_firmware_get_size(firmware));
 		fv_length = fu_firmware_get_size(firmware);
 	}

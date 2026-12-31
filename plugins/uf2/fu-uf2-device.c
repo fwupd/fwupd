@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-uf2-device.h"
 #include "fu-uf2-firmware.h"
 
@@ -39,9 +41,10 @@ fu_uf2_device_prepare_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "family ID was different, expected 0x%08x and got 0x%08x",
-			    (guint)self->family_id,
-			    (guint)fu_firmware_get_idx(firmware));
+			    "family ID was different, expected 0x%08" PRIx64
+			    " and got 0x%08" PRIx64,
+			    self->family_id,
+			    fu_firmware_get_idx(firmware));
 		return NULL;
 	}
 

@@ -7,6 +7,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-genesys-gl32xx-device.h"
 #include "fu-genesys-gl32xx-firmware.h"
 
@@ -635,9 +637,9 @@ fu_genesys_gl32xx_device_check_firmware(FuDevice *device,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "firmware size 0x%zx while expecting 0x%x bytes",
+			    "firmware size 0x%zx while expecting 0x%" PRIx64 " bytes",
 			    fu_firmware_get_size(firmware),
-			    (guint)fu_device_get_firmware_size_max(device));
+			    fu_device_get_firmware_size_max(device));
 		return FALSE;
 	}
 

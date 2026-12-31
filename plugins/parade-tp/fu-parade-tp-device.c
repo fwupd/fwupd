@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-parade-tp-common.h"
 #include "fu-parade-tp-device.h"
 #include "fu-parade-tp-firmware.h"
@@ -1228,9 +1230,7 @@ fu_parade_tp_device_write_image(FuParadeTpDevice *self,
 	stream = fu_firmware_get_stream(img, error);
 	if (stream == NULL)
 		return FALSE;
-	g_info("writing %s to file ID %u",
-	       fu_firmware_get_id(img),
-	       (guint)fu_firmware_get_idx(img));
+	g_info("writing %s to file ID %" PRIu64, fu_firmware_get_id(img), fu_firmware_get_idx(img));
 	if (!fu_parade_tp_device_write_file(self,
 					    (FuParadeTpFileId)fu_firmware_get_idx(img),
 					    stream,

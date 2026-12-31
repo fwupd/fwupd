@@ -6,6 +6,7 @@
 
 #include "config.h"
 
+#include <inttypes.h>
 #include <linux/usb/video.h>
 #include <linux/uvcvideo.h>
 #include <string.h>
@@ -591,9 +592,9 @@ fu_logitech_tap_touch_device_write_blocks(FuLogitechTapTouchDevice *self,
 		return FALSE;
 
 	/* progress */
-	g_debug("updating %s block. end:0x%x, checksum:0x%x",
+	g_debug("updating %s block. end:0x%" PRIx64 ", checksum:0x%x",
 		in_ap ? "AP" : "DF",
-		(guint)fu_firmware_get_offset(img),
+		fu_firmware_get_offset(img),
 		firmware_checksum);
 	fu_progress_set_id(progress, G_STRLOC);
 	fu_progress_set_steps(progress, fu_chunk_array_length(chunks));

@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-common.h"
 #include "fu-elf-firmware.h"
@@ -318,8 +320,8 @@ fu_elf_firmware_write(FuFirmware *firmware, GError **error)
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "section 0x%x must have an ID",
-				    (guint)fu_firmware_get_idx(img));
+				    "section 0x%" PRIx64 " must have an ID",
+				    fu_firmware_get_idx(img));
 			return NULL;
 		}
 		if (!fu_elf_firmware_strtab_insert(strtab, fu_firmware_get_id(img), error))
