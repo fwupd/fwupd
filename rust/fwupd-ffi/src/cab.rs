@@ -274,7 +274,7 @@ pub unsafe extern "C" fn fu_rs_cab_file_entry_read(
     if buf.is_null() {
         return if count == 0 { 0 } else { -EINVAL };
     }
-    let slice = unsafe { std::slice::from_raw_parts_mut(buf, count) };
+    let slice = unsafe { crate::slice_from_out_buf(buf, count) };
     match file.read(slice) {
         Ok(n) => isize::try_from(n).unwrap_or(-EINVAL),
         Err(e) => {

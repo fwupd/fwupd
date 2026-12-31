@@ -324,7 +324,7 @@ fwupd_jcat_file_export_bytes(FwupdJcatFile *self, GError **error)
 	return g_converter_convert_bytes(converter, blob, error);
 #else
 	{
-		guint8 tmp[0x8000]; /* nocheck:zero-init */
+		guint8 tmp[0x8000] G_GNUC_UNINITIALIZED; /* nocheck:zero-init */
 		g_autoptr(GInputStream) istream1 = NULL;
 		g_autoptr(GInputStream) istream2 = NULL;
 		g_autoptr(GByteArray) buf = g_byte_array_new();

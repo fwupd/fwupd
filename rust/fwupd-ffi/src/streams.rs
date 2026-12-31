@@ -101,7 +101,7 @@ macro_rules! ffi_stream_impl_read {
             }
             let arc = unsafe { &*stream };
             let mut stream = arc.lock().unwrap();
-            let slice = unsafe { std::slice::from_raw_parts_mut(buf, count) };
+            let slice = unsafe { $crate::slice_from_out_buf(buf, count) };
             match stream.read(slice) {
                 Ok(n) => isize::try_from(n).unwrap_or(-EINVAL),
                 Err(e) => io_error_to_neg_errno(&e),
@@ -554,7 +554,7 @@ pub unsafe extern "C" fn fu_rs_cstream_read(
     }
     let arc = unsafe { &mut *stream };
     let mut stream = arc.lock().unwrap();
-    let slice = unsafe { std::slice::from_raw_parts_mut(buf, count) };
+    let slice = unsafe { crate::slice_from_out_buf(buf, count) };
     stream.read_stream(slice, gerror)
 }
 

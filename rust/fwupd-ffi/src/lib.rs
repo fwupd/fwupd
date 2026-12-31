@@ -23,3 +23,19 @@ pub mod compressor;
 pub mod cstream;
 pub mod json;
 pub mod streams;
+
+/// Create a mutable byte slice over a C output buffer that may be uninitialized.
+///
+/// C callers often pass stack or heap buffers that have not been written to, e.g. ones marked with
+/// `G_GNUC_UNINITIALIZED`, and creating a `&mut [u8]` over uninitialized memory is undefined
+/// behavior in Rust. Zero the requested range first; this only costs `count` bytes.
+///
+/// # Safety
+/// `buf` must be non-NULL and point to at least `count` writable bytes, and must not be aliased
+/// for the lifetime of the returned slice.
+pub(crate) unsafe fn slice_from_out_buf<'a>(buf: *mut u8, count: usize) -> &'a mut [u8] {
+    unsafe {
+        std::ptr::write_bytes(buf, 0, count);
+        std::slice::from_raw_parts_mut(buf, count)
+    }
+}

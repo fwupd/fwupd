@@ -162,6 +162,19 @@ if not meson.is_cross_build()
     '-fstack-protector-strong',
     language: 'c',
   )
+
+  # unsupported flags are dropped, e.g. -fcf-protection is x86-only and -mbranch-protection is
+  # the arm64 equivalent; -fcf-protection also matches the -z ibt,shstk link arguments below
+  hardening_flags = [
+    '-fstack-clash-protection',
+    '-fcf-protection',
+    '-mbranch-protection=standard',
+    '-ftrivial-auto-var-init=zero',
+  ]
+  add_project_arguments(
+    cc.get_supported_arguments(hardening_flags),
+    language: 'c',
+  )
 endif
 
 if cc.get_id() == 'msvc'
