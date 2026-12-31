@@ -351,7 +351,7 @@ fu_cbor_parse_item(FuCborParseHelper *helper,
 		return NULL;
 	}
 	if (mode == FU_CBOR_MODE_DEFINITE && len != len_short)
-		g_debug("len: %" G_GUINT64_FORMAT, len);
+		g_debug("len: %" PRIu64, len);
 
 	/*
 	 * indefinite length is only valid for byte strings, text strings, arrays and maps -- for

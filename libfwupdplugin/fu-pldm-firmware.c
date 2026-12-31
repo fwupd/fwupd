@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-common.h"
 #include "fu-crc.h"
@@ -954,7 +956,7 @@ fu_pldm_firmware_build(FuFirmware *firmware, FwupdJsonObject *json_object, GErro
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "unsupported format_revision: %" G_GINT64_FORMAT,
+			    "unsupported format_revision: %" PRId64,
 			    tmp);
 		return FALSE;
 	}
@@ -1162,8 +1164,7 @@ fu_pldm_firmware_write(FuFirmware *firmware, GError **error)
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_DATA,
-				    "component identifier 0x%" G_GINT64_MODIFIER
-				    "x exceeds maximum",
+				    "component identifier 0x%" PRIx64 " exceeds maximum",
 				    fu_firmware_get_idx(img));
 			return NULL;
 		}

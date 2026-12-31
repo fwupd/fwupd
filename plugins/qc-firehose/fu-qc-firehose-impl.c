@@ -383,7 +383,7 @@ fu_qc_firehose_impl_send_configure(FuQcFirehoseImpl *self,
 	g_autoptr(GError) error_local = NULL;
 
 	/* <data><configure MemoryName="nand"... /></data> */
-	max_payload_size_str = g_strdup_printf("%" G_GUINT64_FORMAT, helper->max_payload_size);
+	max_payload_size_str = g_strdup_printf("%" PRIu64, helper->max_payload_size);
 	xb_builder_node_insert_text(bn,
 				    "configure",
 				    NULL,

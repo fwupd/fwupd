@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-byte-array.h"
 #include "fu-bytes.h"
 #include "fu-cbor-item-private.h"
@@ -620,7 +622,7 @@ static void
 fu_cbor_item_append_string(FuCborItem *self, GString *str)
 {
 	if (self->kind == FU_CBOR_ITEM_KIND_INTEGER) {
-		g_string_append_printf(str, "%" G_GINT64_FORMAT, FU_CBOR_ITEM_TO_INT64(self));
+		g_string_append_printf(str, "%" PRId64, FU_CBOR_ITEM_TO_INT64(self));
 		return;
 	}
 	if (self->kind == FU_CBOR_ITEM_KIND_BOOLEAN) {

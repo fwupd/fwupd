@@ -7,6 +7,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-mm-dfota-device.h"
 
 struct _FuMmDfotaDevice {
@@ -340,7 +342,7 @@ fu_mm_dfota_device_parse_fota_response(FuMmDfotaDevice *self,
 			g_set_error(error,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "update exited with error code %" G_GUINT64_FORMAT,
+				    "update exited with error code %" PRIu64,
 				    status_number);
 			return FALSE;
 		}

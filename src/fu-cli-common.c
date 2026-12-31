@@ -11,6 +11,7 @@
 
 #include <curl/curl.h>
 #include <glib/gi18n.h>
+#include <inttypes.h>
 #include <unistd.h>
 #include <xmlb.h>
 
@@ -472,14 +473,12 @@ fu_cli_bios_setting_to_string(FwupdBiosSetting *setting, guint idt)
 
 	if (type == FWUPD_BIOS_SETTING_KIND_INTEGER || type == FWUPD_BIOS_SETTING_KIND_STRING) {
 		g_autofree gchar *lower =
-		    g_strdup_printf("%" G_GUINT64_FORMAT,
-				    fwupd_bios_setting_get_lower_bound(setting));
+		    g_strdup_printf("%" PRIu64, fwupd_bios_setting_get_lower_bound(setting));
 		g_autofree gchar *upper =
-		    g_strdup_printf("%" G_GUINT64_FORMAT,
-				    fwupd_bios_setting_get_upper_bound(setting));
+		    g_strdup_printf("%" PRIu64, fwupd_bios_setting_get_upper_bound(setting));
 		if (type == FWUPD_BIOS_SETTING_KIND_INTEGER) {
 			g_autofree gchar *scalar =
-			    g_strdup_printf("%" G_GUINT64_FORMAT,
+			    g_strdup_printf("%" PRIu64,
 					    fwupd_bios_setting_get_scalar_increment(setting));
 			/* TRANSLATORS: Lowest valid integer for BIOS setting */
 			fwupd_codec_string_append(str, idt + 1, _("Minimum value"), lower);

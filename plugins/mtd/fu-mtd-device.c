@@ -64,7 +64,7 @@ fu_mtd_device_convert_version(FuDevice *device, guint64 version_raw)
 	FuMtdDevice *self = FU_MTD_DEVICE(device);
 
 	if (fu_device_get_version_format(self) == FWUPD_VERSION_FORMAT_NUMBER)
-		return g_strdup_printf("%" G_GUINT64_FORMAT, version_raw);
+		return g_strdup_printf("%" PRIu64, version_raw);
 
 	return NULL;
 }
@@ -450,8 +450,7 @@ fu_mtd_device_get_locked(FuMtdDevice *self, gboolean *locked, GError **error)
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
-			    "MTD device size 0x%" G_GINT64_MODIFIER
-			    "x is too large for MEMISLOCKED",
+			    "MTD device size 0x%" PRIx64 " is too large for MEMISLOCKED",
 			    firmware_size_max);
 		return FALSE;
 	}
@@ -925,7 +924,7 @@ fu_mtd_device_erase(FuMtdDevice *self,
 		/* the last chunk may be smaller than the erasesize. if it is, extend the last erase
 		 * up to the erasesize */
 		if (erase.length < priv->erasesize) {
-			g_debug("extending last erase from %u bytes to %" G_GUINT64_FORMAT " bytes",
+			g_debug("extending last erase from %u bytes to %" PRIu64 " bytes",
 				erase.length,
 				priv->erasesize);
 			erase.length = priv->erasesize;

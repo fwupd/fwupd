@@ -421,7 +421,7 @@ fu_engine_config_archive_size_max_default(void)
 	guint64 memory_size = fu_common_get_memory_size();
 	guint64 archive_size_max = memory_size > 0 ? MIN(memory_size / 4, G_MAXUINT32)
 						   : 512 * FU_MB;
-	return g_strdup_printf("%" G_GUINT64_FORMAT, archive_size_max);
+	return g_strdup_printf("%" PRIu64, archive_size_max);
 }
 
 static void
@@ -2010,9 +2010,7 @@ fu_engine_get_boot_time_for_device(FuEngine *self, FuDevice *device, guint64 *bt
 		}
 		value = fu_engine_get_boot_time_procfs();
 	} else {
-		g_debug("using boot time %" G_GUINT64_FORMAT " from %s",
-			value,
-			fu_device_get_id(device));
+		g_debug("using boot time %" PRIu64 " from %s", value, fu_device_get_id(device));
 	}
 	*btime = value;
 	return TRUE;
@@ -2318,13 +2316,13 @@ fu_engine_get_report_metadata(FuEngine *self, GError **error)
 	if (nvram_total != G_MAXUINT64) {
 		g_hash_table_insert(hash,
 				    g_strdup("EfivarsNvramUsed"),
-				    g_strdup_printf("%" G_GUINT64_FORMAT, nvram_total));
+				    g_strdup_printf("%" PRIu64, nvram_total));
 	}
 	nvram_total = fu_efivars_space_free(efivars, NULL);
 	if (nvram_total != G_MAXUINT64) {
 		g_hash_table_insert(hash,
 				    g_strdup("EfivarsNvramFree"),
-				    g_strdup_printf("%" G_GUINT64_FORMAT, nvram_total));
+				    g_strdup_printf("%" PRIu64, nvram_total));
 	}
 
 	/* these affect the report credibility */
@@ -2351,8 +2349,7 @@ fu_engine_get_report_metadata(FuEngine *self, GError **error)
 	g_hash_table_insert(
 	    hash,
 	    g_strdup("PassimDownloadSaving"),
-	    g_strdup_printf("%" G_GUINT64_FORMAT,
-			    passim_client_get_download_saving(self->passim_client)));
+	    g_strdup_printf("%" PRIu64, passim_client_get_download_saving(self->passim_client)));
 #endif
 
 	/* DMI data */
@@ -2418,9 +2415,7 @@ fu_engine_get_report_metadata(FuEngine *self, GError **error)
 	/* add the kernel boot time so we can detect a reboot */
 	btime = fu_engine_get_boot_time_procfs();
 	if (btime != 0) {
-		g_hash_table_insert(hash,
-				    g_strdup("BootTime"),
-				    g_strdup_printf("%" G_GUINT64_FORMAT, btime));
+		g_hash_table_insert(hash, g_strdup("BootTime"), g_strdup_printf("%" PRIu64, btime));
 	}
 
 	/* add context information */
@@ -2902,7 +2897,7 @@ fu_engine_add_release_metadata(FuEngine *self, FuRelease *release, GError **erro
 	if (!fu_engine_get_boot_time_for_device(self, device, &btime, error))
 		return FALSE;
 	if (btime != 0) {
-		g_autofree gchar *btime_str = g_strdup_printf("%" G_GUINT64_FORMAT, btime);
+		g_autofree gchar *btime_str = g_strdup_printf("%" PRIu64, btime);
 		fu_release_add_metadata_item(release, "BootTime", btime_str);
 	}
 	return TRUE;
@@ -5293,7 +5288,7 @@ fu_engine_validate_result_timestamp(FuJcatResult *jcat_result,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_FILE,
-			    "new signing timestamp was %" G_GINT64_FORMAT " seconds older",
+			    "new signing timestamp was %" PRId64 " seconds older",
 			    -delta);
 		return FALSE;
 	}
@@ -9025,7 +9020,7 @@ fu_engine_update_history_device(FuEngine *self, FuDevice *dev_history, GError **
 	if (!fu_engine_get_boot_time_for_device(self, dev, &btime, error))
 		return FALSE;
 	if (btime != 0)
-		btime_str = g_strdup_printf("%" G_GUINT64_FORMAT, btime);
+		btime_str = g_strdup_printf("%" PRIu64, btime);
 	if (g_strcmp0(fu_release_get_metadata_item(rel_history, "BootTime"), btime_str) == 0) {
 		g_info("service restarted, but no reboot has taken place");
 

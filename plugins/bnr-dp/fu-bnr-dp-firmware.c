@@ -6,6 +6,7 @@
 
 #include "config.h"
 
+#include <inttypes.h>
 #include <string.h>
 
 #include "fu-bnr-dp-common.h"
@@ -227,14 +228,13 @@ fu_bnr_dp_firmware_payload_parse(FuBnrDpFirmware *self,
 	if (!fu_input_stream_size(payload_stream, &streamsz, error))
 		return FALSE;
 	if (self->payload_length != streamsz) {
-		g_set_error(
-		    error,
-		    FWUPD_ERROR,
-		    FWUPD_ERROR_INVALID_FILE,
-		    "unexpected firmware payload length (header specified: %" G_GUINT64_FORMAT
-		    ", actual: %zu)",
-		    self->payload_length,
-		    streamsz);
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INVALID_FILE,
+			    "unexpected firmware payload length (header specified: %" PRIu64
+			    ", actual: %zu)",
+			    self->payload_length,
+			    streamsz);
 		return FALSE;
 	}
 	if (streamsz != FU_BNR_DP_FIRMWARE_SIZE) {
@@ -376,13 +376,12 @@ fu_bnr_dp_firmware_write(FuFirmware *firmware, GError **error)
 	g_autoptr(GBytes) payload = NULL;
 	g_autoptr(XbBuilderNode) bn = NULL;
 
-	g_autofree gchar *device_id = g_strdup_printf("%" G_GUINT64_FORMAT, self->device_id);
+	g_autofree gchar *device_id = g_strdup_printf("%" PRIu64, self->device_id);
 	g_autofree gchar *version =
-	    g_strdup_printf("%" G_GUINT64_FORMAT, fu_firmware_get_version_raw(firmware));
+	    g_strdup_printf("%" PRIu64, fu_firmware_get_version_raw(firmware));
 	g_autofree gchar *function = g_strdup_printf("%c", self->function);
-	g_autofree gchar *variant = g_strdup_printf("%" G_GUINT64_FORMAT, self->variant);
-	g_autofree gchar *payload_length =
-	    g_strdup_printf("%" G_GUINT64_FORMAT, self->payload_length);
+	g_autofree gchar *variant = g_strdup_printf("%" PRIu64, self->variant);
+	g_autofree gchar *payload_length = g_strdup_printf("%" PRIu64, self->payload_length);
 	g_autofree gchar *payload_checksum = g_strdup_printf("0x%X", self->payload_checksum);
 
 	bn = xb_builder_node_insert(NULL,
@@ -558,7 +557,7 @@ fu_bnr_dp_firmware_check(FuBnrDpFirmware *self,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
 			    "firmware file is not for a compatible device (expected id: 0x%X, "
-			    "received id: 0x%" G_GINT64_MODIFIER "X)",
+			    "received id: 0x%" PRIX64 ")",
 			    product_num,
 			    self->device_id);
 		return FALSE;
@@ -571,7 +570,7 @@ fu_bnr_dp_firmware_check(FuBnrDpFirmware *self,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_NOT_SUPPORTED,
 			    "firmware file is not for a compatible variant (expected: 0x%X, "
-			    "received: 0x%" G_GINT64_MODIFIER "X)",
+			    "received: 0x%" PRIX64 ")",
 			    compat_id,
 			    self->variant);
 		return FALSE;

@@ -10,6 +10,8 @@
 
 #include <fwupdplugin.h>
 
+#include <inttypes.h>
+
 #include "fu-cabinet.h"
 #include "fu-jcat-context.h"
 #include "fu-jcat-engine.h"
@@ -315,7 +317,7 @@ fu_cabinet_parse_release(FuCabinet *self,
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_INVALID_FILE,
 				    "contents size invalid, expected "
-				    "%" G_GUINT64_FORMAT ", got %zu",
+				    "%" PRIu64 ", got %zu",
 				    size,
 				    streamsz);
 			return FALSE;

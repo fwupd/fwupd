@@ -6,6 +6,7 @@
 
 #include "config.h"
 
+#include <inttypes.h>
 #include <linux/mmc/ioctl.h>
 #include <sys/ioctl.h>
 
@@ -206,7 +207,7 @@ fu_emmc_device_probe(FuDevice *device, GError **error)
 	fu_device_build_instance_id(device, NULL, "EMMC", "MAN", "OEM", "NAME", "REV", NULL);
 
 	/* this is a (invalid!) instance ID added for legacy compatibility */
-	man_oem_name = g_strdup_printf("EMMC\\%04" G_GUINT64_FORMAT "&%04" G_GUINT64_FORMAT "&%s",
+	man_oem_name = g_strdup_printf("EMMC\\%04" PRIu64 "&%04" PRIu64 "&%s",
 				       manfid,
 				       oemid,
 				       fu_device_get_name(device));

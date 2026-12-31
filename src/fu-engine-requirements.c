@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fwupd-remote-private.h"
 
 #include "fu-device-private.h"
@@ -360,7 +362,7 @@ fu_engine_requirements_check_firmware(FuEngine *self,
 					    FWUPD_ERROR,
 					    FWUPD_ERROR_NOT_SUPPORTED,
 					    "No parent device for %s "
-					    "(%" G_GINT64_FORMAT "/%" G_GINT64_FORMAT ")",
+					    "(%" PRId64 "/%" PRId64 ")",
 					    id_display,
 					    i,
 					    depth);

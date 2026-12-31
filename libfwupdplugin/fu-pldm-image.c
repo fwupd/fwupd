@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-common.h"
 #include "fu-pldm-image.h"
 
@@ -262,7 +264,7 @@ fu_pldm_image_build(FuFirmware *firmware, FwupdJsonObject *json_object, GError *
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "invalid comparison_stamp: %" G_GINT64_FORMAT,
+			    "invalid comparison_stamp: %" PRId64,
 			    tmp);
 		return FALSE;
 	}

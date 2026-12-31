@@ -2294,7 +2294,7 @@ fu_firmware_get_image_by_idx(FuFirmware *self, guint64 idx, GError **error)
 	g_set_error(error,
 		    FWUPD_ERROR,
 		    FWUPD_ERROR_NOT_FOUND,
-		    "no image idx %" G_GUINT64_FORMAT " found in firmware",
+		    "no image idx %" PRIu64 " found in firmware",
 		    idx);
 	return NULL;
 }

@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fwupd-bios-setting.h"
 #include "fwupd-codec.h"
 #include "fwupd-enums-private.h"
@@ -903,8 +905,7 @@ fwupd_bios_setting_validate_value(FwupdBiosSetting *self, const gchar *value, GE
 			g_set_error(error, /* nocheck:error */
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "%s is too small (%" G_GUINT64_FORMAT
-				    ") expected at least %" G_GUINT64_FORMAT,
+				    "%s is too small (%" PRIu64 ") expected at least %" PRIu64,
 				    value,
 				    tmp,
 				    priv->lower_bound);
@@ -914,8 +915,7 @@ fwupd_bios_setting_validate_value(FwupdBiosSetting *self, const gchar *value, GE
 			g_set_error(error, /* nocheck:error */
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "%s is too big (%" G_GUINT64_FORMAT
-				    ") expected no more than %" G_GUINT64_FORMAT,
+				    "%s is too big (%" PRIu64 ") expected no more than %" PRIu64,
 				    value,
 				    tmp,
 				    priv->upper_bound);
@@ -926,8 +926,7 @@ fwupd_bios_setting_validate_value(FwupdBiosSetting *self, const gchar *value, GE
 			g_set_error(error, /* nocheck:error */
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "%s is not a multiple of %" G_GUINT64_FORMAT
-				    " from %" G_GUINT64_FORMAT,
+				    "%s is not a multiple of %" PRIu64 " from %" PRIu64,
 				    value,
 				    priv->scalar_increment,
 				    priv->lower_bound);
@@ -941,7 +940,7 @@ fwupd_bios_setting_validate_value(FwupdBiosSetting *self, const gchar *value, GE
 			g_set_error(error, /* nocheck:error */
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "%s is too short (%zu) expected at least %" G_GUINT64_FORMAT,
+				    "%s is too short (%zu) expected at least %" PRIu64,
 				    value,
 				    tmp,
 				    priv->lower_bound);
@@ -951,7 +950,7 @@ fwupd_bios_setting_validate_value(FwupdBiosSetting *self, const gchar *value, GE
 			g_set_error(error, /* nocheck:error */
 				    FWUPD_ERROR,
 				    FWUPD_ERROR_NOT_SUPPORTED,
-				    "%s is too long (%zu) expected no more than %" G_GUINT64_FORMAT,
+				    "%s is too long (%zu) expected no more than %" PRIu64,
 				    value,
 				    tmp,
 				    priv->upper_bound);

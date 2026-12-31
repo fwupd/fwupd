@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #ifdef HAVE_CPUID_H
 #include <cpuid.h>
 #endif
@@ -199,7 +201,7 @@ fu_size_from_uint64(guint64 value, gsize *out, GError **error) /* nocheck:name *
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "value 0x%" G_GINT64_MODIFIER "x exceeds gsize range 0x%zx",
+			    "value 0x%" PRIx64 " exceeds gsize range 0x%zx",
 			    value,
 			    (gsize)G_MAXSIZE);
 		return FALSE;

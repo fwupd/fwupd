@@ -1899,7 +1899,7 @@ fu_cli_device_test_filename(FuCli *self,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "repeat value %" G_GINT64_FORMAT " is out of range",
+			    "repeat value %" PRId64 " is out of range",
 			    repeat);
 		return FALSE;
 	}

@@ -11,6 +11,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <glib/gstdio.h>
+#include <inttypes.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #ifdef HAVE_I2C_DEV_H
@@ -105,7 +106,7 @@ fu_i2c_device_probe(FuDevice *device, GError **error)
 			return FALSE;
 		}
 		fu_udev_device_set_number(FU_UDEV_DEVICE(self), number);
-		devfile = g_strdup_printf("/dev/i2c-%" G_GUINT64_FORMAT, number);
+		devfile = g_strdup_printf("/dev/i2c-%" PRIu64, number);
 		fu_udev_device_set_device_file(FU_UDEV_DEVICE(self), devfile);
 	}
 

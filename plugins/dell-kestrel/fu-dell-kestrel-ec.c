@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-dell-kestrel-common.h"
 
 /* Private structure */
@@ -378,7 +380,7 @@ fu_dell_kestrel_ec_dock_data_extract(FuDellKestrelEc *self, GError **error)
 	/* set FuDevice serial */
 	service_tag = fu_struct_dell_kestrel_dock_data_get_service_tag(self->dock_data);
 	serial =
-	    g_strdup_printf("%.7s/%016" G_GUINT64_FORMAT,
+	    g_strdup_printf("%.7s/%016" PRIu64,
 			    service_tag,
 			    fu_struct_dell_kestrel_dock_data_get_module_serial(self->dock_data));
 	fu_device_set_serial(FU_DEVICE(self), serial);

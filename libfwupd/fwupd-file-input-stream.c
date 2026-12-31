@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fwupd-error.h"
 #include "fwupd-file-input-stream.h"
 #include "fwupd-rust-file-input-stream.h"
@@ -82,18 +84,11 @@ fwupd_file_input_stream_seek(FwupdInputStream *stream,
 		return FALSE;
 
 	if (!fu_rs_file_input_stream_seek(self->rust, offset, (gint32)type)) {
-		if (offset >= 0)
-			g_set_error(error,
-				    G_IO_ERROR,
-				    G_IO_ERROR_INVALID_ARGUMENT,
-				    "seek to 0x%" G_GINT64_MODIFIER "x failed",
-				    (guint64)offset); /* nocheck:error */
-		else
-			g_set_error(error,
-				    G_IO_ERROR,
-				    G_IO_ERROR_INVALID_ARGUMENT,
-				    "seek to %" G_GINT64_MODIFIER "d failed",
-				    offset); /* nocheck:error */
+		g_set_error(error,
+			    G_IO_ERROR,
+			    G_IO_ERROR_INVALID_ARGUMENT,
+			    "seek to 0x%" PRIx64 " failed",
+			    (guint64)offset); /* nocheck:error */
 		fwupd_error_convert(error);
 		return FALSE;
 	}

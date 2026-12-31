@@ -7,6 +7,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-pixart-tp-firmware.h"
 #include "fu-pixart-tp-plp239-device.h"
 #include "fu-pixart-tp-section.h"
@@ -1490,7 +1492,7 @@ fu_pixart_tp_plp239_device_write_firmware(FuDevice *device,
 				    "no internal/valid TP sections to write");
 		return FALSE;
 	}
-	g_debug("total TP update bytes=%" G_GUINT64_FORMAT, total_update_bytes);
+	g_debug("total TP update bytes=%" PRIu64, total_update_bytes);
 
 	/* erase old firmware using 239 specific logic */
 	fw_section = fu_pixart_tp_firmware_find_section_by_type(FU_PIXART_TP_FIRMWARE(firmware),

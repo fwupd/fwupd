@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-amd-afc-bios-setting.h"
 #include "fu-amd-afc-common.h"
 #include "fu-amd-afc-setting.h"
@@ -36,7 +38,7 @@ fu_amd_afc_bios_setting_read_value(FwupdBiosSetting *bios_setting, GError **erro
 		return NULL;
 	}
 	if (setting->kind == FU_AMD_AFC_SETTING_KIND_INTEGER)
-		return g_strdup_printf("%" G_GUINT64_FORMAT, setting->current);
+		return g_strdup_printf("%" PRIu64, setting->current);
 	name = fu_amd_afc_setting_get_option_name(setting, setting->current);
 	if (name == NULL) {
 		g_set_error_literal(error,

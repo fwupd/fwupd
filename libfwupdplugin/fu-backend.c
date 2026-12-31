@@ -8,6 +8,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-context-private.h"
 #include "fu-device-locker.h"
 #include "fu-device-private.h"
@@ -537,7 +539,7 @@ fu_backend_from_json(FwupdCodec *codec, FwupdJsonObject *json_obj, GError **erro
 
 		/* yes, and it has the same timestamp */
 		if (device_old != NULL) {
-			g_debug("created timestamp %" G_GINT64_FORMAT "->%" G_GINT64_FORMAT,
+			g_debug("created timestamp %" PRId64 "->%" PRId64,
 				fu_device_get_created_usec(device_old),
 				fu_device_get_created_usec(device_tmp));
 		}

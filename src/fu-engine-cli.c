@@ -12,6 +12,7 @@
 
 #include <glib/gi18n.h>
 #include <glib/gstdio.h>
+#include <inttypes.h>
 #ifdef HAVE_GIO_UNIX
 #include <glib-unix.h>
 #endif
@@ -1470,7 +1471,7 @@ fu_engine_cli_import_hwids(FuCli *cli, gchar **values, GError **error)
 			guint64 val = 0;
 			if (!fu_strtoull(value, &val, 0, G_MAXUINT64, FU_INTEGER_BASE_16, error))
 				return FALSE;
-			fu_console_print(console, "%s: %" G_GUINT64_FORMAT, hwid_key, val);
+			fu_console_print(console, "%s: %" PRIu64, hwid_key, val);
 		} else {
 			fu_console_print(console, "%s: %s", hwid_key, value);
 		}
@@ -3794,7 +3795,7 @@ fu_engine_cli_sync_impl_connect(FwupdClient *client,
 			guint64 val = 0;
 			if (!fu_strtoull(value, &val, 0, G_MAXUINT64, FU_INTEGER_BASE_16, error))
 				return FALSE;
-			hwid_value = g_strdup_printf("%" G_GUINT64_FORMAT, val);
+			hwid_value = g_strdup_printf("%" PRIu64, val);
 		} else {
 			hwid_value = g_strdup(value);
 		}

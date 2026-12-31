@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-common.h"
 #include "fu-efi-common.h"
 #include "fu-efi-section.h"
@@ -187,7 +189,7 @@ fu_efi_timestamp_build_value(FwupdJsonObject *json_object,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    FWUPD_ERROR_INVALID_DATA,
-			    "%s value %" G_GINT64_FORMAT " invalid, maximum is %" G_GINT64_FORMAT,
+			    "%s value %" PRId64 " invalid, maximum is %" PRId64,
 			    key,
 			    *value,
 			    value_max);

@@ -6,6 +6,8 @@
 
 #include "config.h"
 
+#include <inttypes.h>
+
 #include "fu-blestech-tp-firmware.h"
 #include "fu-blestech-tp-hid-device.h"
 #include "fu-blestech-tp-struct.h"
@@ -453,7 +455,7 @@ fu_blestech_tp_hid_device_set_progress(FuDevice *device, FuProgress *progress)
 static gchar *
 fu_blestech_tp_hid_device_convert_version(FuDevice *device, guint64 version_raw)
 {
-	return g_strdup_printf("%02" G_GUINT64_FORMAT, version_raw);
+	return g_strdup_printf("%02" PRIu64, version_raw);
 }
 
 static gboolean
