@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-22 04:34+0000\n"
+"PO-Revision-Date: 2026-12-30 00:50+0000\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://hosted.weblate.org/projects/fwupd/fwupd/lv/>\n"
 "Language: lv\n"
@@ -27,7 +27,7 @@ msgid "The LVFS is a free service that operates as an independent legal entity a
 msgstr "LVFS ir bezmaksas pakalpojums, kas darbojas kā neatkarīga juridiska persona un nav saistīts ar $OS_RELEASE:NAME$. Iespējams, ka jūsu izplatītājs nav pārbaudījis aparātprogrammatūras atjauninājumu saderību ar jūsu sistēmu vai pievienotajām ierīcēm. Visu aparātprogrammatūru nodrošina tikai sākotnējais iekārtu ražotājs."
 
 msgid "Enabling this functionality is done at your own risk, which means you have to contact your original equipment manufacturer regarding any problems caused by these updates. Only problems with the update process itself should be filed at $OS_RELEASE:BUG_REPORT_URL$."
-msgstr "Šīs funkcijas ieslēgšana notiek uz jūsu pašu atbildību, tāpēc par jebkurām šo atjauninājumu izraisītām problēmām jāsazinās ar sākotnējo iekārtu ražotāju. Uz $OS_RELEASE:BUG_REPORT_URL$ jāziņo tikai par problēmām ar pašu atjaunināšanas procesu."
+msgstr "Šīs funkcijas iespējošana notiek uz jūsu pašu atbildību, tāpēc par jebkurām šo atjauninājumu izraisītām problēmām jāsazinās ar sākotnējo iekārtu ražotāju. Uz $OS_RELEASE:BUG_REPORT_URL$ jāziņo tikai par problēmām ar pašu atjaunināšanas procesu."
 
 msgid "Linux Vendor Firmware Service (testing firmware)"
 msgstr "Linux Vendor Firmware Service (testējamā aparātprogrammatūra)"
