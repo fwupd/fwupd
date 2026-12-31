@@ -2453,6 +2453,7 @@ fu_engine_write_blob_for_device_id_func(void)
 	g_autoptr(FuEngine) engine = fu_engine_new(ctx);
 	g_autoptr(FuPlugin) plugin = fu_plugin_new_from_gtype(fu_test_plugin_get_type(), ctx);
 	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
+	g_autoptr(FuRelease) release = fu_release_new();
 	g_autoptr(GError) error = NULL;
 	g_autoptr(FuInputStream) stream_fw = NULL;
 	g_autoptr(XbSilo) silo_empty = xb_silo_new();
@@ -2510,8 +2511,64 @@ fu_engine_write_blob_for_device_id_func(void)
 	g_assert_false(ret);
 	g_clear_error(&error);
 
-	/* now allowed */
+	/* battery too low, set on the base class to avoid inhibiting the device */
 	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_UPDATABLE);
+	fwupd_device_set_battery_level(FWUPD_DEVICE(device), 5);
+	fwupd_device_set_battery_threshold(FWUPD_DEVICE(device), 10);
+	fu_progress_reset(progress);
+	ret = fu_engine_write_blob_for_device_id(engine,
+						 fu_device_get_id(device),
+						 stream_fw,
+						 "firmware.bin",
+						 "1.2.3",
+						 progress,
+						 FWUPD_INSTALL_FLAG_NONE,
+						 FWUPD_FEATURE_FLAG_NONE,
+						 &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_BATTERY_LEVEL_TOO_LOW);
+	g_assert_false(ret);
+	g_assert_cmpint(fu_device_get_update_state(device),
+			==,
+			FWUPD_UPDATE_STATE_FAILED_TRANSIENT);
+	g_assert_false(fu_device_has_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_IN_PROGRESS));
+	g_assert_cmpstr(fu_device_get_update_error(device), ==, error->message);
+	g_clear_error(&error);
+
+	/* the engine has to clear the problem without relying on the caller */
+	fu_release_set_stream(release, stream_fw);
+	fu_progress_reset(progress);
+	ret = fu_engine_write_blob(engine,
+				   device,
+				   release,
+				   progress,
+				   FWUPD_INSTALL_FLAG_NO_HISTORY,
+				   FWUPD_FEATURE_FLAG_NONE,
+				   &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_BATTERY_LEVEL_TOO_LOW);
+	g_assert_false(ret);
+	g_assert_false(fu_device_has_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_IN_PROGRESS));
+	g_clear_error(&error);
+
+	/* firmware too large, which must not inherit the transient state */
+	fwupd_device_set_battery_level(FWUPD_DEVICE(device), 50);
+	fu_device_set_firmware_size_max(device, 1);
+	fu_progress_reset(progress);
+	ret = fu_engine_write_blob_for_device_id(engine,
+						 fu_device_get_id(device),
+						 stream_fw,
+						 "firmware.bin",
+						 "1.2.3",
+						 progress,
+						 FWUPD_INSTALL_FLAG_NONE,
+						 FWUPD_FEATURE_FLAG_NONE,
+						 &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE);
+	g_assert_false(ret);
+	g_assert_cmpint(fu_device_get_update_state(device), ==, FWUPD_UPDATE_STATE_FAILED);
+	g_clear_error(&error);
+
+	/* now allowed */
+	fu_device_set_firmware_size_max(device, 0x1000);
 	fu_progress_reset(progress);
 	ret = fu_engine_write_blob_for_device_id(engine,
 						 fu_device_get_id(device),
@@ -3083,6 +3140,7 @@ fu_engine_history_error_func(void)
 	g_autoptr(FuContext) ctx = fu_context_new_full(FU_CONTEXT_FLAG_NO_QUIRKS);
 	g_autoptr(FuDevice) device2 = NULL;
 	g_autoptr(FuDevice) device = fu_device_new(ctx);
+	g_autoptr(FuDevice) device_transient = NULL;
 	g_autoptr(FuEngine) engine = fu_engine_new(ctx);
 	g_autoptr(FuHistory) history = NULL;
 	g_autoptr(FuRelease) release = fu_release_new();
@@ -3155,6 +3213,42 @@ fu_engine_history_error_func(void)
 	ret = fu_release_load(release, cabinet, component, NULL, FWUPD_INSTALL_FLAG_NONE, &error);
 	g_assert_no_error(error);
 	g_assert_true(ret);
+
+	/* battery too low, set on the base class to avoid inhibiting the device */
+	history = fu_history_new(ctx);
+	fwupd_device_set_battery_level(FWUPD_DEVICE(device), 5);
+	fwupd_device_set_battery_threshold(FWUPD_DEVICE(device), 10);
+	fu_progress_reset(progress);
+	ret = fu_engine_install_release(engine, release, progress, FWUPD_INSTALL_FLAG_NONE, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_BATTERY_LEVEL_TOO_LOW);
+	g_assert_false(ret);
+	g_assert_cmpint(fu_device_get_update_state(device),
+			==,
+			FWUPD_UPDATE_STATE_FAILED_TRANSIENT);
+	g_assert_false(fu_device_has_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_IN_PROGRESS));
+	device_transient = fu_history_get_device_by_id(history, fu_device_get_id(device), &error2);
+	g_assert_no_error(error2);
+	g_assert_nonnull(device_transient);
+	g_assert_cmpint(fu_device_get_update_state(device_transient),
+			==,
+			FWUPD_UPDATE_STATE_FAILED_TRANSIENT);
+	g_assert_cmpstr(fu_device_get_update_error(device_transient), ==, error->message);
+	g_clear_error(&error);
+
+	/* firmware too large, which must not inherit the transient state */
+	fwupd_device_set_battery_level(FWUPD_DEVICE(device), FWUPD_BATTERY_LEVEL_INVALID);
+	fwupd_device_set_battery_threshold(FWUPD_DEVICE(device), FWUPD_BATTERY_LEVEL_INVALID);
+	fu_device_set_firmware_size_max(device, 1);
+	fu_progress_reset(progress);
+	ret = fu_engine_install_release(engine, release, progress, FWUPD_INSTALL_FLAG_NONE, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE);
+	g_assert_false(ret);
+	g_assert_cmpint(fu_device_get_update_state(device), ==, FWUPD_UPDATE_STATE_FAILED);
+	g_clear_error(&error);
+
+	/* write failure */
+	fu_device_set_firmware_size_max(device, 0x1000);
+	fu_progress_reset(progress);
 	ret = fu_engine_install_release(engine, release, progress, FWUPD_INSTALL_FLAG_NONE, &error);
 	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
 	g_assert_cmpstr(error->message,
@@ -3163,7 +3257,6 @@ fu_engine_history_error_func(void)
 	g_assert_false(ret);
 
 	/* check the history database */
-	history = fu_history_new(ctx);
 	device2 = fu_history_get_device_by_id(history, fu_device_get_id(device), &error2);
 	g_assert_no_error(error2);
 	g_assert_nonnull(device2);

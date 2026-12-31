@@ -3049,6 +3049,26 @@ fu_engine_create_reboot_required_file(FuEngine *self, GError **error)
 	return g_file_set_contents(reboot_required_pkgs_path, new_content->str, -1, error);
 }
 
+/* the update may succeed if the user fixes something and tries again */
+static gboolean
+fu_engine_error_is_transient(const GError *error)
+{
+	return g_error_matches(error, FWUPD_ERROR, FWUPD_ERROR_AC_POWER_REQUIRED) ||
+	       g_error_matches(error, FWUPD_ERROR, FWUPD_ERROR_BATTERY_LEVEL_TOO_LOW) ||
+	       g_error_matches(error, FWUPD_ERROR, FWUPD_ERROR_NEEDS_USER_ACTION) ||
+	       g_error_matches(error, FWUPD_ERROR, FWUPD_ERROR_BROKEN_SYSTEM);
+}
+
+static void
+fu_engine_device_set_update_state_from_error(FuEngine *self, FuDevice *device, const GError *error)
+{
+	if (fu_engine_error_is_transient(error)) {
+		fu_device_set_update_state(device, FWUPD_UPDATE_STATE_FAILED_TRANSIENT);
+	} else {
+		fu_device_set_update_state(device, FWUPD_UPDATE_STATE_FAILED);
+	}
+}
+
 /**
  * fu_engine_install_release:
  * @self: a #FuEngine
@@ -3185,12 +3205,7 @@ fu_engine_install_release(FuEngine *self,
 				  flags,
 				  feature_flags,
 				  &error_local)) {
-		FwupdUpdateState state = fu_device_get_update_state(device);
-		if (state != FWUPD_UPDATE_STATE_FAILED &&
-		    state != FWUPD_UPDATE_STATE_FAILED_TRANSIENT)
-			fu_device_set_update_state(device_orig, FWUPD_UPDATE_STATE_FAILED);
-		else
-			fu_device_set_update_state(device_orig, state);
+		fu_engine_device_set_update_state_from_error(self, device_orig, error_local);
 		fu_device_set_update_error(device_orig, error_local->message);
 		g_propagate_error(error, g_steal_pointer(&error_local));
 		return FALSE;
@@ -3475,6 +3490,7 @@ fu_engine_prepare(FuEngine *self,
 	GPtrArray *plugins = fu_plugin_list_get_all(self->plugin_list);
 	g_autofree gchar *str = NULL;
 	g_autoptr(FuDevice) device = NULL;
+	g_autoptr(GError) error_local = NULL;
 
 	/* the device and plugin both may have changed */
 	device = fu_engine_get_device(self, device_id, error);
@@ -3484,19 +3500,26 @@ fu_engine_prepare(FuEngine *self,
 	}
 	fu_device_add_problem(device, FWUPD_DEVICE_PROBLEM_UPDATE_IN_PROGRESS);
 
-	if (!fu_engine_device_check_power(self, device, flags, error)) {
-		fu_device_set_update_state(device, FWUPD_UPDATE_STATE_FAILED_TRANSIENT);
+	if (!fu_engine_device_check_power(self, device, flags, &error_local)) {
+		fu_engine_device_set_update_state_from_error(self, device, error_local);
+		g_propagate_error(error, g_steal_pointer(&error_local));
 		return FALSE;
 	}
 
 	str = fu_device_to_string(device);
 	g_info("prepare -> %s", str);
-	if (!fu_engine_device_prepare(self, device, progress, flags, error))
+	if (!fu_engine_device_prepare(self, device, progress, flags, &error_local)) {
+		fu_engine_device_set_update_state_from_error(self, device, error_local);
+		g_propagate_error(error, g_steal_pointer(&error_local));
 		return FALSE;
+	}
 	for (guint j = 0; j < plugins->len; j++) {
 		FuPlugin *plugin_tmp = g_ptr_array_index(plugins, j);
-		if (!fu_plugin_runner_prepare(plugin_tmp, device, progress, flags, error))
+		if (!fu_plugin_runner_prepare(plugin_tmp, device, progress, flags, &error_local)) {
+			fu_engine_device_set_update_state_from_error(self, device, error_local);
+			g_propagate_error(error, g_steal_pointer(&error_local));
 			return FALSE;
+		}
 	}
 
 	/* save to emulated phase */
@@ -3982,14 +4005,7 @@ fu_engine_write_firmware(FuEngine *self,
 		g_autoptr(GError) error_attach = NULL;
 		g_autoptr(GError) error_cleanup = NULL;
 
-		if (g_error_matches(error_write, FWUPD_ERROR, FWUPD_ERROR_AC_POWER_REQUIRED) ||
-		    g_error_matches(error_write, FWUPD_ERROR, FWUPD_ERROR_BATTERY_LEVEL_TOO_LOW) ||
-		    g_error_matches(error_write, FWUPD_ERROR, FWUPD_ERROR_NEEDS_USER_ACTION) ||
-		    g_error_matches(error_write, FWUPD_ERROR, FWUPD_ERROR_BROKEN_SYSTEM)) {
-			fu_device_set_update_state(device, FWUPD_UPDATE_STATE_FAILED_TRANSIENT);
-		} else {
-			fu_device_set_update_state(device, FWUPD_UPDATE_STATE_FAILED);
-		}
+		fu_engine_device_set_update_state_from_error(self, device, error_write);
 
 		/* this is really helpful for debugging, as we want to dump the device *before*
 		 * we run cleanup */
@@ -4467,7 +4483,7 @@ fu_engine_write_blob_for_device_id(FuEngine *self,
 				  flags | FWUPD_INSTALL_FLAG_NO_HISTORY,
 				  feature_flags,
 				  &error_local)) {
-		fu_device_set_update_state(device, FWUPD_UPDATE_STATE_FAILED);
+		fu_engine_device_set_update_state_from_error(self, device, error_local);
 		fu_device_set_update_error(device, error_local->message);
 		g_propagate_error(error, g_steal_pointer(&error_local));
 		return FALSE;
