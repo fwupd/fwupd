@@ -76,6 +76,7 @@ plugins = {
   'huddly-usb': false,
   'hughski-colorhug': false,
   'ilitek-its': false,
+  'ilitek-tddi': false,
   'intel-amt': false,
   'intel-cvs': false,
   'intel-gsc': false,

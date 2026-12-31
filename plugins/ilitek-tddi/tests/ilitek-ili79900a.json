@@ -1,0 +1,17 @@
+{
+  "name": "ILITEK ILI79900A",
+  "interactive": false,
+  "steps": [
+    {
+      "emulation-file": "@enumeration_datadir@/ilitek-ili79900a-setup.json",
+      "components": [
+        {
+          "version": "16.0.3.1",
+          "guids": [
+            "3cef495e-a403-5f78-bfb4-610228279a25"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "FwupdVersion": "2027.0",
+  "UsbDevices": [
+    {
+      "Created": "2026-12-04T03:42:53.638115Z",
+      "GType": "FuUdevDevice",
+      "BackendId": "/sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a80000.i2c/i2c-8/8-0041/0018:222A:FFF1.0002/hidraw/hidraw1",
+      "DeviceFile": "/dev/hidraw1",
+      "Subsystem": "hidraw",
+      "Vendor": 8746,
+      "Model": 65521,
+      "Events": [
+        {
+          "Id": "GetSymlinkTarget:Attr=subsystem",
+          "Data": "../../../../../../../../../../class/hidraw"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=driver"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE"
+        },
+        {
+          "Id": "ReadAttr:Attr=uevent",
+          "Data": "MAJOR=507\nMINOR=1\nDEVNAME=hidraw1"
+        },
+        {
+          "Id": "ReadProp:Key=DEVNAME",
+          "Data": "hidraw1"
+        },
+        {
+          "Id": "ReadAttr:Attr=vendor"
+        },
+        {
+          "Id": "ReadAttr:Attr=device",
+          "Error": 10,
+          "ErrorMsg": "failed read of /sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a80000.i2c/i2c-8/8-0041/0018:222A:FFF1.0002/hidraw/hidraw1/device: failed to read 13: Is a directory"
+        },
+        {
+          "Id": "ReadAttr:Attr=class"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE"
+        },
+        {
+          "Id": "GetBackendParent:Subsystem=hid",
+          "GType": "FuUdevDevice",
+          "BackendId": "/sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a80000.i2c/i2c-8/8-0041/0018:222A:FFF1.0002"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=subsystem",
+          "Data": "../../../../../../../../bus/hid"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=driver",
+          "Data": "../../../../../../../../bus/hid/drivers/hid-multitouch"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE"
+        },
+        {
+          "Id": "ReadAttr:Attr=uevent",
+          "Data": "DRIVER=hid-multitouch\nHID_ID=0018:0000222A:0000FFF1\nHID_NAME=ili9882t 222A:FFF1\nHID_PHYS=8-0041\nHID_UNIQ=\nMODALIAS=hid:b0018g0004v0000222Ap0000FFF1"
+        },
+        {
+          "Id": "ReadProp:Key=DEVNAME"
+        },
+        {
+          "Id": "ReadAttr:Attr=vendor"
+        },
+        {
+          "Id": "ReadAttr:Attr=device"
+        },
+        {
+          "Id": "ReadAttr:Attr=class"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE"
+        },
+        {
+          "Id": "ReadProp:Key=HID_ID",
+          "Data": "0018:0000222A:0000FFF1"
+        },
+        {
+          "Id": "ReadProp:Key=HID_NAME",
+          "Data": "ili9882t 222A:FFF1"
+        },
+        {
+          "Id": "ReadProp:Key=HID_UNIQ",
+          "Data": ""
+        },
+        {
+          "Id": "ReadProp:Key=HID_PHYS",
+          "Data": "8-0041"
+        },
+        {
+          "Id": "ReadProp:Key=HID_FIRMWARE_VERSION"
+        },
+        {
+          "Id": "GetBackendParent:Subsystem=hid",
+          "GType": "FuUdevDevice",
+          "BackendId": "/sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a80000.i2c/i2c-8/8-0041/0018:222A:FFF1.0002"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=subsystem",
+          "Data": "../../../../../../../../bus/hid"
+        },
+        {
+          "Id": "GetSymlinkTarget:Attr=driver",
+          "Data": "../../../../../../../../bus/hid/drivers/hid-multitouch"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE"
+        },
+        {
+          "Id": "ReadAttr:Attr=uevent",
+          "Data": "DRIVER=hid-multitouch\nHID_ID=0018:0000222A:0000FFF1\nHID_NAME=ili9882t 222A:FFF1\nHID_PHYS=8-0041\nHID_UNIQ=\nMODALIAS=hid:b0018g0004v0000222Ap0000FFF1"
+        },
+        {
+          "Id": "ReadProp:Key=DEVNAME"
+        },
+        {
+          "Id": "ReadAttr:Attr=vendor"
+        },
+        {
+          "Id": "ReadAttr:Attr=device"
+        },
+        {
+          "Id": "ReadAttr:Attr=class"
+        },
+        {
+          "Id": "ReadProp:Key=DEVTYPE"
+        },
+        {
+          "Id": "ReadProp:Key=HID_ID",
+          "Data": "0018:0000222A:0000FFF1"
+        },
+        {
+          "Id": "ReadProp:Key=HID_UNIQ",
+          "Data": ""
+        },
+        {
+          "Id": "ReadProp:Key=HID_FIRMWARE_VERSION"
+        },
+        {
+          "Id": "Ioctl:Request=0x80084803,Data=AAAAAAAAAAA=,Length=0x8",
+          "DataOut": "GAAAACoi8f8="
+        },
+        {
+          "Id": "Ioctl:Request=0xc0104806,Data=A7MCAAH2IwAAAAAAAAAAAA==,Length=0x10",
+          "DataOut": "A7MCAAH2IwAAAAAAAAAAAA=="
+        },
+        {
+          "Id": "Ioctl:Request=0xc0104806,Data=A7MBBQEjAAAAAAAAAAAAAA==,Length=0x10",
+          "DataOut": "A7MBBQEjAAAAAAAAAAAAAA=="
+        },
+        {
+          "Id": "Read:Length=0x8,Offset=0x0",
+          "Data": "A6MFIwICANk="
+        },
+        {
+          "Id": "Ioctl:Request=0xc0104806,Data=A7QBAGEAAS8AAAAAAAAAAA==,Length=0x10",
+          "DataOut": "A7QBAGEAAS8AAAAAAAAAAA=="
+        },
+        {
+          "Id": "Read:Length=0x10,Offset=0x0",
+          "Data": "A6RhAPv//////////////w=="
+        },
+        {
+          "Id": "Ioctl:Request=0xc12c4807,Data=BQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Length=0x12c",
+          "DataOut": "BS8gAAD/B/8HKEAKADIyACEQAAMBEAADACQCAgACKAIACR8CAAkfWqWEAAIACAApBkgKAAEr4QJxBScMCAEBKAgM/yr0////LjwBwhBKAJkBwhBKAJkAAAAAAAD//ywBBbX//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAA"
+        },
+        {
+          "Id": "Ioctl:Request=0xc0104806,Data=A6MDAAEkAAAAAAAAAAAAAA==,Length=0x10",
+          "DataOut": "A6MDAAEkAAAAAAAAAAAAAA=="
+        },
+        {
+          "Id": "Ioctl:Request=0xc0104806,Data=A7MFAAElABAEAQAAAAAAAA==,Length=0x10",
+          "DataOut": "A7MFAAElABAEAQAAAAAAAA=="
+        },
+        {
+          "Id": "Ioctl:Request=0xc0104806,Data=A7MFAAElABAEAAAAAAAAAA==,Length=0x10",
+          "DataOut": "A7MFAAElABAEAAAAAAAAAA=="
+        },
+        {
+          "Id": "Ioctl:Request=0xc0104806,Data=A7MECAElnAAEAAAAAAAAAA==,Length=0x10",
+          "DataOut": "A7MECAElnAAEAAAAAAAAAA=="
+        },
+        {
+          "Id": "Read:Length=0xb,Offset=0x0",
+          "Data": "A6MIJQMKAPADAAA="
+        },
+        {
+          "Id": "Ioctl:Request=0xc0104806,Data=A7MFAAElABAEAQAAAAAAAA==,Length=0x10",
+          "DataOut": "A7MFAAElABAEAQAAAAAAAA=="
+        },
+        {
+          "Id": "Ioctl:Request=0xc0104806,Data=A7MECAElmAAEAAAAAAAAAA==,Length=0x10",
+          "DataOut": "A7MECAElmAAEAAAAAAAAAA=="
+        },
+        {
+          "Id": "Read:Length=0xb,Offset=0x0",
+          "Data": "A6MIJZkHAAADCgA="
+        },
+        {
+          "Id": "Ioctl:Request=0xc0104806,Data=A6MDAAEkAQAAAAAAAAAAAA==,Length=0x10",
+          "DataOut": "A6MDAAEkAQAAAAAAAAAAAA=="
+        }
+      ]
+    }
+  ]
+}

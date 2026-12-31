@@ -1,0 +1,25 @@
+{
+  "gtype": "FuIlitekTddiFirmware",
+  "version_raw": "0x10000301",
+  "mp_version": 268435457,
+  "firmware": [
+    {
+      "id": "ap",
+      "idx": "0x1",
+      "addr": "0x4000",
+      "data": "QVAgZmlybXdhcmUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    {
+      "id": "mp",
+      "idx": "0x5",
+      "addr": "0x4080",
+      "data": "TVAgZmlybXdhcmUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    {
+      "id": "data",
+      "idx": "0x2",
+      "addr": "0x4040",
+      "data": "ZGF0YQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    }
+  ]
+}

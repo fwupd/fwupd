@@ -575,6 +575,7 @@ def _build(bld: Builder) -> None:
         Fuzzer("genesys-scaler", srcdir="genesys", pattern="genesys-scaler-firmware"),
         Fuzzer("genesys-usbhub", srcdir="genesys", pattern="genesys-usbhub-firmware"),
         Fuzzer("hughski-colorhug", pattern="hughski-colorhug-device"),
+        Fuzzer("ilitek-tddi"),
         Fuzzer("pixart-rf"),
         Fuzzer("parade-tp"),
         Fuzzer("realtek-alc408x"),
