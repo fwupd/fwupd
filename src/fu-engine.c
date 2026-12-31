@@ -3354,7 +3354,7 @@ fu_engine_device_prepare(FuEngine *self,
 	g_autoptr(FuDeviceLocker) locker = NULL;
 
 	/* check battery level is sane */
-	if (fu_device_get_battery_level(device) > 0 &&
+	if (fu_device_get_battery_level(device) != FWUPD_BATTERY_LEVEL_INVALID &&
 	    fu_device_get_battery_level(device) < fu_device_get_battery_threshold(device)) {
 		g_set_error(error,
 			    FWUPD_ERROR,
