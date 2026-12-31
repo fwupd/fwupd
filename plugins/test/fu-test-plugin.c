@@ -169,6 +169,18 @@ fu_test_plugin_get_version(GBytes *blob_fw)
 	return fu_version_from_uint32(val, FWUPD_VERSION_FORMAT_TRIPLET);
 }
 
+/* for the self tests only */
+static void
+fu_test_plugin_metadata_integer_inc(FuPlugin *plugin, FuDevice *device, const gchar *key)
+{
+	guint value = fu_device_get_metadata_integer(device, key);
+
+	/* not yet set */
+	if (value == G_MAXUINT)
+		value = 0;
+	fu_device_set_metadata_integer(device, key, value + 1);
+}
+
 static gboolean
 fu_test_plugin_write_firmware(FuPlugin *plugin,
 			      FuDevice *device,
@@ -340,9 +352,7 @@ fu_test_plugin_write_firmware(FuPlugin *plugin,
 	}
 
 	/* for the self tests only */
-	fu_device_set_metadata_integer(device,
-				       "nr-update",
-				       fu_device_get_metadata_integer(device, "nr-update") + 1);
+	fu_test_plugin_metadata_integer_inc(plugin, device, "nr-update");
 
 	return TRUE;
 }
@@ -399,9 +409,7 @@ fu_test_plugin_composite_cleanup(FuPlugin *plugin,
 static gboolean
 fu_test_plugin_attach(FuPlugin *plugin, FuDevice *device, FuProgress *progress, GError **error)
 {
-	fu_device_set_metadata_integer(device,
-				       "nr-attach",
-				       fu_device_get_metadata_integer(device, "nr-attach") + 1);
+	fu_test_plugin_metadata_integer_inc(plugin, device, "nr-attach");
 	return TRUE;
 }
 
