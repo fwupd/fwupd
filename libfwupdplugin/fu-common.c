@@ -12,6 +12,7 @@
 #include <cpuid.h>
 #endif
 #include <errno.h>
+#include <inttypes.h>
 #ifdef HAVE_GETRANDOM
 #include <sys/random.h>
 #endif
@@ -247,7 +248,7 @@ fu_base64_encode(const guint8 *buf, gsize bufsz)
  * Returns: boolean success
  **/
 gboolean
-fu_error_map_entry_to_gerror(guint value,
+fu_error_map_entry_to_gerror(gint64 value,
 			     const FuErrorMapEntry entries[],
 			     guint n_entries,
 			     GError **error)
@@ -263,13 +264,17 @@ fu_error_map_entry_to_gerror(guint value,
 		g_set_error(error,
 			    FWUPD_ERROR,
 			    entry.code,
-			    "%s [0x%x]",
+			    "%s [0x%" PRIx64 "]",
 			    entry.message != NULL ? entry.message
 						  : fwupd_error_to_string(entry.code),
-			    entry.value);
+			    (guint64)entry.value);
 		return FALSE;
 	}
-	g_set_error(error, FWUPD_ERROR, FWUPD_ERROR_INTERNAL, "generic failure [0x%x]", value);
+	g_set_error(error,
+		    FWUPD_ERROR,
+		    FWUPD_ERROR_INTERNAL,
+		    "generic failure [0x%" PRIx64 "]",
+		    (guint64)value);
 	return FALSE;
 }
 
