@@ -184,13 +184,6 @@ reset_config_opts=(
 	'uefi_capsule'
 )
 
-_show_file_in_dir()
-{
-	local files
-	files="$(ls 2>/dev/null)"
-	COMPREPLY+=( $(compgen -W "${files}" -- "$cur") )
-}
-
 _show_bios_get_modifiers()
 {
 	COMPREPLY+=( $(compgen -W '${bios_get_opts[@]}' -- "$cur") )
@@ -353,7 +346,7 @@ _fwupdmgr()
 		;;
 	set-bios-setting)
 		if [[ "$prev" = "--json" ]]; then
-			_show_file_in_dir "$prev"
+			_filedir
 			return 0
 		fi
 		count=$(($((args)) % 2))
