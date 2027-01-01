@@ -519,6 +519,15 @@ fu_goodix_tls_device_check_firmware(FuDevice *device,
 {
 	FuGoodixTlsDevice *self = FU_GOODIX_TLS_DEVICE(device);
 
+	/* sanity check */
+	if (self->firmware_name == NULL) {
+		g_set_error_literal(error,
+				    FWUPD_ERROR,
+				    FWUPD_ERROR_NOT_SUPPORTED,
+				    "no GoodixTlsFirmwareName quirk");
+		return FALSE;
+	}
+
 	/* this is done before the old firmware is erased, and there is no way to get it back */
 	if (!fu_goodix_tls_firmware_has_name(FU_GOODIX_TLS_FIRMWARE(firmware),
 					     self->firmware_name)) {

@@ -153,6 +153,25 @@ fu_goodix_tls_device_test_new(FuContext *ctx)
 }
 
 static void
+fu_goodix_tls_device_no_quirk_func(void)
+{
+	gboolean ret;
+	g_autoptr(FuContext) ctx = fu_context_new();
+	g_autoptr(FuDevice) device = fu_goodix_tls_device_test_new(ctx);
+	g_autoptr(FuFirmware) firmware = NULL;
+	g_autoptr(GError) error = NULL;
+
+	firmware = fu_goodix_tls_firmware_test_parse("5\"GF3268_RTSEC_APP_10037", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(firmware);
+
+	/* the sensor type is not known */
+	ret = fu_device_check_firmware(device, firmware, FU_FIRMWARE_PARSE_FLAG_NONE, &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+	g_assert_false(ret);
+}
+
+static void
 fu_goodix_tls_device_bootloader_func(void)
 {
 	gboolean ret;
@@ -210,6 +229,7 @@ main(int argc, char **argv)
 			fu_goodix_tls_firmware_patch_invalid_func);
 	g_test_add_func("/goodix-tls/firmware/multiple", fu_goodix_tls_firmware_multiple_func);
 	g_test_add_func("/goodix-tls/firmware/invalid", fu_goodix_tls_firmware_invalid_func);
+	g_test_add_func("/goodix-tls/device/no-quirk", fu_goodix_tls_device_no_quirk_func);
 	g_test_add_func("/goodix-tls/device/bootloader", fu_goodix_tls_device_bootloader_func);
 	g_test_add_func("/goodix-tls/device/runtime", fu_goodix_tls_device_runtime_func);
 	return g_test_run();
