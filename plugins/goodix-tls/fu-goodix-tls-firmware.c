@@ -123,6 +123,9 @@ fu_goodix_tls_firmware_parse(FuFirmware *firmware,
 		return FALSE;
 	}
 
+	/* required for patches */
+	fu_firmware_set_bytes(firmware, blob);
+
 	/* success */
 	return TRUE;
 }
@@ -132,8 +135,16 @@ fu_goodix_tls_firmware_write(FuFirmware *firmware, GError **error)
 {
 	FuGoodixTlsFirmware *self = FU_GOODIX_TLS_FIRMWARE(firmware);
 	g_autoptr(GByteArray) buf = g_byte_array_new();
+	g_autoptr(GBytes) blob = NULL;
 
-	/* only the metadata, for testing */
+	/* parsed from an existing image */
+	blob = fu_firmware_get_bytes_with_patches(firmware, NULL);
+	if (blob != NULL) {
+		fu_byte_array_append_bytes(buf, blob);
+		return g_steal_pointer(&buf);
+	}
+
+	/* built from JSON, so only the metadata is available */
 	for (guint i = 0; i < self->names->len; i++) {
 		const gchar *name = g_ptr_array_index(self->names, i);
 		g_autofree gchar *str = g_strdup_printf("%s_%05" G_GUINT64_FORMAT,

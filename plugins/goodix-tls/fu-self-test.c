@@ -44,6 +44,31 @@ fu_goodix_tls_firmware_single_func(void)
 }
 
 static void
+fu_goodix_tls_firmware_patch_func(void)
+{
+	const guint8 patch[] = {0x12, 0x34};
+	g_autoptr(FuFirmware) firmware = NULL;
+	g_autoptr(GBytes) blob_patch = g_bytes_new_static(patch, sizeof(patch));
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GError) error = NULL;
+
+	firmware = fu_goodix_tls_firmware_test_parse("5\"GF3268_RTSEC_APP_10037", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(firmware);
+
+	/* the payload has to be preserved */
+	fu_firmware_add_patch(firmware, 0x10, blob_patch);
+	blob = fu_firmware_write(firmware, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob);
+	g_assert_cmpint(g_bytes_get_size(blob), ==, 0x100 + strlen("5\"GF3268_RTSEC_APP_10037"));
+	g_assert_cmpint(((const guint8 *)g_bytes_get_data(blob, NULL))[0x0F], ==, 0xFF);
+	g_assert_cmpint(((const guint8 *)g_bytes_get_data(blob, NULL))[0x10], ==, 0x12);
+	g_assert_cmpint(((const guint8 *)g_bytes_get_data(blob, NULL))[0x11], ==, 0x34);
+	g_assert_cmpint(((const guint8 *)g_bytes_get_data(blob, NULL))[0x12], ==, 0xFF);
+}
+
+static void
 fu_goodix_tls_firmware_multiple_func(void)
 {
 	g_autoptr(FuFirmware) firmware = NULL;
@@ -157,6 +182,7 @@ main(int argc, char **argv)
 	g_type_ensure(FU_TYPE_GOODIX_TLS_FIRMWARE);
 	g_test_add_func("/goodix-tls/firmware/json", fu_goodix_tls_firmware_json_func);
 	g_test_add_func("/goodix-tls/firmware/single", fu_goodix_tls_firmware_single_func);
+	g_test_add_func("/goodix-tls/firmware/patch", fu_goodix_tls_firmware_patch_func);
 	g_test_add_func("/goodix-tls/firmware/multiple", fu_goodix_tls_firmware_multiple_func);
 	g_test_add_func("/goodix-tls/firmware/invalid", fu_goodix_tls_firmware_invalid_func);
 	g_test_add_func("/goodix-tls/device/bootloader", fu_goodix_tls_device_bootloader_func);
