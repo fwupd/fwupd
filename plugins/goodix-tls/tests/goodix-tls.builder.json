@@ -1,0 +1,8 @@
+{
+  "gtype": "FuGoodixTlsFirmware",
+  "version_raw": "0x274e",
+  "names": [
+    "GF3208_RTSEC_APP",
+    "GF3268_RTSEC_APP"
+  ]
+}
