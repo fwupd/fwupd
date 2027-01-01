@@ -101,6 +101,8 @@ and from the behavior of the Windows driver.
 | --- | --- | --- | --- | --- |
 | `27C6:55B4`, Lenovo IdeaPad S540-14API | `10013` | `10024` | `10037` | standalone script |
 | `27C6:55B4`, Lenovo IdeaPad S540-14API | `10013` | `10037` | `10037` | this plugin |
+| `27C6:55B4`, Lenovo IdeaPad S540-14API | `10013` | `10037` | `10024` | this plugin |
+| `27C6:55B4`, Lenovo IdeaPad S540-14API | `10013` | `10024` | `10037` | this plugin |
 
 The standalone script replaced a different key with the all-zero key. The sensor already had that
 key when the plugin was used, so setting it was tested with a modified plugin that always writes the
