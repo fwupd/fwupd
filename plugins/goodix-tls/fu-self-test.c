@@ -1,5 +1,5 @@
 /*
- * Copyright 2027 Eugene Savelov <6831340+savelov@users.noreply.github.com>
+ * Copyright 2027 Eugene Savelov <savelov@gmail.com>
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
@@ -153,6 +153,28 @@ fu_goodix_tls_device_test_new(FuContext *ctx)
 }
 
 static void
+fu_goodix_tls_device_wrapped_psk_func(void)
+{
+#ifdef HAVE_GNUTLS
+	g_autofree gchar *checksum = NULL;
+	g_autoptr(GByteArray) buf = NULL;
+	g_autoptr(GError) error = NULL;
+
+	/* the same value as used by all the existing free software */
+	buf = fu_goodix_tls_device_build_wrapped_psk(&error);
+	g_assert_no_error(error);
+	g_assert_nonnull(buf);
+	g_assert_cmpint(buf->len, ==, 96);
+	checksum = g_compute_checksum_for_data(G_CHECKSUM_SHA256, buf->data, buf->len);
+	g_assert_cmpstr(checksum,
+			==,
+			"ba1a86037c1d3c71c3af344955bd69a9a9861d9e911fa24985b677e8dbd72d43");
+#else
+	g_test_skip("no GnuTLS support");
+#endif
+}
+
+static void
 fu_goodix_tls_device_no_quirk_func(void)
 {
 	gboolean ret;
@@ -183,7 +205,11 @@ fu_goodix_tls_device_bootloader_func(void)
 	/* an interrupted update might have left some blocks, so this has to talk to the device */
 	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_IS_BOOTLOADER);
 	ret = fu_device_detach_full(device, progress, &error);
+#ifdef HAVE_GNUTLS
 	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND);
+#else
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+#endif
 	g_assert_false(ret);
 	g_assert_false(fu_device_has_flag(device, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG));
 	g_clear_error(&error);
@@ -211,7 +237,11 @@ fu_goodix_tls_device_runtime_func(void)
 
 	/* this has to talk to the device */
 	ret = fu_device_detach_full(device, progress, &error);
+#ifdef HAVE_GNUTLS
 	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND);
+#else
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_SUPPORTED);
+#endif
 	g_assert_false(ret);
 	g_assert_false(fu_device_has_flag(device, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG));
 }
@@ -229,6 +259,7 @@ main(int argc, char **argv)
 			fu_goodix_tls_firmware_patch_invalid_func);
 	g_test_add_func("/goodix-tls/firmware/multiple", fu_goodix_tls_firmware_multiple_func);
 	g_test_add_func("/goodix-tls/firmware/invalid", fu_goodix_tls_firmware_invalid_func);
+	g_test_add_func("/goodix-tls/device/wrapped-psk", fu_goodix_tls_device_wrapped_psk_func);
 	g_test_add_func("/goodix-tls/device/no-quirk", fu_goodix_tls_device_no_quirk_func);
 	g_test_add_func("/goodix-tls/device/bootloader", fu_goodix_tls_device_bootloader_func);
 	g_test_add_func("/goodix-tls/device/runtime", fu_goodix_tls_device_runtime_func);

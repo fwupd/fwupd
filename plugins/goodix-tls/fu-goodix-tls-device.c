@@ -1,12 +1,16 @@
 /*
- * Copyright 2027 Eugene Savelov <6831340+savelov@users.noreply.github.com>
+ * Copyright 2027 Eugene Savelov <savelov@gmail.com>
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * nocheck:magic-inlines=150 -- the key and hash are binary constants
+ * nocheck:magic-inlines=90 -- the key and hash are binary constants
  */
 
 #include "config.h"
+
+#ifdef HAVE_GNUTLS
+#include <gnutls/crypto.h>
+#endif
 
 #include "fu-goodix-tls-device.h"
 #include "fu-goodix-tls-firmware.h"
@@ -43,19 +47,36 @@ G_DEFINE_TYPE(FuGoodixTlsDevice, fu_goodix_tls_device, FU_TYPE_USB_DEVICE)
 
 /*
  * The sensor checks the image using a HMAC derived from its pre-shared key. The key cannot be read
- * back, so like all the existing free software the well-known key of 32 zero bytes is used. This is
- * that key in the obfuscated form the sensor expects.
+ * back, so like all the existing free software the well-known key of 32 zero bytes is used.
+ *
+ * The sensor only accepts a wrapped key, and these constants are the same for all sensors. The
+ * first half of the wrapping key is used for AES, and all of it is used for the HMAC.
  */
-static const guint8 fu_goodix_tls_device_psk_white_box[] = {
-    0xEC, 0x35, 0xAE, 0x3A, 0xBB, 0x45, 0xED, 0x3F, 0x12, 0xC4, 0x75, 0x1F, 0x1E, 0x5C,
-    0x2C, 0xC0, 0x5B, 0x3C, 0x54, 0x52, 0xE9, 0x10, 0x4D, 0x9F, 0x2A, 0x31, 0x18, 0x64,
-    0x4F, 0x37, 0xA0, 0x4B, 0x6F, 0xD6, 0x6B, 0x1D, 0x97, 0xCF, 0x80, 0xF1, 0x34, 0x5F,
-    0x76, 0xC8, 0x4F, 0x03, 0xFF, 0x30, 0xBB, 0x51, 0xBF, 0x30, 0x8F, 0x2A, 0x98, 0x75,
-    0xC4, 0x1E, 0x65, 0x92, 0xCD, 0x2A, 0x2F, 0x9E, 0x60, 0x80, 0x9B, 0x17, 0xB5, 0x31,
-    0x60, 0x37, 0xB6, 0x9B, 0xB2, 0xFA, 0x5D, 0x4C, 0x8A, 0xC3, 0x1E, 0xDB, 0x33, 0x94,
-    0x04, 0x6E, 0xC0, 0x6B, 0xBD, 0xAC, 0xC5, 0x7D, 0xA6, 0xA7, 0x56, 0xC5}; /* nocheck:magic */
+#ifdef HAVE_GNUTLS
+static const guint8 fu_goodix_tls_device_iv[] = {0xEC,
+						 0x35,
+						 0xAE,
+						 0x3A,
+						 0xBB,
+						 0x45,
+						 0xED,
+						 0x3F,
+						 0x12,
+						 0xC4,
+						 0x75,
+						 0x1F,
+						 0x1E,
+						 0x5C,
+						 0x2C,
+						 0xC0}; /* nocheck:magic */
 
-/* what the sensor reports as the hash of the key above */
+static const guint8 fu_goodix_tls_device_key[] = {
+    0xB7, 0xE7, 0xF2, 0x34, 0xC4, 0xE9, 0x8B, 0x9E, 0xEF, 0x95, 0xBF,
+    0xE6, 0x65, 0xBA, 0xCA, 0xD2, 0xB8, 0x0A, 0x0A, 0x33, 0xED, 0x2D,
+    0xDE, 0x8A, 0x98, 0xBE, 0x21, 0xF0, 0x29, 0x42, 0xAD, 0x7F}; /* nocheck:magic */
+#endif
+
+/* what the sensor reports as the hash of the all-zero key */
 static const guint8 fu_goodix_tls_device_psk_hash[] = {
     0x81, 0xB8, 0xFF, 0x49, 0x06, 0x12, 0x02, 0x2A, 0x12, 0x1A, 0x94,
     0x49, 0xEE, 0x3A, 0xAD, 0x27, 0x92, 0xF3, 0x2B, 0x9F, 0x31, 0x41,
@@ -546,6 +567,12 @@ fu_goodix_tls_device_detach(FuDevice *device, FuProgress *progress, GError **err
 {
 	FuGoodixTlsDevice *self = FU_GOODIX_TLS_DEVICE(device);
 	g_autoptr(FuStructGoodixTlsEraseReq) st_req = fu_struct_goodix_tls_erase_req_new();
+	g_autoptr(GByteArray) psk = NULL;
+
+	/* this might be needed to write the firmware, so check it can be done before erasing */
+	psk = fu_goodix_tls_device_build_wrapped_psk(error);
+	if (psk == NULL)
+		return FALSE;
 
 	/* a previous attempt may have timed out before the reply was sent */
 	if (!fu_goodix_tls_device_drain(self, error))
@@ -597,6 +624,75 @@ fu_goodix_tls_device_attach(FuDevice *device, FuProgress *progress, GError **err
 	return TRUE;
 }
 
+#ifdef HAVE_GNUTLS
+G_DEFINE_AUTO_CLEANUP_FREE_FUNC(gnutls_cipher_hd_t, gnutls_cipher_deinit, NULL)
+#endif
+
+/* the IV, then the padded key encrypted using AES-128-CBC, then the HMAC of the encrypted key */
+GByteArray *
+fu_goodix_tls_device_build_wrapped_psk(GError **error)
+{
+#ifdef HAVE_GNUTLS
+	gint rc;
+	guint8 mac[32] = {0};
+	gsize macsz = sizeof(mac);
+	const gsize blocksz = sizeof(fu_goodix_tls_device_iv);
+	gnutls_datum_t iv = {
+	    .data = (guint8 *)fu_goodix_tls_device_iv,
+	    .size = sizeof(fu_goodix_tls_device_iv),
+	};
+	gnutls_datum_t key = {
+	    .data = (guint8 *)fu_goodix_tls_device_key,
+	    .size = sizeof(fu_goodix_tls_device_key) / 2,
+	};
+	g_auto(gnutls_cipher_hd_t) cipher = NULL;
+	g_autoptr(GByteArray) buf = g_byte_array_new();
+	g_autoptr(GByteArray) psk = g_byte_array_new();
+	g_autoptr(GHmac) hmac = NULL;
+
+	/* the key is a multiple of the block size, so PKCS#7 adds a whole block */
+	fu_byte_array_set_size(psk, FU_GOODIX_TLS_DEVICE_PSK_SIZE, 0x0);
+	fu_byte_array_set_size(psk, FU_GOODIX_TLS_DEVICE_PSK_SIZE + blocksz, blocksz);
+
+	rc = gnutls_cipher_init(&cipher, GNUTLS_CIPHER_AES_128_CBC, &key, &iv);
+	if (rc < 0) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "failed to initialize AES: %s",
+			    gnutls_strerror(rc));
+		return NULL;
+	}
+	rc = gnutls_cipher_encrypt(cipher, psk->data, psk->len);
+	if (rc < 0) {
+		g_set_error(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_INTERNAL,
+			    "failed to encrypt key: %s",
+			    gnutls_strerror(rc));
+		return NULL;
+	}
+
+	hmac = g_hmac_new(G_CHECKSUM_SHA256,
+			  fu_goodix_tls_device_key,
+			  sizeof(fu_goodix_tls_device_key));
+	g_hmac_update(hmac, psk->data, psk->len);
+	g_hmac_get_digest(hmac, mac, &macsz);
+
+	/* success */
+	g_byte_array_append(buf, fu_goodix_tls_device_iv, sizeof(fu_goodix_tls_device_iv));
+	g_byte_array_append(buf, psk->data, psk->len);
+	g_byte_array_append(buf, mac, macsz);
+	return g_steal_pointer(&buf);
+#else
+	g_set_error_literal(error,
+			    FWUPD_ERROR,
+			    FWUPD_ERROR_NOT_SUPPORTED,
+			    "no GnuTLS support, cannot wrap the key");
+	return NULL;
+#endif
+}
+
 static gboolean
 fu_goodix_tls_device_check_psk(FuGoodixTlsDevice *self, gboolean *matches, GError **error)
 {
@@ -636,16 +732,17 @@ fu_goodix_tls_device_ensure_psk(FuGoodixTlsDevice *self, GError **error)
 {
 	gboolean matches = FALSE;
 	g_autoptr(FuStructGoodixTlsPskWriteReq) st_req = fu_struct_goodix_tls_psk_write_req_new();
+	g_autoptr(GByteArray) psk = NULL;
 
 	/* only write when required */
 	if (!fu_goodix_tls_device_check_psk(self, &matches, error))
 		return FALSE;
 	if (matches)
 		return TRUE;
-	if (!fu_struct_goodix_tls_psk_write_req_set_data(st_req,
-							 fu_goodix_tls_device_psk_white_box,
-							 sizeof(fu_goodix_tls_device_psk_white_box),
-							 error))
+	psk = fu_goodix_tls_device_build_wrapped_psk(error);
+	if (psk == NULL)
+		return FALSE;
+	if (!fu_struct_goodix_tls_psk_write_req_set_data(st_req, psk->data, psk->len, error))
 		return FALSE;
 	if (!fu_goodix_tls_device_cmd_status(self,
 					     FU_GOODIX_TLS_CMD_PSK_WRITE,
@@ -872,7 +969,7 @@ fu_goodix_tls_device_set_progress(FuDevice *device, FuProgress *progress)
 static void
 fu_goodix_tls_device_init(FuGoodixTlsDevice *self)
 {
-	fu_device_add_protocol(FU_DEVICE(self), "com.goodix.goodixtls");
+	fu_device_add_protocol(FU_DEVICE(self), "com.goodix.tls");
 	fu_device_set_name(FU_DEVICE(self), "Fingerprint Sensor");
 	fu_device_set_summary(FU_DEVICE(self), "Match-On-Host fingerprint sensor");
 	fu_device_add_icon(FU_DEVICE(self), FU_DEVICE_ICON_AUTH_FINGERPRINT);

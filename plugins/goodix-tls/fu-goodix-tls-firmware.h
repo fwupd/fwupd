@@ -1,5 +1,5 @@
 /*
- * Copyright 2027 Eugene Savelov <6831340+savelov@users.noreply.github.com>
+ * Copyright 2027 Eugene Savelov <savelov@gmail.com>
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */

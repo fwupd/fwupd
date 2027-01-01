@@ -22,7 +22,7 @@ firmware is erased.
 
 This plugin supports the following protocol ID:
 
-* `com.goodix.goodixtls`
+* `com.goodix.tls`
 
 ## GUID Generation
 
@@ -82,7 +82,7 @@ flags byte with the lowest bit set. Some commands then send a reply using the sa
 | `0xF6` bootloader version | `0x19 0x00` | version string, not NUL terminated |
 | `0xA4` erase firmware | `0x00`, delay | none, re-enumerates if in runtime mode |
 | `0xE4` read key hash | tag `0xBB020007`, 4 zero bytes | `0x00`, tag, size, hash |
-| `0xE0` write key | tag `0xBB010003`, size, obfuscated key | `0x00` on success |
+| `0xE0` write key | tag `0xBB010003`, size, wrapped key | `0x00` on success |
 | `0xF0` write firmware | offset, size, up to 256 bytes of data | `0x01` on success |
 | `0xF4` check firmware | offset, size, CRC-32/MPEG-2, HMAC-SHA256 | `0x01` on success |
 | `0xA2` restart | `0x02`, delay | none, re-enumerates |
@@ -92,6 +92,10 @@ never replies. The command `0xF8` erases the bootloader, and is deliberately not
 
 The HMAC key is `HMAC-SHA256(SHA256(premaster), 01 02 .. 40)`, where the premaster secret is the
 2 byte big endian key size and the key, repeated twice.
+
+The wrapped key is a 16 byte IV, then the key with PKCS#7 padding encrypted using AES-128-CBC, then
+the HMAC-SHA256 of the encrypted key. The constants used are the same for all sensors, and were
+found by the [goodix-521d-linux](https://github.com/Iverik/goodix-521d-linux) project.
 
 The protocol was documented by the [goodix-fp-dump](https://github.com/mpi3d/goodix-fp-dump) project
 and from the behavior of the Windows driver.

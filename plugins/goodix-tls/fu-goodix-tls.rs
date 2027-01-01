@@ -1,4 +1,4 @@
-// Copyright 2027 Eugene Savelov <6831340+savelov@users.noreply.github.com>
+// Copyright 2027 Eugene Savelov <savelov@gmail.com>
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 #[repr(u8)]
@@ -19,7 +19,7 @@ enum FuGoodixTlsCmd {
 #[repr(u32le)]
 enum FuGoodixTlsTag {
     PskHash = 0xBB020007,
-    PskWhiteBox = 0xBB010003,
+    PskWrapped = 0xBB010003,
 }
 
 #[derive(New, Parse, Default)]
@@ -84,7 +84,7 @@ struct FuStructGoodixTlsPskReadRes {
 #[derive(New, Default)]
 #[repr(C, packed)]
 struct FuStructGoodixTlsPskWriteReq {
-    tag: FuGoodixTlsTag == PskWhiteBox,
+    tag: FuGoodixTlsTag == PskWrapped,
     length: u32le == 96,
     data: [u8; 96],
 }
