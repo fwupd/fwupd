@@ -138,9 +138,13 @@ fu_goodix_tls_firmware_write(FuFirmware *firmware, GError **error)
 	g_autoptr(GBytes) blob = NULL;
 
 	/* parsed from an existing image */
-	blob = fu_firmware_get_bytes_with_patches(firmware, NULL);
+	blob = fu_firmware_get_bytes(firmware, NULL);
 	if (blob != NULL) {
-		fu_byte_array_append_bytes(buf, blob);
+		g_autoptr(GBytes) blob_patched = NULL;
+		blob_patched = fu_firmware_get_bytes_with_patches(firmware, error);
+		if (blob_patched == NULL)
+			return NULL;
+		fu_byte_array_append_bytes(buf, blob_patched);
 		return g_steal_pointer(&buf);
 	}
 
