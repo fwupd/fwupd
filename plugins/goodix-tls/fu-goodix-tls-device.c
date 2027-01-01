@@ -778,7 +778,7 @@ fu_goodix_tls_device_write_firmware(FuDevice *device,
 	fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_VERIFY, 1, NULL);
 
 	/* get default image */
-	fw = fu_firmware_get_bytes(firmware, error);
+	fw = fu_firmware_get_bytes_with_patches(firmware, error);
 	if (fw == NULL)
 		return FALSE;
 	chunks = fu_chunk_array_new_from_bytes(fw,
