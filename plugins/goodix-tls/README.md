@@ -46,8 +46,8 @@ The device usually presents in runtime mode. The only way to enter the bootloade
 firmware, which happens on detach. The device then re-enumerates with the same USB VID and PID, but
 reports the bootloader version instead of the firmware version.
 
-In bootloader mode the pre-shared key is set if required, the firmware is written and then checked by
-the sensor, and on attach the device is restarted into the new firmware.
+In bootloader mode the pre-shared key is set if required, the firmware is written and then checked
+by the sensor, and on attach the device is restarted into the new firmware.
 
 If the update fails then the device stays in bootloader mode, where the update can be tried again.
 The bootloader itself is never erased or written.
@@ -55,10 +55,10 @@ The bootloader itself is never erased or written.
 **NOTE:** The old firmware cannot be read back from the sensor, and so it can only be restored if
 there is a copy of that version.
 
-**NOTE:** The sensor verifies the image with a key derived from the pre-shared key, and that cannot be
-read from the sensor. The plugin sets the same key of 32 zero bytes that the free software drivers
-use, which replaces the key set by Windows. The Windows driver has to set its own key again before the
-sensor can be used there.
+**NOTE:** The sensor verifies the image with a key derived from the pre-shared key, and that cannot
+be read from the sensor. The plugin sets the same key of 32 zero bytes that the free software
+drivers use, which replaces the key set by Windows. The Windows driver has to set its own key again
+before the sensor can be used there.
 
 ## Protocol
 
@@ -97,11 +97,13 @@ and from the behavior of the Windows driver.
 
 ## Tested Hardware
 
-| Sensor | Bootloader | From | To |
-| --- | --- | --- | --- |
-| `27C6:55B4`, Lenovo IdeaPad S540-14API | `10013` | `10024` | `10037` |
+| Sensor | Bootloader | From | To | Using |
+| --- | --- | --- | --- | --- |
+| `27C6:55B4`, Lenovo IdeaPad S540-14API | `10013` | `10024` | `10037` | standalone script |
+| `27C6:55B4`, Lenovo IdeaPad S540-14API | `10013` | `10037` | `10037` | this plugin |
 
-This sequence was first used on that hardware from a standalone script.
+The sensor already had the all-zero key when the plugin was used, so setting the key was only done
+on hardware by the standalone script. The plugin sends the same commands, checked using emulation.
 
 ## Vendor ID Security
 
