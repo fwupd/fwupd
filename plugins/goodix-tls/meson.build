@@ -19,6 +19,9 @@ plugin_builtin_goodix_tls = static_library(
 )
 plugin_builtins += plugin_builtin_goodix_tls
 
+enumeration_data += files('tests/goodix-55b4-setup.json')
+device_tests += files('tests/goodix-55b4.json')
+
 if get_option('tests')
   install_data(
     ['tests/goodix-tls.builder.json'],

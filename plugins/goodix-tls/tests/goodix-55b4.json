@@ -1,0 +1,17 @@
+{
+  "name": "Goodix 55B4 Fingerprint Sensor",
+  "interactive": false,
+  "steps": [
+    {
+      "emulation-file": "@enumeration_datadir@/goodix-55b4-setup.json",
+      "components": [
+        {
+          "version": "10037",
+          "guids": [
+            "abd0c393-0c42-566f-8480-d3c09ec70676"
+          ]
+        }
+      ]
+    }
+  ]
+}
