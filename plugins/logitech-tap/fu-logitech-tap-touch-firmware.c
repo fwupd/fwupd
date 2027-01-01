@@ -74,32 +74,6 @@ fu_logitech_tap_touch_firmware_export(FuFirmware *firmware,
 }
 
 static gboolean
-fu_logitech_tap_touch_firmware_validate(FuFirmware *firmware,
-					FuInputStream *stream,
-					gsize offset,
-					GError **error)
-{
-	gsize streamsz = 0;
-
-	/* validate firmware file size, typically between 60k to 75k */
-	if (!fu_input_stream_size(stream, &streamsz, error))
-		return FALSE;
-	if (streamsz > FU_LOGITECH_TAP_TOUCH_MAX_FW_FILE_SIZE ||
-	    streamsz < FU_LOGITECH_TAP_TOUCH_MIN_FW_FILE_SIZE) {
-		g_set_error(error,
-			    FWUPD_ERROR,
-			    FWUPD_ERROR_INVALID_FILE,
-			    "unexpected firmware size, got 0x%zx expected 0x%x",
-			    streamsz,
-			    (guint32)FU_LOGITECH_TAP_TOUCH_MAX_FW_FILE_SIZE);
-		return FALSE;
-	}
-
-	/* success */
-	return TRUE;
-}
-
-static gboolean
 fu_logitech_tap_touch_firmware_calculate_ap_crc_cb(const guint8 *buf,
 						   gsize bufsz,
 						   gpointer user_data,
@@ -295,5 +269,5 @@ fu_logitech_tap_touch_firmware_class_init(FuLogitechTapTouchFirmwareClass *klass
 	firmware_class->convert_version = fu_logitech_tap_touch_firmware_convert_version;
 	firmware_class->parse = fu_logitech_tap_touch_firmware_parse;
 	firmware_class->export = fu_logitech_tap_touch_firmware_export;
-	firmware_class->validate = fu_logitech_tap_touch_firmware_validate;
+	fu_firmware_set_size_max(firmware_class, FU_LOGITECH_TAP_TOUCH_MAX_FW_FILE_SIZE);
 }
