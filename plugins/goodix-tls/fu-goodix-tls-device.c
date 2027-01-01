@@ -27,6 +27,7 @@ G_DEFINE_TYPE(FuGoodixTlsDevice, fu_goodix_tls_device, FU_TYPE_USB_DEVICE)
 #define FU_GOODIX_TLS_DEVICE_TIMEOUT	   5000 /* ms */
 #define FU_GOODIX_TLS_DEVICE_TIMEOUT_NOP   500	/* ms */
 #define FU_GOODIX_TLS_DEVICE_TIMEOUT_DRAIN 100	/* ms */
+#define FU_GOODIX_TLS_DEVICE_ERASE_DELAY   1000 /* ms */
 #define FU_GOODIX_TLS_DEVICE_DRAIN_MAX	   100
 #define FU_GOODIX_TLS_DEVICE_REPLUG_DELAY  20000 /* ms */
 
@@ -537,19 +538,24 @@ fu_goodix_tls_device_detach(FuDevice *device, FuProgress *progress, GError **err
 	FuGoodixTlsDevice *self = FU_GOODIX_TLS_DEVICE(device);
 	g_autoptr(FuStructGoodixTlsEraseReq) st_req = fu_struct_goodix_tls_erase_req_new();
 
-	/* sanity check */
-	if (fu_device_has_flag(device, FWUPD_DEVICE_FLAG_IS_BOOTLOADER)) {
-		g_debug("already in bootloader mode, skipping");
-		return TRUE;
-	}
+	/* a previous attempt may have timed out before the reply was sent */
+	if (!fu_goodix_tls_device_drain(self, error))
+		return FALSE;
 
-	/* the only way into the bootloader is to erase the firmware */
+	/* the only way into the bootloader is to erase the firmware, and this is also required when
+	 * already in the bootloader as an interrupted update may have written some of the blocks */
 	if (!fu_goodix_tls_device_cmd(self,
 				      FU_GOODIX_TLS_CMD_ERASE_APP,
 				      st_req->buf,
 				      FU_GOODIX_TLS_DEVICE_TIMEOUT,
 				      error))
 		return FALSE;
+
+	/* the device only re-enumerates when leaving runtime mode */
+	if (fu_device_has_flag(device, FWUPD_DEVICE_FLAG_IS_BOOTLOADER)) {
+		fu_device_sleep(device, FU_GOODIX_TLS_DEVICE_ERASE_DELAY);
+		return fu_goodix_tls_device_drain(self, error);
+	}
 	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG);
 	return TRUE;
 }

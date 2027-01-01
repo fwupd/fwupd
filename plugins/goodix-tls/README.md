@@ -50,7 +50,8 @@ In bootloader mode the pre-shared key is set if required, the firmware is writte
 by the sensor, and on attach the device is restarted into the new firmware.
 
 If the update fails then the device stays in bootloader mode, where the update can be tried again.
-The bootloader itself is never erased or written.
+The firmware is then erased again, as some of the blocks may have been written already. The device
+does not re-enumerate in this case. The bootloader itself is never erased or written.
 
 **NOTE:** The old firmware cannot be read back from the sensor, and so it can only be restored if
 there is a copy of that version.
@@ -79,7 +80,7 @@ flags byte with the lowest bit set. Some commands then send a reply using the sa
 | --- | --- | --- |
 | `0xA8` firmware version | 2 zero bytes | version string |
 | `0xF6` bootloader version | `0x19 0x00` | version string, not NUL terminated |
-| `0xA4` erase firmware | `0x00`, delay | none, re-enumerates |
+| `0xA4` erase firmware | `0x00`, delay | none, re-enumerates if in runtime mode |
 | `0xE4` read key hash | tag `0xBB020007`, 4 zero bytes | `0x00`, tag, size, hash |
 | `0xE0` write key | tag `0xBB010003`, size, obfuscated key | `0x00` on success |
 | `0xF0` write firmware | offset, size, up to 256 bytes of data | `0x01` on success |
@@ -107,6 +108,9 @@ and from the behavior of the Windows driver.
 The standalone script replaced a different key with the all-zero key. The sensor already had that
 key when the plugin was used, so setting it was tested with a modified plugin that always writes the
 key.
+
+Recovery was tested on the same sensor by writing only the first 16 KiB of `10024` in bootloader
+mode, and then installing `10037` using this plugin.
 
 ## Vendor ID Security
 

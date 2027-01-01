@@ -161,12 +161,13 @@ fu_goodix_tls_device_bootloader_func(void)
 	g_autoptr(FuProgress) progress = fu_progress_new(G_STRLOC);
 	g_autoptr(GError) error = NULL;
 
-	/* nothing to erase */
+	/* an interrupted update might have left some blocks, so this has to talk to the device */
 	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_IS_BOOTLOADER);
 	ret = fu_device_detach_full(device, progress, &error);
-	g_assert_no_error(error);
-	g_assert_true(ret);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_NOT_FOUND);
+	g_assert_false(ret);
 	g_assert_false(fu_device_has_flag(device, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG));
+	g_clear_error(&error);
 
 	/* the daemon does this after a failed write, and the device must not be restarted */
 	ret = fu_device_attach_full(device, progress, &error);
