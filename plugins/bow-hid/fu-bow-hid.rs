@@ -40,3 +40,31 @@ struct FuStructBowHidHeader {
     tag: FuBowHidTag,
     len: u8,
 }
+
+#[derive(ParseStream, Default)]
+#[repr(C, packed)]
+struct FuStructBowHidInfoHeader {
+    magic: u32le == 0x57524249, // "IBRW"
+    version: u8 == 11,
+    transform: u8 == 2,
+    flags: u8,
+    region_count: u8,
+    page_size: u32le == 256,
+    info_size: u32le == 256,
+}
+
+#[derive(ParseStream, Default)]
+#[repr(C, packed)]
+struct FuStructBowHidRegion {
+    present: u8,
+    rot: u8,
+    name: [char; 16],
+    version: u16le,
+    plain_len: u32le,
+    stored_len: u32le,
+    offset: u32le,
+    crc32_orig: u32le,
+    crc32_xform: u32le,
+    enc: u8,
+    _reserved: [u8; 3],
+}

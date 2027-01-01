@@ -12,9 +12,12 @@ updates over that interface without switching to the DFU PID.
 ## Firmware Format
 
 The cabinet archive contains a raw `.bin` image with an `IBRW` information page
-(256 bytes) followed by up to two encrypted regions (KB and TP). The plugin
-validates the header, region alignment, bounds and overlap before writing; at
-least one region must be present and no region may overlap the information page.
+(256 bytes) followed by up to two encrypted regions (KB and TP). The header and
+region descriptors are parsed with `fu-bow-hid.rs` structs, and each present
+region is represented as a `FuBowHidImage` GObject. The plugin validates the
+header, region alignment, bounds and overlap before writing; at least one region
+must be present and no region may overlap the information page. The parent
+firmware version is taken from the KB region version.
 
 This plugin supports the following protocol ID:
 
@@ -38,12 +41,13 @@ The device is updated in place: `IAP_UNLOCK`, `IAP_DATA` (56-byte chunks),
 `IAP_UPDATE`, `IAP_VERIFY`, `IAP_RESTART`. After `IAP_RESTART` the device
 disconnects and re-enumerates with the same VID/PID and serial. The plugin sets
 `FU_DEVICE_REMOVE_DELAY_RE_ENUMERATE` during initialization and
-`FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG` after the restart so the engine waits for
-the replacement USB device before reloading. No host reboot is required.
+`FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG` in `->attach` so the engine waits for the
+replacement USB device before reloading. No host reboot is required.
 
 ## Vendor ID Security
 
-The vendor ID is set from the runtime USB vendor, `USB:0x38DD`.
+The vendor ID is set from the runtime USB vendor, `USB:0x38DD`. The vendor name
+is mapped from `[USB\VID_38DD]` in `data/vendors.quirk` to `Shenzhen Hangshi`.
 
 ## External Interface Access
 

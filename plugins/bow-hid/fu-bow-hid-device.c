@@ -10,22 +10,22 @@
 #include "fu-bow-hid-firmware.h"
 #include "fu-bow-hid-struct.h"
 
-#define BOW_HID_IFACE           0x03
-#define BOW_HID_EP_IN           0x83
-#define BOW_HID_EP_OUT          0x03
-#define BOW_HID_PACKET_SIZE     64
-#define BOW_HID_REPORT_ID       0x0F
-#define BOW_HID_MAX_VALUE       60
+#define BOW_HID_IFACE		0x03
+#define BOW_HID_EP_IN		0x83
+#define BOW_HID_EP_OUT		0x03
+#define BOW_HID_PACKET_SIZE	64
+#define BOW_HID_REPORT_ID	0x0F
+#define BOW_HID_MAX_VALUE	60
 #define BOW_HID_DATA_CHUNK_SIZE 56
 
-#define BOW_HID_TIMEOUT_MS       2000
+#define BOW_HID_TIMEOUT_MS	  2000
 #define BOW_HID_TIMEOUT_UNLOCK_MS 5000
-#define BOW_HID_RETRY_COUNT      3
-#define BOW_HID_RETRY_DELAY_MS   50
-#define BOW_HID_DISCARD_TIMEOUT  5
-#define BOW_HID_DISCARD_MAX      8
-#define BOW_HID_INFO_SIZE        256
-#define BOW_HID_MAX_SIZE         0x20000
+#define BOW_HID_RETRY_COUNT	  3
+#define BOW_HID_RETRY_DELAY_MS	  50
+#define BOW_HID_DISCARD_TIMEOUT	  5
+#define BOW_HID_DISCARD_MAX	  8
+#define BOW_HID_INFO_SIZE	  256
+#define BOW_HID_MAX_SIZE	  0x20000
 
 typedef struct {
 	guint8 buf[BOW_HID_PACKET_SIZE];
@@ -347,8 +347,10 @@ fu_bow_hid_device_ensure_version(FuBowHidDevice *self, GError **error)
 	}
 	if (!fu_memread_uint16_safe(resp, respsz, 1, &kb_ver, G_LITTLE_ENDIAN, error))
 		return FALSE;
-	if (kb_ver == 0xFFFF)
+	if (kb_ver == 0xFFFF) {
+		fu_device_set_version_raw(FU_DEVICE(self), 0);
 		return TRUE; /* no valid KB image */
+	}
 
 	/* 16-bit BCD version: high byte KB, low byte TP; bcdDevice is fixed and unused */
 	fu_device_set_version_raw(FU_DEVICE(self), kb_ver);
@@ -441,9 +443,6 @@ fu_bow_hid_device_verify(FuBowHidDevice *self, GError **error)
 			    respsz);
 		return FALSE;
 	}
-	if (!fu_memread_uint32_safe(resp, respsz, 2, &wbfw_error_raw, G_LITTLE_ENDIAN, error))
-		return FALSE;
-	wbfw_error = (gint32)wbfw_error_raw;
 	if (!fu_error_map_entry_to_gerror(resp[0],
 					  status_errors,
 					  G_N_ELEMENTS(status_errors),
@@ -451,6 +450,9 @@ fu_bow_hid_device_verify(FuBowHidDevice *self, GError **error)
 		g_prefix_error(error, "IAP_VERIFY: ");
 		return FALSE;
 	}
+	if (!fu_memread_uint32_safe(resp, respsz, 2, &wbfw_error_raw, G_LITTLE_ENDIAN, error))
+		return FALSE;
+	wbfw_error = (gint32)wbfw_error_raw;
 	if (!fu_error_map_entry_to_gerror((guint)wbfw_error,
 					  wbfw_errors,
 					  G_N_ELEMENTS(wbfw_errors),
@@ -474,7 +476,13 @@ fu_bow_hid_device_write_firmware(FuDevice *device,
 	g_autoptr(FuInputStream) stream = NULL;
 	g_autoptr(FuChunkArray) chunks = NULL;
 
-	fu_progress_set_status(progress, FWUPD_STATUS_DEVICE_WRITE);
+	fu_progress_set_id(progress, G_STRLOC);
+	fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_WRITE, 1, "iap-unlock");
+	fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_WRITE, 94, "iap-data");
+	fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_WRITE, 1, "iap-update");
+	fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_WRITE, 1, "iap-verify");
+	fu_progress_add_step(progress, FWUPD_STATUS_DEVICE_RESTART, 3, "iap-restart");
+
 	stream = fu_firmware_get_stream(firmware, error);
 	if (stream == NULL)
 		return FALSE;
@@ -497,10 +505,12 @@ fu_bow_hid_device_write_firmware(FuDevice *device,
 					      1,
 					      error))
 		return FALSE;
+	fu_progress_step_done(progress);
 
 	/* step 2: IAP_DATA */
-	if (!fu_bow_hid_device_write_chunks(self, chunks, progress, error))
+	if (!fu_bow_hid_device_write_chunks(self, chunks, fu_progress_get_child(progress), error))
 		return FALSE;
+	fu_progress_step_done(progress);
 
 	/* step 3: IAP_UPDATE */
 	if (!fu_bow_hid_device_request_status(self,
@@ -513,10 +523,12 @@ fu_bow_hid_device_write_firmware(FuDevice *device,
 					      BOW_HID_RETRY_COUNT,
 					      error))
 		return FALSE;
+	fu_progress_step_done(progress);
 
 	/* step 4: IAP_VERIFY -- on failure never send IAP_RESTART */
 	if (!fu_bow_hid_device_verify(self, error))
 		return FALSE;
+	fu_progress_step_done(progress);
 
 	/* step 5: IAP_RESTART -- device disconnects immediately afterwards */
 	if (!fu_bow_hid_device_request_status(self,
@@ -529,8 +541,14 @@ fu_bow_hid_device_write_firmware(FuDevice *device,
 					      1,
 					      error))
 		return FALSE;
+	fu_progress_step_done(progress);
+	return TRUE;
+}
 
-	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG);
+static gboolean
+fu_bow_hid_device_attach(FuDevice *device, FuProgress *progress, GError **error)
+{
+	fu_device_add_flag(device, FWUPD_DEVICE_FLAG_WAIT_FOR_REPLUG);
 	return TRUE;
 }
 
@@ -554,18 +572,16 @@ fu_bow_hid_device_set_progress(FuDevice *self, FuProgress *progress)
 static void
 fu_bow_hid_device_init(FuBowHidDevice *self)
 {
-	fu_hid_device_add_flag(FU_HID_DEVICE(self),
-			       FU_HID_DEVICE_FLAG_USE_INTERRUPT_TRANSFER |
-				   FU_HID_DEVICE_FLAG_AUTODETECT_EPS);
+	fu_hid_device_add_flag(FU_HID_DEVICE(self), FU_HID_DEVICE_FLAG_USE_INTERRUPT_TRANSFER);
+	fu_hid_device_add_flag(FU_HID_DEVICE(self), FU_HID_DEVICE_FLAG_AUTODETECT_EPS);
 	fu_hid_device_set_interface(FU_HID_DEVICE(self), BOW_HID_IFACE);
 	fu_hid_device_set_ep_addr_in(FU_HID_DEVICE(self), BOW_HID_EP_IN);
 	fu_hid_device_set_ep_addr_out(FU_HID_DEVICE(self), BOW_HID_EP_OUT);
 	fu_device_set_name(FU_DEVICE(self), "Trackpad Keyboard (HID)");
-	fu_device_set_vendor(FU_DEVICE(self), "Shenzhen Hangshi");
 	fu_device_add_icon(FU_DEVICE(self), FU_DEVICE_ICON_INPUT_KEYBOARD);
 	fu_device_add_protocol(FU_DEVICE(self), "cn.bow.hid");
-	fu_device_add_flag(FU_DEVICE(self),
-			   FWUPD_DEVICE_FLAG_UPDATABLE | FWUPD_DEVICE_FLAG_UNSIGNED_PAYLOAD);
+	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_UPDATABLE);
+	fu_device_add_flag(FU_DEVICE(self), FWUPD_DEVICE_FLAG_UNSIGNED_PAYLOAD);
 	fu_device_set_remove_delay(FU_DEVICE(self), FU_DEVICE_REMOVE_DELAY_RE_ENUMERATE);
 	fu_device_set_version_format(FU_DEVICE(self), FWUPD_VERSION_FORMAT_BCD);
 	fu_device_set_firmware_size_min(FU_DEVICE(self), BOW_HID_INFO_SIZE);
@@ -579,6 +595,7 @@ fu_bow_hid_device_class_init(FuBowHidDeviceClass *klass)
 	FuDeviceClass *device_class = FU_DEVICE_CLASS(klass);
 	device_class->setup = fu_bow_hid_device_setup;
 	device_class->write_firmware = fu_bow_hid_device_write_firmware;
+	device_class->attach = fu_bow_hid_device_attach;
 	device_class->reload = fu_bow_hid_device_reload;
 	device_class->set_progress = fu_bow_hid_device_set_progress;
 }
