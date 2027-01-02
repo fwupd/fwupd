@@ -29,3 +29,9 @@ VersionFormat = number
 # Intel GPUs
 [MTD\DRIVER_xe]
 Flags = no-probe
+
+# Apple Inc.
+# applesmc uses 'nand-disk' as the default trigger for the keyboard backlight, and so any MTD read
+# causes the kernel to turn it off
+[80f95c96-a739-5ef5-8482-3d65cb39ff55]
+Flags = mtd-disable
