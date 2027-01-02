@@ -153,6 +153,47 @@ if build_daemon == 'dbus'
       dynamic_options += ['DeviceAllow=' + device_allow + ' rw']
     endforeach
 
+    # deny-list, see capabilities(7) -- a capability added by a future kernel is kept
+    capabilities_deny = [
+      # access to other processes, e.g. writing to /proc/$pid/mem
+      'CAP_CHECKPOINT_RESTORE',
+      'CAP_KILL',
+      'CAP_SYS_PTRACE',
+      # changing users, file owners and file capabilities
+      'CAP_CHOWN',
+      'CAP_FSETID',
+      'CAP_SETFCAP',
+      'CAP_SETGID',
+      'CAP_SETPCAP',
+      'CAP_SETUID',
+      # network, except CAP_NET_ADMIN
+      'CAP_NET_BIND_SERVICE',
+      'CAP_NET_BROADCAST',
+      'CAP_NET_RAW',
+      # audit, MAC policy, BPF and tracing
+      'CAP_AUDIT_CONTROL',
+      'CAP_AUDIT_READ',
+      'CAP_AUDIT_WRITE',
+      'CAP_BPF',
+      'CAP_MAC_ADMIN',
+      'CAP_MAC_OVERRIDE',
+      'CAP_PERFMON',
+      # others that are not used
+      'CAP_BLOCK_SUSPEND',
+      'CAP_DAC_READ_SEARCH',
+      'CAP_IPC_LOCK',
+      'CAP_IPC_OWNER',
+      'CAP_LEASE',
+      'CAP_MKNOD',
+      'CAP_SYS_BOOT',
+      'CAP_SYS_CHROOT',
+      'CAP_SYS_NICE',
+      'CAP_SYS_PACCT',
+      'CAP_SYS_RESOURCE',
+      'CAP_SYS_TTY_CONFIG',
+    ]
+    dynamic_options += ['CapabilityBoundingSet=~' + ' '.join(capabilities_deny)]
+
     # allow-list, see `systemd-analyze syscall-filter` for what each group adds
     syscall_filter = [
       '@basic-io',
