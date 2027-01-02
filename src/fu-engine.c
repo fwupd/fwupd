@@ -6708,6 +6708,17 @@ fu_engine_get_downgrades(FuEngine *self,
 			continue;
 		}
 
+		/* not approved */
+		if (fwupd_release_has_flag(rel_tmp, FWUPD_RELEASE_FLAG_BLOCKED_APPROVAL)) {
+			g_string_append_printf(error_str,
+					       "%s=not-approved, ",
+					       fwupd_release_get_version(rel_tmp));
+			g_debug("ignoring %s as not approved as required by %s",
+				fwupd_release_get_version(rel_tmp),
+				fwupd_release_get_remote_id(rel_tmp));
+			continue;
+		}
+
 		/* different branch */
 		if (fwupd_release_has_flag(rel_tmp, FWUPD_RELEASE_FLAG_IS_ALTERNATE_BRANCH)) {
 			g_info("ignoring release %s as branch %s, and device is %s",
