@@ -51,5 +51,7 @@ fu_daemon_set_percentage(FuDaemon *self, gdouble percentage) G_GNUC_NON_NULL(1);
 FuInputStream *
 fu_daemon_input_stream_from_filename_hint(FuDaemon *self, const gchar *filename, GError **error)
     G_GNUC_NON_NULL(1, 2);
+FuInputStream *
+fu_daemon_input_stream_from_unix_fd(FuDaemon *self, gint fd, GError **error) G_GNUC_NON_NULL(1);
 
 G_END_DECLS

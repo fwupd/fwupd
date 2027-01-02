@@ -6,6 +6,12 @@
 
 #include "config.h"
 
+#ifdef HAVE_GIO_UNIX
+#include <fcntl.h>
+#include <glib/gstdio.h>
+#include <unistd.h>
+#endif
+
 #include "fwupd-remote-private.h"
 
 #include "fu-context-private.h"
@@ -103,6 +109,60 @@ fu_daemon_filename_hint_directory_func(void)
 	g_assert_nonnull(stream);
 }
 
+#ifdef HAVE_GIO_UNIX
+static gint
+fu_daemon_unix_fd_open(FuTemporaryDirectory *tmpdir)
+{
+	gint fd;
+	g_autofree gchar *fn = fu_temporary_directory_build(tmpdir, "client.cab", NULL);
+	fd = g_open(fn, O_RDONLY, 0);
+	g_assert_cmpint(fd, >=, 0);
+	return fd;
+}
+
+static void
+fu_daemon_unix_fd_func(void)
+{
+	gboolean ret;
+	g_autofree gchar *fn = NULL;
+	g_autoptr(FuDaemon) daemon = g_object_new(FU_TYPE_DAEMON, NULL);
+	g_autoptr(FuInputStream) stream1 = NULL;
+	g_autoptr(FuInputStream) stream2 = NULL;
+	g_autoptr(FuTemporaryDirectory) tmpdir = NULL;
+	g_autoptr(GBytes) blob = NULL;
+	g_autoptr(GError) error = NULL;
+	FuEngine *engine = fu_daemon_get_engine(daemon);
+	FuContext *ctx = fu_engine_get_context(engine);
+
+	fu_config_set_default(fu_context_get_config(ctx), "fwupd", "ArchiveSizeMax", "5");
+	tmpdir = fu_temporary_directory_new("fwupd-unix-fd", &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(tmpdir);
+	fn = fu_temporary_directory_build(tmpdir, "client.cab", NULL);
+	ret = g_file_set_contents(fn, "hello", -1, &error);
+	g_assert_no_error(error);
+	g_assert_true(ret);
+
+	/* the client cannot modify the data afterwards */
+	stream1 =
+	    fu_daemon_input_stream_from_unix_fd(daemon, fu_daemon_unix_fd_open(tmpdir), &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(stream1);
+	g_assert_cmpint(truncate(fn, 0), ==, 0);
+	blob = fu_input_stream_read_bytes(stream1, 0, G_MAXSIZE, NULL, &error);
+	g_assert_no_error(error);
+	g_assert_nonnull(blob);
+	g_assert_cmpmem(g_bytes_get_data(blob, NULL), g_bytes_get_size(blob), "hello", 5);
+
+	/* larger than ArchiveSizeMax, even if sparse */
+	g_assert_cmpint(truncate(fn, 6), ==, 0);
+	stream2 =
+	    fu_daemon_input_stream_from_unix_fd(daemon, fu_daemon_unix_fd_open(tmpdir), &error);
+	g_assert_error(error, FWUPD_ERROR, FWUPD_ERROR_INVALID_FILE);
+	g_assert_null(stream2);
+}
+#endif
+
 static void
 fu_daemon_codec_func(void)
 {
@@ -136,5 +196,8 @@ main(int argc, char **argv)
 			fu_daemon_filename_hint_symlink_func);
 	g_test_add_func("/fwupd/daemon/filename-hint/directory",
 			fu_daemon_filename_hint_directory_func);
+#ifdef HAVE_GIO_UNIX
+	g_test_add_func("/fwupd/daemon/unix-fd", fu_daemon_unix_fd_func);
+#endif
 	return g_test_run();
 }

@@ -816,14 +816,13 @@ fu_dbus_daemon_client_flags_notify_cb(FuClient *client, GParamSpec *pspec, FuMai
 }
 
 static FuInputStream *
-fu_dbus_daemon_invocation_get_input_stream(GDBusMethodInvocation *invocation, GError **error)
+fu_dbus_daemon_invocation_get_input_stream(FuDbusDaemon *self,
+					   GDBusMethodInvocation *invocation,
+					   GError **error)
 {
 	GDBusMessage *message;
 	GUnixFDList *fd_list;
-	g_autofd gint fd = -1;
-	g_autoptr(FwupdUnixInputStream) stream = NULL;
-	g_autoptr(FwupdInputStream) stream_safe = NULL;
-	g_autoptr(GError) error_local = NULL;
+	gint fd;
 
 	/* get the fd */
 	message = g_dbus_method_invocation_get_message(invocation);
@@ -846,28 +845,7 @@ fu_dbus_daemon_invocation_get_input_stream(GDBusMethodInvocation *invocation, GE
 	fd = g_unix_fd_list_get(fd_list, 0, error);
 	if (fd < 0)
 		return NULL;
-
-	/* get details about the file (will close the fd when done) */
-	stream = fwupd_unix_input_stream_new(g_steal_fd(&fd), TRUE, error);
-	if (stream == NULL)
-		return NULL;
-	if (!fwupd_unix_input_stream_require_seal(stream, &error_local)) {
-		g_autoptr(GBytes) blob = NULL;
-		g_debug("fd not sealed, falling back to copy: %s", error_local->message);
-		blob = fu_input_stream_read_bytes(FWUPD_INPUT_STREAM(stream),
-						  0,
-						  G_MAXSIZE,
-						  NULL,
-						  error);
-		if (blob == NULL)
-			return NULL;
-		stream_safe = FWUPD_INPUT_STREAM(fwupd_memory_input_stream_new_from_bytes(blob));
-	} else {
-		stream_safe = g_object_ref(FWUPD_INPUT_STREAM(stream));
-	}
-
-	/* success */
-	return g_steal_pointer(&stream_safe);
+	return fu_daemon_input_stream_from_unix_fd(FU_DAEMON(self), fd, error);
 }
 
 static GOutputStream *
@@ -1460,7 +1438,8 @@ fu_dbus_daemon_authorize_emulation_load_cb(GObject *source, GAsyncResult *res, g
 	}
 
 	/* get stream */
-	stream = fu_dbus_daemon_invocation_get_input_stream(helper->invocation, &error);
+	stream =
+	    fu_dbus_daemon_invocation_get_input_stream(helper->self, helper->invocation, &error);
 	if (stream == NULL) {
 		fu_dbus_daemon_method_invocation_return_gerror(helper->invocation, error);
 		return;
@@ -2313,7 +2292,8 @@ fu_dbus_daemon_authorize_write_blob_cb(GObject *source, GAsyncResult *res, gpoin
 	}
 
 	/* only read the stream after authentication */
-	stream = fu_dbus_daemon_invocation_get_input_stream(helper->invocation, &error);
+	stream =
+	    fu_dbus_daemon_invocation_get_input_stream(helper->self, helper->invocation, &error);
 	if (stream == NULL) {
 		fu_dbus_daemon_method_invocation_return_gerror(helper->invocation, error);
 		return;
@@ -2523,7 +2503,7 @@ fu_dbus_daemon_method_install(FuDbusDaemon *self,
 
 	/* get stream from the passed fd */
 	if (stream == NULL) {
-		stream = fu_dbus_daemon_invocation_get_input_stream(invocation, &error);
+		stream = fu_dbus_daemon_invocation_get_input_stream(self, invocation, &error);
 		if (stream == NULL) {
 			fu_dbus_daemon_method_invocation_return_gerror(invocation, error);
 			return;
@@ -2613,7 +2593,7 @@ fu_dbus_daemon_method_get_details(FuDbusDaemon *self,
 	g_variant_get(parameters, "(h)", &fd_handle);
 
 	/* get stream */
-	stream = fu_dbus_daemon_invocation_get_input_stream(invocation, &error);
+	stream = fu_dbus_daemon_invocation_get_input_stream(self, invocation, &error);
 	if (stream == NULL) {
 		fu_dbus_daemon_method_invocation_return_gerror(invocation, error);
 		return;
