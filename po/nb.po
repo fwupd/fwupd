@@ -2,923 +2,925 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the fwupd package.
 # Kjartan Maraas <kjartan.maraas@proton.me>, 2026.
+# Roy-Magne Mo <gaupe@users.noreply.hosted.weblate.org>, 2027.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
+"PO-Revision-Date: 2027-01-01 16:31+0000\n"
+"Last-Translator: Roy-Magne Mo <gaupe@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/fwupd/fwupd/nb/>\n"
 "Language: nb\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
-msgstr ""
+msgstr "Linux Vendor Firmware Service (stabil fastvare)"
 
 #. TRANSLATORS: do not translate the variables marked using $
 msgid "The LVFS is a free service that operates as an independent legal entity and has no connection with $OS_RELEASE:NAME$. Your distributor may not have verified any of the firmware updates for compatibility with your system or connected devices. All firmware is provided only by the original equipment manufacturer."
-msgstr ""
+msgstr "LVFS er en gratis tjeneste som drives som en selvstendig juridisk enhet og har ingen tilknytning til $OS_RELEASE:NAME$. Distributøren din har kanskje ikke kontrollert at noen av fastvareoppdateringene er kompatible med systemet ditt eller enhetene som er koblet til. All fastvare kommer bare fra den opprinnelige utstyrsprodusenten."
 
 msgid "Enabling this functionality is done at your own risk, which means you have to contact your original equipment manufacturer regarding any problems caused by these updates. Only problems with the update process itself should be filed at $OS_RELEASE:BUG_REPORT_URL$."
-msgstr ""
+msgstr "Du slår på denne funksjonen på egen risiko. Det betyr at du må kontakte den opprinnelige utstyrsprodusenten om problemer som skyldes disse oppdateringene. Bare problemer med selve oppdateringsprosessen skal meldes på $OS_RELEASE:BUG_REPORT_URL$."
 
 msgid "Linux Vendor Firmware Service (testing firmware)"
-msgstr ""
+msgstr "Linux Vendor Firmware Service (fastvare under testing)"
 
 msgid "This remote contains firmware which is not embargoed, but is still being tested by the hardware vendor. You should ensure you have a way to manually downgrade the firmware if the firmware update fails."
-msgstr ""
+msgstr "Denne fjernkilden inneholder fastvare som ikke er under embargo, men som fortsatt testes av maskinvareleverandøren. Sørg for at du har en måte å nedgradere fastvaren manuelt på hvis oppdateringen mislykkes."
 
 msgid "Secure Boot"
-msgstr ""
+msgstr "Sikker oppstart"
 
 msgid "Firmware Update Opt-in"
-msgstr ""
+msgstr "Samtykke til fastvareoppdatering"
 
 msgid "Wake on LAN"
-msgstr ""
+msgstr "Wake on LAN"
 
 msgid "Num Lock"
-msgstr ""
+msgstr "Num Lock"
 
 msgid "Memory Encryption"
-msgstr ""
+msgstr "Minnekryptering"
 
 msgid "Dedicated Video Memory"
-msgstr ""
+msgstr "Dedikert videominne"
 
 msgid "Camera"
-msgstr ""
+msgstr "Kamera"
 
 msgid "Microphone"
-msgstr ""
+msgstr "Mikrofon"
 
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 msgid "Wireless LAN"
-msgstr ""
+msgstr "Trådløst LAN"
 
 msgid "Fingerprint Reader"
-msgstr ""
+msgstr "Fingeravtrykksleser"
 
 msgid "Touchscreen"
-msgstr ""
+msgstr "Berøringsskjerm"
 
 msgid "Audio"
-msgstr ""
+msgstr "Lyd"
 
 msgid "Media Card Reader"
-msgstr ""
+msgstr "Mediekortleser"
 
 msgid "Keyboard Backlight"
-msgstr ""
+msgstr "Bakgrunnslys for tastatur"
 
 #. TRANSLATORS: description of a BIOS firmware update setting
 msgid "BIOS updates delivered via LVFS or Windows Update"
-msgstr ""
+msgstr "BIOS-oppdateringer levert via LVFS eller Windows Update"
 
 #. TRANSLATORS: description of a BIOS setting
 msgid "Settings will apply after system reboots"
-msgstr ""
+msgstr "Innstillingene trer i kraft når systemet er startet på nytt"
 
 msgid "Stop the fwupd service"
-msgstr ""
+msgstr "Stopp fwupd-tjenesten"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to stop the firmware update service"
-msgstr ""
+msgstr "Autentisering kreves for å stoppe tjenesten for fastvareoppdatering"
 
 msgid "Install signed system firmware"
-msgstr ""
+msgstr "Installer signert systemfastvare"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the firmware on this machine"
-msgstr ""
+msgstr "Autentisering kreves for å oppdatere fastvaren på denne maskinen"
 
 msgid "Install unsigned system firmware"
-msgstr ""
+msgstr "Installer usignert systemfastvare"
 
 msgid "Install old version of signed system firmware"
-msgstr ""
+msgstr "Installer en eldre versjon av signert systemfastvare"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to downgrade the firmware on this machine"
-msgstr ""
+msgstr "Autentisering kreves for å nedgradere fastvaren på denne maskinen"
 
 msgid "Install old version of unsigned system firmware"
-msgstr ""
+msgstr "Installer en eldre versjon av usignert systemfastvare"
 
 msgid "Install signed device firmware"
-msgstr ""
+msgstr "Installer signert enhetsfastvare"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the firmware on a removable device"
-msgstr ""
+msgstr "Autentisering kreves for å oppdatere fastvaren på en flyttbar enhet"
 
 msgid "Install unsigned device firmware"
-msgstr ""
+msgstr "Installer usignert enhetsfastvare"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to downgrade the firmware on a removable device"
-msgstr ""
+msgstr "Autentisering kreves for å nedgradere fastvaren på en flyttbar enhet"
 
 msgid "Install device firmware without metadata"
-msgstr ""
+msgstr "Installer enhetsfastvare uten metadata"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware without metadata"
-msgstr ""
+msgstr "Autentisering kreves for å installere fastvare uten metadata"
 
 msgid "Unlock the device to allow access"
-msgstr ""
+msgstr "Lås opp enheten for å gi tilgang"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to unlock a device"
-msgstr ""
+msgstr "Autentisering kreves for å låse opp en enhet"
 
 msgid "Modify daemon configuration"
-msgstr ""
+msgstr "Endre tjenesteoppsettet"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify daemon configuration"
-msgstr ""
+msgstr "Autentisering kreves for å endre tjenesteoppsettet"
 
 msgid "Reset daemon configuration"
-msgstr ""
+msgstr "Tilbakestill tjenesteoppsettet"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to reset daemon configuration to defaults"
-msgstr ""
+msgstr "Autentisering kreves for å tilbakestille tjenesteoppsettet til standard"
 
 msgid "Modify a device property"
-msgstr ""
+msgstr "Endre en enhetsegenskap"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify a device property"
-msgstr ""
+msgstr "Autentisering kreves for å endre en enhetsegenskap"
 
 msgid "Activate the new firmware on the device"
-msgstr ""
+msgstr "Aktiver den nye fastvaren på enheten"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
-msgstr ""
+msgstr "Autentisering kreves for å bytte til den nye fastvareversjonen"
 
 msgid "Restart the system to complete a firmware update"
-msgstr ""
+msgstr "Start systemet på nytt for å fullføre en fastvareoppdatering"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to restart the system to complete a firmware update"
-msgstr ""
+msgstr "Autentisering kreves for å starte systemet på nytt for å fullføre en fastvareoppdatering"
 
 msgid "Clear stored firmware update results"
-msgstr ""
+msgstr "Tøm lagrede resultater av fastvareoppdateringer"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to clear firmware update results"
-msgstr ""
+msgstr "Autentisering kreves for å tømme resultater av fastvareoppdateringer"
 
 msgid "Verify device firmware"
-msgstr ""
+msgstr "Kontroller fastvaren på enheten"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to verify firmware on a device"
-msgstr ""
+msgstr "Autentisering kreves for å kontrollere fastvaren på en enhet"
 
 msgid "Update the stored device verification information"
-msgstr ""
+msgstr "Oppdater den lagrede kontrollinformasjonen for enheten"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the stored checksums for the device"
-msgstr ""
+msgstr "Autentisering kreves for å oppdatere de lagrede kontrollsummene for enheten"
 
 msgid "Get configured remotes"
-msgstr ""
+msgstr "Hent oppsatte fjernkilder"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to get the list of configured remotes used for firmware updates"
-msgstr ""
+msgstr "Autentisering kreves for å hente listen over oppsatte fjernkilder for fastvareoppdateringer"
 
 msgid "Update the metadata for a configured remote"
-msgstr ""
+msgstr "Oppdater metadataene for en oppsatt fjernkilde"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the metadata for a configured remote used for firmware updates"
-msgstr ""
+msgstr "Autentisering kreves for å oppdatere metadataene for en oppsatt fjernkilde for fastvareoppdateringer"
 
 msgid "Modify a configured remote"
-msgstr ""
+msgstr "Endre en oppsatt fjernkilde"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to enable or disable a configured remote used for firmware updates"
-msgstr ""
+msgstr "Autentisering kreves for å slå på eller av en oppsatt fjernkilde for fastvareoppdateringer"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify a configured remote used for firmware updates"
-msgstr ""
+msgstr "Autentisering kreves for å endre en oppsatt fjernkilde for fastvareoppdateringer"
 
 msgid "Clean a configured remote"
-msgstr ""
+msgstr "Rydd opp i en oppsatt fjernkilde"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to delete metadata from a remote"
-msgstr ""
+msgstr "Autentisering kreves for å slette metadata fra en fjernkilde"
 
 #. TRANSLATORS: firmware approved by the admin
 msgid "Sets the list of approved firmware"
-msgstr ""
+msgstr "Angir listen over godkjent fastvare"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to set the list of approved firmware"
-msgstr ""
+msgstr "Autentisering kreves for å angi listen over godkjent fastvare"
 
 msgid "Sign data using the client certificate"
-msgstr ""
+msgstr "Signer data med klientsertifikatet"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to sign data using the client certificate"
-msgstr ""
+msgstr "Autentisering kreves for å signere data med klientsertifikatet"
 
 msgid "Get BIOS settings"
-msgstr ""
+msgstr "Hent BIOS-innstillinger"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to read BIOS settings"
-msgstr ""
+msgstr "Autentisering kreves for å lese BIOS-innstillinger"
 
 msgid "Set one or more BIOS settings"
-msgstr ""
+msgstr "Angi én eller flere BIOS-innstillinger"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify BIOS settings"
-msgstr ""
+msgstr "Autentisering kreves for å endre BIOS-innstillinger"
 
 msgid "Security hardening for HSI"
-msgstr ""
+msgstr "Sikkerhetsherding for HSI"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to fix a host security issue"
-msgstr ""
+msgstr "Autentisering kreves for å rette et sikkerhetsproblem på verten"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to undo the fix for a host security issue"
-msgstr ""
+msgstr "Autentisering kreves for å angre rettingen av et sikkerhetsproblem på verten"
 
 #. TRANSLATORS: command description
 msgid "Load device emulation data"
-msgstr ""
+msgstr "Last inn data for enhetsemulering"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to load hardware emulation data"
-msgstr ""
+msgstr "Autentisering kreves for å laste inn data for maskinvareemulering"
 
 #. TRANSLATORS: command description
 msgid "Save device emulation data"
-msgstr ""
+msgstr "Lagre data for enhetsemulering"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to save hardware emulation data"
-msgstr ""
+msgstr "Autentisering kreves for å lagre data for maskinvareemulering"
 
 msgid "Enable emulation data collection"
-msgstr ""
+msgstr "Slå på innsamling av emuleringsdata"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to enable emulation data collection"
-msgstr ""
+msgstr "Autentisering kreves for å slå på innsamling av emuleringsdata"
 
 msgid "Install firmware on emulated device"
-msgstr ""
+msgstr "Installer fastvare på emulert enhet"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware on an emulated device"
-msgstr ""
+msgstr "Autentisering kreves for å installere fastvare på en emulert enhet"
 
 #. TRANSLATORS: this is shown when updating the firmware after the reboot
 msgid "Installing firmware update…"
-msgstr ""
+msgstr "Installerer fastvareoppdatering…"
 
 #. TRANSLATORS: command line option
 msgid "Show extra debugging information"
-msgstr ""
+msgstr "Vis ekstra feilsøkingsinformasjon"
 
 #. TRANSLATORS: command line option
 msgid "Show the calculated version of the dbx"
-msgstr ""
+msgstr "Vis den beregnede versjonen av dbx"
 
 #. TRANSLATORS: command line option
 msgid "List entries in dbx"
-msgstr ""
+msgstr "List opp oppføringer i dbx"
 
 #. TRANSLATORS: command line option
 msgid "Apply update files"
-msgstr ""
+msgstr "Ta i bruk oppdateringsfiler"
 
 #. TRANSLATORS: command line option
 msgid "Specify the dbx database file"
-msgstr ""
+msgstr "Oppgi databasefilen for dbx"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME"
-msgstr ""
+msgstr "FILENAME"
 
 #. TRANSLATORS: command line option
 msgid "Override the default ESP path"
-msgstr ""
+msgstr "Overstyr standard ESP-sti"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "PATH"
-msgstr ""
+msgstr "PATH"
 
 #. TRANSLATORS: command line option
 msgid "Apply update even when not advised"
-msgstr ""
+msgstr "Ta i bruk oppdateringen selv om det ikke anbefales"
 
 #. TRANSLATORS: description of dbxtool
 msgid "This tool allows an administrator to apply UEFI dbx updates."
-msgstr ""
+msgstr "Med dette verktøyet kan en administrator ta i bruk UEFI dbx-oppdateringer."
 
 #. TRANSLATORS: program name
 msgid "UEFI dbx Utility"
-msgstr ""
+msgstr "UEFI dbx-verktøy"
 
 #. TRANSLATORS: the user didn't read the man page
 msgid "Failed to parse arguments"
-msgstr ""
+msgstr "Klarte ikke å tolke argumentene"
 
 #. TRANSLATORS: could not do the most basic of setup tasks
 msgid "Failed to load context"
-msgstr ""
+msgstr "Klarte ikke å laste inn konteksten"
 
 #. TRANSLATORS: could not read existing system data
 #. TRANSLATORS: could not read file
 msgid "Failed to load local dbx"
-msgstr ""
+msgstr "Klarte ikke å laste inn lokal dbx"
 
 #. TRANSLATORS: could not read existing system data
 msgid "Failed to load system dbx"
-msgstr ""
+msgstr "Klarte ikke å laste inn system-dbx"
 
 #. TRANSLATORS: the detected version number of the dbx
 #. TRANSLATORS: device field label: firmware version
 msgid "Version"
-msgstr ""
+msgstr "Versjon"
 
 #. TRANSLATORS: we're poking around as a power user
 msgid "This program may only work correctly as root"
-msgstr ""
+msgstr "Dette programmet fungerer kanskje bare riktig som root"
 
 #. TRANSLATORS: user did not include a filename parameter
 msgid "Filename required"
-msgstr ""
+msgstr "Filnavn kreves"
 
 #. TRANSLATORS: reading existing dbx from the system
 msgid "Parsing system dbx…"
-msgstr ""
+msgstr "Tolker system-dbx…"
 
 #. TRANSLATORS: reading new dbx from the update
 msgid "Parsing dbx update…"
-msgstr ""
+msgstr "Tolker dbx-oppdateringen…"
 
 #. TRANSLATORS: could not parse file
 msgid "Failed to parse local dbx"
-msgstr ""
+msgstr "Klarte ikke å tolke lokal dbx"
 
 #. TRANSLATORS: same or newer update already applied
 msgid "Cannot apply as dbx update has already been applied."
-msgstr ""
+msgstr "Kan ikke ta i bruk, siden dbx-oppdateringen allerede er tatt i bruk."
 
 #. TRANSLATORS: ESP refers to the EFI System Partition
 msgid "Validating ESP contents…"
-msgstr ""
+msgstr "Validerer ESP-innholdet…"
 
 #. TRANSLATORS: something with a blocked hash exists
 #. * in the users ESP -- which would be bad!
 msgid "Failed to validate ESP contents"
-msgstr ""
+msgstr "Klarte ikke å validere ESP-innholdet"
 
 #. TRANSLATORS: actually sending the update to the hardware
 msgid "Applying update…"
-msgstr ""
+msgstr "Tar i bruk oppdateringen…"
 
 #. TRANSLATORS: dbx file failed to be applied as an update
 msgid "Failed to apply update"
-msgstr ""
+msgstr "Klarte ikke å ta i bruk oppdateringen"
 
 #. TRANSLATORS: success
 msgid "Done!"
-msgstr ""
+msgstr "Ferdig!"
 
 #. TRANSLATORS: user did not tell the tool what to do
 msgid "No action specified!"
-msgstr ""
+msgstr "Ingen handling er oppgitt!"
 
 #. TRANSLATORS: fallback name shown when a BIOS setting has no name
 msgid "Unnamed setting"
-msgstr ""
+msgstr "Innstilling uten navn"
 
 #. TRANSLATORS: error shown when an invalid value is entered
 msgid "Choose one of the available values"
-msgstr ""
+msgstr "Velg en av de tilgjengelige verdiene"
 
 #. TRANSLATORS: error shown when a non-numeric value is entered
 msgid "Enter a valid integer"
-msgstr ""
+msgstr "Skriv inn et gyldig heltall"
 
 #. TRANSLATORS: error shown when a number is out of range
 #, python-brace-format
 msgid "Value must be between {lower} and {upper}"
-msgstr ""
+msgstr "Verdien må være mellom {lower} og {upper}"
 
 #. TRANSLATORS: error shown when a number is not a valid increment
 #, python-brace-format
 msgid "Value must use an increment of {increment}"
-msgstr ""
+msgstr "Verdien må øke med {increment} om gangen"
 
 #. TRANSLATORS: error shown when text is the wrong length
 #, python-brace-format
 msgid "Text length must be between {lower} and {upper}"
-msgstr ""
+msgstr "Tekstlengden må være mellom {lower} og {upper}"
 
 #. TRANSLATORS: error shown when a setting type cannot be edited
 msgid "This setting type cannot be changed"
-msgstr ""
+msgstr "Denne innstillingstypen kan ikke endres"
 
 #. TRANSLATORS: button to close the editor without saving
 #. TRANSLATORS: button to cancel the confirmation dialog
 #. TRANSLATORS: button to cancel the dialog
 #. TRANSLATORS: this is to abort the interactive prompt
 msgid "Cancel"
-msgstr ""
+msgstr "Avbryt"
 
 #. TRANSLATORS: button to save the edited setting value
 msgid "Save"
-msgstr ""
+msgstr "Lagre"
 
 #. TRANSLATORS: dialog title for installing a local firmware file
 msgid "Install Local Firmware"
-msgstr ""
+msgstr "Installer lokal fastvare"
 
 #. TRANSLATORS: input placeholder for the firmware archive path
 msgid "Path to a .cab firmware archive"
-msgstr ""
+msgstr "Sti til et .cab-fastvarearkiv"
 
 #. TRANSLATORS: button to proceed with the entered path
 msgid "Continue"
-msgstr ""
+msgstr "Fortsett"
 
 #. TRANSLATORS: error shown when the entered path does not exist
 msgid "File not found"
-msgstr ""
+msgstr "Fant ikke filen"
 
 #. TRANSLATORS: units for displaying a file size (bytes, kilobytes, etc.)
 msgid "bytes"
-msgstr ""
+msgstr "byte"
 
 msgid "KB"
-msgstr ""
+msgstr "KB"
 
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 msgid "GB"
-msgstr ""
+msgstr "GB"
 
 #. TRANSLATORS: a duration in seconds
 #, python-brace-format
 msgid "{seconds} seconds"
-msgstr ""
+msgstr "{seconds} sekunder"
 
 #. TRANSLATORS: a duration in minutes
 #, python-brace-format
 msgid "{minutes} minutes"
-msgstr ""
+msgstr "{minutes} minutter"
 
 #. TRANSLATORS: host security attribute result: the check passed
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Valid"
-msgstr ""
+msgstr "Gyldig"
 
 #. TRANSLATORS: host security attribute result: the check failed
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Invalid"
-msgstr ""
+msgstr "Ugyldig"
 
 #. TRANSLATORS: host security attribute result: the feature is enabled
 #. TRANSLATORS: if the remote is enabled
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Enabled"
-msgstr ""
+msgstr "Slått på"
 
 #. TRANSLATORS: host security attribute result: the feature is disabled
 #. TRANSLATORS: Plugin is inactive and not used
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Disabled"
-msgstr ""
+msgstr "Slått av"
 
 #. TRANSLATORS: host security attribute result: the feature is locked
 #. TRANSLATORS: device flag label: the device is locked
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Locked"
-msgstr ""
+msgstr "Låst"
 
 #. TRANSLATORS: host security attribute result: the feature is unlocked
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Unlocked"
-msgstr ""
+msgstr "Ulåst"
 
 #. TRANSLATORS: host security attribute result: the data is encrypted
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Encrypted"
-msgstr ""
+msgstr "Kryptert"
 
 #. TRANSLATORS: host security attribute result: the data is not encrypted
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Unencrypted"
-msgstr ""
+msgstr "Ukryptert"
 
 #. TRANSLATORS: host security attribute result: the system is tainted
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Tainted"
-msgstr ""
+msgstr "Forurenset"
 
 #. TRANSLATORS: host security attribute result: the system is not tainted
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Untainted"
-msgstr ""
+msgstr "Ikke forurenset"
 
 #. TRANSLATORS: host security attribute result: the feature was found
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Found"
-msgstr ""
+msgstr "Funnet"
 
 #. TRANSLATORS: host security attribute result: the feature was not found
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Not found"
-msgstr ""
+msgstr "Ikke funnet"
 
 #. TRANSLATORS: host security attribute result: the feature is supported
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Supported"
-msgstr ""
+msgstr "Støttet"
 
 #. TRANSLATORS: host security attribute result: the feature is not supported
 #. TRANSLATORS: Suffix: the HSI result
 msgid "Not supported"
-msgstr ""
+msgstr "Ikke støttet"
 
 #. TRANSLATORS: host security level label (HSI-1)
 msgid "HSI-1 Critical"
-msgstr ""
+msgstr "HSI-1 Kritisk"
 
 #. TRANSLATORS: host security level label (HSI-2)
 msgid "HSI-2 Important"
-msgstr ""
+msgstr "HSI-2 Viktig"
 
 #. TRANSLATORS: host security level label (HSI-3)
 msgid "HSI-3 Theoretical"
-msgstr ""
+msgstr "HSI-3 Teoretisk"
 
 #. TRANSLATORS: host security level label (HSI-4)
 msgid "HSI-4 System Protection"
-msgstr ""
+msgstr "HSI-4 Systemvern"
 
 #. TRANSLATORS: host security level label (HSI-5)
 msgid "HSI-5 System Attestation"
-msgstr ""
+msgstr "HSI-5 Systemattestering"
 
 #. TRANSLATORS: application title shown in the header
 msgid "fwupd"
-msgstr ""
+msgstr "fwupd"
 
 #. TRANSLATORS: application subtitle shown in the header
 msgid "Firmware management"
-msgstr ""
+msgstr "Fastvarehåndtering"
 
 #. TRANSLATORS: footer label for the key that quits the application
 #. TRANSLATORS: button to quit the application
 msgid "Quit"
-msgstr ""
+msgstr "Avslutt"
 
 #. TRANSLATORS: footer label for the key that returns to the home screen
 #. TRANSLATORS: button to return to the home screen
 msgid "Home"
-msgstr ""
+msgstr "Hjem"
 
 #. TRANSLATORS: footer label for the key that focuses the search box
 msgid "Search"
-msgstr ""
+msgstr "Søk"
 
 #. TRANSLATORS: footer label for the key that edits the selected setting
 #. TRANSLATORS: button to edit the selected setting
 msgid "Edit"
-msgstr ""
+msgstr "Rediger"
 
 #. TRANSLATORS: footer label for the key that applies pending changes
 #. TRANSLATORS: button to apply pending BIOS changes
 msgid "Apply"
-msgstr ""
+msgstr "Bruk"
 
 #. TRANSLATORS: footer label for the key that refreshes the current view
 #. TRANSLATORS: button to reload the list of devices
 #. TRANSLATORS: button to reload the security attributes
 msgid "Refresh"
-msgstr ""
+msgstr "Oppdater"
 
 #. TRANSLATORS: title of the home menu
 msgid "Firmware Management"
-msgstr ""
+msgstr "Fastvarehåndtering"
 
 #. TRANSLATORS: home screen introductory text
 msgid "Choose what you would like to inspect or change."
-msgstr ""
+msgstr "Velg hva du vil se på eller endre."
 
 #. TRANSLATORS: home screen hint on how to navigate the menu
 msgid "Use ↑/↓ and Enter, or press 1, 2, or 3."
-msgstr ""
+msgstr "Bruk ↑/↓ og Enter, eller trykk 1, 2 eller 3."
 
 #. TRANSLATORS: button to open the BIOS settings view
 msgid "Manage BIOS Settings"
-msgstr ""
+msgstr "Håndter BIOS-innstillinger"
 
 #. TRANSLATORS: button to open the devices view
 msgid "Manage Devices"
-msgstr ""
+msgstr "Håndter enheter"
 
 #. TRANSLATORS: button to open the host security view
 msgid "View Security Measurement"
-msgstr ""
+msgstr "Vis sikkerhetsmåling"
 
 #. TRANSLATORS: search box placeholder for BIOS settings
 msgid "Search BIOS settings"
-msgstr ""
+msgstr "Søk i BIOS-innstillinger"
 
 #. TRANSLATORS: tree root label for the BIOS settings list
 msgid "BIOS Settings"
-msgstr ""
+msgstr "BIOS-innstillinger"
 
 #. TRANSLATORS: placeholder shown before a setting is selected
 msgid "Select a setting to view its details."
-msgstr ""
+msgstr "Velg en innstilling for å se detaljene."
 
 #. TRANSLATORS: search box placeholder for devices
 msgid "Search devices"
-msgstr ""
+msgstr "Søk i enheter"
 
 #. TRANSLATORS: tree root label for the devices list
 msgid "Devices"
-msgstr ""
+msgstr "Enheter"
 
 #. TRANSLATORS: button to refresh firmware metadata
 msgid "Refresh Metadata"
-msgstr ""
+msgstr "Oppdater metadata"
 
 #. TRANSLATORS: button to enable the LVFS remote
 msgid "Enable LVFS"
-msgstr ""
+msgstr "Slå på LVFS"
 
 #. TRANSLATORS: button to install firmware from a local file
 msgid "Install Local File"
-msgstr ""
+msgstr "Installer lokal fil"
 
 #. TRANSLATORS: placeholder shown before a device is selected
 msgid "Select a device to view its details."
-msgstr ""
+msgstr "Velg en enhet for å se detaljene."
 
 #. TRANSLATORS: tree root label for the list of releases
 msgid "Available Releases"
-msgstr ""
+msgstr "Tilgjengelige utgaver"
 
 #. TRANSLATORS: button to unlock the selected device
 msgid "Unlock"
-msgstr ""
+msgstr "Lås opp"
 
 #. TRANSLATORS: button to verify the device firmware
 msgid "Verify"
-msgstr ""
+msgstr "Kontroller"
 
 #. TRANSLATORS: button to store the device verification data
 msgid "Store"
-msgstr ""
+msgstr "Lagre"
 
 #. TRANSLATORS: button to activate staged device firmware
 msgid "Activate"
-msgstr ""
+msgstr "Aktiver"
 
 #. TRANSLATORS: button to install the selected release
 msgid "Install"
-msgstr ""
+msgstr "Installer"
 
 #. TRANSLATORS: tree root label for host security attributes
 msgid "Security Attributes"
-msgstr ""
+msgstr "Sikkerhetsattributter"
 
 #. TRANSLATORS: placeholder shown before an attribute is selected
 msgid "Select a security attribute to view its details."
-msgstr ""
+msgstr "Velg et sikkerhetsattributt for å se detaljene."
 
 #. TRANSLATORS: status message when the fwupd daemon is unavailable
 msgid "fwupd is not connected"
-msgstr ""
+msgstr "fwupd er ikke tilkoblet"
 
 #. TRANSLATORS: error message when BIOS settings cannot be read
 #, python-brace-format
 msgid "Failed to load BIOS settings: {error}"
-msgstr ""
+msgstr "Klarte ikke å laste inn BIOS-innstillinger: {error}"
 
 #. TRANSLATORS: status message showing how many settings are listed
 #, python-brace-format
 msgid "{count} settings"
-msgstr ""
+msgstr "{count} innstillinger"
 
 #. TRANSLATORS: status message when the system has no BIOS settings
 msgid "This system does not expose BIOS settings"
-msgstr ""
+msgstr "Dette systemet gjør ikke BIOS-innstillinger tilgjengelige"
 
 #. TRANSLATORS: dialog text shown when a setting's current value cannot be read
 msgid "This setting is write-only."
-msgstr ""
+msgstr "Denne innstillingen kan bare skrives, ikke leses."
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
-msgstr ""
+msgstr "Nåværende verdi"
 
 #. TRANSLATORS: field label for a not-yet-applied setting value
 msgid "Pending value"
-msgstr ""
+msgstr "Ventende verdi"
 
 #. TRANSLATORS: heading for the list of values a setting accepts
 msgid "Available values"
-msgstr ""
+msgstr "Tilgjengelige verdier"
 
 #. TRANSLATORS: dialog text describing the allowed integer range
 #, python-brace-format
 msgid "Range: {lower}–{upper}, increment {increment}"
-msgstr ""
+msgstr "Område: {lower}–{upper}, steg {increment}"
 
 #. TRANSLATORS: dialog text describing the allowed text length
 #, python-brace-format
 msgid "Length: {lower}–{upper} characters"
-msgstr ""
+msgstr "Lengde: {lower}–{upper} tegn"
 
 #. TRANSLATORS: dialog text shown when a setting cannot be changed
 msgid "This setting is read-only."
-msgstr ""
+msgstr "Denne innstillingen er skrivebeskyttet."
 
 #. TRANSLATORS: error message when BIOS settings cannot be changed
 #, python-brace-format
 msgid "Failed to modify BIOS settings: {error}"
-msgstr ""
+msgstr "Klarte ikke å endre BIOS-innstillinger: {error}"
 
 #. TRANSLATORS: status message after a change that needs a reboot
 msgid "BIOS settings changed successfully; reboot required"
-msgstr ""
+msgstr "BIOS-innstillingene er endret; omstart kreves"
 
 #. TRANSLATORS: status message after BIOS settings are changed
 msgid "BIOS settings changed successfully"
-msgstr ""
+msgstr "BIOS-innstillingene er endret"
 
 #. TRANSLATORS: error message when the device list cannot be read
 #, python-brace-format
 msgid "Failed to load devices: {error}"
-msgstr ""
+msgstr "Klarte ikke å laste inn enheter: {error}"
 
 #. TRANSLATORS: status message showing how many devices are listed
 #, python-brace-format
 msgid "{count} devices"
-msgstr ""
+msgstr "{count} enheter"
 
 #. TRANSLATORS: status message when no devices are available
 msgid "No supported devices were found"
-msgstr ""
+msgstr "Fant ingen støttede enheter"
 
 #. TRANSLATORS: device flag label: built into the machine
 #. TRANSLATORS: Device cannot be removed easily
 msgid "Internal device"
-msgstr ""
+msgstr "Intern enhet"
 
 #. TRANSLATORS: device flag label: firmware can be updated
 #. TRANSLATORS: Device is updatable in this or any other mode
 msgid "Updatable"
-msgstr ""
+msgstr "Kan oppdateres"
 
 #. TRANSLATORS: device flag label: needs mains power to update
 msgid "Requires AC power"
-msgstr ""
+msgstr "Krever strømforsyning"
 
 #. TRANSLATORS: device flag label: available from a remote
 msgid "Supported by a remote"
-msgstr ""
+msgstr "Støttet av en fjernkilde"
 
 #. TRANSLATORS: device flag label: a reboot is required
 #. TRANSLATORS: the update state of the specific device
 msgid "Needs reboot"
-msgstr ""
+msgstr "Trenger omstart"
 
 #. TRANSLATORS: device flag label: a shutdown is required
 msgid "Needs shutdown"
-msgstr ""
+msgstr "Må slås av"
 
 #. TRANSLATORS: device flag label: an activation step is required
 msgid "Needs activation"
-msgstr ""
+msgstr "Trenger aktivering"
 
 #. TRANSLATORS: device flag label: updates are staged before use
 msgid "Stages updates"
-msgstr ""
+msgstr "Klargjør oppdateringer"
 
 #. TRANSLATORS: device flag label: the device can self-recover
 msgid "Supports self-recovery"
-msgstr ""
+msgstr "Støtter selvgjenoppretting"
 
 #. TRANSLATORS: device flag label: no longer supported by the vendor
 #. TRANSLATORS: the vendor is no longer supporting the device
 msgid "End of life"
-msgstr ""
+msgstr "Ikke lenger støttet"
 
 #. TRANSLATORS: device flag label: firmware is cryptographically signed
 msgid "Signed payload"
-msgstr ""
+msgstr "Signert nyttelast"
 
 #. TRANSLATORS: device flag label: firmware is not signed
 msgid "Unsigned payload"
-msgstr ""
+msgstr "Usignert nyttelast"
 
 #. TRANSLATORS: device flag label: the device is emulated
 msgid "Emulated device"
-msgstr ""
+msgstr "Emulert enhet"
 
 #. TRANSLATORS: fallback name shown when a device has no name
 msgid "Unnamed device"
-msgstr ""
+msgstr "Enhet uten navn"
 
 #. TRANSLATORS: device field label: lowest allowed version
 #. TRANSLATORS: smallest version number installable on device
 msgid "Minimum Version"
-msgstr ""
+msgstr "Laveste versjon"
 
 #. TRANSLATORS: device field label: bootloader version
 #. TRANSLATORS: firmware version of bootloader
 msgid "Bootloader Version"
-msgstr ""
+msgstr "Versjon av oppstartslasteren"
 
 #. TRANSLATORS: device field label: hardware vendor
 #. TRANSLATORS: release field label: firmware vendor
 #. TRANSLATORS: manufacturer of hardware
 msgid "Vendor"
-msgstr ""
+msgstr "Leverandør"
 
 #. TRANSLATORS: device field label: firmware branch
 #. TRANSLATORS: release field label: firmware branch
 #. TRANSLATORS: the stream of firmware, e.g. nonfree
 msgid "Branch"
-msgstr ""
+msgstr "Gren"
 
 #. TRANSLATORS: device field label: serial number
 #. TRANSLATORS: serial number of hardware
 msgid "Serial Number"
-msgstr ""
+msgstr "Serienummer"
 
 #. TRANSLATORS: device field label: estimated install time
 #. TRANSLATORS: release field label: estimated install time
 #. TRANSLATORS: length of time the update takes to apply
 msgid "Install Duration"
-msgstr ""
+msgstr "Installasjonstid"
 
 #. TRANSLATORS: device field label: remaining firmware writes
 msgid "Flashes Left"
-msgstr ""
+msgstr "Gjenstående skrivinger"
 
 #. TRANSLATORS: device field label: last update error
 #. TRANSLATORS: error message from last update attempt
 msgid "Update Error"
-msgstr ""
+msgstr "Oppdateringsfeil"
 
 #. TRANSLATORS: heading for the list of device checksums
 #. TRANSLATORS: heading for the list of release checksums
 msgid "Checksums"
-msgstr ""
+msgstr "Kontrollsummer"
 
 #. TRANSLATORS: heading for the list of device GUIDs
 msgid "GUIDs"
-msgstr ""
+msgstr "GUID-er"
 
 #. TRANSLATORS: heading for the list of device instance IDs
 msgid "Instance IDs"
-msgstr ""
+msgstr "Instans-ID-er"
 
 #. TRANSLATORS: heading for the list of device security issues
 msgid "Security Issues"
-msgstr ""
+msgstr "Sikkerhetsproblemer"
 
 #. TRANSLATORS: heading for the list of device flags
 #. TRANSLATORS: description of plugin state, e.g. disabled
 msgid "Flags"
-msgstr ""
+msgstr "Flagg"
 
 #. TRANSLATORS: shown in the release list when a version is unknown
 #. TRANSLATORS: shown when the previous security result is unknown
@@ -928,3637 +930,3637 @@ msgstr ""
 #. TRANSLATORS: Suffix: the fallback HSI result
 #. TRANSLATORS: current daemon status is unknown
 msgid "Unknown"
-msgstr ""
+msgstr "Ukjent"
 
 #. TRANSLATORS: tree root label showing the number of releases
 #, python-brace-format
 msgid "Available Releases ({count})"
-msgstr ""
+msgstr "Tilgjengelige utgaver ({count})"
 
 #. TRANSLATORS: action label for installing a newer release
 msgid "Update"
-msgstr ""
+msgstr "Oppdater"
 
 #. TRANSLATORS: action label for installing an older release
 msgid "Downgrade"
-msgstr ""
+msgstr "Nedgrader"
 
 #. TRANSLATORS: action label for reinstalling the current release
 msgid "Reinstall"
-msgstr ""
+msgstr "Installer på nytt"
 
 #. TRANSLATORS: fallback title shown when a release has no name
 msgid "Firmware"
-msgstr ""
+msgstr "Fastvare"
 
 #. TRANSLATORS: release field label: the action to perform
 msgid "Action"
-msgstr ""
+msgstr "Handling"
 
 #. TRANSLATORS: release field label: short summary
 #. TRANSLATORS: one line summary of device
 msgid "Summary"
-msgstr ""
+msgstr "Sammendrag"
 
 #. TRANSLATORS: release field label: source remote
 msgid "Remote"
-msgstr ""
+msgstr "Fjernkilde"
 
 #. TRANSLATORS: release field label: download size
 #. TRANSLATORS: file size of the download
 msgid "Size"
-msgstr ""
+msgstr "Størrelse"
 
 #. TRANSLATORS: release field label: message shown after updating
 #. TRANSLATORS: helpful messages for the update
 msgid "Update Message"
-msgstr ""
+msgstr "Oppdateringsmelding"
 
 #. TRANSLATORS: heading for the list of known release issues
 msgid "Issues"
-msgstr ""
+msgstr "Problemer"
 
 #. TRANSLATORS: warning shown before updating an encrypted device
 msgid "Suspend full-disk encryption protection before continuing."
-msgstr ""
+msgstr "Stans beskyttelsen for full diskkryptering før du fortsetter."
 
 #. TRANSLATORS: warning that the update changes firmware branch
 msgid "This release switches to an alternate firmware branch."
-msgstr ""
+msgstr "Denne utgaven bytter til en alternativ fastvaregren."
 
 #. TRANSLATORS: warning that the firmware is community-built
 msgid "This firmware was built by the community."
-msgstr ""
+msgstr "Denne fastvaren er bygget av fellesskapet."
 
 #. TRANSLATORS: confirmation dialog text before installing a release
 #, python-brace-format
 msgid "{action} {device} to version {version}?"
-msgstr ""
+msgstr "{action} {device} til versjon {version}?"
 
 #. TRANSLATORS: status message while firmware is being installed
 msgid "Installing firmware"
-msgstr ""
+msgstr "Installerer fastvare"
 
 #. TRANSLATORS: status message after firmware is installed
 msgid "Firmware installation completed"
-msgstr ""
+msgstr "Installasjonen av fastvaren er fullført"
 
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
 msgid "{operation}…"
-msgstr ""
+msgstr "{operation}…"
 
 #. TRANSLATORS: error prefix when a firmware file cannot be read
 msgid "Failed to inspect firmware file"
-msgstr ""
+msgstr "Klarte ikke å inspisere fastvarefilen"
 
 #. TRANSLATORS: status message when a firmware file has no releases
 msgid "The firmware archive contains no installable releases"
-msgstr ""
+msgstr "Fastvarearkivet inneholder ingen utgaver som kan installeres"
 
 #. TRANSLATORS: placeholder for an unknown firmware version
 msgid "unknown"
-msgstr ""
+msgstr "ukjent"
 
 #. TRANSLATORS: fallback name for firmware from a local file
 msgid "firmware"
-msgstr ""
+msgstr "fastvare"
 
 #. TRANSLATORS: confirmation dialog text before installing a local file
 #, python-brace-format
 msgid "Install {name} version {version} from {path}?"
-msgstr ""
+msgstr "Installere {name} versjon {version} fra {path}?"
 
 #. TRANSLATORS: status message after a local file is installed
 msgid "Local firmware installation completed"
-msgstr ""
+msgstr "Den lokale fastvareinstallasjonen er fullført"
 
 #. TRANSLATORS: dialog title and button for installing firmware
 msgid "Install Firmware"
-msgstr ""
+msgstr "Installer fastvare"
 
 #. TRANSLATORS: status message while firmware metadata is refreshed
 msgid "Refreshing metadata"
-msgstr ""
+msgstr "Oppdaterer metadata"
 
 #. TRANSLATORS: status message after firmware metadata is refreshed
 msgid "Firmware metadata refreshed"
-msgstr ""
+msgstr "Fastvaremetadataene er oppdatert"
 
 #. TRANSLATORS: status message while enabling the LVFS remote
 msgid "Enabling LVFS"
-msgstr ""
+msgstr "Slår på LVFS"
 
 #. TRANSLATORS: status message after the LVFS remote is enabled
 msgid "LVFS was enabled and its metadata refreshed"
-msgstr ""
+msgstr "LVFS er slått på, og metadataene er oppdatert"
 
 #. TRANSLATORS: fallback security results: passed ("OK") or unknown
 #. TRANSLATORS: Suffix: the HSI result
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #. TRANSLATORS: error message when security attributes cannot be read
 #, python-brace-format
 msgid "Failed to load security attributes: {error}"
-msgstr ""
+msgstr "Klarte ikke å laste inn sikkerhetsattributter: {error}"
 
 #. TRANSLATORS: tree group label for runtime security attributes
 #. TRANSLATORS:  this is the HSI suffix
 msgid "Runtime Suffix"
-msgstr ""
+msgstr "Kjøretidssuffiks"
 
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Unknown attribute"
-msgstr ""
+msgstr "Ukjent attributt"
 
 #. TRANSLATORS: shown when the host security ID cannot be determined
 msgid "Unavailable"
-msgstr ""
+msgstr "Utilgjengelig"
 
 #. TRANSLATORS: field label for the host security ID (HSI)
 msgid "Host Security ID"
-msgstr ""
+msgstr "Sikkerhets-ID for verten"
 
 #. TRANSLATORS: status message showing the number of attributes
 #, python-brace-format
 msgid "{count} security attributes"
-msgstr ""
+msgstr "{count} sikkerhetsattributter"
 
 #. TRANSLATORS: heading for the list of recent security events
 msgid "Recent Security Events"
-msgstr ""
+msgstr "Nylige sikkerhetshendelser"
 
 #. TRANSLATORS: fallback name for a security event with no name
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Security attribute"
-msgstr ""
+msgstr "Sikkerhetsattributt"
 
 #. TRANSLATORS: fallback name for a device with no name
 msgid "Unknown device"
-msgstr ""
+msgstr "Ukjent enhet"
 
 #. TRANSLATORS: heading for the list of per-device security issues
 msgid "Device Security Issues"
-msgstr ""
+msgstr "Sikkerhetsproblemer på enheter"
 
 #. TRANSLATORS: shown when there are no recent security events
 msgid "No recent security events"
-msgstr ""
+msgstr "Ingen nylige sikkerhetshendelser"
 
 #. TRANSLATORS: field label for a security attribute's result
 msgid "Result"
-msgstr ""
+msgstr "Resultat"
 
 #. TRANSLATORS: security attribute field label: HSI level
 msgid "Level"
-msgstr ""
+msgstr "Nivå"
 
 #. TRANSLATORS: security attribute field label: providing plugin
 msgid "Plugin"
-msgstr ""
+msgstr "Tillegg"
 
 #. TRANSLATORS: security attribute field label: related BIOS setting
 msgid "Firmware Setting"
-msgstr ""
+msgstr "Fastvareinnstilling"
 
 #. TRANSLATORS: security attribute field label: current firmware value
 msgid "Current Firmware Value"
-msgstr ""
+msgstr "Nåværende fastvareverdi"
 
 #. TRANSLATORS: security attribute field label: desired firmware value
 msgid "Target Firmware Value"
-msgstr ""
+msgstr "Ønsket fastvareverdi"
 
 #. TRANSLATORS: security attribute field label: current kernel value
 msgid "Current Kernel Value"
-msgstr ""
+msgstr "Nåværende kjerneverdi"
 
 #. TRANSLATORS: security attribute field label: desired kernel value
 msgid "Target Kernel Value"
-msgstr ""
+msgstr "Ønsket kjerneverdi"
 
 #. TRANSLATORS: security attribute field label: link to more info
 msgid "More Information"
-msgstr ""
+msgstr "Mer informasjon"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Change the firmware configuration"
-msgstr ""
+msgstr "Endre fastvareoppsettet"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Change the operating system configuration"
-msgstr ""
+msgstr "Endre oppsettet av operativsystemet"
 
 #. TRANSLATORS: suggested action to fix a security issue
 msgid "Contact the hardware vendor"
-msgstr ""
+msgstr "Kontakt maskinvareleverandøren"
 
 #. TRANSLATORS: heading for the list of suggested actions
 msgid "Suggested Actions"
-msgstr ""
+msgstr "Foreslåtte handlinger"
 
 #. TRANSLATORS: status message while the device is being unlocked
 msgid "Unlocking device"
-msgstr ""
+msgstr "Låser opp enheten"
 
 #. TRANSLATORS: status message after the device is unlocked
 msgid "Device unlocked"
-msgstr ""
+msgstr "Enheten er låst opp"
 
 #. TRANSLATORS: status message while firmware is being verified
 msgid "Verifying firmware"
-msgstr ""
+msgstr "Kontrollerer fastvaren"
 
 #. TRANSLATORS: status message after firmware verification succeeds
 msgid "Firmware verification succeeded"
-msgstr ""
+msgstr "Kontrollen av fastvaren var vellykket"
 
 #. TRANSLATORS: status message while verification data is updated
 msgid "Updating verification data"
-msgstr ""
+msgstr "Oppdaterer kontrolldata"
 
 #. TRANSLATORS: status message after verification data is updated
 msgid "Verification data updated"
-msgstr ""
+msgstr "Kontrolldataene er oppdatert"
 
 #. TRANSLATORS: status message while firmware is being activated
 msgid "Activating firmware"
-msgstr ""
+msgstr "Aktiverer fastvare"
 
 #. TRANSLATORS: status message after firmware is activated
 msgid "Device firmware activated"
-msgstr ""
+msgstr "Fastvaren på enheten er aktivert"
 
 #. TRANSLATORS: command-line help description for the application
 msgid "Manage firmware and platform security in a terminal interface"
-msgstr ""
+msgstr "Styr fastvare og plattformsikkerhet i et terminalgrensesnitt"
 
 #. TRANSLATORS: error printed when the fwupd daemon cannot be reached
 #, python-brace-format
 msgid "Failed to initialize fwupd: {error}"
-msgstr ""
+msgstr "Klarte ikke å initialisere fwupd: {error}"
 
 #. TRANSLATORS: the vendor did not upload this
 msgid "This firmware is provided by LVFS community members and is not provided (or supported) by the original hardware vendor."
-msgstr ""
+msgstr "Denne fastvaren kommer fra medlemmer av LVFS-fellesskapet og er ikke levert (eller støttet) av den opprinnelige maskinvareleverandøren."
 
 #. TRANSLATORS: if it breaks, you get to keep both pieces
 msgid "Installing this update may also void any device warranty."
-msgstr ""
+msgstr "Installering av denne oppdateringen kan også gjøre garantien for enheten ugyldig."
 
 #. TRANSLATORS: naughty vendor
 msgid "The vendor did not supply any release notes."
-msgstr ""
+msgstr "Leverandøren har ikke levert noen utgavemerknader."
 
 #. TRANSLATORS: this is the default branch name when unset
 msgid "default"
-msgstr ""
+msgstr "standard"
 
 #. TRANSLATORS: a specific part of hardware,
 #. * the first %s is the device name, e.g. 'Unifying Receiver`
 #, c-format
 msgid "%s Device Update"
-msgstr ""
+msgstr "Oppdatering av %s-enhet"
 
 #. TRANSLATORS: a specific part of hardware,
 #. * the first %s is the device name, e.g. 'Secure Boot`
 #, c-format
 msgid "%s Configuration Update"
-msgstr ""
+msgstr "Oppdatering av %s-oppsett"
 
 #. TRANSLATORS: the entire system, e.g. all internal devices,
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s System Update"
-msgstr ""
+msgstr "Oppdatering av %s-system"
 
 #. TRANSLATORS: the EC is typically the keyboard controller chip,
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s Embedded Controller Update"
-msgstr ""
+msgstr "Oppdatering av innebygd %s-kontroller"
 
 #. TRANSLATORS: ME stands for Management Engine, the Intel AMT thing,
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s ME Update"
-msgstr ""
+msgstr "Oppdatering av %s-ME"
 
 #. TRANSLATORS: ME stands for Management Engine (with Intel AMT),
 #. * where the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s Corporate ME Update"
-msgstr ""
+msgstr "Oppdatering av %s Corporate ME"
 
 #. TRANSLATORS: ME stands for Management Engine, where
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s Consumer ME Update"
-msgstr ""
+msgstr "Oppdatering av %s Consumer ME"
 
 #. TRANSLATORS: the controller is a device that has other devices
 #. * plugged into it, for example ThunderBolt, FireWire or USB,
 #. * the first %s is the device name, e.g. 'Intel ThunderBolt`
 #, c-format
 msgid "%s Controller Update"
-msgstr ""
+msgstr "Oppdatering av %s-kontroller"
 
 #. TRANSLATORS: the Thunderbolt controller is a device that
 #. * has other high speed Thunderbolt devices plugged into it;
 #. * the first %s is the system name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s Thunderbolt Controller Update"
-msgstr ""
+msgstr "Oppdatering av %s-Thunderbolt-kontroller"
 
 #. TRANSLATORS: the CPU microcode is firmware loaded onto the CPU
 #. * at system boot-up
 #, c-format
 msgid "%s CPU Microcode Update"
-msgstr ""
+msgstr "Oppdatering av %s-CPU-mikrokode"
 
 #. TRANSLATORS: battery refers to the system power source
 #, c-format
 msgid "%s Battery Update"
-msgstr ""
+msgstr "Oppdatering av %s-batteri"
 
 #. TRANSLATORS: camera can refer to the laptop internal
 #. * camera in the bezel or external USB webcam
 #, c-format
 msgid "%s Camera Update"
-msgstr ""
+msgstr "Oppdatering av %s-kamera"
 
 #. TRANSLATORS: TPM refers to a Trusted Platform Module
 #, c-format
 msgid "%s TPM Update"
-msgstr ""
+msgstr "Oppdatering av %s-TPM"
 
 #. TRANSLATORS: TouchPad refers to a flat input device
 #, c-format
 msgid "%s Touchpad Update"
-msgstr ""
+msgstr "Oppdatering av %s-pekeplate"
 
 #. TRANSLATORS: Mouse refers to a handheld input device
 #, c-format
 msgid "%s Mouse Update"
-msgstr ""
+msgstr "Oppdatering av %s-mus"
 
 #. TRANSLATORS: Keyboard refers to an input device for typing
 #, c-format
 msgid "%s Keyboard Update"
-msgstr ""
+msgstr "Oppdatering av %s-tastatur"
 
 #. TRANSLATORS: Storage Controller is typically a RAID or SAS adapter
 #, c-format
 msgid "%s Storage Controller Update"
-msgstr ""
+msgstr "Oppdatering av %s-lagringskontroller"
 
 #. TRANSLATORS: Network Interface refers to the physical
 #. * PCI card, not the logical wired connection
 #, c-format
 msgid "%s Network Interface Update"
-msgstr ""
+msgstr "Oppdatering av %s-nettverksgrensesnitt"
 
 #. TRANSLATORS: Video Display refers to the laptop internal display or
 #. * external monitor
 #, c-format
 msgid "%s Display Update"
-msgstr ""
+msgstr "Oppdatering av %s-skjerm"
 
 #. TRANSLATORS: BMC refers to baseboard management controller which
 #. * is the device that updates all the other firmware on the system
 #, c-format
 msgid "%s BMC Update"
-msgstr ""
+msgstr "Oppdatering av %s-BMC"
 
 #. TRANSLATORS: Receiver refers to a radio device, e.g. a tiny Bluetooth
 #. * device that stays in the USB port so the wireless peripheral works
 #, c-format
 msgid "%s USB Receiver Update"
-msgstr ""
+msgstr "Oppdatering av %s-USB-mottaker"
 
 #. TRANSLATORS: drive refers to a storage device, e.g. SATA disk
 #, c-format
 msgid "%s Drive Update"
-msgstr ""
+msgstr "Oppdatering av %s-disk"
 
 #. TRANSLATORS: flash refers to solid state storage, e.g. UFS or eMMC
 #, c-format
 msgid "%s Flash Drive Update"
-msgstr ""
+msgstr "Oppdatering av %s-flash-lager"
 
 #. TRANSLATORS: SSD refers to a Solid State Drive, e.g. non-rotating
 #. * SATA or NVMe disk
 #, c-format
 msgid "%s SSD Update"
-msgstr ""
+msgstr "Oppdatering av %s-SSD"
 
 #. TRANSLATORS: GPU refers to a Graphics Processing Unit, e.g.
 #. * the "video card"
 #, c-format
 msgid "%s GPU Update"
-msgstr ""
+msgstr "Oppdatering av %s-GPU"
 
 #. TRANSLATORS: Dock refers to the port replicator hardware laptops are
 #. * cradled in, or lowered onto
 #, c-format
 msgid "%s Dock Update"
-msgstr ""
+msgstr "Oppdatering av %s-dokk"
 
 #. TRANSLATORS: Dock refers to the port replicator device connected
 #. * by plugging in a USB cable -- which may or may not also provide power
 #, c-format
 msgid "%s USB Dock Update"
-msgstr ""
+msgstr "Oppdatering av %s-USB-dokk"
 
 #. TRANSLATORS: a device that can read your fingerprint pattern
 #, c-format
 msgid "%s Fingerprint Reader Update"
-msgstr ""
+msgstr "Oppdatering av %s-fingeravtrykksleser"
 
 #. TRANSLATORS: a large pressure-sensitive drawing area typically used
 #. * by artists and digital artists
 #, c-format
 msgid "%s Graphics Tablet Update"
-msgstr ""
+msgstr "Oppdatering av %s-tegnebrett"
 
 #. TRANSLATORS: an input device used by gamers, e.g. a joystick
 #, c-format
 msgid "%s Input Controller Update"
-msgstr ""
+msgstr "Oppdatering av %s-spillkontroll"
 
 #. TRANSLATORS: two miniature speakers attached to your ears
 #, c-format
 msgid "%s Headphones Update"
-msgstr ""
+msgstr "Oppdatering av %s-hodetelefoner"
 
 #. TRANSLATORS: headphones with an integrated microphone
 #, c-format
 msgid "%s Headset Update"
-msgstr ""
+msgstr "Oppdatering av %s-hodesett"
 
 #. TRANSLATORS: a display that can detect touch input from a user
 #, c-format
 msgid "%s Touchscreen Update"
-msgstr ""
+msgstr "Oppdatering av %s-berøringsskjerm"
 
 #. TRANSLATORS: a specific part of hardware,
 #. * the first %s is the device type, e.g. 'HDMI`
 #, c-format
 msgid "%s Expansion Card"
-msgstr ""
+msgstr "%s-utvidelseskort"
 
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
 #. * the first %s is the device name, e.g. 'ThinkPad P50`
 #, c-format
 msgid "%s Update"
-msgstr ""
+msgstr "Oppdatering av %s"
 
 #. TRANSLATORS: The BIOS setting can only be changed to fixed values
 msgid "Enumeration"
-msgstr ""
+msgstr "Opplisting"
 
 #. TRANSLATORS: The BIOS setting only accepts integers in a fixed range
 msgid "Integer"
-msgstr ""
+msgstr "Heltall"
 
 #. TRANSLATORS: The BIOS setting accepts strings
 msgid "String"
-msgstr ""
+msgstr "Streng"
 
 #. TRANSLATORS: type of BIOS setting
 msgid "Setting type"
-msgstr ""
+msgstr "Innstillingstype"
 
 #. TRANSLATORS: value of a BIOS setting cannot be read back
 msgid "Write-only (not readable)"
-msgstr ""
+msgstr "Bare skriving (kan ikke leses)"
 
 #, c-format
 msgid "Run without '%s' to see"
-msgstr ""
+msgstr "Kjør uten '%s' for å se"
 
 #. TRANSLATORS: current value of a BIOS setting
 msgid "Current Value"
-msgstr ""
+msgstr "Nåværende verdi"
 
 #. TRANSLATORS: description of BIOS setting
 #. TRANSLATORS: multiline description of device
 msgid "Description"
-msgstr ""
+msgstr "Beskrivelse"
 
 #. TRANSLATORS: vendor-neutral AppStream identifier of a BIOS setting
 msgid "AppStream ID"
-msgstr ""
+msgstr "AppStream-ID"
 
 #. TRANSLATORS: icon name for a BIOS setting
 msgid "Icon"
-msgstr ""
+msgstr "Ikon"
 
 #. TRANSLATORS: item is TRUE
 msgid "True"
-msgstr ""
+msgstr "Sann"
 
 #. TRANSLATORS: item is FALSE
 msgid "False"
-msgstr ""
+msgstr "Usann"
 
 #. TRANSLATORS: BIOS setting is read only
 msgid "Read Only"
-msgstr ""
+msgstr "Skrivebeskyttet"
 
 #. TRANSLATORS: Lowest valid integer for BIOS setting
 msgid "Minimum value"
-msgstr ""
+msgstr "Minste verdi"
 
 #. TRANSLATORS: Highest valid integer for BIOS setting
 msgid "Maximum value"
-msgstr ""
+msgstr "Største verdi"
 
 #. TRANSLATORS: Scalar increment for integer BIOS setting
 msgid "Scalar Increment"
-msgstr ""
+msgstr "Skalarsteg"
 
 #. TRANSLATORS: Shortest valid string for BIOS setting
 msgid "Minimum length"
-msgstr ""
+msgstr "Minste lengde"
 
 #. TRANSLATORS: Longest valid string for BIOS setting
 msgid "Maximum length"
-msgstr ""
+msgstr "Største lengde"
 
 #. TRANSLATORS: Possible values for a bios setting
 msgid "Possible Values"
-msgstr ""
+msgstr "Mulige verdier"
 
 #. TRANSLATORS: duration in seconds
 #, c-format
 msgid "%u second"
 msgid_plural "%u seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u sekund"
+msgstr[1] "%u sekunder"
 
 #. TRANSLATORS: duration in minutes
 #, c-format
 msgid "%u minute"
 msgid_plural "%u minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u minutt"
+msgstr[1] "%u minutter"
 
 #. TRANSLATORS: duration in hours
 #, c-format
 msgid "%u hour"
 msgid_plural "%u hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u time"
+msgstr[1] "%u timer"
 
 #. TRANSLATORS: duration in days!
 #, c-format
 msgid "%u day"
 msgid_plural "%u days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u dag"
+msgstr[1] "%u dager"
 
 #. TRANSLATORS: Must be plugged into an outlet
 msgid "System requires external power source"
-msgstr ""
+msgstr "Systemet krever ekstern strømkilde"
 
 #. TRANSLATORS: Is locked and can be unlocked
 msgid "Device is locked"
-msgstr ""
+msgstr "Enheten er låst"
 
 #. TRANSLATORS: Is found in current metadata
 msgid "Supported on remote server"
-msgstr ""
+msgstr "Støttet på den eksterne tjeneren"
 
 #. TRANSLATORS: Requires a bootloader mode to be manually enabled by the user
 msgid "Requires a bootloader"
-msgstr ""
+msgstr "Krever en oppstartslaster"
 
 #. TRANSLATORS: Requires a reboot to apply firmware or to reload hardware
 msgid "Needs a reboot after installation"
-msgstr ""
+msgstr "Trenger omstart etter installering"
 
 #. TRANSLATORS: Requires system shutdown to apply firmware
 msgid "Needs shutdown after installation"
-msgstr ""
+msgstr "Må slås av etter installering"
 
 #. TRANSLATORS: Has been reported to a metadata server
 msgid "Reported to remote server"
-msgstr ""
+msgstr "Rapportert til den eksterne tjeneren"
 
 #. TRANSLATORS: User has been notified
 msgid "User has been notified"
-msgstr ""
+msgstr "Brukeren er varslet"
 
 #. TRANSLATORS: Is currently in bootloader mode
 msgid "Is in bootloader mode"
-msgstr ""
+msgstr "Er i oppstartslastermodus"
 
 #. TRANSLATORS: the hardware is waiting for the user to do something
 msgid "Device is waiting to be plugged back in"
-msgstr ""
+msgstr "Enheten venter på å bli koblet til igjen"
 
 #. TRANSLATORS: Device update needs to be separately activated
 msgid "Device update needs activation"
-msgstr ""
+msgstr "Oppdateringen av enheten må aktiveres"
 
 #. TRANSLATORS: Device will not return after update completes
 msgid "Device will not re-appear after update completes"
-msgstr ""
+msgstr "Enheten vil ikke dukke opp igjen etter at oppdateringen er ferdig"
 
 #. TRANSLATORS: Device supports some form of checksum verification
 msgid "Cryptographic hash verification is available"
-msgstr ""
+msgstr "Kryptografisk hash-kontroll er tilgjengelig"
 
 #. TRANSLATORS: Device supports a safety mechanism for flashing
 msgid "Device stages updates"
-msgstr ""
+msgstr "Enheten klargjør oppdateringer"
 
 #. TRANSLATORS: Device supports a safety mechanism for flashing
 msgid "Device can recover flash failures"
-msgstr ""
+msgstr "Enheten kan gjenopprette seg etter mislykket flashing"
 
 #. TRANSLATORS: Device remains usable during update
 msgid "Device is usable for the duration of the update"
-msgstr ""
+msgstr "Enheten kan brukes mens oppdateringen pågår"
 
 #. TRANSLATORS: a version check is required for all firmware
 msgid "Device firmware is required to have a version check"
-msgstr ""
+msgstr "Fastvaren på enheten må ha en versjonskontroll"
 
 #. TRANSLATORS: the device cannot update from A->C and has to go A->B->C
 msgid "Device is required to install all provided releases"
-msgstr ""
+msgstr "Enheten må installere alle utgavene som tilbys"
 
 #. TRANSLATORS: there is more than one supplier of the firmware
 msgid "Device supports switching to a different branch of firmware"
-msgstr ""
+msgstr "Enheten støtter bytte til en annen fastvaregren"
 
 #. TRANSLATORS: save the old firmware to disk before installing the new one
 msgid "Device will backup firmware before installing"
-msgstr ""
+msgstr "Enheten tar sikkerhetskopi av fastvaren før installering"
 
 #. TRANSLATORS: on some systems certain devices have to have matching versions,
 #. * e.g. the EFI driver for a given network card cannot be different
 msgid "All devices of the same type will be updated at the same time"
-msgstr ""
+msgstr "Alle enheter av samme type oppdateres samtidig"
 
 #. TRANSLATORS: some devices can only be updated to a new semver and cannot
 #. * be downgraded or reinstalled with the existing version
 msgid "Only version upgrades are allowed"
-msgstr ""
+msgstr "Bare oppgradering av versjon er tillatt"
 
 #. TRANSLATORS: currently unreachable, perhaps because it is in a lower power state
 #. * or is out of wireless range
 msgid "Device is unreachable"
-msgstr ""
+msgstr "Enheten er ikke tilgjengelig"
 
 #. TRANSLATORS: we might ask the user the recovery key when next booting Windows
 msgid "Full disk encryption secrets may be invalidated when updating"
-msgstr ""
+msgstr "Hemmeligheter for full diskkryptering kan bli ugyldige ved oppdatering"
 
 #. TRANSLATORS: firmware is verified on-device the payload using strong crypto
 msgid "Signed Payload"
-msgstr ""
+msgstr "Signert nyttelast"
 
 #. TRANSLATORS: firmware payload is unsigned and it is possible to modify it
 msgid "Unsigned Payload"
-msgstr ""
+msgstr "Usignert nyttelast"
 
 #. TRANSLATORS: this device is not actually real
 msgid "Emulated"
-msgstr ""
+msgstr "Emulert"
 
 #. TRANSLATORS: we're saving all USB events for emulation
 msgid "Tagged for emulation"
-msgstr ""
+msgstr "Merket for emulering"
 
 #. TRANSLATORS: stay on one firmware version unless the new version is explicitly
 #. * specified
 msgid "Installing a specific release is explicitly required"
-msgstr ""
+msgstr "Installering av en bestemt utgave er uttrykkelig påkrevd"
 
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
-msgstr ""
+msgstr "Kan merke for emulering"
 
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
-msgstr ""
+msgstr "Programmeringsmål"
 
 #. TRANSLATORS: the screen might go black, but will come back without user action
 msgid "Displays may flicker or turn off during the update"
-msgstr ""
+msgstr "Skjermer kan blinke eller slå seg av under oppdateringen"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
-msgstr ""
+msgstr "Melding"
 
 #. TRANSLATORS: show the user a generic image that can be themed
 msgid "Image"
-msgstr ""
+msgstr "Bilde"
 
 #. TRANSLATORS: ask the user a question, and it will not be translated
 msgid "Message (custom)"
-msgstr ""
+msgstr "Melding (tilpasset)"
 
 #. TRANSLATORS: show the user a random image from the internet
 msgid "Image (custom)"
-msgstr ""
+msgstr "Bilde (tilpasset)"
 
 #. TRANSLATORS: the update state of the specific device
 msgid "Pending"
-msgstr ""
+msgstr "Venter"
 
 #. TRANSLATORS: the update state of the specific device
 msgid "Success"
-msgstr ""
+msgstr "Vellykket"
 
 #. TRANSLATORS: the update state of the specific device
 msgid "Failed"
-msgstr ""
+msgstr "Mislykket"
 
 #. TRANSLATORS: the update state of the specific device
 msgid "Transient failure"
-msgstr ""
+msgstr "Midlertidig feil"
 
 #. TRANSLATORS: as in laptop battery power
 msgid "System power is too low"
-msgstr ""
+msgstr "Strømnivået i systemet er for lavt"
 
 #. TRANSLATORS: as in laptop battery power
 #, c-format
 msgid "System power is too low (%u%%, requires %u%%)"
-msgstr ""
+msgstr "Strømnivået i systemet er for lavt (%u %%, krever %u %%)"
 
 #. TRANSLATORS: for example, a Bluetooth mouse that is in powersave mode
 msgid "Device is unreachable, or out of wireless range"
-msgstr ""
+msgstr "Enheten er ikke tilgjengelig, eller er utenfor trådløs rekkevidde"
 
 #. TRANSLATORS: for example the batteries *inside* the Bluetooth mouse
 msgid "Device battery power is too low"
-msgstr ""
+msgstr "Batterinivået på enheten er for lavt"
 
 #. TRANSLATORS: for example the batteries *inside* the Bluetooth mouse
 #, c-format
 msgid "Device battery power is too low (%u%%, requires %u%%)"
-msgstr ""
+msgstr "Batterinivået på enheten er for lavt (%u %%, krever %u %%)"
 
 #. TRANSLATORS: usually this is when we're waiting for a reboot
 msgid "Device is waiting for the update to be applied"
-msgstr ""
+msgstr "Enheten venter på at oppdateringen skal tas i bruk"
 
 #. TRANSLATORS: as in, wired mains power for a laptop
 msgid "Device requires AC power to be connected"
-msgstr ""
+msgstr "Enheten må være koblet til strømnettet"
 
 #. TRANSLATORS: lid means "laptop top cover"
 msgid "Device cannot be updated while the lid is closed"
-msgstr ""
+msgstr "Enheten kan ikke oppdateres mens lokket er lukket"
 
 #. TRANSLATORS: emulated means we are pretending to be a different model
 msgid "Device is emulated"
-msgstr ""
+msgstr "Enheten er emulert"
 
 #. TRANSLATORS: The device cannot be updated due to missing vendor's license.
 msgid "Device requires a software license to update"
-msgstr ""
+msgstr "Enheten krever programvarelisens for å kunne oppdateres"
 
 #. TRANSLATORS: an application is preventing system updates
 msgid "All devices are prevented from update by system inhibit"
-msgstr ""
+msgstr "Alle enheter er hindret fra å bli oppdatert av en systemsperre"
 
 #. TRANSLATORS: another application is updating the device already
 msgid "An update is in progress"
-msgstr ""
+msgstr "En oppdatering pågår"
 
 #. TRANSLATORS: device cannot be interrupted, for instance taking a phone call
 msgid "Device is in use"
-msgstr ""
+msgstr "Enheten er i bruk"
 
 #. TRANSLATORS: device does not have a display connected
 msgid "Device requires a display to be plugged in"
-msgstr ""
+msgstr "Enheten krever at en skjerm er koblet til"
 
 #. TRANSLATORS: we have two ways of communicating with the device, so we hide one
 msgid "Device is lower priority than an equivalent device"
-msgstr ""
+msgstr "Enheten har lavere prioritet enn en tilsvarende enhet"
 
 #. TRANSLATORS: firmware is signed with insecure key
 msgid "System has been signed with an insecure key"
-msgstr ""
+msgstr "Systemet er signert med en usikker nøkkel"
 
 #. TRANSLATORS: firmware is locked from the BIOS
 msgid "Device firmware has been locked"
-msgstr ""
+msgstr "Fastvaren på enheten er låst"
 
 #. TRANSLATORS: Name of hardware
 msgid "Unknown Device"
-msgstr ""
+msgstr "Ukjent enhet"
 
 #. TRANSLATORS: ID for hardware, typically a SHA1 sum
 msgid "Device ID"
-msgstr ""
+msgstr "Enhets-ID"
 
 #. TRANSLATORS: version number of previous firmware
 msgid "Previous version"
-msgstr ""
+msgstr "Forrige versjon"
 
 #. TRANSLATORS: version number of current firmware
 msgid "Current version"
-msgstr ""
+msgstr "Nåværende versjon"
 
 #. TRANSLATORS: largest version number installable on device
 msgid "Maximum Version"
-msgstr ""
+msgstr "Høyeste versjon"
 
 #. TRANSLATORS: webpage for the specific device
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #. TRANSLATORS: the stream of firmware, e.g. nonfree
 msgid "Release Branch"
-msgstr ""
+msgstr "Utgavegren"
 
 #. TRANSLATORS: hardware state, e.g. "pending"
 msgid "Update State"
-msgstr ""
+msgstr "Oppdateringstilstand"
 
 #. TRANSLATORS: first percentage is current value, 2nd percentage is the
 #. * lowest limit the firmware update is allowed for the update to happen
 #, c-format
 msgid "%u%% (threshold %u%%)"
-msgstr ""
+msgstr "%u %% (terskel %u %%)"
 
 #. TRANSLATORS: refers to the battery inside the peripheral device
 msgid "Battery"
-msgstr ""
+msgstr "Batteri"
 
 #. TRANSLATORS: reasons the device is not updatable
 msgid "Problems"
-msgstr ""
+msgstr "Problemer"
 
 #. TRANSLATORS: the original time/date the device was modified
 msgid "Last modified"
-msgstr ""
+msgstr "Sist endret"
 
 #. TRANSLATORS: global ID common to all similar hardware
 msgid "GUID"
 msgid_plural "GUIDs"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "GUID"
+msgstr[1] "GUID-er"
 
 #. TRANSLATORS: description of device ability
 msgid "Device Flags"
-msgstr ""
+msgstr "Enhetsflagg"
 
 #. TRANSLATORS: description of the device requests
 msgid "Device Requests"
-msgstr ""
+msgstr "Enhetsforespørsler"
 
 #. TRANSLATORS: issue fixed with the release, e.g. CVE
 msgid "Issue"
 msgid_plural "Issues"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Problem"
+msgstr[1] "Problemer"
 
 #. TRANSLATORS: Plugin is active only if hardware is found
 msgid "Enabled if hardware matches"
-msgstr ""
+msgstr "Slått på hvis maskinvaren samsvarer"
 
 #. TRANSLATORS: Plugin is active and in use
 msgid "Ready"
-msgstr ""
+msgstr "Klar"
 
 #. TRANSLATORS: not required for this system
 msgid "Required hardware was not found"
-msgstr ""
+msgstr "Fant ikke påkrevd maskinvare"
 
 #. TRANSLATORS: system is not booted in UEFI mode
 msgid "UEFI firmware can not be updated in legacy BIOS mode"
-msgstr ""
+msgstr "UEFI-fastvare kan ikke oppdateres i BIOS-modus (legacy)"
 
 #. TRANSLATORS: capsule updates are an optional BIOS feature
 msgid "UEFI capsule updates not available or enabled in firmware setup"
-msgstr ""
+msgstr "UEFI-kapseloppdateringer er ikke tilgjengelige eller ikke slått på i fastvareoppsettet"
 
 #. TRANSLATORS: user needs to run a command, %1 is 'fwupdmgr unlock'
 #, c-format
 msgid "Firmware updates disabled; run '%s' to enable"
-msgstr ""
+msgstr "Fastvareoppdateringer er slått av; kjør «%s» for å slå dem på"
 
 #. TRANSLATORS: user needs to run a command
 msgid "Authentication details are required"
-msgstr ""
+msgstr "Autentiseringsopplysninger kreves"
 
 #. TRANSLATORS: no peeking
 msgid "Configuration is only readable by the system administrator"
-msgstr ""
+msgstr "Oppsettet kan bare leses av systemadministratoren"
 
 #. TRANSLATORS: the plugin was created from a .so object, and was not built-in
 msgid "Loaded from an external module"
-msgstr ""
+msgstr "Lastet inn fra en ekstern modul"
 
 #. TRANSLATORS: check various UEFI and ACPI tables are unchanged after the update
 msgid "Will measure elements of system integrity around an update"
-msgstr ""
+msgstr "Måler elementer av systemintegriteten rundt en oppdatering"
 
 #. TRANSLATORS: the user is using Gentoo/Arch and has screwed something up
 msgid "Required efivarfs filesystem was not found"
-msgstr ""
+msgstr "Fant ikke det påkrevde efivarfs-filsystemet"
 
 #. TRANSLATORS: partition refers to something on disk, again, hey Arch users
 msgid "UEFI ESP partition not detected or configured"
-msgstr ""
+msgstr "Fant ikke UEFI ESP-partisjonen, eller den er ikke satt opp"
 
 #. TRANSLATORS: partition refers to something on disk, again, hey Arch users
 msgid "UEFI ESP partition may not be set up correctly"
-msgstr ""
+msgstr "UEFI ESP-partisjonen er kanskje ikke satt opp riktig"
 
 #. TRANSLATORS: Failed to open plugin, hey Arch users
 msgid "Plugin dependencies missing"
-msgstr ""
+msgstr "Avhengigheter for tillegget mangler"
 
 #. TRANSLATORS: The kernel does not support this plugin
 msgid "Running kernel is too old"
-msgstr ""
+msgstr "Kjernen som kjører, er for gammel"
 
 #. TRANSLATORS: The plugin is only for testing
 msgid "Plugin is only for testing"
-msgstr ""
+msgstr "Tillegget er bare for testing"
 
 #. TRANSLATORS: The plugin enumeration might change the device current mode
 msgid "Plugin enumeration may change device state"
-msgstr ""
+msgstr "Opplistingen i tillegget kan endre tilstanden til enheten"
 
 #. TRANSLATORS: a non-free software license
 msgid "Proprietary"
-msgstr ""
+msgstr "Proprietær"
 
 #. TRANSLATORS: the release urgency
 msgid "Low"
-msgstr ""
+msgstr "Lav"
 
 #. TRANSLATORS: the release urgency
 msgid "Medium"
-msgstr ""
+msgstr "Middels"
 
 #. TRANSLATORS: the release urgency
 msgid "High"
-msgstr ""
+msgstr "Høy"
 
 #. TRANSLATORS: the release urgency
 msgid "Critical"
-msgstr ""
+msgstr "Kritisk"
 
 #. TRANSLATORS: We verified the payload against the server
 msgid "Trusted payload"
-msgstr ""
+msgstr "Klarert nyttelast"
 
 #. TRANSLATORS: We verified the metadata against the server
 msgid "Trusted metadata"
-msgstr ""
+msgstr "Klarerte metadata"
 
 #. TRANSLATORS: version is newer
 msgid "Is upgrade"
-msgstr ""
+msgstr "Er oppgradering"
 
 #. TRANSLATORS: version is older
 msgid "Is downgrade"
-msgstr ""
+msgstr "Er nedgradering"
 
 #. TRANSLATORS: version cannot be installed due to policy
 msgid "Blocked version"
-msgstr ""
+msgstr "Blokkert versjon"
 
 #. TRANSLATORS: version cannot be installed due to policy
 msgid "Not approved"
-msgstr ""
+msgstr "Ikke godkjent"
 
 #. TRANSLATORS: is not the main firmware stream
 msgid "Alternate branch"
-msgstr ""
+msgstr "Alternativ gren"
 
 #. TRANSLATORS: is not supported by the vendor
 msgid "Community supported"
-msgstr ""
+msgstr "Støttet av fellesskapet"
 
 #. TRANSLATORS: someone we trust has tested this
 msgid "Tested by trusted vendor"
-msgstr ""
+msgstr "Testet av klarert leverandør"
 
 #. TRANSLATORS: release came from a local file or directory
 msgid "Local"
-msgstr ""
+msgstr "Lokal"
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
 msgid "Tested by %s"
-msgstr ""
+msgstr "Testet av %s"
 
 #. TRANSLATORS: when the release was tested
 msgid "Tested"
-msgstr ""
+msgstr "Testet"
 
 #. TRANSLATORS: the OS the release was tested on
 msgid "Distribution"
-msgstr ""
+msgstr "Distribusjon"
 
 #. TRANSLATORS: the firmware old version
 msgid "Old version"
-msgstr ""
+msgstr "Gammel versjon"
 
 #. TRANSLATORS: the fwupd version the release was tested on
 msgid "Version[fwupd]"
-msgstr ""
+msgstr "Versjon[fwupd]"
 
 #. TRANSLATORS: version number of new firmware
 msgid "New version"
-msgstr ""
+msgstr "Ny versjon"
 
 #. TRANSLATORS: the server the file is coming from
 #. TRANSLATORS: remote identifier, e.g. lvfs-testing
 msgid "Remote ID"
-msgstr ""
+msgstr "Fjernkilde-ID"
 
 #. TRANSLATORS: the exact component on the server
 msgid "Release ID"
-msgstr ""
+msgstr "Utgave-ID"
 
 #. TRANSLATORS: one line variant of release (e.g. 'China')
 msgid "Variant"
-msgstr ""
+msgstr "Variant"
 
 #. TRANSLATORS: e.g. GPLv2+, Proprietary etc
 msgid "License"
-msgstr ""
+msgstr "Lisens"
 
 #. TRANSLATORS: when the update was built
 msgid "Created"
-msgstr ""
+msgstr "Opprettet"
 
 #. TRANSLATORS: how important the release is
 msgid "Urgency"
-msgstr ""
+msgstr "Hastegrad"
 
 #. TRANSLATORS: more details about the update link
 msgid "Details"
-msgstr ""
+msgstr "Detaljer"
 
 #. TRANSLATORS: source (as in code) link
 msgid "Source"
-msgstr ""
+msgstr "Kilde"
 
 #. TRANSLATORS: Software Bill of Materials link
 msgid "SBOM"
-msgstr ""
+msgstr "SBOM"
 
 #. TRANSLATORS: length of time the update takes to apply
 msgid "Duration"
-msgstr ""
+msgstr "Varighet"
 
 #. TRANSLATORS: helpful image for the update
 msgid "Update Image"
-msgstr ""
+msgstr "Oppdateringsbilde"
 
 #. TRANSLATORS: release attributes
 msgid "Release Flags"
-msgstr ""
+msgstr "Utgaveflagg"
 
 #. TRANSLATORS: release tag set for release, e.g. lenovo-2021q3
 msgid "Tag"
 msgid_plural "Tags"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Tagg"
+msgstr[1] "Tagger"
 
 #. TRANSLATORS: hash to that exact firmware archive
 #. TRANSLATORS: remote checksum
 msgid "Checksum"
-msgstr ""
+msgstr "Kontrollsum"
 
 #. TRANSLATORS: remote type, e.g. remote or local
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 #. TRANSLATORS: if we can get metadata from peer-to-peer clients
 msgid "P2P Metadata"
-msgstr ""
+msgstr "P2P-metadata"
 
 #. TRANSLATORS: if we can get metadata from peer-to-peer clients
 msgid "P2P Firmware"
-msgstr ""
+msgstr "P2P-fastvare"
 
 #. TRANSLATORS: the age of the metadata
 msgid "Age"
-msgstr ""
+msgstr "Alder"
 
 #. TRANSLATORS: how often we should refresh the metadata
 msgid "Refresh Interval"
-msgstr ""
+msgstr "Oppdateringsintervall"
 
 #. TRANSLATORS: the numeric priority
 msgid "Priority"
-msgstr ""
+msgstr "Prioritet"
 
 #. TRANSLATORS: a username or password is required
 msgid "Requires Auth"
-msgstr ""
+msgstr "Krever autentisering"
 
 #. TRANSLATORS: remote filename base
 msgid "Username"
-msgstr ""
+msgstr "Brukernavn"
 
 #. TRANSLATORS: the account token, a bit like a password
 msgid "Token"
-msgstr ""
+msgstr "Token"
 
 #. TRANSLATORS: filename of the local file
 msgid "Filename"
-msgstr ""
+msgstr "Filnavn"
 
 #. TRANSLATORS: filename of the local file
 msgid "Filename Signature"
-msgstr ""
+msgstr "Filnavn for signatur"
 
 #. TRANSLATORS: full path of the remote.conf file
 msgid "Filename Source"
-msgstr ""
+msgstr "Filnavn for kilde"
 
 #. TRANSLATORS: remote URI
 msgid "Metadata URI"
-msgstr ""
+msgstr "Metadata-URI"
 
 #. TRANSLATORS: remote URI
 msgid "Metadata Signature"
-msgstr ""
+msgstr "Metadatasignatur"
 
 #. TRANSLATORS: remote URI
 msgid "Firmware Base URI"
-msgstr ""
+msgstr "Basis-URI for fastvare"
 
 #. TRANSLATORS: URI to send success/failure reports
 msgid "Report URI"
-msgstr ""
+msgstr "Rapport-URI"
 
 #. TRANSLATORS: Boolean value to automatically send reports
 msgid "Automatic Reporting"
-msgstr ""
+msgstr "Automatisk rapportering"
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when %s has been unplugged and plugged back in."
-msgstr ""
+msgstr "Oppdateringen fortsetter når %s er koblet fra og til igjen."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device has been unplugged and plugged back in."
-msgstr ""
+msgstr "Oppdateringen fortsetter når enheten er koblet fra og til igjen."
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when the USB cable of %s has been unplugged."
-msgstr ""
+msgstr "Oppdateringen fortsetter når USB-kabelen til %s er koblet fra."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device USB cable has been unplugged."
-msgstr ""
+msgstr "Oppdateringen fortsetter når USB-kabelen til enheten er koblet fra."
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when the USB cable of %s has been plugged back in."
-msgstr ""
+msgstr "Oppdateringen fortsetter når USB-kabelen til %s er koblet til igjen."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device USB cable has been plugged back in."
-msgstr ""
+msgstr "Oppdateringen fortsetter når USB-kabelen til enheten er koblet til igjen."
 
 #. TRANSLATORS: warning message
 msgid "Press unlock on the device to continue the update process."
-msgstr ""
+msgstr "Trykk på «Lås opp» på enheten for å fortsette oppdateringen."
 
 #. TRANSLATORS: warning message shown after update has been scheduled
 msgid "Do not turn off your computer or remove the AC adaptor while the update is in progress."
-msgstr ""
+msgstr "Ikke slå av datamaskinen eller koble fra strømadapteren mens oppdateringen pågår."
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "Unplug %s and replug it to continue the update process."
-msgstr ""
+msgstr "Koble %s fra og til igjen for å fortsette oppdateringen."
 
 #. TRANSLATORS: message text
 msgid "Unplug the device and replug it to continue the update process."
-msgstr ""
+msgstr "Koble enheten fra og til igjen for å fortsette oppdateringen."
 
 #. TRANSLATORS: message text, with %1 as the device name
 #, c-format
 msgid "The update will continue when the power cable of %s has been removed and plugged back in."
-msgstr ""
+msgstr "Oppdateringen fortsetter når strømkabelen til %s er koblet fra og til igjen."
 
 #. TRANSLATORS: message text
 msgid "The update will continue when the device power cable has been removed and plugged back in."
-msgstr ""
+msgstr "Oppdateringen fortsetter når strømkabelen til enheten er koblet fra og til igjen."
 
 #. TRANSLATORS: this is shown as a suffix for obsoleted tests
 msgid "(obsoleted)"
-msgstr ""
+msgstr "(utgått)"
 
 #. TRANSLATORS: HSI event title
 msgid "IOMMU device protection enabled"
-msgstr ""
+msgstr "IOMMU-enhetsvern er slått på"
 
 #. TRANSLATORS: HSI event title
 msgid "IOMMU device protection disabled"
-msgstr ""
+msgstr "IOMMU-enhetsvern er slått av"
 
 #. TRANSLATORS: HSI event title
 msgid "Kernel is no longer tainted"
-msgstr ""
+msgstr "Kjernen er ikke lenger forurenset (tainted)"
 
 #. TRANSLATORS: HSI event title
 msgid "Kernel is tainted"
-msgstr ""
+msgstr "Kjernen er forurenset (tainted)"
 
 #. TRANSLATORS: HSI event title
 msgid "Kernel lockdown disabled"
-msgstr ""
+msgstr "Kernel lockdown er slått av"
 
 #. TRANSLATORS: HSI event title
 msgid "Kernel lockdown enabled"
-msgstr ""
+msgstr "Kernel lockdown er slått på"
 
 #. TRANSLATORS: HSI event title
 msgid "Pre-boot DMA protection is disabled"
-msgstr ""
+msgstr "DMA-vern før oppstart er slått av"
 
 #. TRANSLATORS: HSI event title
 msgid "Pre-boot DMA protection is enabled"
-msgstr ""
+msgstr "DMA-vern før oppstart er slått på"
 
 #. TRANSLATORS: HSI event title
 msgid "Secure Boot disabled"
-msgstr ""
+msgstr "Secure Boot er slått av"
 
 #. TRANSLATORS: HSI event title
 msgid "Secure Boot enabled"
-msgstr ""
+msgstr "Secure Boot er slått på"
 
 #. TRANSLATORS: HSI event title
 msgid "All TPM PCRs are valid"
-msgstr ""
+msgstr "Alle TPM PCR-er er gyldige"
 
 #. TRANSLATORS: HSI event title
 msgid "A TPM PCR is now an invalid value"
-msgstr ""
+msgstr "En TPM PCR har nå en ugyldig verdi"
 
 #. TRANSLATORS: HSI event title
 msgid "All TPM PCRs are now valid"
-msgstr ""
+msgstr "Alle TPM PCR-er er nå gyldige"
 
 #. TRANSLATORS: HSI event title
 msgid "TPM PCR0 reconstruction is invalid"
-msgstr ""
+msgstr "Rekonstruksjonen av TPM PCR0 er ugyldig"
 
 #. TRANSLATORS: HSI event title
 msgid "TPM PCR0 reconstruction is now valid"
-msgstr ""
+msgstr "Rekonstruksjonen av TPM PCR0 er nå gyldig"
 
 #. TRANSLATORS: HSI event title
 msgid "UEFI memory protection is now locked"
-msgstr ""
+msgstr "UEFI-minnevern er nå låst"
 
 #. TRANSLATORS: HSI event title
 msgid "UEFI memory protection is now unlocked"
-msgstr ""
+msgstr "UEFI-minnevern er nå låst opp"
 
 #. TRANSLATORS: HSI event title
 msgid "UEFI NX bootloader protection is now enabled"
-msgstr ""
+msgstr "UEFI NX-vern for oppstartslasteren er nå slått på"
 
 #. TRANSLATORS: HSI event title
 msgid "UEFI NX bootloader protection is now disabled"
-msgstr ""
+msgstr "UEFI NX-vern for oppstartslasteren er nå slått av"
 
 #. TRANSLATORS: HSI event title
 msgid "The UEFI certificate store is now up to date"
-msgstr ""
+msgstr "UEFI-sertifikatlageret er nå oppdatert"
 
 #. TRANSLATORS: HSI event title
 msgid "The UEFI certificate store no longer contains a test key"
-msgstr ""
+msgstr "UEFI-sertifikatlageret inneholder ikke lenger en testnøkkel"
 
 #. TRANSLATORS: HSI event title
 msgid "The UEFI certificate store now contains a test key"
-msgstr ""
+msgstr "UEFI-sertifikatlageret inneholder nå en testnøkkel"
 
 #. TRANSLATORS: HSI event title
 msgid "HP SureStart is enabled"
-msgstr ""
+msgstr "HP SureStart er slått på"
 
 #. TRANSLATORS: HSI event title
 msgid "AMD microcode signature vulnerability fixed"
-msgstr ""
+msgstr "Sårbarhet i signaturen til AMD-mikrokode er rettet"
 
 #. TRANSLATORS: %1 refers to some kind of security test, e.g. "SPI BIOS region".
 #. %2 refers to a result value, e.g. "Invalid"
 #, c-format
 msgid "%s disappeared: %s"
-msgstr ""
+msgstr "%s forsvant: %s"
 
 #. TRANSLATORS: %1 refers to some kind of security test, e.g. "Encrypted RAM".
 #. %2 refers to a result value, e.g. "Invalid"
 #, c-format
 msgid "%s appeared: %s"
-msgstr ""
+msgstr "%s dukket opp: %s"
 
 #. TRANSLATORS: %1 refers to some kind of security test, e.g. "UEFI platform key".
 #. * %2 and %3 refer to results value, e.g. "Valid" and "Invalid"
 #, c-format
 msgid "%s changed: %s → %s"
-msgstr ""
+msgstr "%s endret: %s → %s"
 
 #. TRANSLATORS: title for host security events
 msgid "Host Security Events"
-msgstr ""
+msgstr "Sikkerhetshendelser på verten"
 
 #. TRANSLATORS: now list devices with unfixed high-priority issues
 msgid "There are devices with issues:"
-msgstr ""
+msgstr "Det er enheter med problemer:"
 
 #. TRANSLATORS: this is instructions on how to improve the HSI security level
 msgid "This system has a low HSI security level."
-msgstr ""
+msgstr "Dette systemet har et lavt HSI-sikkerhetsnivå."
 
 #. TRANSLATORS: this is instructions on how to improve the HSI suffix
 msgid "This system has HSI runtime issues."
-msgstr ""
+msgstr "Dette systemet har HSI-problemer under kjøring."
 
 #. TRANSLATORS: this is more background on a security measurement problem
 msgid "The TPM PCR0 differs from reconstruction."
-msgstr ""
+msgstr "TPM PCR0 er ulik rekonstruksjonen."
 
 #. TRANSLATORS: CLI description
 msgid "This tool allows an administrator to query and control the fwupd daemon, allowing them to perform actions such as installing or downgrading firmware."
-msgstr ""
+msgstr "Dette verktøyet lar en administrator spørre og styre fwupd-tjenesten, og utføre handlinger som å installere eller nedgradere fastvare."
 
 #. TRANSLATORS: program name
 msgid "Firmware Utility"
-msgstr ""
+msgstr "Fastvareverktøy"
 
 #. TRANSLATORS: error message
 msgid "Unable to connect to service"
-msgstr ""
+msgstr "Klarte ikke å koble til tjenesten"
 
 #. TRANSLATORS: error message
 #, c-format
 msgid "Unsupported daemon version %s, client version is %s"
-msgstr ""
+msgstr "Tjenesteversjonen %s støttes ikke, klientversjonen er %s"
 
 #. TRANSLATORS: the user needs to do something, e.g. remove the device
 msgid "Action Required:"
-msgstr ""
+msgstr "Handling kreves:"
 
 #. TRANSLATORS: %1 is a device name
 #, c-format
 msgid "Updating %s…"
-msgstr ""
+msgstr "Oppdaterer %s…"
 
 #. TRANSLATORS: %1 is a device name
 #, c-format
 msgid "Downgrading %s…"
-msgstr ""
+msgstr "Nedgraderer %s…"
 
 #. TRANSLATORS: %1 is a device name
 #, c-format
 msgid "Installing on %s…"
-msgstr ""
+msgstr "Installerer på %s…"
 
 #. TRANSLATORS: device has been chosen by the daemon for the user
 msgid "Selected device"
-msgstr ""
+msgstr "Valgt enhet"
 
 #. TRANSLATORS: get interactive prompt
 msgid "Choose device"
-msgstr ""
+msgstr "Velg enhet"
 
 #. TRANSLATORS: BKC is the industry name for the best known configuration and is a set
 #. * of firmware that works together
 #, c-format
 msgid "Your system is set up to the BKC of %s."
-msgstr ""
+msgstr "Systemet ditt er satt opp til BKC for %s."
 
 #. TRANSLATORS: %1 is the current device version number, and %2 is the
 #. command name, e.g. `fwupdmgr sync`
 #, c-format
 msgid "This device will be reverted back to %s when the %s command is performed."
-msgstr ""
+msgstr "Denne enheten blir satt tilbake til %s når kommandoen %s utføres."
 
 #. TRANSLATORS: the best known configuration is a set of software that we know works
 #. * well together. In the OEM and ODM industries it is often called a BKC
 msgid "Deviate from the best known configuration?"
-msgstr ""
+msgstr "Vil du avvike fra det beste kjente oppsettet?"
 
 #. TRANSLATORS: prompt to apply the update
 msgid "Perform operation?"
-msgstr ""
+msgstr "Utføre operasjonen?"
 
 #. TRANSLATORS: message letting the user know an downgrade is available
 #. * %1 is the device name and %2 and %3 are version strings
 #, c-format
 msgid "Downgrade %s from %s to %s?"
-msgstr ""
+msgstr "Nedgradere %s fra %s til %s?"
 
 #. TRANSLATORS: message letting the user know an upgrade is available
 #. * %1 is the device name and %2 and %3 are version strings
 #, c-format
 msgid "Upgrade %s from %s to %s?"
-msgstr ""
+msgstr "Oppgradere %s fra %s til %s?"
 
 #. TRANSLATORS: message letting the user know an upgrade is available
 #. * %1 is the device name and %2 is a version string
 #, c-format
 msgid "Reinstall %s to %s?"
-msgstr ""
+msgstr "Installere %s på nytt til %s?"
 
 #. TRANSLATORS: warn the user before updating, %1 is a device name
 #, c-format
 msgid "%s and all connected devices may not be usable while updating."
-msgstr ""
+msgstr "%s og alle tilkoblede enheter kan være ubrukelige under oppdateringen."
 
 #. TRANSLATORS: warn the user before
 #. * updating, %1 is a device name
 #.
 #, c-format
 msgid "%s must remain connected for the duration of the update to avoid damage."
-msgstr ""
+msgstr "%s må være tilkoblet under hele oppdateringen for å unngå skade."
 
 #. TRANSLATORS: warn the user before updating, %1 is a machine
 #. * name
 #.
 #, c-format
 msgid "%s must remain plugged into a power source for the duration of the update to avoid damage."
-msgstr ""
+msgstr "%s må være koblet til en strømkilde under hele oppdateringen for å unngå skade."
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Displays May Turn Off"
-msgstr ""
+msgstr "Skjermer kan slå seg av"
 
 #. TRANSLATORS: a black screen might look like the machine has crashed
 msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
-msgstr ""
+msgstr "Én eller flere skjermer kan blinke eller slå seg av under oppdateringen. Vent til oppdateringen er ferdig, og ikke slå av datamaskinen."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
-msgstr ""
+msgstr "Noen av plattformhemmelighetene kan bli ugyldige når denne fastvaren oppdateres."
 
 #. TRANSLATORS: 'recovery key' here refers to a code, rather than a physical
 #. metal thing
 msgid "Please ensure you have the volume recovery key before continuing."
-msgstr ""
+msgstr "Sørg for at du har gjenopprettingsnøkkelen for volumet før du fortsetter."
 
 #. TRANSLATORS: the %1 is a URL to a wiki page
 #, c-format
 msgid "See %s for more details."
-msgstr ""
+msgstr "Se %s for flere detaljer."
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Full Disk Encryption Detected"
-msgstr ""
+msgstr "Full diskkryptering er oppdaget"
 
 #. TRANSLATORS: %1 is the firmware vendor, %2 is the device vendor name
 #, c-format
 msgid "The firmware from %s is not supplied by %s, the hardware vendor."
-msgstr ""
+msgstr "Fastvaren fra %s er ikke levert av %s, som er maskinvareleverandøren."
 
 #. TRANSLATORS: %1 is the device vendor name
 #, c-format
 msgid "Your hardware may be damaged using this firmware, and installing this release may void any warranty with %s."
-msgstr ""
+msgstr "Maskinvaren din kan bli skadet av denne fastvaren, og installering av denne utgaven kan gjøre garantien fra %s ugyldig."
 
 #. TRANSLATORS: show and ask user to confirm --
 #. * %1 is the old branch name, %2 is the new branch name
 #, c-format
 msgid "Switch branch from %s to %s?"
-msgstr ""
+msgstr "Bytte gren fra %s til %s?"
 
 #. TRANSLATORS: should the branch be changed
 msgid "Do you understand the consequences of changing the firmware branch?"
-msgstr ""
+msgstr "Forstår du konsekvensene av å bytte fastvaregren?"
 
 #. TRANSLATORS: a remote here is like a 'repo' or software source
 msgid "Enable new remote?"
-msgstr ""
+msgstr "Slå på ny fjernkilde?"
 
 #. TRANSLATORS: should the remote still be enabled
 msgid "Agree and enable the remote?"
-msgstr ""
+msgstr "Godta og slå på fjernkilden?"
 
 #. TRANSLATORS: unsupported build of the package
 msgid "This package has not been validated, it may not work properly."
-msgstr ""
+msgstr "Denne pakken er ikke validert, og det kan hende at den ikke fungerer skikkelig."
 
 #. TRANSLATORS: a list of failed updates
 msgid "Devices that were previously not updated correctly:"
-msgstr ""
+msgstr "Enheter som tidligere ikke ble oppdatert riktig:"
 
 #. TRANSLATORS: a list of successful updates
 msgid "Devices that have previously been updated successfully:"
-msgstr ""
+msgstr "Enheter som tidligere er oppdatert:"
 
 #. TRANSLATORS: explain why we want to upload
 msgid "Uploading firmware reports helps hardware vendors to quickly identify failing and successful updates on real devices."
-msgstr ""
+msgstr "Opplasting av fastvarerapporter hjelper maskinvareleverandører med å finne mislykkede og vellykkede oppdateringer på ekte enheter raskt."
 
 #. TRANSLATORS: ask the user to upload
 msgid "Review and upload report now?"
-msgstr ""
+msgstr "Se gjennom og laste opp rapporten nå?"
 
 #. TRANSLATORS: metadata is downloaded
 msgid "Requires internet connection"
-msgstr ""
+msgstr "Krever internettilkobling"
 
 #. TRANSLATORS: offer to disable this nag
 msgid "Do you want to disable this feature for future updates?"
-msgstr ""
+msgstr "Vil du slå av denne funksjonen for framtidige oppdateringer?"
 
 #. TRANSLATORS: offer to stop asking the question
 msgid "Do you want to upload reports automatically for future updates?"
-msgstr ""
+msgstr "Vil du laste opp rapporter automatisk ved framtidige oppdateringer?"
 
 #. TRANSLATORS: explain why
 msgid "An update requires the system to shutdown to complete."
-msgstr ""
+msgstr "Oppdateringen krever at systemet slås av for å fullføres."
 
 #. TRANSLATORS: shutdown to apply the update
 msgid "Shutdown now?"
-msgstr ""
+msgstr "Slå av nå?"
 
 #. TRANSLATORS: explain why we want to reboot
 msgid "An update requires a reboot to complete."
-msgstr ""
+msgstr "Oppdateringen krever omstart for å fullføres."
 
 #. TRANSLATORS: reboot to apply the update
 msgid "Restart now?"
-msgstr ""
+msgstr "Starte på nytt nå?"
 
 #. TRANSLATORS: no rebooting needed
 msgid "No reboot is necessary"
-msgstr ""
+msgstr "Omstart er ikke nødvendig"
 
 #. TRANSLATORS: nothing attached that can be upgraded
 msgid "No hardware detected with firmware update capability"
-msgstr ""
+msgstr "Fant ingen maskinvare som kan få fastvareoppdateringer"
 
 #. TRANSLATORS: title: the user needs to do something, e.g. remove the device
 msgid "Action Required"
-msgstr ""
+msgstr "Handling kreves"
 
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
-msgstr ""
+msgstr "Fant ingen enheter med samsvarende GUID-er"
 
 #. TRANSLATORS: this is for the device tests
 msgid "OK!"
-msgstr ""
+msgstr "OK!"
 
 #. TRANSLATORS: the inhibit ID is a short string like dbus-123456
 #, c-format
 msgid "Inhibit ID is %s."
-msgstr ""
+msgstr "Sperre-ID-en er %s."
 
 #. TRANSLATORS: we can auto-uninhibit after a timeout
 #, c-format
 msgid "Automatically uninhibiting in %ums…"
-msgstr ""
+msgstr "Opphever sperren automatisk om %ums…"
 
 #. TRANSLATORS: CTRL^C [holding control, and then pressing C] will exit the program
 msgid "Use CTRL^C to cancel."
-msgstr ""
+msgstr "Bruk CTRL^C for å avbryte."
 
 #. TRANSLATORS: this CLI tool is now preventing system updates
 msgid "System Update Inhibited"
-msgstr ""
+msgstr "Systemoppdatering er sperret"
 
 #. TRANSLATORS: the device is already connected
 msgid "Device already exists"
-msgstr ""
+msgstr "Enheten finnes allerede"
 
 #. TRANSLATORS: the device showed up in time
 #, c-format
 msgid "Successfully waited %.0fms for device"
-msgstr ""
+msgstr "Ventet %.0fms på enheten"
 
 #. TRANSLATORS: device tests can be specific to a CPU type
 #, c-format
 msgid "%u test was skipped"
 msgid_plural "%u tests were skipped"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u test ble hoppet over"
+msgstr[1] "%u tester ble hoppet over"
 
 #. TRANSLATORS: success message
 msgid "Successfully installed firmware"
-msgstr ""
+msgstr "Fastvaren er installert"
 
 #. show the user the entire data blob
 msgid "Target"
-msgstr ""
+msgstr "Mål"
 
 msgid "Payload"
-msgstr ""
+msgstr "Nyttelast"
 
 msgid "Signature"
-msgstr ""
+msgstr "Signatur"
 
 msgid "Proceed with upload?"
-msgstr ""
+msgstr "Vil du gå videre med opplastingen?"
 
 #. TRANSLATORS: the server sent the user a small message
 msgid "Update failure is a known issue, visit this URL for more information:"
-msgstr ""
+msgstr "Oppdateringsfeilen er et kjent problem. Gå til denne URL-en for mer informasjon:"
 
 #. TRANSLATORS: success message -- where the user has uploaded
 #. * success and/or failure reports to the remote server
 #, c-format
 msgid "Successfully uploaded %u report"
 msgid_plural "Successfully uploaded %u reports"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Lastet opp %u rapport"
+msgstr[1] "Lastet opp %u rapporter"
 
 #. TRANSLATORS: key for a offline report filename
 msgid "Saved report"
-msgstr ""
+msgstr "Lagret rapport"
 
 #. TRANSLATORS: %1 is a device name, e.g. "ThinkPad Universal
 #. * ThunderBolt 4 Dock" and %2 is "fwupdmgr activate"
 #, c-format
 msgid "%s is pending activation; use %s to complete the update."
-msgstr ""
+msgstr "%s venter på aktivering; bruk %s for å fullføre oppdateringen."
 
 #. TRANSLATORS: where the user has uploaded success and/or failure report to the server
 msgid "Successfully uploaded report"
-msgstr ""
+msgstr "Rapporten er lastet opp"
 
 #. TRANSLATORS: success message when user refreshes device checksums
 msgid "Successfully updated device checksums"
-msgstr ""
+msgstr "Kontrollsummene for enheten er oppdatert"
 
 #. TRANSLATORS: explain why no metadata available
 msgid "No remotes are currently enabled so no metadata is available."
-msgstr ""
+msgstr "Ingen fjernkilder er slått på, så ingen metadata er tilgjengelige."
 
 #. TRANSLATORS: explain why no metadata available
 msgid "Metadata can be obtained from the Linux Vendor Firmware Service."
-msgstr ""
+msgstr "Metadata kan hentes fra Linux Vendor Firmware Service."
 
 #. TRANSLATORS: Turn on the remote
 msgid "Enable this remote?"
-msgstr ""
+msgstr "Slå på denne fjernkilden?"
 
 msgid "Updating"
-msgstr ""
+msgstr "Oppdaterer"
 
 #. TRANSLATORS: error message for a user who ran fwupdmgr
 #. * refresh recently -- %1 is '--force'
 #, c-format
 msgid "Metadata is up to date; use %s to refresh again."
-msgstr ""
+msgstr "Metadataene er oppdatert; bruk %s for å oppdatere igjen."
 
 #. TRANSLATORS: success message -- where 'metadata' is information
 #. * about available firmware on the remote server
 msgid "Successfully downloaded new metadata:"
-msgstr ""
+msgstr "Lastet ned nye metadata:"
 
 #. TRANSLATORS: no devices that can be upgraded with new firmware
 msgid "No devices are updatable"
-msgstr ""
+msgstr "Ingen enheter kan oppdateres"
 
 #. TRANSLATORS: how many devices could be updated in theory if
 #. we had the firmware locally
 #, c-format
 msgid "%u device is updatable"
 msgid_plural "%u devices are updatable"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u enhet kan oppdateres"
+msgstr[1] "%u enheter kan oppdateres"
 
 #. TRANSLATORS: how many devices have published updates on
 #. something like the LVFS
 #, c-format
 msgid "%u device is supported in the enabled remotes (an update has been published)"
 msgid_plural "%u devices are supported in the enabled remotes (an update has been published)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u enhet er støttet i fjernkildene som er slått på (en oppdatering er publisert)"
+msgstr[1] "%u enheter er støttet i fjernkildene som er slått på (en oppdatering er publisert)"
 
 #. TRANSLATORS: success message -- the user can do this by-hand too
 msgid "Successfully refreshed metadata manually"
-msgstr ""
+msgstr "Metadataene er oppdatert manuelt"
 
 #. TRANSLATORS: no repositories to download from
 msgid "No releases available"
-msgstr ""
+msgstr "Ingen utgaver er tilgjengelige"
 
 #. TRANSLATORS: no repositories to download from
 msgid "No matching releases for search token"
-msgstr ""
+msgstr "Ingen utgaver samsvarer med søkeordet"
 
 #. TRANSLATORS: get interactive prompt
 msgid "Choose release"
-msgstr ""
+msgstr "Velg utgave"
 
 #. TRANSLATORS: success message when user verified device checksums
 msgid "Successfully verified device checksums"
-msgstr ""
+msgstr "Kontrollsummene for enheten er bekreftet"
 
 #. TRANSLATORS: the metadata is very out of date; %u is a number > 1
 #, c-format
 msgid "Firmware metadata has not been updated for %u day and may not be up to date."
 msgid_plural "Firmware metadata has not been updated for %u days and may not be up to date."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Fastvaremetadataene er ikke oppdatert på %u dag og er kanskje utdaterte."
+msgstr[1] "Fastvaremetadataene er ikke oppdatert på %u dager og er kanskje utdaterte."
 
 #. TRANSLATORS: ask if we can update metadata
 msgid "Update now?"
-msgstr ""
+msgstr "Oppdatere nå?"
 
 #. TRANSLATORS: message letting the user know no device
 #. * upgrade available due to missing on LVFS
 #. TRANSLATORS: message letting the user know no
 #. * device upgrade available due to missing on LVFS
 msgid "Devices with no available firmware updates:"
-msgstr ""
+msgstr "Enheter uten tilgjengelige fastvareoppdateringer:"
 
 #. TRANSLATORS: message letting the user know no device upgrade available
 #. TRANSLATORS: message letting the user know no device
 #. * upgrade available
 msgid "Devices with the latest available firmware version:"
-msgstr ""
+msgstr "Enheter med den nyeste tilgjengelige fastvareversjonen:"
 
 #. TRANSLATORS: this is an error string
 msgid "No updatable devices"
-msgstr ""
+msgstr "Ingen enheter som kan oppdateres"
 
 #. TRANSLATORS: this is an error string
 msgid "No updates available"
-msgstr ""
+msgstr "Ingen oppdateringer er tilgjengelige"
 
 #. TRANSLATORS: no repositories to download from
 msgid "No remotes available"
-msgstr ""
+msgstr "Ingen fjernkilder er tilgjengelige"
 
 #. TRANSLATORS: there are reasons the device can't update
 #, c-format
 msgid "%s is not currently updatable:"
-msgstr ""
+msgstr "%s kan ikke oppdateres nå:"
 
 #. TRANSLATORS: no update can be installed
 msgid "Nothing to do"
-msgstr ""
+msgstr "Ingenting å gjøre"
 
 #. TRANSLATORS: message letting the user there is an update
 #. * waiting, but there is a reason it cannot be deployed
 msgid "Devices with firmware updates that need user action:"
-msgstr ""
+msgstr "Enheter med fastvareoppdateringer som krever handling fra brukeren:"
 
 #. TRANSLATORS: success message for a per-remote setting change
 msgid "Successfully modified remote"
-msgstr ""
+msgstr "Fjernkilden er endret"
 
 #. TRANSLATORS: success message
 msgid "Successfully enabled remote"
-msgstr ""
+msgstr "Fjernkilden er slått på"
 
 #. TRANSLATORS: ask if we can update the metadata
 msgid "Do you want to refresh this remote now?"
-msgstr ""
+msgstr "Vil du oppdatere denne fjernkilden nå?"
 
 #. TRANSLATORS: success message
 msgid "Successfully enabled and refreshed remote"
-msgstr ""
+msgstr "Fjernkilden er slått på og oppdatert"
 
 #. TRANSLATORS: success message
 msgid "Successfully cleaned remote"
-msgstr ""
+msgstr "Fjernkilden er ryddet"
 
 #. TRANSLATORS: success message
 msgid "Successfully disabled remote"
-msgstr ""
+msgstr "Fjernkilden er slått av"
 
 #. TRANSLATORS: this is now useless
 msgid "Delete the now-unused remote cache files?"
-msgstr ""
+msgstr "Slette mellomlagerfilene for fjernkilden, som ikke lenger er i bruk?"
 
 #. TRANSLATORS: message letting the user know no device downgrade available
 #. * %1 is the device name
 #, c-format
 msgid "No downgrades for %s"
-msgstr ""
+msgstr "Ingen nedgraderinger for %s"
 
 #. TRANSLATORS: get interactive prompt, where branch is the
 #. * supplier of the firmware, e.g. "non-free" or "free"
 msgid "Choose branch"
-msgstr ""
+msgstr "Velg gren"
 
 #. TRANSLATORS: shown when shutting down to switch to the new version
 msgid "Activating firmware update for"
-msgstr ""
+msgstr "Aktiverer fastvareoppdatering for"
 
 #. TRANSLATORS: success message -- where activation is making the new
 #. * firmware take effect, usually after updating offline
 msgid "Successfully activated all devices"
-msgstr ""
+msgstr "Alle enheter er aktivert"
 
 #. TRANSLATORS: approved firmware has been checked by
 #. * the domain administrator
 msgid "There is no approved firmware."
-msgstr ""
+msgstr "Det finnes ingen godkjent fastvare."
 
 #. TRANSLATORS: approved firmware has been checked by
 #. * the domain administrator
 msgid "Approved firmware:"
 msgid_plural "Approved firmware:"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Godkjent fastvare:"
+msgstr[1] "Godkjent fastvare:"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed to the device
 msgid "No device update protocols found."
-msgstr ""
+msgstr "Fant ingen protokoller for enhetsoppdatering."
 
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
-msgstr ""
+msgstr "Starte tjenesten på nytt for at endringen skal tre i kraft?"
 
 #. TRANSLATORS: success message -- a per-system setting value
 msgid "Successfully modified configuration value"
-msgstr ""
+msgstr "Oppsettsverdien er endret"
 
 #. TRANSLATORS: success message -- a per-system setting value
 msgid "Successfully reset configuration values"
-msgstr ""
+msgstr "Oppsettsverdiene er tilbakestilt"
 
 #. TRANSLATORS: ask the user to share, %s is something
 #. * like: "Linux Vendor Firmware Service"
 #, c-format
 msgid "Upload these anonymous results to the %s to help other users?"
-msgstr ""
+msgstr "Laste opp disse anonyme resultatene til %s for å hjelpe andre brukere?"
 
 #. TRANSLATORS: success, so say thank you to the user
 msgid "Host Security ID attributes uploaded successfully, thanks!"
-msgstr ""
+msgstr "Attributtene for sikkerhets-ID-en til verten er lastet opp. Takk!"
 
 #. TRANSLATORS: can we JFDI?
 msgid "Automatically upload every time?"
-msgstr ""
+msgstr "Laste opp automatisk hver gang?"
 
 #. TRANSLATORS: title prefix for the BIOS settings dialog
 msgid "Configuration Change Suggested"
-msgstr ""
+msgstr "Endring av oppsettet er foreslått"
 
 #. TRANSLATORS: the %1 is a BIOS setting name.
 #. * %2 and %3 are the values, e.g. "True" or "Windows10"
 #, c-format
 msgid "This tool can change the BIOS setting '%s' from '%s' to '%s' automatically, but it will only be active after restarting the computer."
-msgstr ""
+msgstr "Dette verktøyet kan endre BIOS-innstillingen «%s» fra «%s» til «%s» automatisk, men endringen trer først i kraft når datamaskinen er startet på nytt."
 
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from the system firmware setup, as this change may cause the system to not boot into Linux or cause other system instability."
-msgstr ""
+msgstr "Du bør være trygg på at du kan tilbakestille innstillingen i fastvareoppsettet til systemet, siden denne endringen kan føre til at systemet ikke starter Linux eller blir ustabilt på annen måte."
 
 #. TRANSLATORS: the %1 is a kernel command line key=value
 #, c-format
 msgid "This tool can change the kernel argument from '%s' to '%s', but it will only be active after restarting the computer."
-msgstr ""
+msgstr "Dette verktøyet kan endre kjerneargumentet fra «%s» til «%s», men endringen trer først i kraft når datamaskinen er startet på nytt."
 
 #. TRANSLATORS: the %1 is a kernel command line key=value
 #, c-format
 msgid "This tool can add a kernel argument of '%s', but it will only be active after restarting the computer."
-msgstr ""
+msgstr "Dette verktøyet kan legge til kjerneargumentet «%s», men endringen trer først i kraft når datamaskinen er startet på nytt."
 
 #. TRANSLATORS: the user has to manually recover; we can't do it
 msgid "You should ensure you are comfortable restoring the setting from a recovery or installation disk, as this change may cause the system to not boot into Linux or cause other system instability."
-msgstr ""
+msgstr "Du bør være trygg på at du kan tilbakestille innstillingen fra en gjenopprettings- eller installasjonsdisk, siden denne endringen kan føre til at systemet ikke starter Linux eller blir ustabilt på annen måte."
 
 #. TRANSLATORS: this is a string like 'HSI:2-U'
 msgid "Host Security ID:"
-msgstr ""
+msgstr "Sikkerhets-ID for verten:"
 
 #. TRANSLATORS: command line option
 msgid "Show client and daemon versions"
-msgstr ""
+msgstr "Vis versjonene til klienten og tjenesten"
 
 #. TRANSLATORS: command line option
 msgid "Set the download retries for transient errors"
-msgstr ""
+msgstr "Angi antall nye nedlastingsforsøk ved midlertidige feil"
 
 #. TRANSLATORS: command line option
 msgid "Only use peer-to-peer networking when downloading files"
-msgstr ""
+msgstr "Bruk bare node-til-node-nettverk ved nedlasting av filer"
 
 #. TRANSLATORS: command line option
 msgid "Don't prompt for authentication (less details may be shown)"
-msgstr ""
+msgstr "Ikke be om autentisering (færre detaljer kan vises)"
 
 #. TRANSLATORS: command line option
 msgid "Output in JSON format (disables all interactive prompts)"
-msgstr ""
+msgstr "Skriv ut i JSON-format (slår av alle interaktive spørsmål)"
 
 #. TRANSLATORS: command line option
 msgid "Allow reinstalling existing firmware versions"
-msgstr ""
+msgstr "Tillat ominstallering av eksisterende fastvareversjoner"
 
 #. TRANSLATORS: command line option
 msgid "Allow downgrading firmware versions"
-msgstr ""
+msgstr "Tillat nedgradering av fastvareversjoner"
 
 #. TRANSLATORS: command line option
 msgid "Allow switching firmware branch"
-msgstr ""
+msgstr "Tillat bytte av fastvaregren"
 
 #. TRANSLATORS: command line option
 msgid "Force the action by relaxing some runtime checks"
-msgstr ""
+msgstr "Tving fram handlingen ved å lempe på noen kontroller under kjøring"
 
 #. TRANSLATORS: command line option
 msgid "Answer yes to all questions"
-msgstr ""
+msgstr "Svar ja på alle spørsmål"
 
 #. TRANSLATORS: command line option
 msgid "Sign the uploaded data with the client certificate"
-msgstr ""
+msgstr "Signer de opplastede dataene med klientsertifikatet"
 
 #. TRANSLATORS: command line option
 msgid "Do not check for unreported history"
-msgstr ""
+msgstr "Ikke se etter historikk som ikke er rapportert"
 
 #. TRANSLATORS: command line option
 msgid "Do not check for old metadata"
-msgstr ""
+msgstr "Ikke se etter gamle metadata"
 
 #. TRANSLATORS: command line option
 msgid "Do not check if download remotes should be enabled"
-msgstr ""
+msgstr "Ikke se etter om fjernkilder for nedlasting bør slås på"
 
 #. TRANSLATORS: command line option
 msgid "Do not check or prompt for reboot after update"
-msgstr ""
+msgstr "Ikke se etter eller spør om omstart etter oppdatering"
 
 #. TRANSLATORS: command line option
 msgid "Do not perform device safety checks"
-msgstr ""
+msgstr "Ikke utfør sikkerhetskontroller på enheten"
 
 #. TRANSLATORS: command line option
 msgid "Do not prompt for devices"
-msgstr ""
+msgstr "Ikke spør etter enheter"
 
 #. TRANSLATORS: command line option
 msgid "Show all results"
-msgstr ""
+msgstr "Vis alle resultater"
 
 #. TRANSLATORS: command line option
 msgid "Show devices that are not updatable"
-msgstr ""
+msgstr "Vis enheter som ikke kan oppdateres"
 
 #. TRANSLATORS: command line option
 msgid "Ignore SSL strict checks when downloading files"
-msgstr ""
+msgstr "Se bort fra strenge SSL-kontroller ved nedlasting av filer"
 
 #. TRANSLATORS: command line option
 msgid "Do not prompt to fix security issues"
-msgstr ""
+msgstr "Ikke spør om å rette sikkerhetsproblemer"
 
 #. TRANSLATORS: command line option
 msgid "Only install onto emulated devices"
-msgstr ""
+msgstr "Installer bare på emulerte enheter"
 
 #. TRANSLATORS: command line option
 msgid "Do not write to the history database"
-msgstr ""
+msgstr "Ikke skriv til historikkdatabasen"
 
 #. TRANSLATORS: command line option
 msgid "Filter with a set of device flags using a ~ prefix to exclude, e.g. 'internal,~needs-reboot'"
-msgstr ""
+msgstr "Filtrer med et sett enhetsflagg, med prefikset ~ for å utelate, f.eks. 'internal,~needs-reboot'"
 
 #. TRANSLATORS: command line option
 msgid "Filter with a set of release flags using a ~ prefix to exclude, e.g. 'trusted-release,~trusted-metadata'"
-msgstr ""
+msgstr "Filtrer med et sett utgaveflagg, med prefikset ~ for å utelate, f.eks. 'trusted-release,~trusted-metadata'"
 
 #. TRANSLATORS: command line option
 msgid "Filter to specific protocols, e.g. '~org.uefi.capsule' or 'org.nvmexpress'"
-msgstr ""
+msgstr "Filtrer på bestemte protokoller, f.eks. '~org.uefi.capsule' eller 'org.nvmexpress'"
 
 #. TRANSLATORS: the user didn't read the man page, %1 is '--filter'
 #. TRANSLATORS: the user didn't read the man page,
 #. * %1 is '--filter-release'
 #, c-format
 msgid "Failed to parse flags for %s"
-msgstr ""
+msgstr "Klarte ikke å tolke flagg for %s"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "CLI Options"
-msgstr ""
+msgstr "CLI-valg"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "Show CLI options"
-msgstr ""
+msgstr "Vis CLI-valg"
 
 #. TRANSLATORS: this is a command alias, e.g. 'get-devices'
 #, c-format
 msgid "Alias to %s"
-msgstr ""
+msgstr "Alias til %s"
 
 #. TRANSLATORS: error message
 msgid "Command not found"
-msgstr ""
+msgstr "Fant ikke kommandoen"
 
 #. TRANSLATORS: the user is SOL for support...
 msgid "The daemon has loaded 3rd party code and is no longer supported by the upstream developers!"
-msgstr ""
+msgstr "Tjenesten har lastet inn tredjepartskode og støttes ikke lenger av oppstrømsutviklerne!"
 
 #. TRANSLATORS: %s is a link to a website
 #, c-format
 msgid "See %s for more information."
-msgstr ""
+msgstr "Se %s for mer informasjon."
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments"
-msgstr ""
+msgstr "Ugyldige argumenter"
 
 #. TRANSLATORS: Configured a BIOS setting to a value
 #, c-format
 msgid "Set BIOS setting '%s' using '%s'."
-msgstr ""
+msgstr "Satte BIOS-innstillingen «%s» til «%s»."
 
 #. TRANSLATORS: error message
 msgid "This system doesn't support firmware settings"
-msgstr ""
+msgstr "Dette systemet støtter ikke fastvareinnstillinger"
 
 #. TRANSLATORS: error message
 msgid "Unable to find attribute"
-msgstr ""
+msgstr "Fant ikke attributtet"
 
 #. TRANSLATOR: This is the error message for
 #. * incorrect parameter
 msgid "Invalid arguments, expected an AppStream ID"
-msgstr ""
+msgstr "Ugyldige argumenter, ventet en AppStream-ID"
 
 #. TRANSLATORS: we've fixed a security problem on the machine
 msgid "Fixed successfully"
-msgstr ""
+msgstr "Rettet"
 
 #. TRANSLATORS: explain why we want to upload
 #, c-format
 msgid "Uploading a device list allows the %s team to know what hardware exists, and allows us to put pressure on vendors that do not upload firmware updates for their hardware."
-msgstr ""
+msgstr "Når du laster opp en liste over enheter, får %s-laget vite hvilken maskinvare som finnes, og vi kan legge press på leverandører som ikke laster opp fastvareoppdateringer for maskinvaren sin."
 
 #. TRANSLATORS: ask the user to upload
 msgid "Upload data now?"
-msgstr ""
+msgstr "Laste opp data nå?"
 
 #. TRANSLATORS: success, so say thank you to the user
 msgid "Device list uploaded successfully, thanks!"
-msgstr ""
+msgstr "Enhetslisten er lastet opp. Takk!"
 
 #. TRANSLATORS: we've fixed a security problem on the machine
 msgid "Fix reverted successfully"
-msgstr ""
+msgstr "Rettingen er tilbakestilt"
 
 #. TRANSLATORS: remote refers to a website
 #. distributing fw, %1 is a name e.g. 'lvfs'
 #, c-format
 msgid "Enter your email address for remote '%s'"
-msgstr ""
+msgstr "Skriv inn e-postadressen din for fjernkilden «%s»"
 
 #. TRANSLATORS: token refers to a password thing; %1 is a URL
 #, c-format
 msgid "To get a new token please go to %s and click 'Generate Token'"
-msgstr ""
+msgstr "For å få et nytt token går du til %s og klikker på «Generate Token»"
 
 #. TRANSLATORS: remote refers to a website
 #. distributing fw, %1 is a name e.g. 'lvfs'
 #, c-format
 msgid "Enter your token for remote '%s'"
-msgstr ""
+msgstr "Skriv inn tokenet ditt for fjernkilden «%s»"
 
 #. TRANSLATORS: we've gained access to a new firmware remote
 msgid "Remote enabled and refreshed successfully"
-msgstr ""
+msgstr "Fjernkilden er slått på og oppdatert"
 
 #. TRANSLATORS: this is from ctrl+c
 msgid "Cancelled"
-msgstr ""
+msgstr "Avbrutt"
 
 #. TRANSLATORS: this is when a device is hotplugged
 msgid "Device added:"
-msgstr ""
+msgstr "Enhet lagt til:"
 
 #. TRANSLATORS: this is when a device is hotplugged
 msgid "Device removed:"
-msgstr ""
+msgstr "Enhet fjernet:"
 
 #. TRANSLATORS: this is when a device has been updated
 msgid "Device changed:"
-msgstr ""
+msgstr "Enhet endret:"
 
 #. TRANSLATORS: this is when the daemon state changes
 msgid "Changed"
-msgstr ""
+msgstr "Endret"
 
 #. TRANSLATORS: command description
 msgid "Get all enabled plugins registered with the system"
-msgstr ""
+msgstr "Hent alle tillegg som er slått på og registrert i systemet"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[DEVICE-ID|GUID]"
-msgstr ""
+msgstr "[DEVICE-ID|GUID]"
 
 #. TRANSLATORS: command description
 msgid "Check if any devices are pending a reboot to complete update"
-msgstr ""
+msgstr "Se om noen enheter venter på omstart for å fullføre en oppdatering"
 
 #. TRANSLATORS: command description
 msgid "Restart or shut down the system to complete the pending updates"
-msgstr ""
+msgstr "Start systemet på nytt eller slå det av for å fullføre oppdateringene som venter"
 
 #. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
-msgstr ""
+msgstr "Hent alle enheter som støtter fastvareoppdateringer"
 
 #. TRANSLATORS: command description
 msgid "Show history of firmware updates"
-msgstr ""
+msgstr "Vis historikk for fastvareoppdateringer"
 
 #. TRANSLATORS: command description
 msgid "Share firmware history with the developers"
-msgstr ""
+msgstr "Del fastvarehistorikk med utviklerne"
 
 #. TRANSLATORS: command description
 msgid "Export firmware history for manual upload"
-msgstr ""
+msgstr "Eksporter fastvarehistorikk for manuell opplasting"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[DEVICE-ID|GUID] [VERSION]"
-msgstr ""
+msgstr "[DEVICE-ID|GUID] [VERSION]"
 
 #. TRANSLATORS: command description
 msgid "Install a specific firmware file on all devices that match"
-msgstr ""
+msgstr "Installer en bestemt fastvarefil på alle enheter som samsvarer"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE [DEVICE-ID|GUID]"
-msgstr ""
+msgstr "FILE [DEVICE-ID|GUID]"
 
 #. TRANSLATORS: command description
 msgid "Install a firmware file in cabinet format on this hardware"
-msgstr ""
+msgstr "Installer en fastvarefil i cabinet-format på denne maskinvaren"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME DEVICE-ID [VERSION]"
-msgstr ""
+msgstr "FILENAME DEVICE-ID [VERSION]"
 
 #. TRANSLATORS: command description
 msgid "Write a raw firmware blob on a device"
-msgstr ""
+msgstr "Skriv en rå fastvareblob til en enhet"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
-msgstr ""
+msgstr "FILE"
 
 #. TRANSLATORS: command description
 msgid "Gets details about a firmware file"
-msgstr ""
+msgstr "Henter detaljer om en fastvarefil"
 
 #. TRANSLATORS: command description
 msgid "Gets the list of updates for all specified devices, or all devices if unspecified"
-msgstr ""
+msgstr "Henter listen over oppdateringer for alle oppgitte enheter, eller for alle enheter hvis ingen er oppgitt"
 
 #. TRANSLATORS: command description
 msgid "Updates all specified devices to latest firmware version, or all devices if unspecified"
-msgstr ""
+msgstr "Oppdaterer alle oppgitte enheter til den nyeste fastvareversjonen, eller alle enheter hvis ingen er oppgitt"
 
 #. TRANSLATORS: command description
 msgid "Checks cryptographic hash matches firmware"
-msgstr ""
+msgstr "Kontrollerer at den kryptografiske hashen samsvarer med fastvaren"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "DEVICE-ID|GUID"
-msgstr ""
+msgstr "DEVICE-ID|GUID"
 
 #. TRANSLATORS: command description
 msgid "Unlocks the device for firmware access"
-msgstr ""
+msgstr "Låser opp enheten for fastvaretilgang"
 
 #. TRANSLATORS: command description
 msgid "Clears the results from the last update"
-msgstr ""
+msgstr "Tømmer resultatene fra den siste oppdateringen"
 
 #. TRANSLATORS: command description
 msgid "Gets the results from the last update"
-msgstr ""
+msgstr "Henter resultatene fra den siste oppdateringen"
 
 #. TRANSLATORS: command description
 msgid "Gets the releases for a device"
-msgstr ""
+msgstr "Henter utgavene for en enhet"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "WORD"
-msgstr ""
+msgstr "WORD"
 
 #. TRANSLATORS: command description
 msgid "Finds firmware releases from the metadata"
-msgstr ""
+msgstr "Finner fastvareutgaver i metadataene"
 
 #. TRANSLATORS: command description
 msgid "Gets the configured remotes"
-msgstr ""
+msgstr "Henter de oppsatte fjernkildene"
 
 #. TRANSLATORS: command description
 msgid "Downgrades the firmware on a device"
-msgstr ""
+msgstr "Nedgraderer fastvaren på en enhet"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[FILE FILE_SIG REMOTE-ID]"
-msgstr ""
+msgstr "[FILE FILE_SIG REMOTE-ID]"
 
 #. TRANSLATORS: command description
 msgid "Refresh metadata from remote server"
-msgstr ""
+msgstr "Oppdater metadata fra den eksterne tjeneren"
 
 #. TRANSLATORS: command description
 msgid "Update the stored cryptographic hash with current ROM contents"
-msgstr ""
+msgstr "Oppdater den lagrede kryptografiske hashen med gjeldende ROM-innhold"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "REMOTE-ID KEY VALUE"
-msgstr ""
+msgstr "REMOTE-ID KEY VALUE"
 
 #. TRANSLATORS: command description
 msgid "Modifies a given remote"
-msgstr ""
+msgstr "Endrer en gitt fjernkilde"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "REMOTE-ID"
-msgstr ""
+msgstr "REMOTE-ID"
 
 #. TRANSLATORS: command description
 msgid "Enables a given remote"
-msgstr ""
+msgstr "Slår på en gitt fjernkilde"
 
 #. TRANSLATORS: command description
 msgid "Cleans a given remote"
-msgstr ""
+msgstr "Rydder opp i en gitt fjernkilde"
 
 #. TRANSLATORS: command description
 msgid "Disables a given remote"
-msgstr ""
+msgstr "Slår av en gitt fjernkilde"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[REMOTE-ID] [USERNAME] [TOKEN]"
-msgstr ""
+msgstr "[REMOTE-ID] [USERNAME] [TOKEN]"
 
 #. TRANSLATORS: command description
 msgid "Enable an authenticated remote"
-msgstr ""
+msgstr "Slå på en fjernkilde med autentisering"
 
 #. TRANSLATORS: command description
 msgid "Activate devices"
-msgstr ""
+msgstr "Aktiver enheter"
 
 #. TRANSLATORS: firmware approved by the admin
 msgid "Gets the list of approved firmware"
-msgstr ""
+msgstr "Henter listen over godkjent fastvare"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed
 msgid "Gets the list of update protocols used by devices"
-msgstr ""
+msgstr "Henter listen over oppdateringsprotokoller som enhetene bruker"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
-msgstr ""
+msgstr "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[SECTION] KEY VALUE"
-msgstr ""
+msgstr "[SECTION] KEY VALUE"
 
 #. TRANSLATORS: sets something in the daemon configuration file
 msgid "Modifies a daemon configuration value"
-msgstr ""
+msgstr "Endrer en verdi i tjenesteoppsettet"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "SECTION"
-msgstr ""
+msgstr "SECTION"
 
 #. TRANSLATORS: sets something in the daemon configuration file
 msgid "Resets a daemon configuration section"
-msgstr ""
+msgstr "Tilbakestiller en seksjon i tjenesteoppsettet"
 
 #. TRANSLATORS: command description
 msgid "Reinstall current firmware on the device"
-msgstr ""
+msgstr "Installer den nåværende fastvaren på nytt på enheten"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[DEVICE-ID|GUID] [BRANCH]"
-msgstr ""
+msgstr "[DEVICE-ID|GUID] [BRANCH]"
 
 #. TRANSLATORS: command description
 msgid "Switch the firmware branch on the device"
-msgstr ""
+msgstr "Bytt fastvaregren på enheten"
 
 #. TRANSLATORS: command description
 msgid "Gets the host security attributes"
-msgstr ""
+msgstr "Henter sikkerhetsattributtene til verten"
 
 #. TRANSLATORS: command description
 msgid "Sync firmware versions to the chosen configuration"
-msgstr ""
+msgstr "Synkroniser fastvareversjoner til det valgte oppsettet"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "LOCATION"
-msgstr ""
+msgstr "LOCATION"
 
 #. TRANSLATORS: command description
 msgid "Download a file"
-msgstr ""
+msgstr "Last ned en fil"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[FILENAME1] [FILENAME2]"
-msgstr ""
+msgstr "[FILENAME1] [FILENAME2]"
 
 #. TRANSLATORS: command description
 msgid "Test a device using a JSON manifest"
-msgstr ""
+msgstr "Test en enhet med et JSON-manifest"
 
 #. TRANSLATORS: command description
 msgid "Emulate a device using a JSON manifest"
-msgstr ""
+msgstr "Emuler en enhet med et JSON-manifest"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[REASON] [TIMEOUT]"
-msgstr ""
+msgstr "[REASON] [TIMEOUT]"
 
 #. TRANSLATORS: command description
 msgid "Inhibit the system to prevent upgrades"
-msgstr ""
+msgstr "Sperr systemet for å hindre oppgraderinger"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "INHIBIT-ID"
-msgstr ""
+msgstr "INHIBIT-ID"
 
 #. TRANSLATORS: command description
 msgid "Uninhibit the system to allow upgrades"
-msgstr ""
+msgstr "Opphev sperringen av systemet for å tillate oppgraderinger"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "GUID|DEVICE-ID"
-msgstr ""
+msgstr "GUID|DEVICE-ID"
 
 #. TRANSLATORS: command description
 msgid "Wait for a device to appear"
-msgstr ""
+msgstr "Vent på at en enhet skal dukke opp"
 
 #. TRANSLATORS: command description
 msgid "Asks the daemon to quit"
-msgstr ""
+msgstr "Ber tjenesten avslutte"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[SETTING1] [SETTING2] [--no-authenticate]"
-msgstr ""
+msgstr "[SETTING1] [SETTING2] [--no-authenticate]"
 
 #. TRANSLATORS: command description
 msgid "Retrieve BIOS settings.  If no arguments are passed all settings are returned"
-msgstr ""
+msgstr "Hent BIOS-innstillinger. Uten argumenter returneres alle innstillingene"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "SETTING1 VALUE1 [SETTING2] [VALUE2]"
-msgstr ""
+msgstr "SETTING1 VALUE1 [SETTING2] [VALUE2]"
 
 #. TRANSLATORS: command description
 msgid "Sets one or more BIOS settings"
-msgstr ""
+msgstr "Angir én eller flere BIOS-innstillinger"
 
 #. TRANSLATORS: command description
 msgid "Adds devices to watch for future emulation"
-msgstr ""
+msgstr "Legger til enheter som skal overvåkes for framtidig emulering"
 
 #. TRANSLATORS: command description
 msgid "Removes devices to watch for future emulation"
-msgstr ""
+msgstr "Fjerner enheter fra overvåking for framtidig emulering"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[APPSTREAM_ID]"
-msgstr ""
+msgstr "[APPSTREAM_ID]"
 
 #. TRANSLATORS: command description
 msgid "Fix a specific host security attribute"
-msgstr ""
+msgstr "Rett et bestemt sikkerhetsattributt på verten"
 
 #. TRANSLATORS: command description
 msgid "Undo the host security attribute fix"
-msgstr ""
+msgstr "Angre rettingen av sikkerhetsattributtet på verten"
 
 #. TRANSLATORS: command description
 msgid "Upload the list of updatable devices to a remote server"
-msgstr ""
+msgstr "Last opp listen over enheter som kan oppdateres, til en ekstern tjener"
 
 #. TRANSLATORS: command description
 msgid "Return all the hardware IDs for the machine"
-msgstr ""
+msgstr "Returner alle maskinvare-ID-ene for maskinen"
 
 #. TRANSLATORS: command description
 msgid "Monitor the daemon for events"
-msgstr ""
+msgstr "Overvåk tjenesten for hendelser"
 
 #. TRANSLATORS: try to help
 msgid "Ignoring SSL strict checks, to do this automatically in the future export DISABLE_SSL_STRICT in your environment"
-msgstr ""
+msgstr "Ser bort fra strenge SSL-kontroller. For å gjøre dette automatisk i framtiden kan du eksportere DISABLE_SSL_STRICT i miljøet ditt"
 
 #. TRANSLATORS: try to help
 msgid "The system clock has not been set correctly and downloading files may fail."
-msgstr ""
+msgstr "Systemklokken er ikke riktig stilt, og nedlasting av filer kan mislykkes."
 
 #. TRANSLATORS: explain how to get help,
 #. * where $1 is something like 'fwupdmgr --help'
 #, c-format
 msgid "Use %s for help"
-msgstr ""
+msgstr "Bruk %s for hjelp"
 
 #. TRANSLATORS: the user just typed in fwupdmgr with no command
 msgid "No command specified"
-msgstr ""
+msgstr "Ingen kommando er oppgitt"
 
 #. TRANSLATORS: a feature is something like "can show an image"
 msgid "Failed to set front-end features"
-msgstr ""
+msgstr "Klarte ikke å angi funksjoner for grensesnittet"
 
 #. TRANSLATORS: the user isn't reading the question
 #, c-format
 msgid "Please enter a number from 0 to %u:"
-msgstr ""
+msgstr "Skriv inn et tall fra 0 til %u:"
 
 #. TRANSLATORS: the user isn't reading the question
 #. -- %1 is 'Y' and %2 is 'N'
 #, c-format
 msgid "Please enter either %s or %s:"
-msgstr ""
+msgstr "Skriv inn enten %s eller %s:"
 
 #. TRANSLATORS: daemon is inactive
 msgid "Idle…"
-msgstr ""
+msgstr "Inaktiv…"
 
 #. TRANSLATORS: decompressing the firmware file
 msgid "Decompressing…"
-msgstr ""
+msgstr "Dekomprimerer…"
 
 #. TRANSLATORS: parsing the firmware information
 msgid "Loading…"
-msgstr ""
+msgstr "Laster inn…"
 
 #. TRANSLATORS: restarting the device to pick up new F/W
 msgid "Restarting device…"
-msgstr ""
+msgstr "Starter enheten på nytt…"
 
 #. TRANSLATORS: reading from the flash chips
 msgid "Reading…"
-msgstr ""
+msgstr "Leser…"
 
 #. TRANSLATORS: writing to the flash chips
 msgid "Writing…"
-msgstr ""
+msgstr "Skriver…"
 
 #. TRANSLATORS: erasing contents of the flash chips
 msgid "Erasing…"
-msgstr ""
+msgstr "Sletter…"
 
 #. TRANSLATORS: verifying we wrote the firmware correctly
 msgid "Verifying…"
-msgstr ""
+msgstr "Kontrollerer…"
 
 #. TRANSLATORS: scheduling an update to be done on the next boot
 msgid "Scheduling…"
-msgstr ""
+msgstr "Planlegger…"
 
 #. TRANSLATORS: downloading from a remote server
 msgid "Downloading…"
-msgstr ""
+msgstr "Laster ned…"
 
 #. TRANSLATORS: waiting for user to authenticate
 msgid "Authenticating…"
-msgstr ""
+msgstr "Autentiserer…"
 
 #. TRANSLATORS: waiting for device to do something
 msgid "Waiting…"
-msgstr ""
+msgstr "Venter…"
 
 #. TRANSLATORS: time remaining for completing firmware flash
 msgid "Less than one minute remaining"
-msgstr ""
+msgstr "Mindre enn ett minutt igjen"
 
 #. TRANSLATORS: more than a minute
 #, c-format
 msgid "%.0f minute remaining"
 msgid_plural "%.0f minutes remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%.0f minutt igjen"
+msgstr[1] "%.0f minutter igjen"
 
 #. TRANSLATORS: this is a prefix on the console
 msgid "WARNING"
-msgstr ""
+msgstr "ADVARSEL"
 
 #. TRANSLATORS: turn on all debugging
 msgid "Show debugging information for all domains"
-msgstr ""
+msgstr "Vis feilsøkingsinformasjon for alle domener"
 
 #. TRANSLATORS: turn on all debugging
 msgid "Do not include timestamp prefix"
-msgstr ""
+msgstr "Ikke ta med tidsstempelprefiks"
 
 #. TRANSLATORS: turn on all debugging
 msgid "Do not include log domain prefix"
-msgstr ""
+msgstr "Ikke ta med loggdomeneprefiks"
 
 #. TRANSLATORS: this is for daemon development
 msgid "Show daemon verbose information for a particular domain"
-msgstr ""
+msgstr "Vis detaljert informasjon fra tjenesten for et bestemt domene"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "Debugging Options"
-msgstr ""
+msgstr "Feilsøkingsvalg"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "Show debugging options"
-msgstr ""
+msgstr "Vis feilsøkingsvalg"
 
 #. TRANSLATORS: another fwupdtool instance is already running
 msgid "Failed to lock"
-msgstr ""
+msgstr "Klarte ikke å låse"
 
 #. TRANSLATORS: comment explaining result of command
 msgid "Successfully disabled test devices"
-msgstr ""
+msgstr "Testenhetene er slått av"
 
 #. TRANSLATORS: comment explaining result of command
 msgid "Successfully enabled test devices"
-msgstr ""
+msgstr "Testenhetene er slått på"
 
 #. TRANSLATORS: nothing found
 msgid "No firmware IDs found"
-msgstr ""
+msgstr "Fant ingen fastvare-ID-er"
 
 #. TRANSLATORS: nothing found
 msgid "No firmware found"
-msgstr ""
+msgstr "Fant ingen fastvare"
 
 #. TRANSLATORS: get interactive prompt
 msgid "Choose firmware"
-msgstr ""
+msgstr "Velg fastvare"
 
 #. TRANSLATORS: decompressing images from a container firmware
 msgid "Writing file:"
-msgstr ""
+msgstr "Skriver fil:"
 
 #. TRANSLATORS: Volume has been chosen by the user
 msgid "Selected volume"
-msgstr ""
+msgstr "Valgt volum"
 
 #. TRANSLATORS: get interactive prompt
 msgid "Choose volume"
-msgstr ""
+msgstr "Velg volum"
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments, expected INDEX NAME TARGET [MOUNTPOINT]"
-msgstr ""
+msgstr "Ugyldige argumenter, ventet INDEX NAME TARGET [MOUNTPOINT]"
 
 #. TRANSLATORS: error message
 msgid "Already exists, and no --force specified"
-msgstr ""
+msgstr "Finnes allerede, og --force er ikke oppgitt"
 
 #. TRANSLATORS: error message
 #, c-format
 msgid "No volume matched %s"
-msgstr ""
+msgstr "Ingen volumer samsvarte med %s"
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments, expected base-16 integer"
-msgstr ""
+msgstr "Ugyldige argumenter, ventet et heltall med grunntall 16"
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments, expected INDEX KEY [VALUE]"
-msgstr ""
+msgstr "Ugyldige argumenter, ventet INDEX KEY [VALUE]"
 
 #. TRANSLATORS: try to treat the legacy format as a hive
 msgid "The EFI boot entry was not in hive format, falling back"
-msgstr ""
+msgstr "EFI-oppstartsoppføringen var ikke i hive-format, faller tilbake"
 
 #. TRANSLATORS: the boot entry was in a legacy format
 msgid "The EFI boot entry is not in hive format, and shim may not be new enough to read it."
-msgstr ""
+msgstr "EFI-oppstartsoppføringen er ikke i hive-format, og shim er kanskje ikke ny nok til å lese den."
 
 #. TRANSLATORS: ask the user if it's okay to convert,
 #. * "it" being the data contained in the EFI boot entry
 msgid "Do you want to convert it now?"
-msgstr ""
+msgstr "Vil du konvertere den nå?"
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments, expected GUID"
-msgstr ""
+msgstr "Ugyldige argumenter, ventet GUID"
 
 #. TRANSLATORS: error message
 msgid "Invalid arguments, expected at least ARCHIVE FIRMWARE METAINFO"
-msgstr ""
+msgstr "Ugyldige argumenter, ventet minst ARCHIVE FIRMWARE METAINFO"
 
 #. TRANSLATORS: command line option
 msgid "Ignore firmware checksum failures"
-msgstr ""
+msgstr "Se bort fra feil i kontrollsummen for fastvaren"
 
 #. TRANSLATORS: command line option
 msgid "Ignore firmware hardware mismatch failures"
-msgstr ""
+msgstr "Se bort fra feil der fastvare og maskinvare ikke samsvarer"
 
 #. TRANSLATORS: command line option
 msgid "Ignore non-critical firmware requirements"
-msgstr ""
+msgstr "Se bort fra ikke-kritiske krav til fastvaren"
 
 #. TRANSLATORS: command line option
 msgid "Do not search the firmware when parsing"
-msgstr ""
+msgstr "Ikke søk i fastvaren under tolking"
 
 #. TRANSLATORS: command line option
 msgid "Manually enable specific plugins"
-msgstr ""
+msgstr "Slå på bestemte tillegg manuelt"
 
 msgid "Location of public key directories used for JCat verification"
-msgstr ""
+msgstr "Plassering av mapper med offentlige nøkler for JCat-kontroll"
 
 msgid "Prefix for import and output files"
-msgstr ""
+msgstr "Prefiks for import- og utfiler"
 
 #. TRANSLATORS: command description
 msgid "Dump SMBIOS data from a file"
-msgstr ""
+msgstr "Skriv ut SMBIOS-data fra en fil"
 
 #. TRANSLATORS: command description
 msgid "Get all device flags supported by fwupd"
-msgstr ""
+msgstr "Hent alle enhetsflagg som fwupd støtter"
 
 #. TRANSLATORS: command description
 msgid "Attach to firmware mode"
-msgstr ""
+msgstr "Koble til i fastvaremodus"
 
 #. TRANSLATORS: command description
 msgid "Get device report metadata"
-msgstr ""
+msgstr "Hent metadata for enhetsrapport"
 
 #. TRANSLATORS: command description
 msgid "Detach to bootloader mode"
-msgstr ""
+msgstr "Koble fra til oppstartslastermodus"
 
 #. TRANSLATORS: command description
 msgid "Unbind current driver"
-msgstr ""
+msgstr "Koble fra den nåværende driveren"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "SUBSYSTEM DRIVER [DEVICE-ID|GUID]"
-msgstr ""
+msgstr "SUBSYSTEM DRIVER [DEVICE-ID|GUID]"
 
 #. TRANSLATORS: command description
 msgid "Bind new kernel driver"
-msgstr ""
+msgstr "Bind en ny kjernedriver"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "HWIDS-FILE"
-msgstr ""
+msgstr "HWIDS-FILE"
 
 #. TRANSLATORS: command description
 msgid "Save a file that allows generation of hardware IDs"
-msgstr ""
+msgstr "Lagre en fil som gjør det mulig å generere maskinvare-ID-er"
 
 #. TRANSLATORS: command description
 msgid "Load a file that allows generation of hardware IDs"
-msgstr ""
+msgstr "Last inn en fil som gjør det mulig å generere maskinvare-ID-er"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
-msgstr ""
+msgstr "TEXT"
 
 #. TRANSLATORS: command description
 msgctxt "command-description"
 msgid "Sign data using the client certificate"
-msgstr ""
+msgstr "Signer data med klientsertifikatet"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME CERTIFICATE PRIVATE-KEY"
-msgstr ""
+msgstr "FILENAME CERTIFICATE PRIVATE-KEY"
 
 #. TRANSLATORS: command description
 msgid "Sign a firmware with a new key"
-msgstr ""
+msgstr "Signer fastvare med en ny nøkkel"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME [DEVICE-ID|GUID]"
-msgstr ""
+msgstr "FILENAME [DEVICE-ID|GUID]"
 
 #. TRANSLATORS: command description
 msgid "Read a firmware blob from a device"
-msgstr ""
+msgstr "Les en fastvareblob fra en enhet"
 
 #. TRANSLATORS: command description
 msgid "Read a firmware from a device"
-msgstr ""
+msgstr "Les fastvare fra en enhet"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME OFFSET DATA [FIRMWARE-TYPE]"
-msgstr ""
+msgstr "FILENAME OFFSET DATA [FIRMWARE-TYPE]"
 
 #. TRANSLATORS: command description
 msgid "Patch a firmware blob at a known offset"
-msgstr ""
+msgstr "Patch en fastvareblob ved en kjent forskyvning"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME-SRC FILENAME-DST [FIRMWARE-TYPE-SRC] [FIRMWARE-TYPE-DST]"
-msgstr ""
+msgstr "FILENAME-SRC FILENAME-DST [FIRMWARE-TYPE-SRC] [FIRMWARE-TYPE-DST]"
 
 #. TRANSLATORS: command description
 msgid "Convert a firmware file"
-msgstr ""
+msgstr "Konverter en fastvarefil"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "BUILDER-JSON FILENAME-DST"
-msgstr ""
+msgstr "BUILDER-JSON FILENAME-DST"
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
-msgstr ""
+msgstr "Bygg en fastvarefil"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME [FIRMWARE-TYPE]"
-msgstr ""
+msgstr "FILENAME [FIRMWARE-TYPE]"
 
 #. TRANSLATORS: command description
 msgid "Parse and show details about a firmware file"
-msgstr ""
+msgstr "Tolk og vis detaljer om en fastvarefil"
 
 #. TRANSLATORS: command description
 msgid "Export a firmware file structure to JSON"
-msgstr ""
+msgstr "Eksporter strukturen i en fastvarefil til JSON"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
-msgstr ""
+msgstr "Pakk ut en fastvareblob til bilder"
 
 #. TRANSLATORS: command description
 msgid "List the available firmware types"
-msgstr ""
+msgstr "List opp de tilgjengelige fastvaretypene"
 
 #. TRANSLATORS: command description
 msgid "List the available firmware GTypes"
-msgstr ""
+msgstr "List opp de tilgjengelige GTypene for fastvare"
 
 #. TRANSLATORS: command description
 msgid "Mounts the ESP"
-msgstr ""
+msgstr "Monterer ESP-en"
 
 #. TRANSLATORS: command description
 msgid "Unmounts the ESP"
-msgstr ""
+msgstr "Avmonterer ESP-en"
 
 #. TRANSLATORS: command description
 msgid "Lists files on the ESP"
-msgstr ""
+msgstr "Lister opp filer på ESP-en"
 
 #. TRANSLATORS: command description
 msgid "Erase all firmware update history"
-msgstr ""
+msgstr "Slett all historikk for fastvareoppdatering"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "ARCHIVE FIRMWARE METAINFO [FIRMWARE] [METAINFO] [JCATFILE]"
-msgstr ""
+msgstr "ARCHIVE FIRMWARE METAINFO [FIRMWARE] [METAINFO] [JCATFILE]"
 
 #. TRANSLATORS: command description
 msgid "Build a cabinet archive from a firmware blob and XML metadata"
-msgstr ""
+msgstr "Bygg et cabinet-arkiv fra en fastvareblob og XML-metadata"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgctxt "command-argument"
 msgid "GUID"
-msgstr ""
+msgstr "GUID"
 
 #. TRANSLATORS: command description
 msgid "List EFI variables with a specific GUID"
-msgstr ""
+msgstr "List opp EFI-variabler med en bestemt GUID"
 
 #. TRANSLATORS: command description
 msgid "List EFI boot parameters"
-msgstr ""
+msgstr "List opp EFI-oppstartsparametere"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "INDEX"
-msgstr ""
+msgstr "INDEX"
 
 #. TRANSLATORS: command description
 msgid "Set the EFI boot next"
-msgstr ""
+msgstr "Angi EFI BootNext"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "INDEX1,INDEX2"
-msgstr ""
+msgstr "INDEX1,INDEX2"
 
 #. TRANSLATORS: command description
 msgid "Set the EFI boot order"
-msgstr ""
+msgstr "Angi rekkefølgen for EFI-oppstart"
 
 #. TRANSLATORS: command description
 msgid "Delete an EFI boot entry"
-msgstr ""
+msgstr "Slett en EFI-oppstartsoppføring"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "INDEX NAME TARGET [MOUNTPOINT]"
-msgstr ""
+msgstr "INDEX NAME TARGET [MOUNTPOINT]"
 
 #. TRANSLATORS: command description
 msgid "Create an EFI boot entry"
-msgstr ""
+msgstr "Opprett en EFI-oppstartsoppføring"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "INDEX KEY [VALUE]"
-msgstr ""
+msgstr "INDEX KEY [VALUE]"
 
 #. TRANSLATORS: command description
 msgid "Set or remove an EFI boot hive entry"
-msgstr ""
+msgstr "Angi eller fjern en EFI-oppføring i oppstarts-hive"
 
 #. TRANSLATORS: command description
 msgid "List EFI boot files"
-msgstr ""
+msgstr "List opp EFI-oppstartsfiler"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[DEVICE]"
-msgstr ""
+msgstr "[DEVICE]"
 
 #. TRANSLATORS: command description
 msgid "Run the post-reboot cleanup action"
-msgstr ""
+msgstr "Kjør opprydding etter omstart"
 
 #. TRANSLATORS: command description
 msgid "Enables virtual testing devices"
-msgstr ""
+msgstr "Slår på virtuelle testenheter"
 
 #. TRANSLATORS: command description
 msgid "Disables virtual testing devices"
-msgstr ""
+msgstr "Slår av virtuelle testenheter"
 
 #. TRANSLATORS: command description
 msgid "Get all known version formats"
-msgstr ""
+msgstr "Hent alle kjente versjonsformater"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "VERSION1 VERSION2 [FORMAT]"
-msgstr ""
+msgstr "VERSION1 VERSION2 [FORMAT]"
 
 #. TRANSLATORS: command description
 msgid "Compares two versions for equality"
-msgstr ""
+msgstr "Sammenligner om to versjoner er like"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "KIND FILENAME"
-msgstr ""
+msgstr "KIND FILENAME"
 
 #. TRANSLATORS: command description
 msgid "Calculates a CRC of a file"
-msgstr ""
+msgstr "Beregner en CRC for en fil"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "CRC FILENAME"
-msgstr ""
+msgstr "CRC FILENAME"
 
 #. TRANSLATORS: command description
 msgid "Finds an algorithm that matches the file CRC"
-msgstr ""
+msgstr "Finner en algoritme som samsvarer med CRC-en til filen"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[PCR]"
-msgstr ""
+msgstr "[PCR]"
 
 #. TRANSLATORS: command description
 msgid "Parse the system PCR eventlog"
-msgstr ""
+msgstr "Tolk PCR-hendelsesloggen til systemet"
 
 #. TRANSLATORS: command description
 msgid "Show information about a JCat file"
-msgstr ""
+msgstr "Vis informasjon om en JCat-fil"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME ID ALIAS_ID"
-msgstr ""
+msgstr "FILENAME ID ALIAS_ID"
 
 #. TRANSLATORS: command description
 msgid "Add an alias for a specific JCat item"
-msgstr ""
+msgstr "Legg til et alias for et bestemt JCat-element"
 
 #. TRANSLATORS: command description
 msgid "Remove an alias for a specific JCat item"
-msgstr ""
+msgstr "Fjern et alias for et bestemt JCat-element"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME [KIND]"
-msgstr ""
+msgstr "FILENAME [KIND]"
 
 #. TRANSLATORS: command description
 msgid "Exports all embedded signatures to files"
-msgstr ""
+msgstr "Eksporterer alle innebygde signaturer til filer"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME DATA DETACHED_KEY"
-msgstr ""
+msgstr "FILENAME DATA DETACHED_KEY"
 
 #. TRANSLATORS: command description
 msgid "Import an existing signature to a JCat file"
-msgstr ""
+msgstr "Importer en eksisterende signatur til en JCat-fil"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME SOURCE [KIND[:VARIANT]] [TARGET]"
-msgstr ""
+msgstr "FILENAME SOURCE [KIND[:VARIANT]] [TARGET]"
 
 #. TRANSLATORS: command description
 msgid "Add a self-signed signature to a JCat file"
-msgstr ""
+msgstr "Legg til en selvsignert signatur i en JCat-fil"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME SOURCE CERT PRIVKEY [KIND[:VARIANT]] [TARGET]"
-msgstr ""
+msgstr "FILENAME SOURCE CERT PRIVKEY [KIND[:VARIANT]] [TARGET]"
 
 #. TRANSLATORS: command description
 msgid "Add a signature to a JCat file"
-msgstr ""
+msgstr "Legg til en signatur i en JCat-fil"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME [SOURCE]"
-msgstr ""
+msgstr "FILENAME [SOURCE]"
 
 #. TRANSLATORS: command description
 msgid "Verify a signature from a JCat file"
-msgstr ""
+msgstr "Kontroller en signatur fra en JCat-fil"
 
 #. TRANSLATORS: CLI description
 msgid "This tool allows an administrator to use the fwupd plugins without being installed on the host system."
-msgstr ""
+msgstr "Med dette verktøyet kan en administrator bruke fwupd-tillegg uten at de er installert på vertssystemet."
 
 #. TRANSLATORS: this is shown in the MOTD
 #, c-format
 msgid "%u device has been updated and needs a reboot."
 msgid_plural "%u devices have been updated and need a reboot."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u enhet er oppdatert og trenger omstart."
+msgstr[1] "%u enheter er oppdatert og trenger omstart."
 
 #. TRANSLATORS: this is shown in the MOTD
 #, c-format
 msgid "Reboot to complete the update."
-msgstr ""
+msgstr "Start på nytt for å fullføre oppdateringen."
 
 #. TRANSLATORS: this is shown in the MOTD
 #, c-format
 msgid "%u device is not the best known configuration."
 msgid_plural "%u devices are not the best known configuration."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u enhet har ikke det beste kjente oppsettet."
+msgstr[1] "%u enheter har ikke det beste kjente oppsettet."
 
 #. TRANSLATORS: this is shown in the MOTD -- %1 is the
 #. * command name, e.g. `fwupdmgr sync`
 #, c-format
 msgid "Run `%s` to complete this action."
-msgstr ""
+msgstr "Kjør `%s` for å fullføre denne handlingen."
 
 #. TRANSLATORS: this is shown in the MOTD
 #, c-format
 msgid "%u device has a firmware upgrade available."
 msgid_plural "%u devices have a firmware upgrade available."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u enhet har en fastvareoppgradering tilgjengelig."
+msgstr[1] "%u enheter har en fastvareoppgradering tilgjengelig."
 
 #. TRANSLATORS: this is shown in the MOTD -- %1 is the
 #. * command name, e.g. `fwupdmgr get-upgrades`
 #, c-format
 msgid "Run `%s` for more information."
-msgstr ""
+msgstr "Kjør `%s` for mer informasjon."
 
 #. TRANSLATORS: exit after we've started up, used for user profiling
 msgid "Exit after a small delay"
-msgstr ""
+msgstr "Avslutt etter en kort forsinkelse"
 
 #. TRANSLATORS: exit straight away, used for automatic profiling
 msgid "Exit after the engine has loaded"
-msgstr ""
+msgstr "Avslutt når motoren er lastet inn"
 
 #. TRANSLATORS: program name
 msgid "Firmware Update Daemon"
-msgstr ""
+msgstr "Tjeneste for fastvareoppdatering"
 
 #. TRANSLATORS: program summary
 msgid "Firmware Update D-Bus Service"
-msgstr ""
+msgstr "D-Bus-tjeneste for fastvareoppdatering"
 
 #. TRANSLATORS: show the user a warning
 msgid "Your distributor may not have verified any of the firmware updates for compatibility with your system or connected devices."
-msgstr ""
+msgstr "Distributøren din har kanskje ikke kontrollert at noen av fastvareoppdateringene er kompatible med systemet ditt eller enhetene som er koblet til."
 
 #. TRANSLATORS: show the user a warning
 msgid "Enabling this remote is done at your own risk."
-msgstr ""
+msgstr "Du slår på denne fjernkilden på egen risiko."
 
 #. TRANSLATORS: Title: SPI refers to the flash chip in the computer
 msgid "SPI write"
-msgstr ""
+msgstr "SPI-skriving"
 
 #. TRANSLATORS: Title: SPI refers to the flash chip in the computer
 msgid "SPI lock"
-msgstr ""
+msgstr "SPI-lås"
 
 #. TRANSLATORS: Title: SPI refers to the flash chip in the computer
 msgid "SPI BIOS region"
-msgstr ""
+msgstr "SPI BIOS-region"
 
 #. TRANSLATORS: Title: SPI refers to the flash chip in the computer
 msgid "SPI BIOS Descriptor"
-msgstr ""
+msgstr "SPI BIOS-deskriptor"
 
 #. TRANSLATORS: Title: MTD is the acronym for Memory Technology Device
 msgid "Locked MTD"
-msgstr ""
+msgstr "Låst MTD"
 
 #. TRANSLATORS: Title: TCG is the acronym for 'Trusted Computing Group'
 msgid "Hardware disk encryption"
-msgstr ""
+msgstr "Maskinvarekryptering av disk"
 
 #. TRANSLATORS: Title: DMA as in https://en.wikipedia.org/wiki/DMA_attack
 msgid "Pre-boot DMA protection"
-msgstr ""
+msgstr "DMA-vern før oppstart"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel
 msgid "Intel BootGuard"
-msgstr ""
+msgstr "Intel BootGuard"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * verified boot refers to the way the boot process is verified
 msgid "Intel BootGuard verified boot"
-msgstr ""
+msgstr "Intel BootGuard verifisert oppstart"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * ACM means to verify the integrity of Initial Boot Block
 msgid "Intel BootGuard ACM protected"
-msgstr ""
+msgstr "Intel BootGuard ACM-vernet"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * error policy is what to do on failure
 msgid "Intel BootGuard error policy"
-msgstr ""
+msgstr "Intel BootGuard-feilpolicy"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * OTP = one time programmable
 msgid "Intel BootGuard OTP fuse"
-msgstr ""
+msgstr "Intel BootGuard OTP-fuse"
 
 #. TRANSLATORS: Title: CET = Control-flow Enforcement Technology,
 #. * enabled means supported by the processor
 msgid "CET Platform"
-msgstr ""
+msgstr "CET-plattform"
 
 #. TRANSLATORS: Title: CET = Control-flow Enforcement Technology,
 #. * Utilized by OS means the distribution enabled it
 msgid "CET OS Support"
-msgstr ""
+msgstr "CET-støtte i operativsystemet"
 
 #. TRANSLATORS: Title: SMAP = Supervisor Mode Access Prevention
 msgid "SMAP"
-msgstr ""
+msgstr "SMAP"
 
 #. TRANSLATORS: Title: Memory contents are encrypted, e.g. Intel TME
 msgid "Encrypted RAM"
-msgstr ""
+msgstr "Kryptert RAM"
 
 #. TRANSLATORS: Title:
 #. * https://en.wikipedia.org/wiki/Input%E2%80%93output_memory_management_unit
 msgid "IOMMU"
-msgstr ""
+msgstr "IOMMU"
 
 #. TRANSLATORS: Title: lockdown is a security mode of the kernel
 msgid "Linux kernel lockdown"
-msgstr ""
+msgstr "Linux-kjernen: lockdown"
 
 #. TRANSLATORS: Title: if it's tainted or not
 msgid "Linux kernel"
-msgstr ""
+msgstr "Linux-kjerne"
 
 #. TRANSLATORS: Title: swap space or swap partition
 msgid "Linux swap"
-msgstr ""
+msgstr "Linux-swap"
 
 #. TRANSLATORS: Title: sleep state
 msgid "Suspend-to-ram"
-msgstr ""
+msgstr "Suspend-to-ram"
 
 #. TRANSLATORS: Title: a better sleep state
 msgid "Suspend-to-idle"
-msgstr ""
+msgstr "Suspend-to-idle"
 
 #. TRANSLATORS: Title: PK is the 'platform key' for the machine
 msgid "UEFI platform key"
-msgstr ""
+msgstr "UEFI-plattformnøkkel"
 
 #. TRANSLATORS: Title: SB is a way of locking down UEFI
 msgid "UEFI secure boot"
-msgstr ""
+msgstr "UEFI Secure Boot"
 
 #. TRANSLATORS: Title: Bootservice is when only readable from early-boot
 msgid "UEFI bootservice variables"
-msgstr ""
+msgstr "UEFI bootservice-variabler"
 
 #. TRANSLATORS: Title: PCRs (Platform Configuration Registers) shouldn't be empty
 msgid "TPM empty PCRs"
-msgstr ""
+msgstr "Tomme TPM PCR-er"
 
 #. TRANSLATORS: Title: the PCR is rebuilt from the TPM event log
 msgid "TPM PCR0 reconstruction"
-msgstr ""
+msgstr "TPM PCR0-rekonstruksjon"
 
 #. TRANSLATORS: Title: TPM = Trusted Platform Module
 msgid "TPM v2.0"
-msgstr ""
+msgstr "TPM v2.0"
 
 #. TRANSLATORS: Title: %s is ME kind, e.g. CSME/TXT
 #, c-format
 msgid "%s manufacturing mode"
-msgstr ""
+msgstr "Produksjonsmodus for %s"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine
 msgid "MEI manufacturing mode"
-msgstr ""
+msgstr "MEI-produksjonsmodus"
 
 #. TRANSLATORS: Title: %s is ME kind, e.g. CSME/TXT
 #, c-format
 msgid "%s override"
-msgstr ""
+msgstr "Overstyring av %s"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine, and the
 #. * "override" is the physical PIN that can be driven to
 #. * logic high -- luckily it is probably not accessible to
 #. * end users on consumer boards
 msgid "MEI override"
-msgstr ""
+msgstr "MEI-overstyring"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine, and key refer
 #. * to the private/public key used to secure loading of firmware
 msgid "MEI key manifest"
-msgstr ""
+msgstr "MEI-nøkkelmanifest"
 
 #. TRANSLATORS: Title: %1 is ME kind, e.g. CSME/TXT, %2 is a version number
 #.
 #, c-format
 msgid "%s v%s"
-msgstr ""
+msgstr "%s v%s"
 
 #. TRANSLATORS: Title: %s is ME kind, e.g. CSME/TXT
 #, c-format
 msgid "%s version"
-msgstr ""
+msgstr "%s-versjon"
 
 msgid "MEI version"
-msgstr ""
+msgstr "MEI-versjon"
 
 #. TRANSLATORS: Title: if firmware updates are available
 msgid "Firmware updates"
-msgstr ""
+msgstr "Fastvareoppdateringer"
 
 #. TRANSLATORS: Title: if we can verify the firmware checksums
 msgid "Firmware attestation"
-msgstr ""
+msgstr "Fastvareattestering"
 
 #. TRANSLATORS: Title: if the fwupd plugins are all present and correct
 msgid "fwupd plugins"
-msgstr ""
+msgstr "fwupd-tillegg"
 
 #. TRANSLATORS: Title: Allows debugging of parts using proprietary hardware
 msgid "Platform debugging"
-msgstr ""
+msgstr "Feilsøking av plattformen"
 
 #. TRANSLATORS: Title: if fwupd supports HSI on this chip
 msgid "Supported CPU"
-msgstr ""
+msgstr "Støttet CPU"
 
 #. TRANSLATORS: Title: if firmware enforces rollback protection
 msgid "Processor rollback protection"
-msgstr ""
+msgstr "Vern mot tilbakerulling for prosessoren"
 
 #. TRANSLATORS: Title: APU is root of trust
 msgid "Platform secure boot"
-msgstr ""
+msgstr "Plattform Secure Boot"
 
 #. TRANSLATORS: Title: if hardware enforces control of SPI replays
 msgid "SPI replay protection"
-msgstr ""
+msgstr "SPI-vern mot replay"
 
 #. TRANSLATORS: Title: if hardware enforces control of SPI writes
 msgid "SPI write protection"
-msgstr ""
+msgstr "SPI-skrivevern"
 
 #. TRANSLATORS: Title: if firmware verifies the next firmware stage
 msgid "coreboot verified boot"
-msgstr ""
+msgstr "coreboot verifisert oppstart"
 
 #. TRANSLATORS: Title: if the part has been fused
 msgid "Fused platform"
-msgstr ""
+msgstr "Fused plattform"
 
 #. TRANSLATORS: Title: if we are emulating a different host
 msgid "Emulated host"
-msgstr ""
+msgstr "Emulert vert"
 
 #. TRANSLATORS: Title: if firmware enforces rollback protection
 msgid "BIOS rollback protection"
-msgstr ""
+msgstr "Vern mot tilbakerulling for BIOS"
 
 #. TRANSLATORS: Title: GDS is where the CPU leaks information
 msgid "Intel GDS mitigation"
-msgstr ""
+msgstr "Intel GDS-mottiltak"
 
 #. TRANSLATORS: Title: Whether BIOS Firmware updates is enabled
 msgid "BIOS firmware updates"
-msgstr ""
+msgstr "BIOS-fastvareoppdateringer"
 
 #. TRANSLATORS: Title: Whether firmware is locked down
 msgid "SMM locked down"
-msgstr ""
+msgstr "SMM er låst"
 
 #. TRANSLATORS: Title: is UEFI early-boot memory protection turned on
 msgid "UEFI memory protection"
-msgstr ""
+msgstr "UEFI-minnevern"
 
 #. TRANSLATORS: Title: is UEFI early-boot memory protection turned on
 msgid "UEFI NX protection"
-msgstr ""
+msgstr "UEFI NX-vern"
 
 #. TRANSLATORS: Title: is UEFI db up-to-date
 msgid "UEFI db (Microsoft UEFI)"
-msgstr ""
+msgstr "UEFI db (Microsoft UEFI)"
 
 #. TRANSLATORS: Title: is UEFI db does not have a test key
 #. TRANSLATORS: Title: is UEFI db up-to-date
 msgid "UEFI db"
-msgstr ""
+msgstr "UEFI db"
 
 #. TRANSLATORS: Title: HP SureStart is a firmware security feature
 msgid "HP SureStart"
-msgstr ""
+msgstr "HP SureStart"
 
 #. TRANSLATORS: Title: can a user load malicious CPU microcode patches
 msgid "AMD microcode signature"
-msgstr ""
+msgstr "AMD-mikrokodesignatur"
 
 #. TRANSLATORS: Title: firmware refers to the flash chip in the computer
 msgid "Firmware Write Protection"
-msgstr ""
+msgstr "Skrivevern for fastvare"
 
 #. TRANSLATORS: Title: firmware refers to the flash chip in the computer
 msgid "Firmware Write Protection Lock"
-msgstr ""
+msgstr "Lås for skrivevern for fastvare"
 
 #. TRANSLATORS: Title: SPI refers to the flash chip in the computer
 msgid "Firmware BIOS Region"
-msgstr ""
+msgstr "BIOS-region for fastvare"
 
 #. TRANSLATORS: Title: firmware refers to the flash chip in the computer
 msgid "Firmware BIOS Descriptor"
-msgstr ""
+msgstr "BIOS-deskriptor for fastvare"
 
 #. TRANSLATORS: Title: TCG is the acronym for 'Trusted Computing Group'
 msgid "Hardware Disk Encryption"
-msgstr ""
+msgstr "Maskinvarekryptering av disk"
 
 #. TRANSLATORS: Title: DMA as in https://en.wikipedia.org/wiki/DMA_attack
 msgid "Pre-boot DMA Protection"
-msgstr ""
+msgstr "DMA-vern før oppstart"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * verified boot refers to the way the boot process is verified
 msgid "Intel BootGuard Verified Boot"
-msgstr ""
+msgstr "Intel BootGuard verifisert oppstart"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * ACM means to verify the integrity of Initial Boot Block
 msgid "Intel BootGuard ACM Protected"
-msgstr ""
+msgstr "Intel BootGuard ACM-vernet"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel,
 #. * error policy is what to do on failure
 msgid "Intel BootGuard Error Policy"
-msgstr ""
+msgstr "Intel BootGuard-feilpolicy"
 
 #. TRANSLATORS: Title: BootGuard is a trademark from Intel
 msgid "Intel BootGuard Fuse"
-msgstr ""
+msgstr "Intel BootGuard-fuse"
 
 #. TRANSLATORS: Title: CET = Control-flow Enforcement Technology
 msgid "Control-flow Enforcement Technology"
-msgstr ""
+msgstr "Control-flow Enforcement Technology"
 
 #. TRANSLATORS: Title: SMAP = Supervisor Mode Access Prevention
 msgid "Supervisor Mode Access Prevention"
-msgstr ""
+msgstr "Supervisor Mode Access Prevention"
 
 #. TRANSLATORS: Title:
 #. * https://en.wikipedia.org/wiki/Input%E2%80%93output_memory_management_unit
 msgid "IOMMU Protection"
-msgstr ""
+msgstr "IOMMU-vern"
 
 #. TRANSLATORS: Title: lockdown is a security mode of the kernel
 msgid "Linux Kernel Lockdown"
-msgstr ""
+msgstr "Linux Kernel Lockdown"
 
 #. TRANSLATORS: Title: if it's tainted or not
 msgid "Linux Kernel Verification"
-msgstr ""
+msgstr "Kontroll av Linux-kjernen"
 
 #. TRANSLATORS: Title: swap space or swap partition
 msgid "Linux Swap"
-msgstr ""
+msgstr "Linux-swap"
 
 #. TRANSLATORS: Title: sleep state
 msgid "Suspend To RAM"
-msgstr ""
+msgstr "Suspend to RAM"
 
 #. TRANSLATORS: Title: a better sleep state
 msgid "Suspend To Idle"
-msgstr ""
+msgstr "Suspend to Idle"
 
 #. TRANSLATORS: Title: PK is the 'platform key' for the machine
 msgid "UEFI Platform Key"
-msgstr ""
+msgstr "UEFI-plattformnøkkel"
 
 #. TRANSLATORS: Title: SB is a way of locking down UEFI
 msgid "UEFI Secure Boot"
-msgstr ""
+msgstr "UEFI Secure Boot"
 
 #. TRANSLATORS: Title: Bootservice is when only readable from early-boot
 msgid "UEFI Bootservice Variables"
-msgstr ""
+msgstr "UEFI bootservice-variabler"
 
 #. TRANSLATORS: Title: PCRs (Platform Configuration Registers) shouldn't be empty
 msgid "TPM Platform Configuration"
-msgstr ""
+msgstr "TPM-plattformoppsett"
 
 #. TRANSLATORS: Title: the PCR is rebuilt from the TPM event log
 msgid "TPM Reconstruction"
-msgstr ""
+msgstr "TPM-rekonstruksjon"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine
 msgid "Intel Management Engine Manufacturing Mode"
-msgstr ""
+msgstr "Produksjonsmodus for Intel Management Engine"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine, and the "override" is enabled
 #. * with a jumper -- luckily it is probably not accessible to end users on consumer
 #. * boards
 msgid "Intel Management Engine Override"
-msgstr ""
+msgstr "Overstyring av Intel Management Engine"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine, and key refers
 #. * to the private/public key used to secure loading of firmware
 msgid "MEI Key Manifest"
-msgstr ""
+msgstr "MEI-nøkkelmanifest"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine
 msgid "Intel Management Engine Version"
-msgstr ""
+msgstr "Versjon av Intel Management Engine"
 
 #. TRANSLATORS: Title: if firmware updates are available
 msgid "Firmware Updates"
-msgstr ""
+msgstr "Fastvareoppdateringer"
 
 #. TRANSLATORS: Title: if we can verify the firmware checksums
 msgid "Firmware Attestation"
-msgstr ""
+msgstr "Fastvareattestering"
 
 #. TRANSLATORS: Title: if the fwupd plugins are all present and correct
 msgid "Firmware Updater Verification"
-msgstr ""
+msgstr "Kontroll av fastvareoppdatereren"
 
 #. TRANSLATORS: Title: Allows debugging of parts using proprietary hardware
 msgid "Platform Debugging"
-msgstr ""
+msgstr "Feilsøking av plattformen"
 
 #. TRANSLATORS: Title: if fwupd supports HSI on this chip
 msgid "Processor Security Checks"
-msgstr ""
+msgstr "Sikkerhetskontroller for prosessoren"
 
 #. TRANSLATORS: Title: if firmware enforces rollback protection
 msgid "AMD Secure Processor Rollback Protection"
-msgstr ""
+msgstr "Vern mot tilbakerulling for AMD Secure Processor"
 
 #. TRANSLATORS: Title: APU is root of trust
 msgid "AMD Platform Secure Boot"
-msgstr ""
+msgstr "AMD Platform Secure Boot"
 
 #. TRANSLATORS: Title: if hardware enforces control of SPI replays
 msgid "AMD Firmware Replay Protection"
-msgstr ""
+msgstr "Vern mot replay for AMD-fastvare"
 
 #. TRANSLATORS: Title: if hardware enforces control of SPI writes
 msgid "AMD Firmware Write Protection"
-msgstr ""
+msgstr "Skrivevern for AMD-fastvare"
 
 #. TRANSLATORS: Title: if firmware verifies the next firmware stage
 msgid "coreboot Verified Boot"
-msgstr ""
+msgstr "coreboot verifisert oppstart"
 
 #. TRANSLATORS: Title: if the part has been fused
 msgid "Fused Platform"
-msgstr ""
+msgstr "Fused plattform"
 
 #. TRANSLATORS: Title: if firmware enforces rollback protection
 msgid "BIOS Rollback Protection"
-msgstr ""
+msgstr "Vern mot tilbakerulling for BIOS"
 
 #. TRANSLATORS: Title: GDS is where the CPU leaks information
 msgid "Intel GDS Mitigation"
-msgstr ""
+msgstr "Intel GDS-mottiltak"
 
 #. TRANSLATORS: Title: Whether BIOS Firmware updates is enabled
 msgid "BIOS Firmware Updates"
-msgstr ""
+msgstr "BIOS-fastvareoppdateringer"
 
 #. TRANSLATORS: Title: Whether firmware is locked down
 msgid "System Management Mode"
-msgstr ""
+msgstr "Systemstyringsmodus"
 
 #. TRANSLATORS: Title: is UEFI early-boot memory protection turned on
 msgid "UEFI Memory Protection"
-msgstr ""
+msgstr "UEFI-minnevern"
 
 #. TRANSLATORS: Title: is UEFI early-boot memory protection turned on
 msgid "UEFI NX Protection"
-msgstr ""
+msgstr "UEFI NX-vern"
 
 #. TRANSLATORS: Title: can a user load malicious CPU microcode patches
 msgid "AMD Microcode Signature"
-msgstr ""
+msgstr "AMD-mikrokodesignatur"
 
 #. TRANSLATORS: longer description
 msgid "Firmware Write Protection protects device firmware memory from being tampered with."
-msgstr ""
+msgstr "Skrivevern for fastvare beskytter fastvareminnet på enheten mot manipulering."
 
 #. TRANSLATORS: longer description
 msgid "Firmware BIOS Region protects device firmware memory from being tampered with."
-msgstr ""
+msgstr "BIOS-regionen for fastvare beskytter fastvareminnet på enheten mot manipulering."
 
 #. TRANSLATORS: longer description
 msgid "Firmware BIOS Descriptor protects device firmware memory from being tampered with."
-msgstr ""
+msgstr "BIOS-deskriptoren for fastvare beskytter fastvareminnet på enheten mot manipulering."
 
 #. TRANSLATORS: longer description
 msgid "Locked MTD prevents device firmware from being changed after the device has started."
-msgstr ""
+msgstr "Låst MTD hindrer at fastvaren på enheten endres etter at enheten har startet."
 
 #. TRANSLATORS: longer description
 msgid "Hardware disk encryption means that an attacker with physical access cannot read data from removed NVMe drives."
-msgstr ""
+msgstr "Maskinvarekryptering av disk betyr at en angriper med fysisk tilgang ikke kan lese data fra NVMe-enheter som er tatt ut."
 
 #. TRANSLATORS: longer description
 msgid "Pre-boot DMA protection prevents devices from accessing system memory after being connected to the computer."
-msgstr ""
+msgstr "DMA-vern før oppstart hindrer enheter i å få tilgang til systemminnet etter at de er koblet til datamaskinen."
 
 #. TRANSLATORS: longer description
 msgid "Intel BootGuard prevents unauthorized device software from operating when the device is started."
-msgstr ""
+msgstr "Intel BootGuard hindrer at uautorisert programvare på enheten kjører når enheten starter."
 
 msgid "Intel BootGuard Error Policy ensures the device does not continue to start if its device software has been tampered with."
-msgstr ""
+msgstr "Feilpolicyen i Intel BootGuard sørger for at enheten ikke fortsetter oppstarten hvis programvaren på enheten er manipulert."
 
 #. TRANSLATORS: longer description
 msgid "Control-Flow Enforcement Technology detects and prevents certain methods for running malicious software on the device."
-msgstr ""
+msgstr "Control-Flow Enforcement Technology oppdager og hindrer visse metoder for å kjøre skadelig programvare på enheten."
 
 #. TRANSLATORS: longer description
 msgid "Supervisor Mode Access Prevention ensures critical parts of device memory are not accessed by less secure programs."
-msgstr ""
+msgstr "Supervisor Mode Access Prevention sørger for at mindre sikre programmer ikke får tilgang til kritiske deler av minnet på enheten."
 
 msgid "Encrypted RAM makes it impossible for information that is stored in device memory to be read if the memory chip is removed and accessed."
-msgstr ""
+msgstr "Kryptert RAM gjør det umulig å lese informasjon som er lagret i minnet på enheten, hvis minnebrikken tas ut og lest."
 
 #. TRANSLATORS: longer description
 msgid "IOMMU Protection prevents connected devices from accessing unauthorized parts of system memory."
-msgstr ""
+msgstr "IOMMU-vern hindrer tilkoblede enheter i å få tilgang til deler av systemminnet de ikke har tillatelse til."
 
 #. TRANSLATORS: longer description
 msgid "Linux Kernel Lockdown mode prevents administrator (root) accounts from accessing and changing critical parts of system software."
-msgstr ""
+msgstr "Linux Kernel Lockdown-modus hindrer administratorkontoer (root) i å få tilgang til og endre kritiske deler av systemprogramvaren."
 
 msgid "Linux Kernel Verification makes sure that critical system software has not been tampered with. Using device drivers which are not provided with the system can prevent this security feature from working correctly."
-msgstr ""
+msgstr "Kontroll av Linux-kjernen sørger for at kritisk systemprogramvare ikke er manipulert. Bruk av enhetsdrivere som ikke følger med systemet, kan hindre at denne sikkerhetsfunksjonen fungerer som den skal."
 
 msgid "Linux Kernel Swap temporarily saves information to disk as you work. If the information is not protected, it could be accessed by someone if they obtained the disk."
-msgstr ""
+msgstr "Linux Kernel Swap lagrer informasjon midlertidig på disken mens du arbeider. Hvis informasjonen ikke er beskyttet, kan andre få tilgang til den om de får tak i disken."
 
 #. TRANSLATORS: longer description
 msgid "Suspend to RAM allows the device to quickly go to sleep in order to save power. While the device has been suspended, its memory could be physically removed and its information accessed."
-msgstr ""
+msgstr "Suspend to RAM gjør at enheten raskt kan gå i hvilemodus for å spare strøm. Mens enheten er i hvilemodus, kan minnet tas ut fysisk og informasjonen leses."
 
 #. TRANSLATORS: longer description
 msgid "Suspend to Idle allows the device to quickly go to sleep in order to save power. While the device has been suspended, its memory could be physically removed and its information accessed."
-msgstr ""
+msgstr "Suspend to Idle gjør at enheten raskt kan gå i hvilemodus for å spare strøm. Mens enheten er i hvilemodus, kan minnet tas ut fysisk og informasjonen leses."
 
 #. TRANSLATORS: longer description
 msgid "The UEFI Platform Key is used to determine if device software comes from a trusted source."
-msgstr ""
+msgstr "UEFI-plattformnøkkelen brukes til å avgjøre om programvaren på enheten kommer fra en klarert kilde."
 
 #. TRANSLATORS: longer description
 msgid "UEFI Secure Boot prevents malicious software from being loaded when the device starts."
-msgstr ""
+msgstr "UEFI Secure Boot hindrer at skadelig programvare lastes inn når enheten starter."
 
 #. TRANSLATORS: longer description
 msgid "UEFI boot service variables should not be readable from runtime mode."
-msgstr ""
+msgstr "UEFI bootservice-variabler skal ikke kunne leses i kjøretidsmodus."
 
 #. TRANSLATORS: longer description
 msgid "The TPM (Trusted Platform Module) Platform Configuration is used to check whether the device start process has been modified."
-msgstr ""
+msgstr "Plattformoppsettet i TPM (Trusted Platform Module) brukes til å kontrollere om oppstartsprosessen på enheten er endret."
 
 #. TRANSLATORS: longer description
 msgid "The TPM (Trusted Platform Module) Reconstruction is used to check whether the device start process has been modified."
-msgstr ""
+msgstr "TPM-rekonstruksjonen (Trusted Platform Module) brukes til å kontrollere om oppstartsprosessen på enheten er endret."
 
 #. TRANSLATORS: longer description
 msgid "TPM (Trusted Platform Module) is a computer chip that detects when hardware components have been tampered with."
-msgstr ""
+msgstr "TPM (Trusted Platform Module) er en databrikke som oppdager når maskinvarekomponenter er manipulert."
 
 #. TRANSLATORS: longer description
 msgid "Manufacturing Mode is used when the device is manufactured and security features are not yet enabled."
-msgstr ""
+msgstr "Produksjonsmodus brukes når enheten produseres og sikkerhetsfunksjonene ennå ikke er slått på."
 
 #. TRANSLATORS: longer description
 msgid "Intel Management Engine Override disables checks for device software tampering."
-msgstr ""
+msgstr "Overstyring av Intel Management Engine slår av kontrollene som oppdager manipulering av programvaren på enheten."
 
 #. TRANSLATORS: longer description
 msgid "The Intel Management Engine Key Manifest must be valid so that the device firmware can be trusted by the CPU."
-msgstr ""
+msgstr "Nøkkelmanifestet for Intel Management Engine må være gyldig for at CPU-en skal kunne stole på fastvaren på enheten."
 
 #. TRANSLATORS: longer description
 msgid "The Intel Management Engine controls device components and needs to have a recent version to avoid security issues."
-msgstr ""
+msgstr "Intel Management Engine styrer komponenter i enheten og må ha en nyere versjon for å unngå sikkerhetsproblemer."
 
 #. TRANSLATORS: longer description
 msgid "Device software updates are provided for this device."
-msgstr ""
+msgstr "Det leveres programvareoppdateringer for denne enheten."
 
 #. TRANSLATORS: longer description
 msgid "Firmware Attestation checks device software using a reference copy, to make sure that it has not been changed."
-msgstr ""
+msgstr "Fastvareattestering kontrollerer programvaren på enheten mot en referansekopi, for å sikre at den ikke er endret."
 
 msgid "Firmware Updater Verification checks that software used for updating has not been tampered with."
-msgstr ""
+msgstr "Kontroll av fastvareoppdatereren sjekker at programvaren som brukes til oppdatering, ikke er manipulert."
 
 #. TRANSLATORS: longer description
 msgid "Platform Debugging allows device security features to be disabled. This should only be used by hardware manufacturers."
-msgstr ""
+msgstr "Feilsøking av plattformen gjør det mulig å slå av sikkerhetsfunksjoner på enheten. Dette bør bare brukes av maskinvareprodusenter."
 
 #. TRANSLATORS: longer description
 msgid "Each system should have tests to ensure firmware security."
-msgstr ""
+msgstr "Hvert system bør ha tester for å sikre fastvaresikkerheten."
 
 #. TRANSLATORS: longer description
 msgid "Rollback Protection prevents device software from being downgraded to an older version that has security problems."
-msgstr ""
+msgstr "Vern mot tilbakerulling hindrer at programvaren på enheten nedgraderes til en eldre versjon med sikkerhetsproblemer."
 
 #. TRANSLATORS: longer description
 msgid "Platform Secure Boot prevents unsigned software from being loaded when the device starts."
-msgstr ""
+msgstr "Platform Secure Boot hindrer at usignert programvare lastes inn når enheten starter."
 
 #. TRANSLATORS: longer description
 msgid "coreboot verified boot prevents unsigned firmware from being loaded when the device starts."
-msgstr ""
+msgstr "coreboot verifisert oppstart hindrer at usignert fastvare lastes inn når enheten starter."
 
 #. TRANSLATORS: longer description
 msgid "CPU Microcode must be updated to mitigate against various information-disclosure security issues."
-msgstr ""
+msgstr "CPU-mikrokoden må oppdateres for å motvirke ulike sikkerhetsproblemer som kan lekke informasjon."
 
 #. TRANSLATORS: longer description
 msgid "Enabling firmware updates for the BIOS allows fixing security issues."
-msgstr ""
+msgstr "Når fastvareoppdateringer for BIOS er slått på, kan sikkerhetsproblemer rettes."
 
 #. TRANSLATORS: longer description
 msgid "System management mode is used by the firmware to access resident BIOS code and data."
-msgstr ""
+msgstr "Systemstyringsmodus brukes av fastvaren for å få tilgang til BIOS-kode og -data som ligger i minnet."
 
 #. TRANSLATORS: longer description
 msgid "The UEFI system can set up memory attributes at boot which prevent common exploits from running."
-msgstr ""
+msgstr "UEFI-systemet kan sette opp minneattributter ved oppstart som hindrer vanlige angrep i å kjøre."
 
 #. TRANSLATORS: longer description
 msgid "The UEFI bootloader compiled with Data Execution Prevention support."
-msgstr ""
+msgstr "UEFI-oppstartslasteren er kompilert med støtte for Data Execution Prevention."
 
 #. TRANSLATORS: longer description
 msgid "The UEFI db contains the list of valid certificates that can be used to authorize what EFI binaries are allowed to run."
-msgstr ""
+msgstr "UEFI db inneholder listen over gyldige sertifikater som kan brukes til å godkjenne hvilke EFI-programfiler som får kjøre."
 
 #. TRANSLATORS: longer description
 msgid "HP SureStart is a firmware security feature that protects the BIOS from tampering."
-msgstr ""
+msgstr "HP SureStart er en sikkerhetsfunksjon i fastvaren som beskytter BIOS mot manipulering."
 
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
-msgstr ""
+msgstr "Kontroll av AMD-mikrokodesignaturen sørger for at CPU-mikrokoden er ekte og ikke manipulert."
