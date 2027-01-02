@@ -8,6 +8,7 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 #
 
+import filecmp
 import hashlib
 import os
 import shutil
@@ -25,6 +26,7 @@ FWUPD_VM_DIR = "/home/user/.cache/fwupd"
 FWUPD_VM_UPDATES_DIR = os.path.join(FWUPD_VM_DIR, "updates")
 FWUPD_VM_METADATA_DIR = os.path.join(FWUPD_VM_DIR, "metadata")
 FWUPD_PKI = "/etc/pki/fwupd"
+FWUPD_PKI_P7B = "/etc/pki/fwupd-metadata/LVFS-CA.pem"
 FWUPD_DOWNLOAD_PREFIX = "https://fwupd.org/downloads/"
 HEADS_UPDATES_DIR = "/boot/updates"
 
@@ -63,7 +65,7 @@ class FwupdReceiveUpdates:
         return "sha256" in passed and "pkcs7" in passed
 
     def _jcat_verification(self, file_path, file_directory, ignore_postquantum=False):
-        """Verifies SHA1+SHA256 checksum and PKCS#7 signature.
+        """Verifies the checksums and signatures listed in the jcat file.
 
         Keyword argument:
         file_path -- absolute path to jcat file
@@ -98,6 +100,44 @@ class FwupdReceiveUpdates:
                 )
             else:
                 raise RuntimeError("jcat-tool: Verification failed")
+
+    def _p7b_verification(self, signature_path, file_path):
+        """Verifies PKCS#7 signature.
+
+        Keyword argument:
+        signature_path -- absolute path to signature file
+        file_path -- absolute path to the signed file location
+        """
+        assert file_path.startswith("/"), f"bad file path {file_path!r}"
+        verify_output = file_path + ".verified"
+        cmd_verify = [
+            "openssl",
+            "cms",
+            "-verify",
+            "-inform",
+            "PEM",
+            "-in",
+            signature_path,
+            "-content",
+            file_path,
+            "-out",
+            verify_output,
+            "-binary",
+            "-CAfile",
+            FWUPD_PKI_P7B,
+            "-no-CApath",
+            "-no-CAstore",
+            "-purpose",
+            "codesign",
+        ]
+        p = subprocess.Popen(cmd_verify, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        _, stderr = p.communicate()
+        if p.returncode != 0:
+            raise RuntimeError(f"PKCS#7: Verification failed: {stderr.decode()}")
+        if not filecmp.cmp(file_path, verify_output, shallow=False):
+            raise RuntimeError(
+                "PKCS#7: verification output does not match original file"
+            )
 
     def handle_fw_update(self, updatevm, sha, filename):
         """Copies firmware update archives from the updateVM.
@@ -173,27 +213,50 @@ class FwupdReceiveUpdates:
                 "--",
                 self.metadata_file_updatevm + ".jcat",
             ]
+            cmd_copy_metadata_file_p7b = [
+                "qvm-run",
+                "--pass-io",
+                "--no-gui",
+                "--no-shell",
+                "--",
+                updatevm,
+                "cat",
+                "--",
+                self.metadata_file_updatevm + ".p7b",
+            ]
             untrusted_metadata_file = os.path.join(tmpdir, metadata_name)
 
             with (
                 open(untrusted_metadata_file, "bx") as untrusted_file_1,
                 open(untrusted_metadata_file + ".jcat", "bx") as untrusted_file_2,
+                open(untrusted_metadata_file + ".p7b", "bx") as untrusted_file_3,
                 subprocess.Popen(cmd_copy_metadata_file, stdout=untrusted_file_1) as p,
                 subprocess.Popen(
                     cmd_copy_metadata_file_signature, stdout=untrusted_file_2
                 ) as q,
+                subprocess.Popen(
+                    cmd_copy_metadata_file_p7b, stdout=untrusted_file_3
+                ) as r,
             ):
                 p.wait()
                 q.wait()
+                r.wait()
             if p.returncode != 0:
                 raise RuntimeError("qvm-run: Copying metadata file failed!!")
             if q.returncode != 0:
                 raise RuntimeError("qvm-run: Copying metadata jcat failed!!")
+            if r.returncode != 0:
+                raise RuntimeError("qvm-run: Copying metadata signature failed!!")
 
             self._jcat_verification(
                 untrusted_metadata_file + ".jcat",
                 os.path.dirname(untrusted_metadata_file),
                 ignore_postquantum,
+            )
+            # jcat-tool accepts a jcat file without any signature, so also
+            # check the PKCS#7 signature over the exact bytes we keep
+            self._p7b_verification(
+                untrusted_metadata_file + ".p7b", untrusted_metadata_file
             )
             # verified, move into trusted dir
             shutil.move(untrusted_metadata_file, self.metadata_file)
