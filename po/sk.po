@@ -5,13 +5,13 @@
 # Translators:
 # Dušan Kazik <prescott66@gmail.com>, 2015-2017
 # Richard Hughes <hughsient@gmail.com>, 2025.
-# Používateľ linuxu <pouzivatel.linuxu@users.noreply.hosted.weblate.org>, 2026.
+# Používateľ linuxu <pouzivatel.linuxu@users.noreply.hosted.weblate.org>, 2026, 2027.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-30 00:50+0000\n"
+"PO-Revision-Date: 2027-01-01 13:52+0000\n"
 "Last-Translator: Používateľ linuxu <pouzivatel.linuxu@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/fwupd/fwupd/sk/>\n"
 "Language: sk\n"
@@ -56,104 +56,104 @@ msgid "Dedicated Video Memory"
 msgstr "Vyhradená grafická pamäť"
 
 msgid "Camera"
-msgstr ""
+msgstr "Kamera"
 
 msgid "Microphone"
-msgstr ""
+msgstr "Mikrofón"
 
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 msgid "Wireless LAN"
-msgstr ""
+msgstr "Bezdrôtová sieť LAN"
 
 msgid "Fingerprint Reader"
-msgstr ""
+msgstr "Čítačka odtlačkov prstov"
 
 msgid "Touchscreen"
-msgstr ""
+msgstr "Dotyková obrazovka"
 
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 msgid "Media Card Reader"
-msgstr ""
+msgstr "Čítačka pamäťových kariet"
 
 msgid "Keyboard Backlight"
-msgstr ""
+msgstr "Podsvietenie klávesnice"
 
 #. TRANSLATORS: description of a BIOS firmware update setting
 msgid "BIOS updates delivered via LVFS or Windows Update"
-msgstr ""
+msgstr "Aktualizácie pre BIOS dodávané prostredníctvom LVFS alebo Windows Update"
 
 #. TRANSLATORS: description of a BIOS setting
 msgid "Settings will apply after system reboots"
-msgstr ""
+msgstr "Nastavenia sa uplatnia po reštarte systému"
 
 msgid "Stop the fwupd service"
-msgstr ""
+msgstr "Zastaviť službu fwupd"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to stop the firmware update service"
-msgstr ""
+msgstr "Na zastavenie služby aktualizácie firmvéru sa vyžaduje overenie"
 
 msgid "Install signed system firmware"
-msgstr "Nainštaluje podpísaný firmvér systému"
+msgstr "Nainštalovať podpísaný firmvér systému"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the firmware on this machine"
-msgstr "Na aktualizovanie firmvéru v tomto počítači je potrebné overenie totožnosti"
+msgstr "Na aktualizáciu firmvéru v tomto počítači sa vyžaduje overenie"
 
 msgid "Install unsigned system firmware"
-msgstr "Nainštaluje nepodpísaný firmvér systému"
+msgstr "Inštalovať nepodpísaný firmvér systému"
 
 msgid "Install old version of signed system firmware"
-msgstr ""
+msgstr "Inštalovať starú verziu podpísaného firmvéru systému"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to downgrade the firmware on this machine"
-msgstr "Vyžaduje sa overenie totožnosti na prechod na staršiu verziu firmvéru v tomto počítači"
+msgstr "Na zníženie verzie firmvéru v tomto počítači sa vyžaduje overenie"
 
 msgid "Install old version of unsigned system firmware"
-msgstr ""
+msgstr "Inštalovať starú verziu nepodpísaného firmvéru systému"
 
 msgid "Install signed device firmware"
-msgstr "Nainštaluje podpísaný firmvér zariadenia"
+msgstr "Inštalovať podpísaný firmvér zariadenia"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the firmware on a removable device"
-msgstr "Vyžaduje sa overenie totožnosti na aktualizovanie firmvéru vymeniteľného zariadenia"
+msgstr "Na aktualizáciu firmvéru na vymeniteľnom zariadení sa vyžaduje overenie"
 
 msgid "Install unsigned device firmware"
-msgstr "Nainštaluje nepodpísaný firmvér zariadenia"
+msgstr "Inštalovať nepodpísaný firmvér zariadenia"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to downgrade the firmware on a removable device"
-msgstr "Vyžaduje sa overenie totožnosti na prechod na staršiu verziu firmvéru vymeniteľného zariadenia"
+msgstr "Na zníženie verzie firmvéru na vymeniteľnom zariadení sa vyžaduje overenie"
 
 msgid "Install device firmware without metadata"
-msgstr ""
+msgstr "Inštalovať firmvér zariadenia bez metadát"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware without metadata"
-msgstr ""
+msgstr "Na inštaláciu firmvéru bez metadát sa vyžaduje overenie"
 
 msgid "Unlock the device to allow access"
 msgstr "Odomknúť zariadenie na umožnenie prístupu"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to unlock a device"
-msgstr "Na odomknutie zariadenia sa vyžaduje overenie totožnosti"
+msgstr "Na odomknutie zariadenia sa vyžaduje overenie"
 
 msgid "Modify daemon configuration"
-msgstr ""
+msgstr "Upraviť konfiguráciu démona"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to modify daemon configuration"
-msgstr ""
+msgstr "Na úpravu konfigurácie démona sa vyžaduje overenie"
 
 msgid "Reset daemon configuration"
-msgstr ""
+msgstr "Vynulovať konfiguráciu démona"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to reset daemon configuration to defaults"
@@ -309,7 +309,7 @@ msgstr ""
 
 #. TRANSLATORS: command line option
 msgid "Show extra debugging information"
-msgstr "Zobrazovať dodatočné ladiace informácie"
+msgstr "Zobraziť dodatočné ladiace informácie"
 
 #. TRANSLATORS: command line option
 msgid "Show the calculated version of the dbx"
@@ -2055,7 +2055,7 @@ msgstr[3] ""
 #. TRANSLATORS: hash to that exact firmware archive
 #. TRANSLATORS: remote checksum
 msgid "Checksum"
-msgstr "Kontrolný medzisúčet"
+msgstr "Kontrolný súčet"
 
 #. TRANSLATORS: remote type, e.g. remote or local
 msgid "Type"
@@ -2322,7 +2322,7 @@ msgstr ""
 
 #. TRANSLATORS: program name
 msgid "Firmware Utility"
-msgstr "Nástroj pre firmvéry"
+msgstr "Nástroj pre firmvér"
 
 #. TRANSLATORS: error message
 msgid "Unable to connect to service"
@@ -2526,7 +2526,7 @@ msgstr ""
 
 #. TRANSLATORS: nothing attached that can be upgraded
 msgid "No hardware detected with firmware update capability"
-msgstr "Nezistil sa žiadny hardvér s možnosťou aktualizácie firmvéru"
+msgstr "Nezistil sa žiadny hardvér so schopnosťou aktualizácie firmvéru"
 
 #. TRANSLATORS: title: the user needs to do something, e.g. remove the device
 msgid "Action Required"
@@ -2897,7 +2897,7 @@ msgstr ""
 
 #. TRANSLATORS: command line option
 msgid "Allow downgrading firmware versions"
-msgstr "Umožní zníženie verzií firmvéru"
+msgstr "Umožniť zníženie verzií firmvéru"
 
 #. TRANSLATORS: command line option
 msgid "Allow switching firmware branch"
@@ -2993,7 +2993,7 @@ msgstr ""
 #. TRANSLATORS: this is a command alias, e.g. 'get-devices'
 #, c-format
 msgid "Alias to %s"
-msgstr "Prezývka príkazu %s"
+msgstr "Alias pre %s"
 
 #. TRANSLATORS: error message
 msgid "Command not found"
@@ -3110,7 +3110,7 @@ msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
-msgstr "Získa všetky zariadenia, ktoré podporujú aktualizovanie firmvéru"
+msgstr "Získa všetky zariadenia, ktoré podporujú aktualizácie firmvéru"
 
 #. TRANSLATORS: command description
 msgid "Show history of firmware updates"
@@ -3210,7 +3210,7 @@ msgstr ""
 
 #. TRANSLATORS: command description
 msgid "Refresh metadata from remote server"
-msgstr "Obnoví metaúdaje zo vzdialeného servera"
+msgstr "Obnoví metadáta zo vzdialeného servera"
 
 #. TRANSLATORS: command description
 msgid "Update the stored cryptographic hash with current ROM contents"
@@ -3516,7 +3516,7 @@ msgstr "Voľby ladenia"
 
 #. TRANSLATORS: for the --verbose arg
 msgid "Show debugging options"
-msgstr "Zobrazí voľby ladenia"
+msgstr "Zobraziť voľby ladenia"
 
 #. TRANSLATORS: another fwupdtool instance is already running
 msgid "Failed to lock"
@@ -3978,11 +3978,11 @@ msgstr ""
 
 #. TRANSLATORS: exit after we've started up, used for user profiling
 msgid "Exit after a small delay"
-msgstr "Skončí po krátkom oneskorení"
+msgstr "Skončiť po krátkom oneskorení"
 
 #. TRANSLATORS: exit straight away, used for automatic profiling
 msgid "Exit after the engine has loaded"
-msgstr "Skončí po načítaní jadra"
+msgstr "Skončiť po načítaní nástroja"
 
 #. TRANSLATORS: program name
 msgid "Firmware Update Daemon"
@@ -3990,7 +3990,7 @@ msgstr "Démon aktualizácie firmvéru"
 
 #. TRANSLATORS: program summary
 msgid "Firmware Update D-Bus Service"
-msgstr "Služba zbernice D-Bus na aktualizovanie firmvéru"
+msgstr "Služba aktualizácie firmvéru D-Bus"
 
 #. TRANSLATORS: show the user a warning
 msgid "Your distributor may not have verified any of the firmware updates for compatibility with your system or connected devices."
