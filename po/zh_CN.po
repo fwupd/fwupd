@@ -14,13 +14,14 @@
 # Richard Hughes <hughsient@gmail.com>, 2025.
 # 大王叫我来巡山 <hamburger2048@users.noreply.hosted.weblate.org>, 2025, 2026.
 # Hosted Weblate user 54392 <hamburger2048@users.noreply.hosted.weblate.org>, 2026.
+# Yuxuan Jiang <jyx18719404056@163.com>, 2027.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-18 16:42+0000\n"
-"Last-Translator: Hosted Weblate user 54392 <hamburger2048@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2027-01-02 11:38+0000\n"
+"Last-Translator: Yuxuan Jiang <jyx18719404056@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/projects/fwupd/fwupd/zh_Hans/>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
@@ -4309,7 +4310,7 @@ msgstr "Intel ME 制造模式"
 #. * with a jumper -- luckily it is probably not accessible to end users on consumer
 #. * boards
 msgid "Intel Management Engine Override"
-msgstr "Intel ME 引擎覆盖"
+msgstr "Intel ME 覆盖"
 
 #. TRANSLATORS: Title: MEI = Intel Management Engine, and key refers
 #. * to the private/public key used to secure loading of firmware
@@ -4454,7 +4455,7 @@ msgstr "挂起到 RAM 允许设备快速进入睡眠以节电。虽然设备已�
 
 #. TRANSLATORS: longer description
 msgid "Suspend to Idle allows the device to quickly go to sleep in order to save power. While the device has been suspended, its memory could be physically removed and its information accessed."
-msgstr "挂起到空闲允许设备快递进入睡眠以节电。虽然设备已被刮起，但可以用物理方式移除其内存，访问其信息。"
+msgstr "挂起到空闲状态允许设备快速进入睡眠状态以节省电力。当设备被挂起时，可以物理地移除其内存并访问其信息。"
 
 #. TRANSLATORS: longer description
 msgid "The UEFI Platform Key is used to determine if device software comes from a trusted source."
@@ -4486,15 +4487,15 @@ msgstr "制造模式在制造设备和安全特性尚未启用时使用。"
 
 #. TRANSLATORS: longer description
 msgid "Intel Management Engine Override disables checks for device software tampering."
-msgstr "Intel ME 引擎覆盖禁用设备软件篡改检查。"
+msgstr "Intel ME 覆盖禁用设备软件篡改检查。"
 
 #. TRANSLATORS: longer description
 msgid "The Intel Management Engine Key Manifest must be valid so that the device firmware can be trusted by the CPU."
-msgstr "Intel ME 引擎 Key 清单必须有效，以使设备固件可被 CPU 信任。"
+msgstr "Intel ME Key 清单必须有效，以使设备固件可被 CPU 信任。"
 
 #. TRANSLATORS: longer description
 msgid "The Intel Management Engine controls device components and needs to have a recent version to avoid security issues."
-msgstr "Intel ME 引擎控制设备组件，需要有最近版本避免安全问题。"
+msgstr "Intel ME 控制设备组件，需要有最近版本避免安全问题。"
 
 #. TRANSLATORS: longer description
 msgid "Device software updates are provided for this device."
