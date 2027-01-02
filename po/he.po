@@ -9,13 +9,13 @@
 # Yaron Shahrabani <sh.yaron@gmail.com>, 2021,2023-2024, 2025, 2026.
 # Yosef Or Boczko <yoseforb@gmail.com>, 2023
 # Richard Hughes <hughsient@gmail.com>, 2025.
-# Yaron Shahrabani <yaron@users.noreply.hosted.weblate.org>, 2026.
+# Yaron Shahrabani <yaron@users.noreply.hosted.weblate.org>, 2026, 2027.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-24 19:10+0000\n"
+"PO-Revision-Date: 2027-01-01 13:52+0000\n"
 "Last-Translator: Yaron Shahrabani <yaron@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/fwupd/fwupd/he/>\n"
 "Language: he\n"
@@ -1366,19 +1366,19 @@ msgstr ""
 #. * the "video card"
 #, c-format
 msgid "%s GPU Update"
-msgstr ""
+msgstr "עדכון מעבד גרפי %s"
 
 #. TRANSLATORS: Dock refers to the port replicator hardware laptops are
 #. * cradled in, or lowered onto
 #, c-format
 msgid "%s Dock Update"
-msgstr ""
+msgstr "עדכון עמדת עגינה %s"
 
 #. TRANSLATORS: Dock refers to the port replicator device connected
 #. * by plugging in a USB cable -- which may or may not also provide power
 #, c-format
 msgid "%s USB Dock Update"
-msgstr ""
+msgstr "עדכון עמדת עגינה בחיבור USB‏ %s"
 
 #. TRANSLATORS: a device that can read your fingerprint pattern
 #, c-format
