@@ -2,13 +2,13 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the fwupd package.
 # Roy-Magne Mo <rmo@sunnmore.net>, 2026.
-# Roy-Magne Mo <gaupe@users.noreply.hosted.weblate.org>, 2026.
+# Roy-Magne Mo <gaupe@users.noreply.hosted.weblate.org>, 2026, 2027.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-10-23 09:49+0000\n"
+"PO-Revision-Date: 2027-01-01 16:12+0000\n"
 "Last-Translator: Roy-Magne Mo <gaupe@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Norwegian Nynorsk <https://hosted.weblate.org/projects/fwupd/fwupd/nn/>\n"
 "Language: nn\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Linux Vendor Firmware Service (stable firmware)"
 msgstr "Linux Vendor Firmware Service (stabil fastvare)"
@@ -32,7 +32,7 @@ msgid "Linux Vendor Firmware Service (testing firmware)"
 msgstr "Linux Vendor Firmware Service (fastvare under testing)"
 
 msgid "This remote contains firmware which is not embargoed, but is still being tested by the hardware vendor. You should ensure you have a way to manually downgrade the firmware if the firmware update fails."
-msgstr "Denne fjernkjelda inneheld fastvare som ikkje er under embargo, men som framleis vert testa av maskinvareleverandøren. Sjå til at du har ein måte å nedgradere fastvaren manuelt på dersom oppdateringa mislukkast."
+msgstr "Denne fjernkjelda inneheld fastvare som ikkje er under embargo, men som framleis vert testa av maskinvareleverandøren. Sjå til at du har ein måte å nedgradere fastvara manuelt på dersom oppdateringa mislukkast."
 
 msgid "Secure Boot"
 msgstr "Sikker oppstart"
@@ -99,7 +99,7 @@ msgstr "Installer signert systemfastvare"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the firmware on this machine"
-msgstr "Autentisering er påkravd for å oppdatere fastvaren på denne maskina"
+msgstr "Autentisering er påkravd for å oppdatere fastvara på denne maskina"
 
 msgid "Install unsigned system firmware"
 msgstr "Installer usignert systemfastvare"
@@ -109,7 +109,7 @@ msgstr "Installer ein eldre versjon av signert systemfastvare"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to downgrade the firmware on this machine"
-msgstr "Autentisering er påkravd for å nedgradere fastvaren på denne maskina"
+msgstr "Autentisering er påkravd for å nedgradere fastvara på denne maskina"
 
 msgid "Install old version of unsigned system firmware"
 msgstr "Installer ein eldre versjon av usignert systemfastvare"
@@ -119,21 +119,21 @@ msgstr "Installer signert einingsfastvare"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to update the firmware on a removable device"
-msgstr "Autentisering er påkravd for å oppdatere fastvaren på ei flyttbar eining"
+msgstr "Autentisering er påkravd for å oppdatere fastvara på ei flyttbar eining"
 
 msgid "Install unsigned device firmware"
 msgstr "Installer usignert einingsfastvare"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to downgrade the firmware on a removable device"
-msgstr "Autentisering er påkravd for å nedgradere fastvaren på ei flyttbar eining"
+msgstr "Autentisering er påkravd for å nedgradere fastvara på ei flyttbar eining"
 
 msgid "Install device firmware without metadata"
-msgstr ""
+msgstr "Installer einingsfastvare utan metadata"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to install firmware without metadata"
-msgstr ""
+msgstr "Autentisering er påkravd for å installere fastvare utan metadata"
 
 msgid "Unlock the device to allow access"
 msgstr "Lås opp eininga for å gje tilgang"
@@ -164,18 +164,18 @@ msgid "Authentication is required to modify a device property"
 msgstr "Autentisering er påkravd for å endre ein einingseigenskap"
 
 msgid "Activate the new firmware on the device"
-msgstr "Aktiver den nye fastvaren på eininga"
+msgstr "Aktiver den nye fastvara på eininga"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to switch to the new firmware version"
 msgstr "Autentisering er påkravd for å byte til den nye fastvareversjonen"
 
 msgid "Restart the system to complete a firmware update"
-msgstr ""
+msgstr "Start systemet på nytt for å fullføre ei fastvareoppdatering"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to restart the system to complete a firmware update"
-msgstr ""
+msgstr "Autentisering er påkravd for å starte systemet på nytt for å fullføre ei fastvareoppdatering"
 
 msgid "Clear stored firmware update results"
 msgstr "Tøm lagra resultat av fastvareoppdateringar"
@@ -185,11 +185,11 @@ msgid "Authentication is required to clear firmware update results"
 msgstr "Autentisering er påkravd for å tømme resultat av fastvareoppdateringar"
 
 msgid "Verify device firmware"
-msgstr "Kontroller fastvaren på eininga"
+msgstr "Kontroller fastvara på eininga"
 
 #. TRANSLATORS: this is the PolicyKit modal dialog
 msgid "Authentication is required to verify firmware on a device"
-msgstr "Autentisering er påkravd for å kontrollere fastvaren på ei eining"
+msgstr "Autentisering er påkravd for å kontrollere fastvara på ei eining"
 
 msgid "Update the stored device verification information"
 msgstr "Oppdater den lagra kontrollinformasjonen for eininga"
@@ -743,7 +743,7 @@ msgstr "Dette systemet gjer ikkje BIOS-innstillingar tilgjengelege"
 
 #. TRANSLATORS: dialog text shown when a setting's current value cannot be read
 msgid "This setting is write-only."
-msgstr ""
+msgstr "Denne innstillinga kan berre skrivast, ikkje lesast."
 
 #. TRANSLATORS: field label for the setting's current value
 msgid "Current value"
@@ -990,7 +990,7 @@ msgstr "Denne utgåva byter til ei alternativ fastvaregrein."
 
 #. TRANSLATORS: warning that the firmware is community-built
 msgid "This firmware was built by the community."
-msgstr "Denne fastvaren er bygd av fellesskapet."
+msgstr "Denne fastvara er bygd av fellesskapet."
 
 #. TRANSLATORS: confirmation dialog text before installing a release
 #, python-brace-format
@@ -1003,7 +1003,7 @@ msgstr "Installerer fastvare"
 
 #. TRANSLATORS: status message after firmware is installed
 msgid "Firmware installation completed"
-msgstr "Installasjonen av fastvaren er fullført"
+msgstr "Installasjonen av fastvara er fullført"
 
 #. TRANSLATORS: status message shown while an operation is in progress
 #, python-brace-format
@@ -1072,7 +1072,7 @@ msgstr "Køyretidssuffiks"
 
 #. TRANSLATORS: fallback name for a security attribute with no name
 msgid "Unknown attribute"
-msgstr "Ukjend attributt"
+msgstr "Ukjent attributt"
 
 #. TRANSLATORS: shown when the host security ID cannot be determined
 msgid "Unavailable"
@@ -1170,11 +1170,11 @@ msgstr "Eininga er låst opp"
 
 #. TRANSLATORS: status message while firmware is being verified
 msgid "Verifying firmware"
-msgstr "Kontrollerer fastvaren"
+msgstr "Kontrollerer fastvara"
 
 #. TRANSLATORS: status message after firmware verification succeeds
 msgid "Firmware verification succeeded"
-msgstr "Kontrollen av fastvaren lukkast"
+msgstr "Kontrollen av fastvara lukkast"
 
 #. TRANSLATORS: status message while verification data is updated
 msgid "Updating verification data"
@@ -1190,7 +1190,7 @@ msgstr "Aktiverer fastvare"
 
 #. TRANSLATORS: status message after firmware is activated
 msgid "Device firmware activated"
-msgstr "Fastvaren på eininga er aktivert"
+msgstr "Fastvara på eininga er aktivert"
 
 #. TRANSLATORS: command-line help description for the application
 msgid "Manage firmware and platform security in a terminal interface"
@@ -1203,7 +1203,7 @@ msgstr "Klarte ikkje initialisere fwupd: {error}"
 
 #. TRANSLATORS: the vendor did not upload this
 msgid "This firmware is provided by LVFS community members and is not provided (or supported) by the original hardware vendor."
-msgstr "Denne fastvaren kjem frå medlemmer av LVFS-fellesskapet og er ikkje levert (eller støtta) av den opphavlege maskinvareleverandøren."
+msgstr "Denne fastvara kjem frå medlemar av LVFS-fellesskapet og er ikkje levert (eller støtta) av den opphavlege maskinvareleverandøren."
 
 #. TRANSLATORS: if it breaks, you get to keep both pieces
 msgid "Installing this update may also void any device warranty."
@@ -1408,7 +1408,7 @@ msgstr "Oppdatering av %s-berøringsskjerm"
 #. * the first %s is the device type, e.g. 'HDMI`
 #, c-format
 msgid "%s Expansion Card"
-msgstr ""
+msgstr "%s-utvidingskort"
 
 #. TRANSLATORS: this is the fallback where we don't know if the release
 #. * is updating the system, the device, or a device class, or something else --
@@ -1435,7 +1435,7 @@ msgstr "Innstillingstype"
 
 #. TRANSLATORS: value of a BIOS setting cannot be read back
 msgid "Write-only (not readable)"
-msgstr ""
+msgstr "Berre skriving (kan ikkje lesast)"
 
 #, c-format
 msgid "Run without '%s' to see"
@@ -1588,7 +1588,7 @@ msgstr "Eininga kan brukast medan oppdateringa er i gang"
 
 #. TRANSLATORS: a version check is required for all firmware
 msgid "Device firmware is required to have a version check"
-msgstr "Fastvaren på eininga må ha ein versjonskontroll"
+msgstr "Fastvara på eininga må ha ein versjonskontroll"
 
 #. TRANSLATORS: the device cannot update from A->C and has to go A->B->C
 msgid "Device is required to install all provided releases"
@@ -1600,7 +1600,7 @@ msgstr "Eininga støttar byte til ei anna fastvaregrein"
 
 #. TRANSLATORS: save the old firmware to disk before installing the new one
 msgid "Device will backup firmware before installing"
-msgstr "Eininga tek sikkerheitskopi av fastvaren før installering"
+msgstr "Eininga tek sikkerheitskopi av fastvara før installering"
 
 #. TRANSLATORS: on some systems certain devices have to have matching versions,
 #. * e.g. the EFI driver for a given network card cannot be different
@@ -1648,11 +1648,11 @@ msgstr "Kan merke for emulering"
 
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
-msgstr ""
+msgstr "Programmeringsmål"
 
 #. TRANSLATORS: the screen might go black, but will come back without user action
 msgid "Displays may flicker or turn off during the update"
-msgstr ""
+msgstr "Skjermar kan blinke eller slå seg av under oppdateringa"
 
 #. TRANSLATORS: ask the user to do a simple task which should be translated
 msgid "Message"
@@ -1754,7 +1754,7 @@ msgstr "Systemet er signert med ein utrygg nøkkel"
 
 #. TRANSLATORS: firmware is locked from the BIOS
 msgid "Device firmware has been locked"
-msgstr "Fastvaren på eininga er låst"
+msgstr "Fastvara på eininga er låst"
 
 #. TRANSLATORS: Name of hardware
 msgid "Unknown Device"
@@ -1953,7 +1953,7 @@ msgstr "Testa av klarert leverandør"
 
 #. TRANSLATORS: release came from a local file or directory
 msgid "Local"
-msgstr ""
+msgstr "Lokal"
 
 #. TRANSLATORS: the %s is a vendor name, e.g. Lenovo
 #, c-format
@@ -2403,15 +2403,15 @@ msgstr "%s må vere kopla til ei straumkjelde under heile oppdateringa for å un
 
 #. TRANSLATORS: title text, shown as a warning
 msgid "Displays May Turn Off"
-msgstr ""
+msgstr "Skjermar kan slå seg av"
 
 #. TRANSLATORS: a black screen might look like the machine has crashed
 msgid "One or more displays may flicker or turn off during the update. Wait for the update to finish, and do not turn off your computer."
-msgstr ""
+msgstr "Éin eller fleire skjermar kan blinke eller slå seg av under oppdateringa. Vent til oppdateringa er ferdig, og ikkje slå av datamaskina."
 
 #. TRANSLATORS: the platform secret is stored in the PCRx registers on the TPM
 msgid "Some of the platform secrets may be invalidated when updating this firmware."
-msgstr "Nokre av plattformløyndommane kan verte ugyldige når denne fastvaren vert oppdatert."
+msgstr "Nokre av plattformløyndommane kan verte ugyldige når denne fastvara vert oppdatert."
 
 #. TRANSLATORS: 'recovery key' here refers to a code, rather than a physical
 #. metal thing
@@ -2430,12 +2430,12 @@ msgstr "Full diskkryptering er oppdaga"
 #. TRANSLATORS: %1 is the firmware vendor, %2 is the device vendor name
 #, c-format
 msgid "The firmware from %s is not supplied by %s, the hardware vendor."
-msgstr "Fastvaren frå %s er ikkje levert av %s, som er maskinvareleverandøren."
+msgstr "Fastvara frå %s er ikkje levert av %s, som er maskinvareleverandøren."
 
 #. TRANSLATORS: %1 is the device vendor name
 #, c-format
 msgid "Your hardware may be damaged using this firmware, and installing this release may void any warranty with %s."
-msgstr "Maskinvara di kan verte skadd av denne fastvaren, og installering av denne utgåva kan gjere garantien frå %s ugyldig."
+msgstr "Maskinvara di kan verte skadd av denne fastvara, og installering av denne utgåva kan gjere garantien frå %s ugyldig."
 
 #. TRANSLATORS: show and ask user to confirm --
 #. * %1 is the old branch name, %2 is the new branch name
@@ -2461,11 +2461,11 @@ msgstr "Denne pakken er ikkje validert, og det kan hende at han ikkje fungerer s
 
 #. TRANSLATORS: a list of failed updates
 msgid "Devices that were previously not updated correctly:"
-msgstr "Einingar som ikkje vart oppdatert korrekt:"
+msgstr "Einingar som tidlegare ikkje vart oppdaterte rett:"
 
 #. TRANSLATORS: a list of successful updates
 msgid "Devices that have previously been updated successfully:"
-msgstr "Einingar har vorte oppdatert:"
+msgstr "Einingar som tidlegare er oppdaterte:"
 
 #. TRANSLATORS: explain why we want to upload
 msgid "Uploading firmware reports helps hardware vendors to quickly identify failing and successful updates on real devices."
@@ -2513,7 +2513,7 @@ msgstr "Fann ingen maskinvare som kan få fastvareoppdateringar"
 
 #. TRANSLATORS: title: the user needs to do something, e.g. remove the device
 msgid "Action Required"
-msgstr ""
+msgstr "Handling påkravd"
 
 #. TRANSLATORS: this is for the device tests
 msgid "Did not find any devices with matching GUIDs"
@@ -2559,7 +2559,7 @@ msgstr[1] "%u testar vart hoppa over"
 
 #. TRANSLATORS: success message
 msgid "Successfully installed firmware"
-msgstr "Fastvaren er installert"
+msgstr "Fastvara er installert"
 
 #. show the user the entire data blob
 msgid "Target"
@@ -2782,7 +2782,7 @@ msgstr[1] "Godkjend fastvare:"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed to the device
 msgid "No device update protocols found."
-msgstr ""
+msgstr "Fann ingen protokollar for einingsoppdatering."
 
 #. TRANSLATORS: changes only take effect on restart
 msgid "Restart the daemon to make the change effective?"
@@ -3077,7 +3077,7 @@ msgstr "Sjå om nokre einingar ventar på omstart for å fullføre ei oppdaterin
 
 #. TRANSLATORS: command description
 msgid "Restart or shut down the system to complete the pending updates"
-msgstr ""
+msgstr "Start systemet på nytt eller slå det av for å fullføre oppdateringane som ventar"
 
 #. TRANSLATORS: command description
 msgid "Get all devices that support firmware updates"
@@ -3117,7 +3117,7 @@ msgstr "FILENAME DEVICE-ID [VERSION]"
 
 #. TRANSLATORS: command description
 msgid "Write a raw firmware blob on a device"
-msgstr ""
+msgstr "Skriv ein rå fastvareblob til ei eining"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILE"
@@ -3137,7 +3137,7 @@ msgstr "Oppdaterer alle oppgjevne einingar til den nyaste fastvareversjonen, ell
 
 #. TRANSLATORS: command description
 msgid "Checks cryptographic hash matches firmware"
-msgstr "Kontrollerer at den kryptografiske hashen samsvarar med fastvaren"
+msgstr "Kontrollerer at den kryptografiske hashen samsvarar med fastvara"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "DEVICE-ID|GUID"
@@ -3173,7 +3173,7 @@ msgstr "Hentar dei oppsette fjernkjeldene"
 
 #. TRANSLATORS: command description
 msgid "Downgrades the firmware on a device"
-msgstr "Nedgraderer fastvaren på ei eining"
+msgstr "Nedgraderer fastvara på ei eining"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[FILE FILE_SIG REMOTE-ID]"
@@ -3229,7 +3229,7 @@ msgstr "Hentar lista over godkjend fastvare"
 
 #. TRANSLATORS: the update protocol is how firmware is deployed
 msgid "Gets the list of update protocols used by devices"
-msgstr ""
+msgstr "Hentar lista over oppdateringsprotokollar som einingane brukar"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME|CHECKSUM1[,CHECKSUM2][,CHECKSUM3]"
@@ -3253,7 +3253,7 @@ msgstr "Tilbakestiller ein seksjon i tenesteoppsettet"
 
 #. TRANSLATORS: command description
 msgid "Reinstall current firmware on the device"
-msgstr "Installer den noverande fastvaren på nytt på eininga"
+msgstr "Installer den noverande fastvara på nytt på eininga"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[DEVICE-ID|GUID] [BRANCH]"
@@ -3567,7 +3567,7 @@ msgstr "Ugyldige argument, venta minst ARCHIVE FIRMWARE METAINFO"
 
 #. TRANSLATORS: command line option
 msgid "Ignore firmware checksum failures"
-msgstr "Sjå bort frå feil i kontrollsummen for fastvaren"
+msgstr "Sjå bort frå feil i kontrollsummen for fastvara"
 
 #. TRANSLATORS: command line option
 msgid "Ignore firmware hardware mismatch failures"
@@ -3575,11 +3575,11 @@ msgstr "Sjå bort frå feil der fastvare og maskinvare ikkje samsvarar"
 
 #. TRANSLATORS: command line option
 msgid "Ignore non-critical firmware requirements"
-msgstr "Sjå bort frå ikkje-kritiske krav til fastvaren"
+msgstr "Sjå bort frå ikkje-kritiske krav til fastvara"
 
 #. TRANSLATORS: command line option
 msgid "Do not search the firmware when parsing"
-msgstr "Ikkje søk i fastvaren under tolking"
+msgstr "Ikkje søk i fastvara under tolking"
 
 #. TRANSLATORS: command line option
 msgid "Manually enable specific plugins"
@@ -3633,7 +3633,7 @@ msgstr "Lagre ei fil som gjer det mogleg å generere maskinvare-ID-ar"
 
 #. TRANSLATORS: command description
 msgid "Load a file that allows generation of hardware IDs"
-msgstr ""
+msgstr "Last inn ei fil som gjer det mogleg å generere maskinvare-ID-ar"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "TEXT"
@@ -3670,7 +3670,7 @@ msgstr "FILENAME OFFSET DATA [FIRMWARE-TYPE]"
 
 #. TRANSLATORS: command description
 msgid "Patch a firmware blob at a known offset"
-msgstr "Patch ein fastvareblob ved ein kjend forskyving"
+msgstr "Patch ein fastvareblob ved ei kjend forskyving"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "FILENAME-SRC FILENAME-DST [FIRMWARE-TYPE-SRC] [FIRMWARE-TYPE-DST]"
@@ -3682,7 +3682,7 @@ msgstr "Konverter ei fastvarefil"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "BUILDER-JSON FILENAME-DST"
-msgstr ""
+msgstr "BUILDER-JSON FILENAME-DST"
 
 #. TRANSLATORS: command description
 msgid "Build a firmware file"
@@ -3698,7 +3698,7 @@ msgstr "Tolk og vis detaljar om ei fastvarefil"
 
 #. TRANSLATORS: command description
 msgid "Export a firmware file structure to JSON"
-msgstr ""
+msgstr "Eksporter strukturen i ei fastvarefil til JSON"
 
 #. TRANSLATORS: command description
 msgid "Extract a firmware blob to images"
@@ -4412,7 +4412,7 @@ msgstr "BIOS-deskriptoren for fastvare vernar fastvareminnet på eininga mot man
 
 #. TRANSLATORS: longer description
 msgid "Locked MTD prevents device firmware from being changed after the device has started."
-msgstr "Låst MTD hindrar at fastvaren på eininga vert endra etter at eininga har starta."
+msgstr "Låst MTD hindrar at fastvara på eininga vert endra etter at eininga har starta."
 
 #. TRANSLATORS: longer description
 msgid "Hardware disk encryption means that an attacker with physical access cannot read data from removed NVMe drives."
@@ -4446,7 +4446,7 @@ msgstr "IOMMU-vern hindrar einingar som er kopla til, i å få tilgang til delar
 
 #. TRANSLATORS: longer description
 msgid "Linux Kernel Lockdown mode prevents administrator (root) accounts from accessing and changing critical parts of system software."
-msgstr "Linux Kernel Lockdown-modus hindrar administratorkontoar (root) i å få tilgang til og endre kritiske delar av systemprogramvaren."
+msgstr "Linux Kernel Lockdown-modus hindrar administratorkontoar (root) i å få tilgang til og endre kritiske delar av systemprogramvara."
 
 msgid "Linux Kernel Verification makes sure that critical system software has not been tampered with. Using device drivers which are not provided with the system can prevent this security feature from working correctly."
 msgstr "Kontroll av Linux-kjernen sørgjer for at kritisk systemprogramvare ikkje er manipulert. Bruk av einingsdrivarar som ikkje følgjer med systemet, kan hindre at denne tryggleiksfunksjonen fungerer som han skal."
@@ -4496,7 +4496,7 @@ msgstr "Overstyring av Intel Management Engine slår av kontrollane som oppdagar
 
 #. TRANSLATORS: longer description
 msgid "The Intel Management Engine Key Manifest must be valid so that the device firmware can be trusted by the CPU."
-msgstr "Nøkkelmanifestet for Intel Management Engine må vere gyldig for at CPU-en skal kunne stole på fastvaren på eininga."
+msgstr "Nøkkelmanifestet for Intel Management Engine må vere gyldig for at CPU-en skal kunne stole på fastvara på eininga."
 
 #. TRANSLATORS: longer description
 msgid "The Intel Management Engine controls device components and needs to have a recent version to avoid security issues."
@@ -4543,7 +4543,7 @@ msgstr "Når fastvareoppdateringar for BIOS er slått på, kan tryggleiksproblem
 
 #. TRANSLATORS: longer description
 msgid "System management mode is used by the firmware to access resident BIOS code and data."
-msgstr "Systemstyringsmodus vert brukt av fastvaren for å få tilgang til BIOS-kode og -data som ligg i minnet."
+msgstr "Systemstyringsmodus vert brukt av fastvara for å få tilgang til BIOS-kode og -data som ligg i minnet."
 
 #. TRANSLATORS: longer description
 msgid "The UEFI system can set up memory attributes at boot which prevent common exploits from running."
@@ -4559,7 +4559,7 @@ msgstr "UEFI db inneheld lista over gyldige sertifikat som kan brukast til å go
 
 #. TRANSLATORS: longer description
 msgid "HP SureStart is a firmware security feature that protects the BIOS from tampering."
-msgstr "HP SureStart er ein tryggleiksfunksjon i fastvaren som vernar BIOS mot manipulering."
+msgstr "HP SureStart er ein tryggleiksfunksjon i fastvara som vernar BIOS mot manipulering."
 
 #. TRANSLATORS: longer description
 msgid "AMD Microcode Signature verification ensures that CPU microcode is authentic and has not been tampered with."
