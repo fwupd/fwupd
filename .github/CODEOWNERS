@@ -36,6 +36,7 @@ plugins/fpc/ @jimzhang2
 plugins/framework-qmk/ @JohnAZoidberg
 plugins/genesys/ @adamgene
 plugins/goodix-moc/ @boger047
+plugins/goodix-tls/ @savelov
 plugins/goodix-tp/ @xulinkun
 plugins/himax-tp/ @HimaxSoftware @yamikiri
 plugins/huddly-usb/ @LarsStensen

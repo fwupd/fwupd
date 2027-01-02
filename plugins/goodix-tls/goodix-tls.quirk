@@ -1,0 +1,5 @@
+# Goodix GF3268 image sensor, e.g. Lenovo IdeaPad S540-14API
+[USB\VID_27C6&PID_55B4]
+Plugin = goodix_tls
+GoodixTlsFirmwareName = GF3268_RTSEC_APP
+FirmwareSize = 0xDFF0

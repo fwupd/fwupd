@@ -68,6 +68,7 @@ plugins = {
   'genesys': false,
   'genesys-gl32xx': false,
   'goodix-moc': false,
+  'goodix-tls': false,
   'goodix-tp': false,
   'gpio': false,
   'himax-tp': false,
