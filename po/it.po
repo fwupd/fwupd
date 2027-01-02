@@ -7,13 +7,13 @@
 # Gianvito Cavasoli <gianvito@gmx.it>, 2016
 # Milo Casagrande <milo@ubuntu.com>, 2017-2023
 # Richard Hughes <hughsient@gmail.com>, 2025.
-# Pierfrancesco Passerini <passero@users.noreply.hosted.weblate.org>, 2026.
+# Pierfrancesco Passerini <passero@users.noreply.hosted.weblate.org>, 2026, 2027.
 msgid ""
 msgstr ""
 "Project-Id-Version: fwupd\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 17:10+0000\n"
-"PO-Revision-Date: 2026-12-24 23:50+0000\n"
+"PO-Revision-Date: 2027-01-01 13:52+0000\n"
 "Last-Translator: Pierfrancesco Passerini <passero@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/fwupd/fwupd/it/>\n"
 "Language: it\n"
@@ -991,7 +991,7 @@ msgstr "Sospendere la protezione della cifratura completa del disco prima di con
 
 #. TRANSLATORS: warning that the update changes firmware branch
 msgid "This release switches to an alternate firmware branch."
-msgstr "Questo rilascio passa a un ramo alternativo del firmware."
+msgstr "Questa versione passa a un ramo alternativo del firmware."
 
 #. TRANSLATORS: warning that the firmware is community-built
 msgid "This firmware was built by the community."
@@ -1601,7 +1601,7 @@ msgstr "Il firmware del dispositivo richiede un controllo della versione"
 
 #. TRANSLATORS: the device cannot update from A->C and has to go A->B->C
 msgid "Device is required to install all provided releases"
-msgstr "Il dispositivo richiede l'installazione di tutti i rilasci forniti"
+msgstr "È richiesta l'installazione di tutte le versioni fornite"
 
 #. TRANSLATORS: there is more than one supplier of the firmware
 msgid "Device supports switching to a different branch of firmware"
@@ -1632,11 +1632,11 @@ msgstr "I segreti di cifratura del disco potrebbero essere invalidati durante l'
 
 #. TRANSLATORS: firmware is verified on-device the payload using strong crypto
 msgid "Signed Payload"
-msgstr "Dati firmati"
+msgstr "Payload firmato"
 
 #. TRANSLATORS: firmware payload is unsigned and it is possible to modify it
 msgid "Unsigned Payload"
-msgstr "Dati non firmati"
+msgstr "Payload non firmato"
 
 #. TRANSLATORS: this device is not actually real
 msgid "Emulated"
@@ -1653,7 +1653,7 @@ msgstr "È richiesta l'installazione di una versione specifica"
 
 #. TRANSLATORS: we can save all device enumeration events for emulation
 msgid "Can tag for emulation"
-msgstr "Compatibile con il tag di emulazione"
+msgstr "Contrassegnabile per l'emulazione"
 
 #. TRANSLATORS: a raw flash chip written using an external programmer
 msgid "Programmer target"
@@ -1928,7 +1928,7 @@ msgstr "Critica"
 
 #. TRANSLATORS: We verified the payload against the server
 msgid "Trusted payload"
-msgstr "Dati verificati"
+msgstr "Payload verificato"
 
 #. TRANSLATORS: We verified the metadata against the server
 msgid "Trusted metadata"
@@ -2037,6 +2037,7 @@ msgid "Update Image"
 msgstr "Immagine aggiornamento"
 
 #. TRANSLATORS: release attributes
+#, fuzzy
 msgid "Release Flags"
 msgstr "Flag di rilascio"
 
@@ -2050,7 +2051,7 @@ msgstr[2] "Tag"
 #. TRANSLATORS: hash to that exact firmware archive
 #. TRANSLATORS: remote checksum
 msgid "Checksum"
-msgstr "Codice di controllo"
+msgstr "Checksum"
 
 #. TRANSLATORS: remote type, e.g. remote or local
 msgid "Type"
@@ -2313,7 +2314,7 @@ msgstr "TPM PCR0 è diverso dalla ricostruzione."
 
 #. TRANSLATORS: CLI description
 msgid "This tool allows an administrator to query and control the fwupd daemon, allowing them to perform actions such as installing or downgrading firmware."
-msgstr "Questo strumento consente a un amministratore di inviare richieste e controllare il demone fwupd per eseguire azioni come l'installazione o la retrocessione del firmware."
+msgstr "Questo strumento consente a un amministratore di inviare richieste e controllare il demone fwupd per eseguire azioni come l'installazione o il downgrade del firmware."
 
 #. TRANSLATORS: program name
 msgid "Firmware Utility"
@@ -2340,7 +2341,7 @@ msgstr "Aggiornamento di %s…"
 #. TRANSLATORS: %1 is a device name
 #, c-format
 msgid "Downgrading %s…"
-msgstr "Arretramento di %s…"
+msgstr "Downgrade di %s…"
 
 #. TRANSLATORS: %1 is a device name
 #, c-format
@@ -2447,7 +2448,7 @@ msgstr "Il firmware fornito da %s non proviene da %s, il produttore dell'hardwar
 #. TRANSLATORS: %1 is the device vendor name
 #, c-format
 msgid "Your hardware may be damaged using this firmware, and installing this release may void any warranty with %s."
-msgstr "Utilizzando questo firmware, l'hardware potrebbe danneggiarsi; inoltre, l'installazione di questa versione potrebbe annullare la garanzia con %s."
+msgstr "Utilizzando questo firmware, l'hardware potrebbe danneggiarsi; inoltre, l'installazione di questa versione potrebbe invalidare la garanzia di %s."
 
 #. TRANSLATORS: show and ask user to confirm --
 #. * %1 is the old branch name, %2 is the new branch name
@@ -2579,7 +2580,7 @@ msgid "Target"
 msgstr "Obiettivo"
 
 msgid "Payload"
-msgstr "Carico"
+msgstr "Payload"
 
 msgid "Signature"
 msgstr "Firma"
@@ -2616,7 +2617,7 @@ msgstr "Rapporto caricato con successo"
 
 #. TRANSLATORS: success message when user refreshes device checksums
 msgid "Successfully updated device checksums"
-msgstr "Codici di controllo del dispositivo aggiornati con successo"
+msgstr "Checksum del dispositivo aggiornati con successo"
 
 #. TRANSLATORS: explain why no metadata available
 msgid "No remotes are currently enabled so no metadata is available."
@@ -2680,11 +2681,11 @@ msgstr "Nessun aggiornamento corrispondente al criterio di ricerca"
 
 #. TRANSLATORS: get interactive prompt
 msgid "Choose release"
-msgstr "Scegliere un rilascio"
+msgstr "Scegliere una versione"
 
 #. TRANSLATORS: success message when user verified device checksums
 msgid "Successfully verified device checksums"
-msgstr "Codici di controllo del dispositivo verificati con successo"
+msgstr "Checksum del dispositivo verificati con successo"
 
 #. TRANSLATORS: the metadata is very out of date; %u is a number > 1
 #, c-format
@@ -2788,7 +2789,7 @@ msgstr "Attivazione di tutti i dispositivi avvenuta con successo"
 #. TRANSLATORS: approved firmware has been checked by
 #. * the domain administrator
 msgid "There is no approved firmware."
-msgstr "Non ci sono firmware approvati."
+msgstr "Non c'è alcun firmware approvato."
 
 #. TRANSLATORS: approved firmware has been checked by
 #. * the domain administrator
@@ -3175,7 +3176,7 @@ msgstr "Ottiene i risultati dell'ultimo aggiornamento"
 
 #. TRANSLATORS: command description
 msgid "Gets the releases for a device"
-msgstr "Ottiene i rilasci di un dispositivo"
+msgstr "Ottiene le versioni per un dispositivo"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "WORD"
@@ -3183,7 +3184,7 @@ msgstr "TERMINE"
 
 #. TRANSLATORS: command description
 msgid "Finds firmware releases from the metadata"
-msgstr "Cercare aggiornamenti firmware nei metadati"
+msgstr "Cerca le versioni dei firmware nei metadati"
 
 #. TRANSLATORS: command description
 msgid "Gets the configured remotes"
@@ -3354,14 +3355,12 @@ msgid "Sets one or more BIOS settings"
 msgstr "Configura una o più impostazioni BIOS"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Adds devices to watch for future emulation"
-msgstr "Aggiunge dispositivi da monitorare per la futura emulazione"
+msgstr "Aggiunge dispositivi da monitorare per emulazioni future"
 
 #. TRANSLATORS: command description
-#, fuzzy
 msgid "Removes devices to watch for future emulation"
-msgstr "Rimuove dispositivi da monitorare per la futura emulazione"
+msgstr "Rimuove dispositivi da monitorare per emulazioni future"
 
 #. TRANSLATORS: command argument: uppercase, spaces->dashes
 msgid "[APPSTREAM_ID]"
@@ -3596,6 +3595,7 @@ msgid "Invalid arguments, expected at least ARCHIVE FIRMWARE METAINFO"
 msgstr "Argomenti non validi, attesi almeno ARCHIVIO FIRMWARE METAINFO"
 
 #. TRANSLATORS: command line option
+#, fuzzy
 msgid "Ignore firmware checksum failures"
 msgstr "Ignora i checksum del firmware non riusciti"
 
@@ -4249,7 +4249,7 @@ msgstr "Avvio verificato coreboot"
 
 #. TRANSLATORS: Title: if the part has been fused
 msgid "Fused platform"
-msgstr "Piattaforma bloccata (eFuse)"
+msgstr "Piattaforma sigillata (eFuse)"
 
 #. TRANSLATORS: Title: if we are emulating a different host
 msgid "Emulated host"
@@ -4428,7 +4428,7 @@ msgstr "Convalida firmware"
 
 #. TRANSLATORS: Title: if the fwupd plugins are all present and correct
 msgid "Firmware Updater Verification"
-msgstr "Verifica aggiornamento firmware"
+msgstr "Verifica del programma di aggiornamento"
 
 #. TRANSLATORS: Title: Allows debugging of parts using proprietary hardware
 msgid "Platform Debugging"
@@ -4462,7 +4462,7 @@ msgstr "Avvio verificato coreboot"
 
 #. TRANSLATORS: Title: if the part has been fused
 msgid "Fused Platform"
-msgstr "Piattaforma bloccata (eFuse)"
+msgstr "Piattaforma sigillata (eFuse)"
 
 #. TRANSLATORS: Title: if firmware enforces rollback protection
 msgid "BIOS Rollback Protection"
@@ -4677,9 +4677,8 @@ msgid "The UEFI system can set up memory attributes at boot which prevent common
 msgstr "Il sistema UEFI può impostare all'avvio attributi di memoria che impediscono l'esecuzione degli exploit più comuni."
 
 #. TRANSLATORS: longer description
-#, fuzzy
 msgid "The UEFI bootloader compiled with Data Execution Prevention support."
-msgstr "Il bootloader UEFI è compilato con il supporto Data Execution Prevention."
+msgstr "Il bootloader UEFI compilato con il supporto Data Execution Prevention."
 
 #. TRANSLATORS: longer description
 #, fuzzy
